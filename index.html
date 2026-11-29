@@ -259,7 +259,7 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v2.7</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v2.7.1</div>
         </div>
       </div>
 
@@ -1434,13 +1434,13 @@ snack_1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAACQCAMAAAAIuHTFAAAD
         '修枝剪': 'pruning shears',
         '公主杂志': 'magazine',
         '哑铃': 'dumbbell',
-        '喷雾清洁剂': 'spray cleaner',
+        '喷雾清洁剂': 'spray bottle',
         '坚果袋': 'nuts',
-        '多肉照': 'plant photo',
-        '太空杂志': 'space magazine',
+        '多肉照': 'photo',
+        '太空杂志': 'magazine',
         '头戴耳机': 'headphones',
-        '宇航员照': 'astronaut photo',
-        '小园艺铲': 'garden trowel',
+        '宇航员照': 'photo',
+        '小园艺铲': 'trowel',
         '小白兔': 'bunny',
         '尤克里里': 'ukulele',
         '工程车': 'toy truck',
@@ -1456,7 +1456,7 @@ snack_1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAACQCAMAAAAIuHTFAAAD
         '曲奇饼干': 'cookies',
         '木吉他': 'guitar',
         '木衣架': 'hanger',
-        '机械杂志': 'tech magazine',
+        '机械杂志': 'magazine',
         '机械键盘': 'keyboard',
         '条纹围巾': 'scarf',
         '条纹毛衣': 'sweater',
@@ -1476,8 +1476,8 @@ snack_1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAACQCAMAAAAIuHTFAAAD
         '牛仔短裤': 'denim shorts',
         '牛仔长裤': 'jeans',
         '牛皮纸袋': 'paper bag',
-        '狗狗照': 'dog photo',
-        '猫咪照': 'cat photo',
+        '狗狗照': 'photo',
+        '猫咪照': 'photo',
         '瓶装冰茶': 'iced tea',
         '登山包': 'backpack',
         '睡袋': 'sleeping bag',
@@ -1513,8 +1513,8 @@ snack_1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAACQCAMAAAAIuHTFAAAD
         '跳绳': 'jump rope',
         '钥匙': 'key',
         '铃鼓': 'tambourine',
-        '露营杂志': 'camping magazine',
-        '露营杯': 'camping mug',
+        '露营杂志': 'magazine',
+        '露营杯': 'mug',
         '露营水壶': 'kettle',
         '露营灯': 'lantern',
         '露营煎锅': 'frying pan',
@@ -1532,11 +1532,22 @@ snack_1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAACQCAMAAAAIuHTFAAAD
           this.fallbackTimer = null;
           this.enVoice = null;
           this._loadVoices();
+          this._unlocked = false;
           if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
             try {
               window.speechSynthesis.onvoiceschanged = () => this._loadVoices();
             } catch (_) {}
           }
+        }
+        _unlockLocal() {
+          if (this._unlocked) return;
+          this._unlocked = true;
+          if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+          try {
+            const u = new SpeechSynthesisUtterance('');
+            u.volume = 0;
+            window.speechSynthesis.speak(u);
+          } catch (_) {}
         }
         _loadVoices() {
           if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -1574,6 +1585,7 @@ snack_1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAACQCAMAAAAIuHTFAAAD
         speakWord(word) {
           if (!this.enabled || !word) return;
           if (this.sfx && this.sfx.sfxVol <= 0.01) return;
+          this._unlockLocal();
           const seq = ++this.seq;
           if (this.fallbackTimer) {
             clearTimeout(this.fallbackTimer);
