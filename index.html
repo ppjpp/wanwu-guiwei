@@ -381,7 +381,7 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.3.6</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.3.7</div>
         </div>
       </div>
 
@@ -728,7 +728,7 @@
         toy_truck: 'assets/sprites/toy_truck.png',
         watering_can: 'assets/sprites/watering_can.png',
       };
-      const ASSET_VER = '3.3.6';
+      const ASSET_VER = '3.3.7';
       Object.keys(ASSETS_SRC).forEach(k => { ASSETS_SRC[k] += `?v=${ASSET_VER}`; });
 
       const LEVELS = {
@@ -1460,7 +1460,7 @@
             { id: 'inst', name: '乐器', total: 4, icon: 'kg_xylophone' },
             { id: 'sport', name: '运动器材', total: 4, icon: 'kg_soccer' },
             { id: 'backpack', name: '书包', total: 4, icon: 'kg_bag_bear' },
-            { id: 'cloth', name: '小衣服', total: 4, icon: 'kg_apron' },
+            { id: 'apron', name: '围裙', total: 4, icon: 'kg_apron' },
             { id: 'pillow', name: '午睡抱枕', total: 5, icon: 'kg_pillow_cloud' },
             { id: 'art', name: '画笔文具', total: 5, icon: 'kg_watercolor' },
             { id: 'fruits', name: '水果', total: 5, icon: 'kg_banana' },
@@ -1474,7 +1474,7 @@
             { id: 'inst', name: '乐器', total: 4, icon: 'inst_tambourine' },
             { id: 'sport', name: '运动器材', total: 4, icon: 'kg_beachball' },
             { id: 'backpack', name: '书包', total: 4, icon: 'kg_bag_dino' },
-            { id: 'cloth', name: '小衣服', total: 4, icon: 'cloth_3' }
+            { id: 'cloth', name: '衣物', total: 4, icon: 'cloth_3' }
           ],
           items: [
             { id: 'l7_24', cat: 'sport', label: '沙滩彩球', img: 'kg_beachball', x: 8.38, y: 41.7, w: 4.9, rot: 0, sy: 0.9, z: 11, bgAligned: true },
@@ -1485,8 +1485,8 @@
             { id: 'l7_9', cat: 'cloth', label: '蓝卫衣', img: 'cloth_3', x: 93.24, y: 82.79, w: 5.8, rot: 4, sy: 0.9, z: 14, bgAligned: true },
             { id: 'l7_1', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 21.78, y: 85.29, w: 7.0, rot: -4, sy: 0.9, z: 7, bgAligned: true },
             { id: 'l7_15', cat: 'backpack', label: '小熊书包', img: 'kg_bag_bear', x: 51.65, y: 40.98, w: 5.5, rot: -12, sy: 0.9, z: 14, bgAligned: true },
-            { id: 'l7_21', cat: 'cloth', label: '画画围裙', img: 'kg_apron', x: 45.69, y: 45.4, w: 5.4, rot: -8, sy: 0.9, z: 11, bgAligned: true },
-            { id: 'l7_19', cat: 'cloth', label: '画画围裙', img: 'kg_apron', x: 10.75, y: 53.38, w: 5.4, rot: 4, sy: 0.9, z: 3, bgAligned: true },
+            { id: 'l7_21', cat: 'apron', label: '画画围裙', img: 'kg_apron', x: 45.69, y: 45.4, w: 5.4, rot: -8, sy: 0.9, z: 11, bgAligned: true },
+            { id: 'l7_19', cat: 'apron', label: '画画围裙', img: 'kg_apron', x: 10.75, y: 53.38, w: 5.4, rot: 4, sy: 0.9, z: 3, bgAligned: true },
             { id: 'l7_40', cat: 'sport', label: '篮球', img: 'basketball', x: 52.95, y: 58.02, w: 4.4, rot: 0, sy: 0.9, z: 10, bgAligned: true },
             { id: 'l7_6', cat: 'cloth', label: '黄毛衣', img: 'cloth_1', x: 54.7, y: 90.84, w: 5.8, rot: 8, sy: 0.9, z: 2, bgAligned: true },
             { id: 'l7_79', cat: 'inst', label: '沙锤', img: 'kg_maracas', x: 38.13, y: 38.72, w: 3.6, rot: -8, sy: 0.9, z: 14, bgAligned: true },
@@ -1502,7 +1502,7 @@
             { id: 'l7_12', cat: 'backpack', label: '恐龙书包', img: 'kg_bag_dino', x: 56.0, y: 64.08, w: 5.6, rot: 8, sy: 0.9, z: 11, bgAligned: true },
             { id: 'l7_18', cat: 'backpack', label: '小熊书包', img: 'kg_bag_bear', x: 37.1, y: 66.49, w: 5.5, rot: -8, sy: 0.9, z: 1, bgAligned: true },
             { id: 'l7_52', cat: 'shoes', label: '小雨靴', img: 'kg_boots', x: 59.65, y: 68.04, w: 4.2, rot: 0, sy: 0.9, z: 16, bgAligned: true },
-            { id: 'l7_20', cat: 'cloth', label: '画画围裙', img: 'kg_apron', x: 53.4, y: 69.29, w: 5.4, rot: 12, sy: 0.9, z: 1, bgAligned: true },
+            { id: 'l7_20', cat: 'apron', label: '画画围裙', img: 'kg_apron', x: 53.4, y: 69.29, w: 5.4, rot: 12, sy: 0.9, z: 1, bgAligned: true },
             { id: 'l7_26', cat: 'pic_book', label: '精装书', img: 'book_open', x: 95.35, y: 76.08, w: 4.5, rot: 12, sy: 0.9, z: 16, bgAligned: true },
             { id: 'l7_31', cat: 'pic_book', label: '星空绘本', img: 'kg_book_star', x: 16.21, y: 78.74, w: 4.4, rot: 0, sy: 0.9, z: 18, bgAligned: true },
             { id: 'l7_2', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 11.43, y: 85.63, w: 7.0, rot: 4, sy: 0.9, z: 8, bgAligned: true },
@@ -1570,7 +1570,7 @@
             { id: 'l7_86', cat: 'blocks', label: '字母木块', img: 'kg_block_wood', x: 22.77, y: 16.7, w: 3.2, rot: -12, sy: 0.9, z: 20, bgAligned: true },
             { id: 'l7_88', cat: 'fruits', label: '香蕉', img: 'kg_banana', x: 28.1, y: 16.7, w: 3.2, rot: -4, sy: 0.9, z: 20, bgAligned: true },
             { id: 'l7_94', cat: 'cups', label: '学饮杯', img: 'kg_cup_sippy', x: 20.13, y: 16.7, w: 3.0, rot: -12, sy: 0.94, z: 5, bgAligned: true },
-            { id: 'l7_115', cat: 'cloth', label: '画画围裙', img: 'kg_apron_hung', x: 9.7, y: 25.0, w: 4.1, rot: 0, sy: 1.0, z: 1, bgAligned: true },
+            { id: 'l7_115', cat: 'apron', label: '画画围裙', img: 'kg_apron_hung', x: 9.7, y: 25.0, w: 4.1, rot: 0, sy: 1.0, z: 1, bgAligned: true },
             { id: 'l7_87', cat: 'blocks', label: '字母木块', img: 'kg_block_wood', x: 73.82, y: 29.64, w: 3.2, rot: -8, sy: 0.9, z: 20, bgAligned: true },
             { id: 'l7_114', cat: 'backpack', label: '粉色书包', img: 'kg_bag_hung', x: 5.2, y: 31.8, w: 4.3, rot: 0, sy: 1.0, z: 1, bgAligned: true },
             { id: 'l7_109', cat: 'art', label: '画笔', img: 'kg_paintbrush', x: 44.73, y: 35.59, w: 2.7, rot: -8, sy: 0.9, z: 14, bgAligned: true },
@@ -2200,6 +2200,7 @@
         cups:      { label: 'Cups',            ipa: '/kʌps/',               audio: 'cups' },
         pic_book:  { label: 'Picture Books',   ipa: '/ˈpɪk.tʃər bʊks/',     audio: 'picture books' },
         shoes:     { label: 'Shoes',           ipa: '/ʃuːz/',               audio: 'shoes' },
+        apron:     { label: 'Aprons',          ipa: '/ˈeɪ.prənz/',          audio: 'aprons' },
         pillow:    { label: 'Pillows',         ipa: '/ˈpɪl.oʊz/',           audio: 'pillows' },
         toy:       { label: 'Toy Vehicles',   ipa: '/tɔɪ ˈviː.ə.kəlz/',    audio: 'toy vehicles' }
       };
