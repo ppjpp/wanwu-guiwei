@@ -73,6 +73,39 @@
       100% { transform: translate(-50%, -90%) scale(1); opacity: 0; }
     }
     .nice-pop { animation: popNice 0.85s ease forwards; }
+    @keyframes wordPillFloat {
+      0% { transform: translate(-50%, -40%) scale(0.84); opacity: 0; }
+      14% { transform: translate(-50%, -100%) scale(1.03); opacity: 1; }
+      74% { transform: translate(-50%, -138%) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -168%) scale(0.96); opacity: 0; }
+    }
+    .word-pill {
+      position: absolute;
+      pointer-events: none;
+      z-index: 38;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 250, 240, 0.96);
+      border: 1.5px solid #4a3525;
+      box-shadow: 0 3px 10px rgba(61, 41, 26, 0.18);
+      white-space: nowrap;
+      max-width: 92%;
+      animation: wordPillFloat 1.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .word-pill .wp-en { font-size: 12px; font-weight: 900; color: #3d291a; letter-spacing: 0.01em; }
+    .word-pill .wp-ipa { font-size: 10px; font-weight: 600; color: #8c6d4f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .word-pill .wp-zh { font-size: 10.5px; font-weight: 800; color: #b45309; }
+    .vocab-chip {
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .vocab-chip:active, .vocab-chip.speaking {
+      transform: scale(0.96);
+      background-color: #d1fae5 !important;
+      border-color: #10b981 !important;
+    }
 
     @keyframes boxSquash {
       0% { transform: scale(1); }
@@ -259,7 +292,7 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v2.8</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v2.9</div>
         </div>
       </div>
 
@@ -391,6 +424,12 @@
               <span id="voice-knob" class="block w-5 h-5 rounded-full bg-white border-2 border-[#4a3525] absolute top-0.5 right-0.5 transition-all"></span>
             </button>
           </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-sm font-black text-[#4a3525] flex items-center gap-1.5">🔤<span>纯英文模式</span></span>
+            <button id="btn-toggle-enonly" type="button" class="w-14 h-7 rounded-full bg-[#cbd5e1] border-2 border-[#4a3525] relative transition-colors">
+              <span id="enonly-knob" class="block w-5 h-5 rounded-full bg-white border-2 border-[#4a3525] absolute top-0.5 right-[28px] transition-all"></span>
+            </button>
+          </div>
           <div class="flex items-center gap-2.5 pt-2">
             <button id="btn-set-lobby" type="button" class="btn-3d w-14 h-11 rounded-2xl bg-[#f5c76b] text-lg flex items-center justify-center" title="返回大厅">🏠</button>
             <button id="btn-set-restart" type="button" class="btn-3d flex-1 h-11 rounded-2xl bg-[#f29f4b] text-[#3d291a] font-black text-sm flex items-center justify-center gap-1">重玩 <span class="text-rose-500">❤️</span></button>
@@ -402,16 +441,23 @@
 
     <!-- Result Modal -->
     <div id="result-modal" class="hidden absolute inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-5">
-      <div class="w-full max-w-xs rounded-2xl bg-[#fffaf0] border-3 border-[#4a3525] p-5 text-center shadow-2xl">
+      <div class="w-full max-w-[336px] max-h-[88vh] overflow-y-auto rounded-2xl bg-[#fffaf0] border-3 border-[#4a3525] p-4 text-center shadow-2xl">
         <div id="modal-badge" class="inline-block px-4 py-1 rounded-full bg-amber-400 text-[#3d291a] text-sm font-black mb-3 border-2 border-[#4a3525]">
           整理完毕！
         </div>
-        <div class="w-40 h-44 mx-auto rounded-xl overflow-hidden border-2 border-[#4a3525] mb-3 shadow">
+        <div class="w-36 h-36 mx-auto rounded-xl overflow-hidden border-2 border-[#4a3525] mb-2.5 shadow">
           <img id="modal-bg-preview" src="" alt="整洁房间" class="w-full h-full object-cover" />
         </div>
         <p id="modal-sub" class="text-xs font-bold text-[#6b4f35] mb-1">本次整理耗时</p>
         <div id="modal-time" class="text-2xl font-black text-[#3d291a] mb-2 tabular-nums">00:32</div>
-        <div id="modal-stars" class="text-2xl mb-4">⭐⭐⭐</div>
+        <div id="modal-stars" class="text-2xl mb-3">⭐⭐⭐</div>
+        <div id="modal-vocab-section" class="hidden text-left mb-3.5 bg-[#f7eedc] rounded-xl border-2 border-[#d4be98] p-2.5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-black text-[#4a3525]">📖 本关词汇小结</span>
+            <span id="modal-vocab-count" class="text-[10px] font-bold text-[#8c6d4f]">点击词卡听发音</span>
+          </div>
+          <div id="modal-vocab-grid" class="grid grid-cols-2 gap-1.5 max-h-[156px] overflow-y-auto pr-0.5"></div>
+        </div>
         <div class="flex gap-2">
           <button id="btn-modal-unlock" type="button" class="hidden flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 border-2 border-[#4a3525] text-[#3d291a] font-extrabold text-sm transition">
             解锁槽位复活
@@ -1588,6 +1634,114 @@
         '黄毛衣': 'sweater',
         '鼠标': 'mouse'
       };
+      const ITEM_IPA_MAP = {
+        'T-shirt': '/ˈtiː ʃɜːrt/',
+        'USB drive': '/ˌjuː.esˈbiː draɪv/',
+        'backpack': '/ˈbæk.pæk/',
+        'badminton racket': '/ˈbæd.mɪn.tən ˈræk.ɪt/',
+        'baseball cap': '/ˈbeɪs.bɔːl kæp/',
+        'basketball': '/ˈbæs.kɪt.bɔːl/',
+        'book': '/bʊk/',
+        'broom': '/bruːm/',
+        'bucket hat': '/ˈbʌk.ɪt hæt/',
+        'bunny': '/ˈbʌn.i/',
+        'cardboard box': '/ˈkɑːrd.bɔːrd bɑːks/',
+        'cardigan': '/ˈkɑːr.dɪ.ɡən/',
+        'chips': '/tʃɪps/',
+        'chocolate bar': '/ˈtʃɔːk.lət bɑːr/',
+        'cookies': '/ˈkʊk.iz/',
+        'denim jacket': '/ˈden.ɪm ˈdʒæk.ɪt/',
+        'denim shorts': '/ˈden.ɪm ʃɔːrts/',
+        'detergent': '/dɪˈtɜːr.dʒənt/',
+        'dumbbell': '/ˈdʌm.bel/',
+        'earbuds': '/ˈɪr.bʌdz/',
+        'frying pan': '/ˈfraɪ.ɪŋ pæn/',
+        'game console': '/ɡeɪm ˈkɑːn.soʊl/',
+        'game controller': '/ɡeɪm kənˈtroʊ.lər/',
+        'guitar': '/ɡɪˈtɑːr/',
+        'handbag': '/ˈhænd.bæɡ/',
+        'hanger': '/ˈhæŋ.ər/',
+        'hard drive': '/hɑːrd draɪv/',
+        'headphones': '/ˈhed.foʊnz/',
+        'hoodie': '/ˈhʊd.i/',
+        'iced tea': '/ˌaɪst ˈtiː/',
+        'jacket': '/ˈdʒæk.ɪt/',
+        'jeans': '/dʒiːnz/',
+        'juice': '/dʒuːs/',
+        'jump rope': '/ˈdʒʌmp roʊp/',
+        'kettle': '/ˈket.əl/',
+        'key': '/kiː/',
+        'keyboard': '/ˈkiː.bɔːrd/',
+        'lantern': '/ˈlæn.tərn/',
+        'lollipop': '/ˈlɑː.li.pɑːp/',
+        'magazine': '/ˌmæɡ.əˈziːn/',
+        'mouse': '/maʊs/',
+        'mug': '/mʌɡ/',
+        'nuts': '/nʌts/',
+        'paper bag': '/ˈpeɪ.pər bæɡ/',
+        'photo': '/ˈfoʊ.toʊ/',
+        'popcorn': '/ˈpɑːp.kɔːrn/',
+        'pruning shears': '/ˈpruː.nɪŋ ʃɪrz/',
+        'rubber gloves': '/ˈrʌb.ər ɡlʌvz/',
+        'scarf': '/skɑːrf/',
+        'scrub brush': '/skrʌb brʌʃ/',
+        'shorts': '/ʃɔːrts/',
+        'sleeping bag': '/ˈsliː.pɪŋ bæɡ/',
+        'smartphone': '/ˈsmɑːrt.foʊn/',
+        'socks': '/sɑːks/',
+        'soda can': '/ˈsoʊ.də kæn/',
+        'spray bottle': '/spreɪ ˈbɑːt.əl/',
+        'straw hat': '/strɔː hæt/',
+        'sun hat': '/sʌn hæt/',
+        'sweater': '/ˈswet.ər/',
+        'tambourine': '/ˌtæm.bəˈriːn/',
+        'teddy bear': '/ˈted.i ber/',
+        'thermos': '/ˈθɜːr.məs/',
+        'tote bag': '/toʊt bæɡ/',
+        'toy car': '/tɔɪ kɑːr/',
+        'toy plane': '/tɔɪ pleɪn/',
+        'toy truck': '/tɔɪ trʌk/',
+        'trowel': '/ˈtraʊ.əl/',
+        'ukulele': '/ˌjuː.kəˈleɪ.li/',
+        'water bottle': '/ˈwɔː.tər ˈbɑːt.əl/',
+        'watering can': '/ˈwɔː.tər.ɪŋ kæn/',
+        'webcam': '/ˈweb.kæm/'
+      };
+
+      const CAT_EN_MAP = {
+        backpack:  { label: 'Backpacks',      audio: 'backpacks' },
+        bag:       { label: 'Handbags',       audio: 'handbags' },
+        book:      { label: 'Books',          audio: 'books' },
+        box:       { label: 'Boxes',          audio: 'boxes' },
+        can:       { label: 'Drinks',         audio: 'drinks' },
+        clean:     { label: 'Cleaning',       audio: 'cleaning' },
+        cloth:     { label: 'Clothes',        audio: 'clothes' },
+        elec:      { label: 'Electronics',    audio: 'electronics' },
+        garden:    { label: 'Gardening',      audio: 'gardening' },
+        gloves:    { label: 'Gloves',         audio: 'gloves' },
+        hanger:    { label: 'Hangers',        audio: 'hangers' },
+        hat:       { label: 'Hats',           audio: 'hats' },
+        inst:      { label: 'Instruments',    audio: 'instruments' },
+        kettle:    { label: 'Kettles',        audio: 'kettles' },
+        keys:      { label: 'Keys',           audio: 'keys' },
+        lantern:   { label: 'Lanterns',       audio: 'lanterns' },
+        mag:       { label: 'Magazines',      audio: 'magazines' },
+        mug:       { label: 'Mugs',           audio: 'mugs' },
+        pan:       { label: 'Pans',           audio: 'pans' },
+        paper_bag: { label: 'Paper Bags',     audio: 'paper bags' },
+        pc:        { label: 'PC Accessories', audio: 'computer accessories' },
+        phone:     { label: 'Phones',         audio: 'phones' },
+        photo:     { label: 'Photos',         audio: 'photos' },
+        plush:     { label: 'Plush Toys',     audio: 'plush toys' },
+        shorts:    { label: 'Shorts',         audio: 'shorts' },
+        sleep:     { label: 'Sleeping Bags',  audio: 'sleeping bags' },
+        snack:     { label: 'Snacks',         audio: 'snacks' },
+        sock:      { label: 'Socks',          audio: 'socks' },
+        sport:     { label: 'Sports Gear',    audio: 'sports gear' },
+        thermos:   { label: 'Thermoses',      audio: 'thermoses' },
+        top:       { label: 'Tops',           audio: 'tops' },
+        toy:       { label: 'Toy Vehicles',   audio: 'toy vehicles' }
+      };
 
       class VoiceEngine {
         constructor(audioEngine) {
@@ -1755,6 +1909,7 @@
         introPanRaf: null,
         irisTimer: null,
         sealingBoxIdx: -1,
+        englishOnlyMode: (typeof localStorage !== 'undefined' && localStorage.getItem('wanwu_en_only') === '1'),
         slidingInBoxIdx: -1
       };
 
@@ -2119,9 +2274,15 @@
             el.innerHTML = `
               <div class="box-flap box-flap-l"></div>
               <div class="box-flap box-flap-r"></div>
-              <div class="flex items-center gap-1 relative z-10">
-                <img src="${ASSETS_SRC[b.icon]}" alt="${b.name}" class="w-6 h-6 object-contain" />
-                <span class="text-xs font-extrabold text-[#3d291a]">${b.name}</span>
+              <div class="flex items-center justify-center gap-1 relative z-10 w-full px-0.5">
+                <img src="${ASSETS_SRC[b.icon]}" alt="${b.name}" class="w-6 h-6 object-contain shrink-0" />
+                <div class="flex flex-col items-start min-w-0 leading-tight">
+                  ${state.englishOnlyMode
+                    ? `<span class="text-[11px] font-black text-[#3d291a] truncate max-w-full">${(CAT_EN_MAP[b.catId] && CAT_EN_MAP[b.catId].label) || b.name}</span>`
+                    : `<span class="text-[11.5px] font-extrabold text-[#3d291a] truncate max-w-full">${b.name}</span>
+                       <span class="text-[9.5px] font-bold text-[#7a5a3a] truncate max-w-full">${(CAT_EN_MAP[b.catId] && CAT_EN_MAP[b.catId].label) || ''}</span>`
+                  }
+                </div>
               </div>
               <div class="w-full bg-[#e6d5b8] rounded-full h-2 overflow-hidden border border-[#bfa47e] mt-1 relative z-10">
                 <div class="bg-[#4eb89c] h-full transition-all duration-200" style="width:${Math.min(100, (b.count / b.total) * 100)}%"></div>
@@ -2174,6 +2335,25 @@
         b.style.top = `${clampedY}px`;
         bubbleLayer.appendChild(b);
         setTimeout(() => b.remove(), 980);
+      }
+
+      function showWordPill(item, px, py) {
+        const en = ITEM_EN_MAP[item.label];
+        if (!en) return;
+        const ipa = ITEM_IPA_MAP[en] || '';
+        // Cap simultaneous pills to 2 so rapid taps stay crisp and uncluttered
+        const existing = bubbleLayer.querySelectorAll('.word-pill');
+        if (existing.length >= 2) existing[0].remove();
+
+        const pill = document.createElement('div');
+        pill.className = 'word-pill';
+        pill.innerHTML = `<span class="wp-en">${en}</span>${ipa ? `<span class="wp-ipa">${ipa}</span>` : ''}<span class="wp-zh">${item.label}</span>`;
+        const clampedX = Math.max(88, Math.min(stageW - 88, px));
+        const clampedY = Math.max(44, Math.min(stageH - 22, py));
+        pill.style.left = `${clampedX}px`;
+        pill.style.top = `${clampedY}px`;
+        bubbleLayer.appendChild(pill);
+        setTimeout(() => pill.remove(), 1420);
       }
 
       function triggerItemShake(itemId) {
@@ -2291,6 +2471,10 @@
         if (!b || b.locked || b.count < b.total || b.sealing) return;
         b.sealing = true;
         sfx.play('nice');
+        const catMeta = CAT_EN_MAP[b.catId];
+        if (catMeta && catMeta.audio) {
+          setTimeout(() => voice.speakWord(catMeta.audio), 120);
+        }
         state.sealingBoxIdx = boxIdx;
         renderBoxes();
         showNiceOverBox(boxIdx);
@@ -2342,10 +2526,54 @@
           modalSub.textContent = '本次整理耗时';
           modalTime.textContent = fmtTime(state.seconds);
           modalStars.textContent = '⭐'.repeat(stars);
+          renderWinVocab(state.currentLevelId);
           btnModalUnlock.classList.add('hidden');
           btnModalNext.classList.toggle('hidden', !LEVELS[state.currentLevelId + 1]);
           resultModal.classList.remove('hidden');
         }
+      }
+
+      function renderWinVocab(levelId) {
+        const sec = document.getElementById('modal-vocab-section');
+        const grid = document.getElementById('modal-vocab-grid');
+        const countEl = document.getElementById('modal-vocab-count');
+        if (!sec || !grid) return;
+        const lvl = LEVELS[levelId];
+        if (!lvl) { sec.classList.add('hidden'); return; }
+        const seen = new Map();
+        for (const it of lvl.items) {
+          const en = ITEM_EN_MAP[it.label];
+          if (!en || seen.has(en)) continue;
+          seen.set(en, { en, ipa: ITEM_IPA_MAP[en] || '', zh: it.label, img: it.img });
+        }
+        const entries = Array.from(seen.values());
+        if (countEl) countEl.textContent = `${entries.length} 词 · 点击听发音`;
+        grid.innerHTML = '';
+        for (const entry of entries) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'vocab-chip flex items-center gap-1.5 p-1.5 rounded-lg bg-[#fffaf0] border border-[#d9c39e] text-left shadow-2xs';
+          btn.innerHTML = `
+            <img src="${ASSETS_SRC[entry.img] || ''}" alt="${entry.zh}" class="w-7 h-7 object-contain shrink-0" />
+            <div class="min-w-0 flex-1 leading-tight">
+              <div class="text-[11px] font-black text-[#3d291a] truncate">${entry.en}</div>
+              <div class="text-[9px] text-[#8c6d4f] truncate">${entry.ipa}</div>
+              <div class="text-[9.5px] font-bold text-[#b45309] truncate">${entry.zh}</div>
+            </div>
+            <span class="text-[11px] opacity-60 shrink-0">🔊</span>
+          `;
+          btn.addEventListener('click', () => {
+            sfx.init();
+            const prevEnabled = voice.enabled;
+            voice.enabled = true;
+            voice.speakWord(entry.en);
+            voice.enabled = prevEnabled;
+            btn.classList.add('speaking');
+            setTimeout(() => btn.classList.remove('speaking'), 420);
+          });
+          grid.appendChild(btn);
+        }
+        sec.classList.remove('hidden');
       }
 
       function triggerFail() {
@@ -2359,6 +2587,8 @@
         modalSub.textContent = '临时槽位已满 · 已坚持';
         modalTime.textContent = fmtTime(state.seconds);
         modalStars.textContent = '💡 优先收集顶部箱子物品';
+        const vocabSec = document.getElementById('modal-vocab-section');
+        if (vocabSec) vocabSec.classList.add('hidden');
         btnModalNext.classList.add('hidden');
         btnModalUnlock.classList.toggle('hidden', state.unlockedSlots >= 7);
         resultModal.classList.remove('hidden');
@@ -2390,6 +2620,7 @@
           const targetBox = state.boxes[boxIdx];
           targetBox.reserved += 1;
           const m = getItemMetrics(item);
+          showWordPill(item, m.cx, m.cy - (m.h * (item.sy || 1)) * 0.28);
           state.items = state.items.filter(x => x.id !== item.id);
           state.badges.push({ x: m.cx, y: m.cy });
           drawScene();
@@ -2421,11 +2652,13 @@
           return;
         }
 
+        const mSlot = getItemMetrics(item);
         state.items = state.items.filter(x => x.id !== item.id);
         state.slots[emptyIdx] = { ...item, pending: true };
         drawScene();
         sfx.play('slot');
         voice.speakItem(item.label);
+        showWordPill(item, mSlot.cx, mSlot.cy - (mSlot.h * (item.sy || 1)) * 0.28);
         const targetSlot = document.getElementById(`slot-${emptyIdx}`);
         flyToTarget(item, targetSlot, () => {
           state.slots[emptyIdx] = item;
@@ -2740,6 +2973,23 @@
           voiceKnob.style.right = voice.enabled ? '2px' : '28px';
           if (voice.enabled) voice.speakWord('ready');
           else voice.stop();
+        });
+      }
+      const btnToggleEnOnly = document.getElementById('btn-toggle-enonly');
+      const enOnlyKnob = document.getElementById('enonly-knob');
+      function syncEnOnlyUI() {
+        if (!btnToggleEnOnly || !enOnlyKnob) return;
+        btnToggleEnOnly.style.background = state.englishOnlyMode ? '#4eb89c' : '#cbd5e1';
+        enOnlyKnob.style.right = state.englishOnlyMode ? '2px' : '28px';
+      }
+      syncEnOnlyUI();
+      if (btnToggleEnOnly && enOnlyKnob) {
+        btnToggleEnOnly.addEventListener('click', () => {
+          state.englishOnlyMode = !state.englishOnlyMode;
+          try { localStorage.setItem('wanwu_en_only', state.englishOnlyMode ? '1' : '0'); } catch (_) {}
+          syncEnOnlyUI();
+          renderBoxes();
+          showToast(state.englishOnlyMode ? '已开启纯英文挑战模式！' : '已切回中英双语模式');
         });
       }
       btnRestart.addEventListener('click', () => startLevel(state.currentLevelId));
