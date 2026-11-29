@@ -106,6 +106,14 @@
       background-color: #d1fae5 !important;
       border-color: #10b981 !important;
     }
+    @keyframes quizShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      45% { transform: translateX(6px); }
+      70% { transform: translateX(-4px); }
+      90% { transform: translateX(3px); }
+    }
+    .quiz-shake { animation: quizShake 0.36s ease; }
 
     @keyframes boxSquash {
       0% { transform: scale(1); }
@@ -361,7 +369,7 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.2.1</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.3</div>
         </div>
       </div>
 
@@ -464,6 +472,27 @@
     </div>
 
     <!-- Settings Modal -->
+        <!-- ==================== ENGLISH QUIZ UNLOCK MODAL ==================== -->
+    <div id="quiz-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+      <div class="w-full max-w-[336px] rounded-2xl bg-[#fffaf0] border-3 border-[#4a3525] p-4 shadow-2xl relative">
+        <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center gap-1.5">
+            <span id="quiz-title" class="px-2.5 py-0.5 rounded-full bg-[#4eb89c] text-white text-xs font-black border border-[#4a3525]">🎓 答题解锁</span>
+            <span id="quiz-progress" class="px-2 py-0.5 rounded-full bg-[#efe4d0] text-[#5c4028] text-[11px] font-black">1 / 1</span>
+          </div>
+          <button id="btn-quiz-close" type="button" class="w-7 h-7 rounded-full bg-[#efe4d0] hover:bg-[#e5d5b7] border-2 border-[#4a3525] text-[#4a3525] font-black text-sm flex items-center justify-center leading-none">×</button>
+        </div>
+
+        <p id="quiz-prompt" class="text-xs font-bold text-[#7a5a3a] text-center mb-2.5">看图选出对应的美式英文</p>
+
+        <div id="quiz-stimulus" class="rounded-xl bg-[#f7eedc] border-2 border-[#d4be98] p-3 mb-3 flex flex-col items-center justify-center min-h-[116px]"></div>
+
+        <div id="quiz-feedback" class="h-5 text-center text-xs font-extrabold mb-2 text-[#047857]"></div>
+
+        <div id="quiz-options" class="grid gap-2"></div>
+      </div>
+    </div>
+
     <div id="settings-modal" class="hidden absolute inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-5">
       <div class="w-full max-w-[310px] rounded-3xl bg-[#fffaf0] border-4 border-[#4a3525] shadow-[0_8px_0_#4a3525] overflow-hidden">
         <div class="relative bg-[#f5c76b] border-b-3 border-[#4a3525] py-2.5 text-center">
@@ -529,7 +558,7 @@
         </div>
         <div class="flex gap-2">
           <button id="btn-modal-unlock" type="button" class="hidden flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 border-2 border-[#4a3525] text-[#3d291a] font-extrabold text-sm transition">
-            解锁槽位复活
+            🎓 答题复活 (+1 槽位)
           </button>
           <button id="btn-modal-next" type="button" class="hidden flex-1 py-2.5 rounded-xl bg-[#3b9c84] hover:bg-[#2d7a67] border-2 border-[#4a3525] text-white font-extrabold text-sm transition">
             下一关 ❤️
@@ -683,7 +712,7 @@
         toy_truck: 'assets/sprites/toy_truck.png',
         watering_can: 'assets/sprites/watering_can.png',
       };
-      const ASSET_VER = '3.2.1';
+      const ASSET_VER = '3.3';
       Object.keys(ASSETS_SRC).forEach(k => { ASSETS_SRC[k] += `?v=${ASSET_VER}`; });
 
       const LEVELS = {
@@ -2301,6 +2330,8 @@
         irisTimer: null,
         sealingBoxIdx: -1,
         sealingBadge: 'PACKED!',
+        quizOpen: false,
+        usedQuizWords: new Set(),
         englishOnlyMode: (typeof localStorage !== 'undefined' && localStorage.getItem('wanwu_en_only') === '1'),
         slidingInBoxIdx: -1
       };
@@ -2642,18 +2673,25 @@
           if (b && b.locked) {
             el.className = 'box-card locked rounded-xl p-2 flex flex-col items-center justify-center cursor-pointer min-h-[86px]';
             el.innerHTML = `
-              <span class="text-lg">🎁</span>
-              <span class="text-[11px] font-bold text-amber-300 mt-0.5">礼物解锁</span>
+              <span class="text-lg">🎓</span>
+              <span class="text-[11px] font-bold text-amber-300 mt-0.5">答题解锁</span>
+              <span class="text-[9px] font-bold text-amber-200/80">答对 2 题</span>
             `;
             el.addEventListener('click', () => {
-              sfx.play('nice');
-              const nextCat = state.catQueue.shift();
-              state.boxes[idx] = nextCat ? { catId: nextCat.id, name: nextCat.name, count: 0, reserved: 0, total: nextCat.total, icon: nextCat.icon } : null;
-              showToast('已解锁第 3 个分类箱！');
-              pullFromSlotsToBoxes();
-              renderBoxes();
-              renderSlots();
-              checkWin();
+              sfx.init();
+              openEnglishQuiz({
+                title: '🎓 解锁第 3 分类箱',
+                required: 2,
+                onSuccess: () => {
+                  const nextCat = state.catQueue.shift();
+                  state.boxes[idx] = nextCat ? { catId: nextCat.id, name: nextCat.name, count: 0, reserved: 0, total: nextCat.total, icon: nextCat.icon } : null;
+                  showToast('答题通关！已解锁第 3 个分类箱');
+                  pullFromSlotsToBoxes();
+                  renderBoxes();
+                  renderSlots();
+                  checkWin();
+                }
+              });
             });
           } else if (!b) {
             el.className = 'box-card rounded-xl p-2 flex items-center justify-center opacity-40 min-h-[86px]';
@@ -2704,12 +2742,18 @@
           const el = document.createElement('div');
           if (i >= state.unlockedSlots) {
             el.className = 'slot-cell locked rounded-lg aspect-square flex flex-col items-center justify-center cursor-pointer';
-            el.innerHTML = `<span class="text-xs">🎁</span>`;
+            el.innerHTML = `<span class="text-sm leading-none">🎓</span><span class="text-[8px] font-bold text-amber-300 leading-none mt-0.5">答题</span>`;
             el.addEventListener('click', () => {
-              sfx.play('nice');
-              state.unlockedSlots = Math.min(7, state.unlockedSlots + 1);
-              showToast('已解锁额外临时槽位！');
-              renderSlots();
+              sfx.init();
+              openEnglishQuiz({
+                title: '🎓 解锁临时槽位',
+                required: 1,
+                onSuccess: () => {
+                  state.unlockedSlots = Math.min(7, state.unlockedSlots + 1);
+                  showToast('答对了！已解锁额外临时槽位');
+                  renderSlots();
+                }
+              });
             });
           } else {
             const item = state.slots[i];
@@ -3209,6 +3253,8 @@
         ];
         state.slots = Array(7).fill(null);
         state.unlockedSlots = 5;
+        state.quizOpen = false;
+        state.usedQuizWords = new Set();
         state.seconds = 0;
         state.ended = false;
         state.tutorialDone = !lvl.tutorial;
@@ -3337,7 +3383,7 @@
         if (lvl.hintText) showToast(lvl.hintText);
 
         state.timerId = setInterval(() => {
-          if (!state.ended && state.screen === 'game') {
+          if (!state.ended && !state.quizOpen && state.screen === 'game') {
             state.seconds += 1;
             timerEl.textContent = fmtTime(state.seconds);
           }
@@ -3421,19 +3467,215 @@
       btnRestart.addEventListener('click', () => startLevel(state.currentLevelId));
       btnModalRestart.addEventListener('click', () => startLevel(state.currentLevelId));
       btnModalNext.addEventListener('click', () => startLevel(state.currentLevelId + 1));
+      // ==================== ENGLISH QUIZ UNLOCK ENGINE ====================
+      const quizModal = document.getElementById('quiz-modal');
+      const quizTitleEl = document.getElementById('quiz-title');
+      const quizProgressEl = document.getElementById('quiz-progress');
+      const quizPromptEl = document.getElementById('quiz-prompt');
+      const quizStimulusEl = document.getElementById('quiz-stimulus');
+      const quizFeedbackEl = document.getElementById('quiz-feedback');
+      const quizOptionsEl = document.getElementById('quiz-options');
+      const btnQuizClose = document.getElementById('btn-quiz-close');
+
+      let quizSession = null;
+      let quizTypeParity = 0;
+
+      function buildQuizPools() {
+        const curMap = new Map();
+        const allMap = new Map();
+        const curLvl = LEVELS[state.currentLevelId];
+        if (curLvl) {
+          for (const it of curLvl.items) {
+            const en = ITEM_EN_MAP[it.label];
+            if (en && ASSETS_SRC[it.img] && !curMap.has(en)) {
+              curMap.set(en, { en, ipa: ITEM_IPA_MAP[en] || '', zh: it.label, img: it.img });
+            }
+          }
+        }
+        for (const lvl of Object.values(LEVELS)) {
+          for (const it of lvl.items) {
+            const en = ITEM_EN_MAP[it.label];
+            if (en && ASSETS_SRC[it.img] && !allMap.has(en)) {
+              allMap.set(en, { en, ipa: ITEM_IPA_MAP[en] || '', zh: it.label, img: it.img });
+            }
+          }
+        }
+        return { cur: Array.from(curMap.values()), all: Array.from(allMap.values()) };
+      }
+
+      function closeEnglishQuiz() {
+        if (quizSession && quizSession.timer) clearTimeout(quizSession.timer);
+        quizSession = null;
+        state.quizOpen = false;
+        quizModal.classList.add('hidden');
+      }
+
+      if (btnQuizClose) btnQuizClose.addEventListener('click', closeEnglishQuiz);
+
+      function openEnglishQuiz({ title, required, onSuccess }) {
+        if (state.quizOpen) return;
+        state.quizOpen = true;
+        quizSession = { title, required, solved: 0, onSuccess, locked: false, timer: null };
+        quizTitleEl.textContent = title;
+        quizModal.classList.remove('hidden');
+        renderNextQuizQuestion();
+      }
+
+      function renderNextQuizQuestion() {
+        if (!quizSession) return;
+        quizSession.locked = false;
+        const { cur, all } = buildQuizPools();
+        if (all.length < 4) {
+          const cb = quizSession.onSuccess;
+          closeEnglishQuiz();
+          if (cb) cb();
+          return;
+        }
+        // Prefer unused words from current level
+        let targetPool = cur.filter(x => !state.usedQuizWords.has(x.en));
+        if (!targetPool.length) targetPool = cur.length ? cur : all;
+        const target = targetPool[Math.floor(Math.random() * targetPool.length)];
+        state.usedQuizWords.add(target.en);
+
+        // Pick 3 unique distractors (preferring current level first for richer relevance)
+        const distPool = [
+          ...cur.filter(x => x.en !== target.en),
+          ...all.filter(x => x.en !== target.en && !cur.some(c => c.en === x.en))
+        ];
+        const distractors = [];
+        const usedEn = new Set([target.en]);
+        // Shuffle first chunk of current level + rest
+        const shuffled = distPool.sort(() => Math.random() - 0.5);
+        for (const item of shuffled) {
+          if (usedEn.has(item.en)) continue;
+          usedEn.add(item.en);
+          distractors.push(item);
+          if (distractors.length >= 3) break;
+        }
+        const choices = [target, ...distractors].sort(() => Math.random() - 0.5);
+        const mode = (quizTypeParity++ % 2 === 0) ? 'A' : 'B';
+
+        quizProgressEl.textContent = `${quizSession.solved + 1} / ${quizSession.required}`;
+        quizFeedbackEl.textContent = '';
+        quizFeedbackEl.className = 'h-5 text-center text-xs font-extrabold mb-2 text-[#047857]';
+        quizStimulusEl.innerHTML = '';
+        quizOptionsEl.innerHTML = '';
+
+        if (mode === 'A') {
+          // Type A: Visual -> Choose US English Word
+          quizPromptEl.textContent = '🖼️ 看图选出对应的美式英文';
+          quizStimulusEl.innerHTML = `
+            <img src="${ASSETS_SRC[target.img]}" alt="quiz item" class="w-20 h-20 object-contain drop-shadow-sm" />
+            <button id="btn-quiz-hint-audio" type="button" class="mt-1.5 px-2.5 py-0.5 rounded-full bg-white/90 hover:bg-white border border-[#c9b393] text-[10px] font-bold text-[#7a5a3a] flex items-center gap-1">
+              <span>🔊</span><span>听发音提示</span>
+            </button>
+          `;
+          const hintBtn = document.getElementById('btn-quiz-hint-audio');
+          if (hintBtn) hintBtn.addEventListener('click', () => voice.speakWord(target.en));
+
+          quizOptionsEl.className = 'grid grid-cols-1 gap-2';
+          choices.forEach(ch => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.en = ch.en;
+            btn.className = 'w-full px-3 py-2 rounded-xl bg-white hover:bg-[#fef6e4] border-2 border-[#4a3525] flex items-center justify-between text-left transition shadow-[0_2px_0_#c9b393]';
+            btn.innerHTML = `
+              <span class="text-sm font-black text-[#3d291a]">${ch.en}</span>
+              <span class="text-[11px] font-semibold text-[#8c6d4f]">${ch.ipa}</span>
+            `;
+            btn.addEventListener('click', () => handleQuizAnswer(ch, target, btn));
+            quizOptionsEl.appendChild(btn);
+          });
+        } else {
+          // Type B: US English Audio + Word -> Choose Matching Sprite (2x2)
+          quizPromptEl.textContent = '🎧 听发音看词，选出对应物品';
+          quizStimulusEl.innerHTML = `
+            <div class="text-xl font-black text-[#3d291a] tracking-wide">${target.en}</div>
+            <div class="text-xs font-semibold text-[#8c6d4f] mt-0.5">${target.ipa}</div>
+            <button id="btn-quiz-replay" type="button" class="mt-2 px-3 py-1 rounded-full bg-[#4eb89c] hover:bg-[#43a78c] text-white border border-[#4a3525] text-[11px] font-black flex items-center gap-1 shadow-xs">
+              <span>🔊</span><span>再听一遍</span>
+            </button>
+          `;
+          const replayBtn = document.getElementById('btn-quiz-replay');
+          if (replayBtn) replayBtn.addEventListener('click', () => voice.speakWord(target.en));
+          voice.speakWord(target.en);
+
+          quizOptionsEl.className = 'grid grid-cols-2 gap-2';
+          choices.forEach(ch => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.en = ch.en;
+            btn.className = 'p-2.5 rounded-xl bg-white hover:bg-[#fef6e4] border-2 border-[#4a3525] flex flex-col items-center justify-center min-h-[82px] transition shadow-[0_2px_0_#c9b393]';
+            btn.innerHTML = `<img src="${ASSETS_SRC[ch.img]}" alt="option" class="w-14 h-14 object-contain" />`;
+            btn.addEventListener('click', () => handleQuizAnswer(ch, target, btn));
+            quizOptionsEl.appendChild(btn);
+          });
+        }
+      }
+
+      function handleQuizAnswer(chosen, target, btnEl) {
+        if (!quizSession || quizSession.locked) return;
+        quizSession.locked = true;
+        if (chosen.en === target.en) {
+          btnEl.style.background = '#d1fae5';
+          btnEl.style.borderColor = '#059669';
+          sfx.play('pick');
+          voice.speakWord(target.en);
+          quizSession.solved += 1;
+          const done = quizSession.solved >= quizSession.required;
+          quizFeedbackEl.textContent = done ? `✓ 答对了！${target.en} = ${target.zh}` : `✓ 答对了！继续下一题 (${quizSession.solved}/${quizSession.required})`;
+          quizFeedbackEl.className = 'h-5 text-center text-xs font-extrabold mb-2 text-[#047857]';
+          quizSession.timer = setTimeout(() => {
+            if (!quizSession) return;
+            if (done) {
+              const cb = quizSession.onSuccess;
+              closeEnglishQuiz();
+              sfx.play('nice');
+              if (cb) cb();
+            } else {
+              renderNextQuizQuestion();
+            }
+          }, 560);
+        } else {
+          btnEl.style.background = '#fee2e2';
+          btnEl.style.borderColor = '#dc2626';
+          btnEl.classList.add('quiz-shake');
+          // Reveal correct answer so the player learns it, then swap to a fresh question
+          const correctBtn = Array.from(quizOptionsEl.children).find(el => el.dataset.en === target.en);
+          if (correctBtn) {
+            correctBtn.style.background = '#d1fae5';
+            correctBtn.style.borderColor = '#059669';
+          }
+          sfx.play('blocked');
+          voice.speakWord(target.en);
+          quizFeedbackEl.textContent = `正确答案：${target.en}（${target.zh}），换一题再试！`;
+          quizFeedbackEl.className = 'h-5 text-center text-xs font-extrabold mb-2 text-[#b91c1c]';
+          quizSession.timer = setTimeout(() => {
+            if (quizSession) renderNextQuizQuestion();
+          }, 1150);
+        }
+      }
+
       btnModalUnlock.addEventListener('click', () => {
         if (state.unlockedSlots < 7) {
-          state.unlockedSlots += 1;
-          state.ended = false;
-          resultModal.classList.add('hidden');
-          renderSlots();
-          state.timerId = setInterval(() => {
-            if (!state.ended && state.screen === 'game') {
-              state.seconds += 1;
-              timerEl.textContent = fmtTime(state.seconds);
+          sfx.init();
+          openEnglishQuiz({
+            title: '🎓 答题复活 (+1 槽位)',
+            required: 1,
+            onSuccess: () => {
+              state.unlockedSlots += 1;
+              state.ended = false;
+              resultModal.classList.add('hidden');
+              renderSlots();
+              state.timerId = setInterval(() => {
+                if (!state.ended && !state.quizOpen && state.screen === 'game') {
+                  state.seconds += 1;
+                  timerEl.textContent = fmtTime(state.seconds);
+                }
+              }, 1000);
+              showToast('答题复活成功！已解锁额外槽位');
             }
-          }, 1000);
-          showToast('已解锁额外槽位，继续整理！');
+          });
         }
       });
 
