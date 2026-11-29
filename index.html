@@ -259,7 +259,7 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v2.6</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v2.7</div>
         </div>
       </div>
 
@@ -383,6 +383,12 @@
             <span class="text-sm font-black text-[#4a3525] flex items-center gap-1.5">📳<span>震动反馈</span></span>
             <button id="btn-toggle-vibe" type="button" class="w-14 h-7 rounded-full bg-[#4eb89c] border-2 border-[#4a3525] relative transition-colors">
               <span id="vibe-knob" class="block w-5 h-5 rounded-full bg-white border-2 border-[#4a3525] absolute top-0.5 right-0.5 transition-all"></span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-sm font-black text-[#4a3525] flex items-center gap-1.5">🗣️<span>英文语音</span></span>
+            <button id="btn-toggle-voice" type="button" class="w-14 h-7 rounded-full bg-[#4eb89c] border-2 border-[#4a3525] relative transition-colors">
+              <span id="voice-knob" class="block w-5 h-5 rounded-full bg-white border-2 border-[#4a3525] absolute top-0.5 right-0.5 transition-all"></span>
             </button>
           </div>
           <div class="flex items-center gap-2.5 pt-2">
@@ -1423,6 +1429,229 @@ snack_1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAACQCAMAAAAIuHTFAAAD
       }
       const sfx = new AudioEngine();
 
+      const ITEM_EN_MAP = {
+        'U盘': 'USB drive',
+        '修枝剪': 'pruning shears',
+        '公主杂志': 'magazine',
+        '哑铃': 'dumbbell',
+        '喷雾清洁剂': 'spray cleaner',
+        '坚果袋': 'nuts',
+        '多肉照': 'plant photo',
+        '太空杂志': 'space magazine',
+        '头戴耳机': 'headphones',
+        '宇航员照': 'astronaut photo',
+        '小园艺铲': 'garden trowel',
+        '小白兔': 'bunny',
+        '尤克里里': 'ukulele',
+        '工程车': 'toy truck',
+        '巧克力棒': 'chocolate bar',
+        '帆布提包': 'tote bag',
+        '开衫外套': 'cardigan',
+        '户外外套': 'jacket',
+        '手提包': 'handbag',
+        '手机': 'smartphone',
+        '手柄': 'game controller',
+        '扫把': 'broom',
+        '摄像头': 'webcam',
+        '曲奇饼干': 'cookies',
+        '木吉他': 'guitar',
+        '木衣架': 'hanger',
+        '机械杂志': 'tech magazine',
+        '机械键盘': 'keyboard',
+        '条纹围巾': 'scarf',
+        '条纹毛衣': 'sweater',
+        '果汁': 'juice',
+        '棒棒糖': 'lollipop',
+        '橙短袖': 'T-shirt',
+        '橡胶手套': 'rubber gloves',
+        '泰迪熊': 'teddy bear',
+        '洒水壶': 'watering can',
+        '洗衣液': 'detergent',
+        '深色吉他': 'guitar',
+        '深衣架': 'hanger',
+        '清洁刷': 'scrub brush',
+        '游戏机': 'game console',
+        '爆米花': 'popcorn',
+        '牛仔外套': 'denim jacket',
+        '牛仔短裤': 'denim shorts',
+        '牛仔长裤': 'jeans',
+        '牛皮纸袋': 'paper bag',
+        '狗狗照': 'dog photo',
+        '猫咪照': 'cat photo',
+        '瓶装冰茶': 'iced tea',
+        '登山包': 'backpack',
+        '睡袋': 'sleeping bag',
+        '短裤': 'shorts',
+        '矿泉水瓶': 'water bottle',
+        '移动硬盘': 'hard drive',
+        '篮球': 'basketball',
+        '粉毛衣': 'sweater',
+        '精装书': 'book',
+        '红小车': 'toy car',
+        '红易拉罐': 'soda can',
+        '红条纹袜': 'socks',
+        '红热水瓶': 'thermos',
+        '纸箱': 'cardboard box',
+        '绿手机': 'smartphone',
+        '绿易拉罐': 'soda can',
+        '绿条纹袜': 'socks',
+        '绿渔夫帽': 'bucket hat',
+        '绿热水瓶': 'thermos',
+        '绿短袖': 'T-shirt',
+        '绿遮阳帽': 'sun hat',
+        '羽毛球拍': 'badminton racket',
+        '耳机': 'earbuds',
+        '草帽': 'straw hat',
+        '蓝卫衣': 'hoodie',
+        '蓝小车': 'toy car',
+        '蓝易拉罐': 'soda can',
+        '蓝条纹袜': 'socks',
+        '蓝遮阳帽': 'sun hat',
+        '蓝飞机': 'toy plane',
+        '蓝鸭舌帽': 'baseball cap',
+        '薯片': 'chips',
+        '跳绳': 'jump rope',
+        '钥匙': 'key',
+        '铃鼓': 'tambourine',
+        '露营杂志': 'camping magazine',
+        '露营杯': 'camping mug',
+        '露营水壶': 'kettle',
+        '露营灯': 'lantern',
+        '露营煎锅': 'frying pan',
+        '黄毛衣': 'sweater',
+        '鼠标': 'mouse'
+      };
+
+      class VoiceEngine {
+        constructor(audioEngine) {
+          this.sfx = audioEngine;
+          this.enabled = true;
+          this.seq = 0;
+          this.audio = new Audio();
+          this.audio.preload = 'auto';
+          this.fallbackTimer = null;
+          this.enVoice = null;
+          this._loadVoices();
+          if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            try {
+              window.speechSynthesis.onvoiceschanged = () => this._loadVoices();
+            } catch (_) {}
+          }
+        }
+        _loadVoices() {
+          if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+          try {
+            const voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return;
+            const enUS = voices.filter(v => /^en[-_]US/i.test(v.lang));
+            const enAny = voices.filter(v => /^en/i.test(v.lang));
+            const pickBest = (list) =>
+              list.find(v => /Samantha|Google US English|Alex|Karen|Aria|Jenny|Natural|Enhanced/i.test(v.name)) || list[0];
+            this.enVoice = (enUS.length ? pickBest(enUS) : pickBest(enAny)) || null;
+          } catch (_) {}
+        }
+        stop() {
+          this.seq += 1;
+          if (this.fallbackTimer) {
+            clearTimeout(this.fallbackTimer);
+            this.fallbackTimer = null;
+          }
+          try {
+            this.audio.onplaying = null;
+            this.audio.onerror = null;
+            this.audio.pause();
+            this.audio.currentTime = 0;
+          } catch (_) {}
+          if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (_) {}
+          }
+        }
+        speakItem(label) {
+          const word = ITEM_EN_MAP[label];
+          if (!word) return;
+          this.speakWord(word);
+        }
+        speakWord(word) {
+          if (!this.enabled || !word) return;
+          if (this.sfx && this.sfx.sfxVol <= 0.01) return;
+          const seq = ++this.seq;
+          if (this.fallbackTimer) {
+            clearTimeout(this.fallbackTimer);
+            this.fallbackTimer = null;
+          }
+          try {
+            this.audio.onplaying = null;
+            this.audio.onerror = null;
+            this.audio.pause();
+          } catch (_) {}
+          if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (_) {}
+          }
+
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            this._speakLocal(word, seq);
+            return;
+          }
+
+          let fellBack = false;
+          const triggerFallback = () => {
+            if (fellBack || seq !== this.seq) return;
+            fellBack = true;
+            if (this.fallbackTimer) {
+              clearTimeout(this.fallbackTimer);
+              this.fallbackTimer = null;
+            }
+            try {
+              this.audio.onplaying = null;
+              this.audio.onerror = null;
+              this.audio.pause();
+            } catch (_) {}
+            this._speakLocal(word, seq);
+          };
+
+          const vol = this.sfx ? Math.min(1, Math.max(0.2, this.sfx.sfxVol)) : 0.85;
+          const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=2`;
+
+          this.audio.volume = vol;
+          this.audio.onplaying = () => {
+            if (seq === this.seq && this.fallbackTimer) {
+              clearTimeout(this.fallbackTimer);
+              this.fallbackTimer = null;
+            }
+          };
+          this.audio.onerror = () => triggerFallback();
+          this.audio.src = url;
+
+          this.fallbackTimer = setTimeout(() => triggerFallback(), 1200);
+
+          try {
+            const p = this.audio.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => triggerFallback());
+            }
+          } catch (_) {
+            triggerFallback();
+          }
+        }
+        _speakLocal(word, seq) {
+          if (seq !== this.seq || !this.enabled) return;
+          if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+          try {
+            if (!this.enVoice) this._loadVoices();
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(word);
+            u.lang = 'en-US';
+            if (this.enVoice) u.voice = this.enVoice;
+            u.rate = 0.96;
+            u.pitch = 1.0;
+            u.volume = this.sfx ? Math.min(1, Math.max(0.2, this.sfx.sfxVol)) : 0.85;
+            window.speechSynthesis.speak(u);
+          } catch (_) {}
+        }
+      }
+
+      const voice = new VoiceEngine(sfx);
+
       const state = {
         screen: 'lobby',
         currentLevelId: 1,
@@ -2078,6 +2307,7 @@ snack_1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAACQCAMAAAAIuHTFAAAD
         const boxIdx = state.boxes.findIndex(b => b && !b.locked && b.catId === item.cat && b.reserved < b.total);
         if (boxIdx !== -1) {
           sfx.play('pick');
+          voice.speakItem(item.label);
           const targetBox = state.boxes[boxIdx];
           targetBox.reserved += 1;
           const m = getItemMetrics(item);
@@ -2116,6 +2346,7 @@ snack_1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAACQCAMAAAAIuHTFAAAD
         state.slots[emptyIdx] = { ...item, pending: true };
         drawScene();
         sfx.play('slot');
+        voice.speakItem(item.label);
         const targetSlot = document.getElementById(`slot-${emptyIdx}`);
         flyToTarget(item, targetSlot, () => {
           state.slots[emptyIdx] = item;
@@ -2398,6 +2629,17 @@ snack_1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAACQCAMAAAAIuHTFAAAD
         vibeKnob.style.right = sfx.vibrateOn ? '2px' : '28px';
         if (sfx.vibrateOn) sfx.vibrate(20);
       });
+      const btnToggleVoice = document.getElementById('btn-toggle-voice');
+      const voiceKnob = document.getElementById('voice-knob');
+      if (btnToggleVoice && voiceKnob) {
+        btnToggleVoice.addEventListener('click', () => {
+          voice.enabled = !voice.enabled;
+          btnToggleVoice.style.background = voice.enabled ? '#4eb89c' : '#cbd5e1';
+          voiceKnob.style.right = voice.enabled ? '2px' : '28px';
+          if (voice.enabled) voice.speakWord('ready');
+          else voice.stop();
+        });
+      }
       btnRestart.addEventListener('click', () => startLevel(state.currentLevelId));
       btnModalRestart.addEventListener('click', () => startLevel(state.currentLevelId));
       btnModalNext.addEventListener('click', () => startLevel(state.currentLevelId + 1));
