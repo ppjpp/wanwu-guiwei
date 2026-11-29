@@ -98,6 +98,19 @@
     .word-pill .wp-en { font-size: 12px; font-weight: 900; color: #3d291a; letter-spacing: 0.01em; }
     .word-pill .wp-ipa { font-size: 10px; font-weight: 600; color: #8c6d4f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     .word-pill .wp-zh { font-size: 10.5px; font-weight: 800; color: #b45309; }
+    .box-prog-text {
+      text-shadow: 0 1px 0 rgba(255, 252, 245, 0.85);
+    }
+    @keyframes wordDockPop {
+      0% { transform: scale(0.985); background-color: #fef3c7; border-color: #d97706; }
+      100% { transform: scale(1); background-color: #fffaf0; border-color: #c9b393; }
+    }
+    #word-dock.dock-pop { animation: wordDockPop 0.32s ease-out; }
+    #word-dock:active, #word-dock.speaking {
+      transform: scale(0.985);
+      background-color: #d1fae5 !important;
+      border-color: #10b981 !important;
+    }
     .vocab-chip {
       transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
@@ -369,7 +382,7 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.3.4</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.3.5</div>
         </div>
       </div>
 
@@ -425,11 +438,14 @@
         </div>
       </header>
 
-      <section class="px-3 pt-2.5 pb-2 bg-[#faefd9] border-b-2 border-[#dfc79f] shrink-0">
+      <section class="px-3 pt-2 pb-1.5 bg-[#faefd9] border-b-2 border-[#dfc79f] shrink-0">
         <div id="boxes-row" class="grid grid-cols-3 gap-2"></div>
-        <div class="mt-2.5 p-1.5 rounded-xl bg-[#e7d4b5] border-2 border-[#b5946d]">
+        <div class="mt-1.5 p-1.5 rounded-xl bg-[#e7d4b5] border-2 border-[#b5946d]">
           <div id="slots-row" class="grid grid-cols-7 gap-1.5"></div>
         </div>
+        <button id="word-dock" type="button" class="mt-1.5 w-full h-8 px-2.5 rounded-xl bg-[#fffaf0] border-2 border-[#c9b393] flex items-center justify-between gap-2 text-left transition shadow-2xs" title="点击重听美式发音">
+          <span class="text-[11px] font-bold text-[#8c6d4f] truncate">🔊 点击物品查看美式英文与音标</span>
+        </button>
       </section>
 
       <main id="scene-wrap" class="relative flex-1 overflow-hidden bg-[#2b2017]">
@@ -713,7 +729,7 @@
         toy_truck: 'assets/sprites/toy_truck.png',
         watering_can: 'assets/sprites/watering_can.png',
       };
-      const ASSET_VER = '3.3.4';
+      const ASSET_VER = '3.3.5';
       Object.keys(ASSETS_SRC).forEach(k => { ASSETS_SRC[k] += `?v=${ASSET_VER}`; });
 
       const LEVELS = {
@@ -2334,7 +2350,8 @@
         quizOpen: false,
         usedQuizWords: new Set(),
         englishOnlyMode: (typeof localStorage !== 'undefined' && localStorage.getItem('wanwu_en_only') === '1'),
-        slidingInBoxIdx: -1
+        slidingInBoxIdx: -1,
+        lastWordItem: null
       };
 
       const screenLobby = document.getElementById('screen-lobby');
@@ -2352,6 +2369,7 @@
       const zoomLabel = document.getElementById('zoom-label');
       const boxesRow = document.getElementById('boxes-row');
       const slotsRow = document.getElementById('slots-row');
+      const wordDock = document.getElementById('word-dock');
       const flyLayer = document.getElementById('fly-layer');
       const timerEl = document.getElementById('timer-el');
       const toastEl = document.getElementById('toast');
@@ -2672,11 +2690,11 @@
         state.boxes.forEach((b, idx) => {
           const el = document.createElement('div');
           if (b && b.locked) {
-            el.className = 'box-card locked rounded-xl p-2 flex flex-col items-center justify-center cursor-pointer min-h-[86px]';
+            el.className = 'box-card locked rounded-xl p-1.5 flex flex-col items-center justify-center cursor-pointer min-h-[68px]';
             el.innerHTML = `
-              <span class="text-lg">🎓</span>
-              <span class="text-[11px] font-bold text-amber-300 mt-0.5">答题解锁</span>
-              <span class="text-[9px] font-bold text-amber-200/80">答对 2 题</span>
+              <span class="text-base leading-none">🎓</span>
+              <span class="text-[11px] font-bold text-amber-300 mt-0.5 leading-tight">答题解锁</span>
+              <span class="text-[9px] font-bold text-amber-200/80 leading-tight">答对 2 题</span>
             `;
             el.addEventListener('click', () => {
               sfx.init();
@@ -2695,14 +2713,14 @@
               });
             });
           } else if (!b) {
-            el.className = 'box-card rounded-xl p-2 flex items-center justify-center opacity-40 min-h-[86px]';
+            el.className = 'box-card rounded-xl p-1.5 flex items-center justify-center opacity-40 min-h-[68px]';
             el.innerHTML = `<span class="text-xs font-bold text-[#8c6d4f]">已清空</span>`;
           } else {
             el.id = `box-${idx}`;
             const catMeta = CAT_EN_MAP[b.catId] || { label: '', ipa: '', audio: '' };
             const animCls = state.sealingBoxIdx === idx ? 'seal-out' : (state.slidingInBoxIdx === idx ? 'slide-in' : (bounceIdx === idx ? 'bounce' : ''));
             const isFull = b.count >= b.total || state.sealingBoxIdx === idx;
-            el.className = `box-card ${animCls} rounded-xl p-1.5 flex flex-col items-center justify-between min-h-[86px] relative overflow-hidden cursor-pointer`;
+            el.className = `box-card ${animCls} rounded-xl px-1.5 py-1 flex flex-col items-center justify-between min-h-[68px] relative overflow-hidden cursor-pointer`;
             el.innerHTML = `
               <div class="box-flap box-flap-l"></div>
               <div class="box-flap box-flap-r"></div>
@@ -2719,13 +2737,13 @@
                 </div>
               </div>
               ${catMeta.ipa ? `<span class="relative z-10 text-[8.5px] font-semibold text-[#8c6d4f] leading-none truncate max-w-full mt-0.5">${catMeta.ipa}</span>` : ''}
-              <div class="w-full bg-[#e6d5b8] rounded-full h-2 overflow-hidden border border-[#bfa47e] mt-1 relative z-10">
-                <div class="bg-[#4eb89c] h-full transition-all duration-200" style="width:${Math.min(100, (b.count / b.total) * 100)}%"></div>
+              <div class="w-full bg-[#e6d5b8] rounded-full h-4 overflow-hidden border border-[#bfa47e] mt-1 relative z-10 flex items-center justify-center">
+                <div class="${isFull ? 'bg-emerald-500' : 'bg-[#4eb89c]'} absolute inset-y-0 left-0 transition-all duration-200" style="width:${Math.min(100, (b.count / b.total) * 100)}%"></div>
+                ${isFull
+                  ? `<span class="check-pop relative z-10 text-white text-[11px] font-black leading-none">✓</span>`
+                  : `<span class="box-prog-text relative z-10 text-[10px] font-black text-[#3d291a] leading-none tabular-nums">${b.count}/${b.total}</span>`
+                }
               </div>
-              ${isFull
-                ? `<span class="check-pop relative z-10 inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-emerald-500 border-2 border-[#4a3525] text-white text-xs font-black leading-none shadow-xs">✓</span>`
-                : `<span class="relative z-10 text-[11px] font-extrabold text-[#5c4028] mt-0.5 tabular-nums">${b.count}/${b.total}</span>`
-              }
             `;
             el.addEventListener('click', () => {
               if (b.sealing || !catMeta.audio) return;
@@ -2783,10 +2801,39 @@
         setTimeout(() => b.remove(), 980);
       }
 
+      function updateWordDock(item) {
+        if (!wordDock) return;
+        if (!item) {
+          state.lastWordItem = null;
+          wordDock.classList.remove('dock-pop', 'speaking');
+          wordDock.innerHTML = `<span class="text-[11px] font-bold text-[#8c6d4f] truncate">🔊 点击物品查看美式英文与音标</span>`;
+          return;
+        }
+        const en = ITEM_EN_MAP[item.label];
+        if (!en) return;
+        const ipa = ITEM_IPA_MAP[en] || '';
+        state.lastWordItem = { en, ipa, zh: item.label, img: item.img };
+        wordDock.innerHTML = `
+          <div class="flex items-center gap-1.5 min-w-0 flex-1">
+            <img src="${ASSETS_SRC[item.img] || ''}" alt="${item.label}" class="w-5 h-5 object-contain shrink-0" />
+            <span class="text-[13px] font-black text-[#3d291a] shrink-0">${en}</span>
+            ${ipa ? `<span class="text-[10.5px] font-semibold text-[#8c6d4f] truncate">${ipa}</span>` : ''}
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 rounded-md bg-[#fef3c7] border border-[#e6c98a] text-[10px] font-extrabold text-[#b45309] leading-none">${item.label}</span>
+            <span class="text-xs opacity-75 leading-none">🔊</span>
+          </div>
+        `;
+        wordDock.classList.remove('dock-pop');
+        void wordDock.offsetWidth;
+        wordDock.classList.add('dock-pop');
+      }
+
       function showWordPill(item, px, py) {
         const en = ITEM_EN_MAP[item.label];
         if (!en) return;
         const ipa = ITEM_IPA_MAP[en] || '';
+        updateWordDock(item);
         // Cap simultaneous pills to 2 so rapid taps stay crisp and uncluttered
         const existing = bubbleLayer.querySelectorAll('.word-pill');
         if (existing.length >= 2) existing[0].remove();
@@ -3279,6 +3326,7 @@
         state.slidingInBoxIdx = -1;
         bubbleLayer.innerHTML = '';
         settingsModal.classList.add('hidden');
+        updateWordDock(null);
         renderBoxes();
         renderSlots();
 
@@ -3679,6 +3727,19 @@
           });
         }
       });
+
+      if (wordDock) {
+        wordDock.addEventListener('click', () => {
+          if (!state.lastWordItem) return;
+          sfx.init();
+          const prevEnabled = voice.enabled;
+          voice.enabled = true;
+          voice.speakWord(state.lastWordItem.en);
+          voice.enabled = prevEnabled;
+          wordDock.classList.add('speaking');
+          setTimeout(() => wordDock.classList.remove('speaking'), 380);
+        });
+      }
 
       window.addEventListener('resize', resizeCanvas);
       window.onload = () => switchScreen('lobby');
