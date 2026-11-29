@@ -106,10 +106,9 @@
       100% { transform: scale(1); background-color: #fffaf0; border-color: #c9b393; }
     }
     #word-dock.dock-pop { animation: wordDockPop 0.32s ease-out; }
-    #word-dock:active, #word-dock.speaking {
+    .word-dock-row:active, .word-dock-row.speaking {
       transform: scale(0.985);
       background-color: #d1fae5 !important;
-      border-color: #10b981 !important;
     }
     .vocab-chip {
       transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
@@ -382,7 +381,7 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.3.5</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.3.6</div>
         </div>
       </div>
 
@@ -443,9 +442,9 @@
         <div class="mt-1.5 p-1.5 rounded-xl bg-[#e7d4b5] border-2 border-[#b5946d]">
           <div id="slots-row" class="grid grid-cols-7 gap-1.5"></div>
         </div>
-        <button id="word-dock" type="button" class="mt-1.5 w-full h-8 px-2.5 rounded-xl bg-[#fffaf0] border-2 border-[#c9b393] flex items-center justify-between gap-2 text-left transition shadow-2xs" title="点击重听美式发音">
-          <span class="text-[11px] font-bold text-[#8c6d4f] truncate">🔊 点击物品查看美式英文与音标</span>
-        </button>
+        <div id="word-dock" class="mt-1.5 w-full min-h-[50px] px-2 py-1 rounded-xl bg-[#fffaf0] border-2 border-[#c9b393] flex flex-col justify-center gap-0.5 transition shadow-2xs">
+          <div class="text-[11px] font-bold text-[#8c6d4f] text-center truncate">🔊 点击物品查看美式单词、音标与日常短语</div>
+        </div>
       </section>
 
       <main id="scene-wrap" class="relative flex-1 overflow-hidden bg-[#2b2017]">
@@ -729,7 +728,7 @@
         toy_truck: 'assets/sprites/toy_truck.png',
         watering_can: 'assets/sprites/watering_can.png',
       };
-      const ASSET_VER = '3.3.5';
+      const ASSET_VER = '3.3.6';
       Object.keys(ASSETS_SRC).forEach(k => { ASSETS_SRC[k] += `?v=${ASSET_VER}`; });
 
       const LEVELS = {
@@ -2067,6 +2066,102 @@
         'pillow': '/ˈpɪl.oʊ/'
       };
 
+      const ITEM_PHRASE_MAP = {
+        'T-shirt': { en: 'fold the T-shirt', zh: '叠好T恤' },
+        'USB drive': { en: 'plug in the USB drive', zh: '插上U盘' },
+        'apple': { en: 'wash the apple', zh: '洗洗苹果' },
+        'apron': { en: 'put on an apron', zh: '穿上围裙' },
+        'backpack': { en: 'pack the backpack', zh: '收拾背包' },
+        'badminton racket': { en: 'swing the racket', zh: '挥动球拍' },
+        'banana': { en: 'peel a banana', zh: '剥香蕉' },
+        'baseball cap': { en: 'wear a baseball cap', zh: '戴鸭舌帽' },
+        'basketball': { en: 'shoot a basketball', zh: '投篮' },
+        'beach ball': { en: 'toss the beach ball', zh: '抛沙滩球' },
+        'blocks': { en: 'stack the blocks', zh: '堆起积木' },
+        'book': { en: 'put the book away', zh: '把书收好' },
+        'broom': { en: 'sweep with a broom', zh: '用扫把扫地' },
+        'bucket hat': { en: 'put on a bucket hat', zh: '戴渔夫帽' },
+        'building block': { en: 'snap the blocks together', zh: '拼插积木' },
+        'bunny': { en: 'hug the plush bunny', zh: '抱抱小兔子' },
+        'cardboard box': { en: 'seal the cardboard box', zh: '封好纸箱' },
+        'cardigan': { en: 'button up the cardigan', zh: '扣上开衫' },
+        'chips': { en: 'crunch on chips', zh: '嘎吱吃薯片' },
+        'chocolate bar': { en: 'share a chocolate bar', zh: '分享巧克力棒' },
+        'cookies': { en: 'bake some cookies', zh: '烤些曲奇饼干' },
+        'crayon': { en: 'color with a crayon', zh: '用蜡笔涂色' },
+        'denim jacket': { en: 'throw on a denim jacket', zh: '套上牛仔外套' },
+        'denim shorts': { en: 'fold the denim shorts', zh: '叠好牛仔短裤' },
+        'detergent': { en: 'pour the detergent', zh: '倒洗衣液' },
+        'dumbbell': { en: 'lift a dumbbell', zh: '举哑铃' },
+        'earbuds': { en: 'put in the earbuds', zh: '戴上入耳耳机' },
+        'frying pan': { en: 'heat the frying pan', zh: '热一下煎锅' },
+        'game console': { en: 'turn on the console', zh: '打开游戏机' },
+        'game controller': { en: 'hold the controller', zh: '握住手柄' },
+        'guitar': { en: 'strum the guitar', zh: '弹吉他' },
+        'handbag': { en: 'carry a handbag', zh: '拎手提包' },
+        'hanger': { en: 'hang it on a hanger', zh: '挂在衣架上' },
+        'hard drive': { en: 'back up the hard drive', zh: '备份移动硬盘' },
+        'headphones': { en: 'put on headphones', zh: '戴上头戴耳机' },
+        'hoodie': { en: 'pull on a hoodie', zh: '套上卫衣' },
+        'iced tea': { en: 'sip some iced tea', zh: '喝口冰茶' },
+        'jacket': { en: 'zip up the jacket', zh: '拉上外套拉链' },
+        'jeans': { en: 'fold the jeans', zh: '叠好牛仔裤' },
+        'juice': { en: 'pour a glass of juice', zh: '倒一杯果汁' },
+        'jump rope': { en: 'jump rope daily', zh: '每天跳绳' },
+        'kettle': { en: 'boil the kettle', zh: '烧开水壶' },
+        'key': { en: 'turn the key', zh: '转动钥匙' },
+        'keyboard': { en: 'type on the keyboard', zh: '敲击键盘' },
+        'lantern': { en: 'light the lantern', zh: '点亮露营灯' },
+        'lollipop': { en: 'lick a lollipop', zh: '舔棒棒糖' },
+        'magazine': { en: 'flip through a magazine', zh: '翻阅杂志' },
+        'maracas': { en: 'shake the maracas', zh: '摇响沙锤' },
+        'mouse': { en: 'click the mouse', zh: '点击鼠标' },
+        'mug': { en: 'fill the mug', zh: '倒满马克杯' },
+        'nuts': { en: 'snack on nuts', zh: '吃点坚果' },
+        'orange': { en: 'peel an orange', zh: '剥橘子' },
+        'paintbrush': { en: 'dip the paintbrush', zh: '蘸一下画笔' },
+        'paper bag': { en: 'fold the paper bag', zh: '折好牛皮纸袋' },
+        'photo': { en: 'frame a photo', zh: '裱起照片' },
+        'picture book': { en: 'read a picture book', zh: '读绘本' },
+        'pillow': { en: 'fluff the pillow', zh: '拍松抱枕' },
+        'popcorn': { en: 'pop some popcorn', zh: '爆点爆米花' },
+        'pruning shears': { en: 'trim with shears', zh: '用修枝剪修剪' },
+        'rain boots': { en: 'splash in rain boots', zh: '穿雨靴踩水' },
+        'rubber gloves': { en: 'slip on rubber gloves', zh: '戴上橡胶手套' },
+        'scarf': { en: 'wrap up in a scarf', zh: '围上围巾' },
+        'scissors': { en: 'cut with scissors', zh: '用剪刀剪' },
+        'scrub brush': { en: 'scrub with a brush', zh: '用刷子刷洗' },
+        'shorts': { en: 'put on some shorts', zh: '穿上短裤' },
+        'sippy cup': { en: 'drink from a sippy cup', zh: '用学饮杯喝水' },
+        'sleeping bag': { en: 'roll up the sleeping bag', zh: '卷好睡袋' },
+        'smartphone': { en: 'charge the smartphone', zh: '给手机充电' },
+        'sneakers': { en: 'lace up the sneakers', zh: '系好运动鞋带' },
+        'soccer ball': { en: 'kick the soccer ball', zh: '踢足球' },
+        'socks': { en: 'pair up the socks', zh: '把袜子配成对' },
+        'soda can': { en: 'pop open a soda can', zh: '拉开易拉罐' },
+        'spray bottle': { en: 'mist with a spray bottle', zh: '用喷雾瓶喷一喷' },
+        'straw cup': { en: 'sip from a straw cup', zh: '用吸管杯喝' },
+        'straw hat': { en: 'put on a straw hat', zh: '戴上草帽' },
+        'strawberry': { en: 'pick a strawberry', zh: '摘一颗草莓' },
+        'sun hat': { en: 'wear a sun hat', zh: '戴遮阳帽' },
+        'sweater': { en: 'fold the sweater', zh: '叠好毛衣' },
+        'tambourine': { en: 'tap the tambourine', zh: '拍响铃鼓' },
+        'teddy bear': { en: 'cuddle the teddy bear', zh: '抱抱泰迪熊' },
+        'thermos': { en: 'keep warm in a thermos', zh: '用热水瓶保温' },
+        'tote bag': { en: 'pack a tote bag', zh: '装好帆布提包' },
+        'toy car': { en: 'push the toy car', zh: '推小汽车' },
+        'toy plane': { en: 'fly the toy plane', zh: '放飞小飞机' },
+        'toy truck': { en: 'load the toy truck', zh: '装满工程车' },
+        'trowel': { en: 'dig with a trowel', zh: '用园艺铲挖土' },
+        'ukulele': { en: 'play the ukulele', zh: '弹尤克里里' },
+        'water bottle': { en: 'refill the water bottle', zh: '给水瓶加水' },
+        'watercolor': { en: 'paint with watercolor', zh: '用水彩画画' },
+        'watering can': { en: 'water the plants', zh: '用洒水壶浇花' },
+        'webcam': { en: 'adjust the webcam', zh: '调好摄像头' },
+        'wooden block': { en: 'stack wooden blocks', zh: '搭字母木块' },
+        'xylophone': { en: 'tap the xylophone', zh: '敲响木琴' }
+      };
+
       const CAT_EN_MAP = {
         backpack:  { label: 'Backpacks',      ipa: '/ˈbæk.pæks/',          audio: 'backpacks' },
         bag:       { label: 'Handbags',       ipa: '/ˈhænd.bæɡz/',         audio: 'handbags' },
@@ -2805,24 +2900,38 @@
         if (!wordDock) return;
         if (!item) {
           state.lastWordItem = null;
-          wordDock.classList.remove('dock-pop', 'speaking');
-          wordDock.innerHTML = `<span class="text-[11px] font-bold text-[#8c6d4f] truncate">🔊 点击物品查看美式英文与音标</span>`;
+          wordDock.classList.remove('dock-pop');
+          wordDock.innerHTML = `<div class="text-[11px] font-bold text-[#8c6d4f] text-center truncate">🔊 点击物品查看美式单词、音标与日常短语</div>`;
           return;
         }
         const en = ITEM_EN_MAP[item.label];
         if (!en) return;
         const ipa = ITEM_IPA_MAP[en] || '';
-        state.lastWordItem = { en, ipa, zh: item.label, img: item.img };
+        const phrase = ITEM_PHRASE_MAP[en] || null;
+        state.lastWordItem = { en, ipa, zh: item.label, img: item.img, phraseEn: phrase ? phrase.en : '', phraseZh: phrase ? phrase.zh : '' };
         wordDock.innerHTML = `
-          <div class="flex items-center gap-1.5 min-w-0 flex-1">
-            <img src="${ASSETS_SRC[item.img] || ''}" alt="${item.label}" class="w-5 h-5 object-contain shrink-0" />
-            <span class="text-[13px] font-black text-[#3d291a] shrink-0">${en}</span>
-            ${ipa ? `<span class="text-[10.5px] font-semibold text-[#8c6d4f] truncate">${ipa}</span>` : ''}
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <span class="px-1.5 py-0.5 rounded-md bg-[#fef3c7] border border-[#e6c98a] text-[10px] font-extrabold text-[#b45309] leading-none">${item.label}</span>
-            <span class="text-xs opacity-75 leading-none">🔊</span>
-          </div>
+          <button id="word-dock-word" type="button" class="word-dock-row w-full flex items-center justify-between gap-1.5 px-1 py-0.5 rounded-lg text-left transition" title="点击朗读单词">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <img src="${ASSETS_SRC[item.img] || ''}" alt="${item.label}" class="w-4 h-4 object-contain shrink-0" />
+              <span class="text-[12.5px] font-black text-[#3d291a] shrink-0 leading-tight">${en}</span>
+              ${ipa ? `<span class="text-[10px] font-semibold text-[#8c6d4f] truncate leading-tight">${ipa}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="px-1.5 py-0.5 rounded bg-[#fef3c7] border border-[#e6c98a] text-[9.5px] font-extrabold text-[#b45309] leading-none">${item.label}</span>
+              <span class="text-[11px] opacity-75 leading-none">🔊</span>
+            </div>
+          </button>
+          ${phrase ? `
+          <button id="word-dock-phrase" type="button" class="word-dock-row w-full flex items-center justify-between gap-1.5 px-1.5 py-0.5 rounded-lg bg-[#f7eedc]/80 text-left transition" title="点击朗读美式短语">
+            <div class="flex items-center gap-1 min-w-0 flex-1">
+              <span class="text-[10px] leading-none shrink-0">💬</span>
+              <span class="text-[11px] font-extrabold text-[#256b59] truncate leading-tight">${phrase.en}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="text-[10px] font-bold text-[#7a5a3a] leading-none">${phrase.zh}</span>
+              <span class="text-[11px] opacity-75 leading-none">🔊</span>
+            </div>
+          </button>` : ''}
         `;
         wordDock.classList.remove('dock-pop');
         void wordDock.offsetWidth;
@@ -3729,15 +3838,22 @@
       });
 
       if (wordDock) {
-        wordDock.addEventListener('click', () => {
+        wordDock.addEventListener('click', (e) => {
           if (!state.lastWordItem) return;
+          const phraseRow = e.target && e.target.closest ? e.target.closest('#word-dock-phrase') : null;
+          const wordRow = e.target && e.target.closest ? e.target.closest('#word-dock-word') : null;
+          const targetRow = phraseRow || wordRow;
+          const spokenText = (phraseRow && state.lastWordItem.phraseEn) ? state.lastWordItem.phraseEn : state.lastWordItem.en;
+          if (!spokenText) return;
           sfx.init();
           const prevEnabled = voice.enabled;
           voice.enabled = true;
-          voice.speakWord(state.lastWordItem.en);
+          voice.speakWord(spokenText);
           voice.enabled = prevEnabled;
-          wordDock.classList.add('speaking');
-          setTimeout(() => wordDock.classList.remove('speaking'), 380);
+          if (targetRow) {
+            targetRow.classList.add('speaking');
+            setTimeout(() => targetRow.classList.remove('speaking'), 380);
+          }
         });
       }
 
