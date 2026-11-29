@@ -1,0 +1,623 @@
+#!/usr/bin/env python3
+"""
+《万物归位》关卡与工程规范自动门禁脚本 (v1.0)
+覆盖《策划案与工程规范》第十章（v4.2）全部 6 项硬红线：
+  1. JS 语法校验 (macOS jsc) + 贴图/背景资源存在性
+  2. 箱物账目严格核平 + 分类纯度与跨关命名一致性
+  3. 四档物理尺寸红线 (2.4%–8.8%, max/min <= 4.5x) + 400×540 跨关像素宽度对齐
+  4. 遮挡关系与策略难度模拟 (L4+ 宽幅大关平均槽位峰值 <= 4.1 / 5, 难度 <= 4★)
+  5. 纯美式英语、General American IPA 与短语 100% 覆盖（零英式用词/RP 音标）
+  6. 关键 UI/弹窗层级红线 (#quiz-modal z-[70], #word-dock)
+
+用法：
+  python3 scripts/validate_levels.py              # 校验全部关卡
+  python3 scripts/validate_levels.py --levels 8 9 10  # 仅重点报告指定关卡（仍校验全局词库）
+"""
+
+import argparse
+import json
+import math
+import os
+import random
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+from collections import Counter, defaultdict
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INDEX_HTML = os.path.join(ROOT_DIR, "index.html")
+JSC_CANDIDATES = [
+    "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc",
+    "/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Resources/jsc",
+    "/System/Library/Frameworks/JavaScriptCore.framework/Helpers/jsc",
+]
+
+VIEWPORT_W = 400.0
+VIEWPORT_H = 540.0
+
+BANNED_CAT_NAMES = {"小衣服", "随身物品", "杂物", "玩偶服饰", "其他", "小物件", "日用品"}
+RP_IPA_PATTERNS = ["ɒ", "əʊ", "ɪə", "eə"]
+BRITISH_VOCAB_BLACKLIST = [
+    r"\bcrisps\b", r"\bbiscuits?\b", r"\bjumper\b", r"\btrainers\b",
+    r"\bskipping rope\b", r"\btorch\b", r"\brubbish\b", r"\btrousers\b",
+    r"\bsweets\b", r"\bcolour\b", r"\bflavour\b", r"\bplimsolls\b",
+]
+DRAPED_PREFIXES = (
+    "draped_", "sofa_", "chair_", "lounge_", "camp_draped_", "camp_hung_", "l6_"
+)
+CROSS_LEVEL_BENCHMARKS = [
+    ("cloth_1", "黄毛衣"),
+    ("cloth_3", "蓝卫衣"),
+    ("book_open", "精装书"),
+    ("basketball", "篮球"),
+    ("sport_rope", "跳绳"),
+    ("plush_bear", "泰迪熊"),
+    ("snack_cookie", "曲奇饼干"),
+]
+
+
+def find_jsc():
+    for p in JSC_CANDIDATES:
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def extract_script_from_html(html_text):
+    scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html_text, flags=re.S)
+    # Pick the largest inline script block (the game code)
+    inline_scripts = [s for s in scripts if s.strip()]
+    if not inline_scripts:
+        raise RuntimeError("index.html 中未找到内联 <script> 代码块")
+    return max(inline_scripts, key=len)
+
+
+def run_jsc_syntax_and_extract(jsc_path, script_code):
+    # 1. Syntax check full script via JavaScriptCore (new Function parses without executing)
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tf:
+        tf.write(script_code)
+        tmp_js = tf.name
+    try:
+        res = subprocess.run(
+            [jsc_path, "-e", f"new Function(read({json.dumps(tmp_js)}));"],
+            capture_output=True, text=True
+        )
+        if res.returncode != 0:
+            return False, None, f"JS 语法错误:\n{res.stderr.strip() or res.stdout.strip()}"
+    finally:
+        os.unlink(tmp_js)
+
+    # 2. Extract data constants cleanly by slicing up to VoiceEngine / state
+    # Find the end of CAT_EN_MAP block
+    m_start = re.search(r"const ASSETS_SRC\s*=", script_code)
+    m_end = re.search(r"class VoiceEngine\s*\{", script_code)
+    if not m_start or not m_end:
+        return False, None, "无法在 index.html 中定位 ASSETS_SRC 或 class VoiceEngine 边界"
+
+    # Also remove AudioEngine / DOM references if any appear in that slice
+    data_slice = script_code[m_start.start():m_end.start()]
+    # Remove AudioEngine class + sfx instantiation so pure data evaluates in headless jsc
+    data_slice = re.sub(r"const LOADED\s*=[\s\S]*?const sfx\s*=\s*new AudioEngine\(\);", "", data_slice)
+
+    extractor_js = f"""
+{data_slice}
+print(JSON.stringify({{
+  ASSETS_SRC,
+  LEVELS,
+  LEVEL_LIST_META,
+  ITEM_EN_MAP,
+  ITEM_IPA_MAP,
+  ITEM_PHRASE_MAP,
+  CAT_EN_MAP
+}}));
+"""
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tf:
+        tf.write(extractor_js)
+        tmp_ext = tf.name
+    try:
+        res = subprocess.run([jsc_path, tmp_ext], capture_output=True, text=True)
+        if res.returncode != 0:
+            return False, None, f"数据提取执行失败:\n{res.stderr.strip() or res.stdout.strip()}"
+        data = json.loads(res.stdout)
+        return True, data, None
+    finally:
+        os.unlink(tmp_ext)
+
+
+def get_image_size(rel_path):
+    clean_path = rel_path.split("?")[0]
+    abs_path = os.path.join(ROOT_DIR, clean_path)
+    if not os.path.exists(abs_path):
+        return None
+    ext = os.path.splitext(abs_path)[1].lower()
+    if ext == ".png":
+        try:
+            with open(abs_path, "rb") as f:
+                head = f.read(24)
+            if head[:8] == b"\x89PNG\r\n\x1a\n":
+                w, h = struct.unpack(">II", head[16:24])
+                return (w, h)
+        except Exception:
+            pass
+    # Fallback to macOS built-in sips (for JPG/WebP/etc.)
+    res = subprocess.run(
+        ["sips", "-g", "pixelWidth", "-g", "pixelHeight", abs_path],
+        capture_output=True, text=True
+    )
+    if res.returncode == 0:
+        mw = re.search(r"pixelWidth:\s*(\d+)", res.stdout)
+        mh = re.search(r"pixelHeight:\s*(\d+)", res.stdout)
+        if mw and mh:
+            return (int(mw.group(1)), int(mh.group(1)))
+    return None
+
+
+def is_draped_sprite(img_key):
+    return img_key.startswith(DRAPED_PREFIXES) or img_key.endswith("_v2") or img_key.endswith("_hung")
+
+
+def simulate_level_difficulty(lvl, bg_size, sprite_sizes, runs=15):
+    """
+    几何遮挡 + 贪心前瞻策略模拟（使用真实贴图宽高比与旋转包围盒核心区）
+    返回: (avg_peak, max_peak, win_rate_5slots, star_rating)
+    """
+    bg_w, bg_h = bg_size
+    img_ratio = bg_w / bg_h
+    view_ratio = VIEWPORT_W / VIEWPORT_H
+    if view_ratio > img_ratio:
+        dw = VIEWPORT_W
+        dh = VIEWPORT_W / img_ratio
+    else:
+        dh = VIEWPORT_H
+        dw = VIEWPORT_H * img_ratio
+    dx = (VIEWPORT_W - dw) / 2.0
+    dy = (VIEWPORT_H - dh) / 2.0
+
+    raw_items = lvl["items"]
+    metrics = []
+    for idx, it in enumerate(raw_items):
+        sw, sh = sprite_sizes.get(it["img"], (100, 100))
+        aspect = sh / max(sw, 1)
+        if it.get("bgAligned"):
+            w = (it["w"] / 100.0) * dw
+            cx = dx + (it["x"] / 100.0) * dw
+            cy = dy + (it["y"] / 100.0) * dh
+        else:
+            w = (it["w"] / 100.0) * VIEWPORT_W
+            cx = (it["x"] / 100.0) * VIEWPORT_W
+            cy = (it["y"] / 100.0) * VIEWPORT_H
+        h = w * aspect
+        rad = math.radians(it.get("rot", 0))
+        metrics.append({
+            "idx": idx,
+            "id": it["id"],
+            "cat": it["cat"],
+            "cx": cx,
+            "cy": cy,
+            "w": w,
+            "h": h,
+            "sy": it.get("sy", 1.0),
+            "z": it.get("z", 1),
+            "cos": math.cos(rad),
+            "sin": math.sin(rad),
+            "cos_n": math.cos(-rad),
+            "sin_n": math.sin(-rad),
+            "size": max(w, h),
+        })
+
+    # Precompute pairwise occlusion graph (who blocks whom)
+    # Using shrunk solid core (0.78x) to approximate non-transparent sprite silhouette
+    def point_in_core(m, px, py):
+        ddx = px - m["cx"]
+        ddy = (py - m["cy"]) / m["sy"]
+        lx = ddx * m["cos_n"] - ddy * m["sin_n"]
+        ly = ddx * m["sin_n"] + ddy * m["cos_n"]
+        return abs(lx) <= m["w"] * 0.39 and abs(ly) <= m["h"] * 0.39
+
+    blockers = {m["id"]: set() for m in metrics}
+    steps = 7  # 7x7 = 49 core sample points; >= 3 hits (~6%) triggers occlusion
+    for m in metrics:
+        uppers = [
+            o for o in metrics
+            if o["id"] != m["id"]
+            and (o["z"] > m["z"] or (o["z"] == m["z"] and o["idx"] > m["idx"]))
+            and math.hypot(o["cx"] - m["cx"], o["cy"] - m["cy"]) < (m["size"] + o["size"]) * 0.65
+        ]
+        if not uppers:
+            continue
+        for up in uppers:
+            hits = 0
+            for gx in range(steps):
+                lx = ((gx + 0.5) / steps - 0.5) * m["w"] * 0.78
+                for gy in range(steps):
+                    ly = ((gy + 0.5) / steps - 0.5) * m["h"] * 0.78
+                    sx = m["cx"] + lx * m["cos"] - ly * m["sin"]
+                    sy_p = m["cy"] + (lx * m["sin"] + ly * m["cos"]) * m["sy"]
+                    if point_in_core(up, sx, sy_p):
+                        hits += 1
+                        if hits >= 3:
+                            break
+                if hits >= 3:
+                    break
+            if hits >= 3:
+                blockers[m["id"]].add(up["id"])
+
+    # Reverse graph: who does item X unblock?
+    unblocks = defaultdict(set)
+    for blocked_id, bset in blockers.items():
+        for b in bset:
+            unblocks[b].add(blocked_id)
+
+    item_by_id = {m["id"]: m for m in metrics}
+
+    def run_once(rng):
+        remaining = set(item_by_id.keys())
+        queue = [dict(c) for c in lvl["categories"]]
+        boxes = [
+            {"cat": queue[0]["id"], "need": queue[0]["total"]},
+            {"cat": queue[1]["id"], "need": queue[1]["total"]},
+        ]
+        q_idx = 2
+        slots = []
+        peak = 0
+
+        def drain_slots():
+            nonlocal q_idx
+            changed = True
+            while changed:
+                changed = False
+                for b_i in range(len(boxes)):
+                    b = boxes[b_i]
+                    if b is None:
+                        continue
+                    for s_i in range(len(slots) - 1, -1, -1):
+                        if slots[s_i] == b["cat"] and b["need"] > 0:
+                            slots.pop(s_i)
+                            b["need"] -= 1
+                            changed = True
+                            if b["need"] == 0:
+                                if q_idx < len(queue):
+                                    boxes[b_i] = {"cat": queue[q_idx]["id"], "need": queue[q_idx]["total"]}
+                                    q_idx += 1
+                                else:
+                                    boxes[b_i] = None
+                                break
+
+        while remaining:
+            avail = [iid for iid in remaining if not (blockers[iid] & remaining)]
+            if not avail:
+                return 99  # deadlock
+            active_cats = {b["cat"] for b in boxes if b is not None}
+            next_cats = {queue[i]["id"] for i in range(q_idx, min(q_idx + 2, len(queue)))}
+
+            # 1. Direct hit to active box
+            direct = [iid for iid in avail if item_by_id[iid]["cat"] in active_cats]
+            if direct:
+                # Prefer items that unblock the most active-cat items
+                direct.sort(
+                    key=lambda iid: (
+                        sum(1 for u in unblocks[iid] if u in remaining and item_by_id[u]["cat"] in active_cats),
+                        len(unblocks[iid] & remaining),
+                        rng.random(),
+                    ),
+                    reverse=True,
+                )
+                pick = direct[0]
+                remaining.remove(pick)
+                cat = item_by_id[pick]["cat"]
+                for b_i, b in enumerate(boxes):
+                    if b and b["cat"] == cat and b["need"] > 0:
+                        b["need"] -= 1
+                        if b["need"] == 0:
+                            if q_idx < len(queue):
+                                boxes[b_i] = {"cat": queue[q_idx]["id"], "need": queue[q_idx]["total"]}
+                                q_idx += 1
+                            else:
+                                boxes[b_i] = None
+                        break
+                drain_slots()
+                continue
+
+            # 2. Must put into temp slot: pick item that best unblocks active cats or belongs to upcoming cats
+            def score_slot_pick(iid):
+                u_rem = unblocks[iid] & remaining
+                unblock_active = sum(1 for u in u_rem if item_by_id[u]["cat"] in active_cats)
+                is_upcoming = 1 if item_by_id[iid]["cat"] in next_cats else 0
+                return (unblock_active * 5 + is_upcoming * 2 + len(u_rem) * 0.4, rng.random())
+
+            pick = max(avail, key=score_slot_pick)
+            remaining.remove(pick)
+            slots.append(item_by_id[pick]["cat"])
+            peak = max(peak, len(slots))
+            drain_slots()
+
+        return peak
+
+    peaks = [run_once(random.Random(1000 + r)) for r in range(runs)]
+    avg_peak = sum(peaks) / len(peaks)
+    max_peak = max(peaks)
+    win_rate = sum(1 for p in peaks if p <= 4) / len(peaks) * 100.0
+    if avg_peak <= 2.2:
+        stars = 2
+    elif avg_peak <= 3.3:
+        stars = 3
+    elif avg_peak <= 4.1:
+        stars = 4
+    else:
+        stars = 5
+    return avg_peak, max_peak, win_rate, stars
+
+
+def main():
+    parser = argparse.ArgumentParser(description="《万物归位》关卡与工程规范自动门禁脚本")
+    parser.add_argument("--levels", nargs="*", type=int, help="仅输出指定关卡详情（默认全部）")
+    args = parser.parse_args()
+
+    errors = []
+    warnings = []
+
+    print("=" * 68)
+    print("  《万物归位》工程规范自动门禁校验 (v4.2)")
+    print("=" * 68)
+
+    # Read index.html
+    if not os.path.exists(INDEX_HTML):
+        print(f"[FAIL] 找不到 {INDEX_HTML}")
+        sys.exit(1)
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html_text = f.read()
+
+    # Gate 1: JS syntax & data extraction
+    jsc_path = find_jsc()
+    if not jsc_path:
+        print("[FAIL] 未找到 macOS 内置 jsc 引擎")
+        sys.exit(1)
+
+    script_code = extract_script_from_html(html_text)
+    ok, data, err_msg = run_jsc_syntax_and_extract(jsc_path, script_code)
+    if not ok:
+        print(f"[FAIL] Gate 1 失败: {err_msg}")
+        sys.exit(1)
+    print("[PASS] Gate 1 · JS 语法校验通过 (jsc -c RC=0)")
+
+    assets_src = data["ASSETS_SRC"]
+    levels = data["LEVELS"]
+    meta_list = data["LEVEL_LIST_META"]
+    item_en = data["ITEM_EN_MAP"]
+    item_ipa = data["ITEM_IPA_MAP"]
+    item_phrase = data["ITEM_PHRASE_MAP"]
+    cat_en = data["CAT_EN_MAP"]
+
+    target_ids = sorted(int(k) for k in levels.keys())
+    if args.levels:
+        check_ids = [i for i in target_ids if i in args.levels]
+    else:
+        check_ids = target_ids
+
+    # Check LEVEL_LIST_META sync
+    unlocked_meta = {m["id"] for m in meta_list if m.get("unlocked")}
+    if unlocked_meta != set(target_ids):
+        warnings.append(f"LEVEL_LIST_META 已解锁集合 {sorted(unlocked_meta)} 与 LEVELS 键 {target_ids} 不完全一致")
+
+    # Asset existence & image dimensions cache
+    asset_sizes = {}
+    missing_assets = []
+    for k, rel in assets_src.items():
+        sz = get_image_size(rel)
+        if sz is None:
+            missing_assets.append(f"{k} -> {rel}")
+        else:
+            asset_sizes[k] = sz
+    if missing_assets:
+        errors.append(f"Gate 1 · 缺失资源文件 ({len(missing_assets)}): {', '.join(missing_assets[:8])}")
+    else:
+        print(f"[PASS] Gate 1 · 全部 {len(assets_src)} 个注册资源文件均存在于磁盘")
+
+    # Gate 2: Box-to-item accounting + category purity + cross-level naming consistency
+    cat_name_history = defaultdict(set)
+    for lid in target_ids:
+        lvl = levels[str(lid)]
+        for c in lvl["categories"]:
+            cat_name_history[c["id"]].add((c["name"], lid))
+
+    for lid in check_ids:
+        lvl = levels[str(lid)]
+        title = lvl["title"]
+        items = lvl["items"]
+        cats = lvl["categories"]
+
+        # Duplicate item IDs
+        id_counts = Counter(it["id"] for it in items)
+        dups = [k for k, v in id_counts.items() if v > 1]
+        if dups:
+            errors.append(f"L{lid}({title}) 存在重复物品 ID: {dups[:5]}")
+
+        # Missing asset keys referenced by level
+        if lvl["bg"] not in assets_src:
+            errors.append(f"L{lid} 背景 '{lvl['bg']}' 未在 ASSETS_SRC 注册")
+        for c in cats:
+            if c["icon"] not in assets_src:
+                errors.append(f"L{lid} 分类 '{c['name']}' 图标 '{c['icon']}' 未在 ASSETS_SRC 注册")
+            if c["name"] in BANNED_CAT_NAMES:
+                errors.append(f"L{lid} 分类名 '{c['name']}' 触碰禁用模糊/别称红线")
+        for it in items:
+            if it["img"] not in assets_src:
+                errors.append(f"L{lid} 物品 '{it['id']}' 贴图 '{it['img']}' 未在 ASSETS_SRC 注册")
+
+        # Count matching
+        box_totals = Counter()
+        for c in cats:
+            box_totals[c["id"]] += c["total"]
+        item_totals = Counter(it["cat"] for it in items)
+        if sum(box_totals.values()) != len(items):
+            errors.append(f"L{lid}({title}) 箱子总容量 {sum(box_totals.values())} != 物品总数 {len(items)}")
+        all_cats = set(box_totals.keys()) | set(item_totals.keys())
+        for cid in sorted(all_cats):
+            if box_totals[cid] != item_totals[cid]:
+                errors.append(f"L{lid}({title}) 分类 '{cid}' 箱子容量 {box_totals[cid]} != 物品数 {item_totals[cid]}")
+
+    # Cross-level category Chinese name consistency check
+    for cid, pairs in cat_name_history.items():
+        names = {n for n, _ in pairs}
+        if len(names) > 1:
+            detail = ", ".join(f"L{l}:{n}" for n, l in sorted(pairs, key=lambda x: x[1]))
+            warnings.append(f"分类 ID '{cid}' 跨关中文名不统一: {detail}")
+
+    # Gate 3 & 4: 4-tier physical scale + 400x540 rendered px width + strategy difficulty
+    print("\n--- 关卡尺寸、像素宽度与策略难度总表 ---")
+    print(f"{'关卡':<14} {'件数':>4} {'底图尺寸':<11} {'宽高比':>6} {'w范围(%)':<13} {'比值':>5} {'均宽px':>7} {'槽位峰值':>8} {'难度':>4}")
+    print("-" * 82)
+
+    wide_benchmark_px = defaultdict(dict)  # sprite_key -> {lid: avg_px}
+
+    for lid in check_ids:
+        lvl = levels[str(lid)]
+        title = lvl["title"]
+        items = lvl["items"]
+        is_wide = bool(lvl.get("allowPan"))
+        bg_sz = asset_sizes.get(lvl["bg"], (1376, 768))
+        bg_w, bg_h = bg_sz
+        aspect = bg_w / bg_h
+        dw = VIEWPORT_H * aspect if (VIEWPORT_W / VIEWPORT_H) <= aspect else VIEWPORT_W
+
+        non_draped_w = [it["w"] for it in items if not is_draped_sprite(it["img"])]
+        min_w = min(non_draped_w) if non_draped_w else 0
+        max_w = max(non_draped_w) if non_draped_w else 0
+        ratio = (max_w / min_w) if min_w > 0 else 0
+
+        px_widths = [(it["w"] / 100.0) * dw if it.get("bgAligned") else (it["w"] / 100.0) * VIEWPORT_W for it in items]
+        avg_px = sum(px_widths) / len(px_widths) if px_widths else 0
+
+        if is_wide:
+            # 4-tier scale redline for wide levels
+            if min_w < 2.4 or max_w > 8.8:
+                errors.append(f"L{lid}({title}) 非垂挂物品 w 超出宽屏红线 [2.4%, 8.8%]: 实际 [{min_w:.2f}%, {max_w:.2f}%]")
+            if ratio > 4.5:
+                errors.append(f"L{lid}({title}) 宽屏 max/min 尺寸比 {ratio:.2f}x > 4.5x")
+            if avg_px < 42.0:
+                errors.append(f"L{lid}({title}) 400×540 视口物品均宽 {avg_px:.1f}px < 42.0px（整体偏小，建议垂直裁切去留白）")
+            if lid >= 7 and aspect < 1.85:
+                warnings.append(f"L{lid}({title}) 底图宽高比 {aspect:.2f} < 1.85，建议紧凑裁切至 2.0–2.1")
+
+            # Collect cross-level reused item pixel widths
+            for sp_key, _ in CROSS_LEVEL_BENCHMARKS:
+                matched = [(it["w"] / 100.0) * dw for it in items if it["img"] == sp_key]
+                if matched:
+                    wide_benchmark_px[sp_key][lid] = sum(matched) / len(matched)
+
+        # Difficulty simulation (strict gate on L4+ wide levels)
+        avg_pk, max_pk, win_rt, stars = simulate_level_difficulty(lvl, bg_sz, asset_sizes)
+        if is_wide and lid >= 4:
+            if avg_pk > 4.1:
+                errors.append(f"L{lid}({title}) 策略模拟平均临时槽位峰值 {avg_pk:.2f} > 4.10 红线")
+            if stars > 4:
+                errors.append(f"L{lid}({title}) 综合难度 {stars}★ > 4★ 红线")
+
+        label = f"L{lid} {title[:5]}"
+        print(
+            f"{label:<14} {len(items):>4} {bg_w}x{bg_h:<6} {aspect:>6.2f} "
+            f"{min_w:4.1f}%-{max_w:4.1f}%   {ratio:>4.2f}x {avg_px:>6.1f}px {avg_pk:>5.2f}/5  {stars:>3}★"
+        )
+
+    # Print cross-level reused item pixel width comparison
+    wide_ids = [lid for lid in check_ids if levels[str(lid)].get("allowPan")]
+    if len(wide_ids) >= 2:
+        print("\n--- 跨宽幅关复用物品渲染宽度对照 (400×540 视口, px) ---")
+        header = f"{'物品':<12}" + "".join(f"{'L'+str(l):>8}" for l in wide_ids)
+        print(header)
+        print("-" * len(header))
+        for sp_key, zh in CROSS_LEVEL_BENCHMARKS:
+            row_vals = wide_benchmark_px.get(sp_key, {})
+            if not row_vals:
+                continue
+            cells = "".join(f"{row_vals[l]:>7.1f}p" if l in row_vals else f"{'--':>8}" for l in wide_ids)
+            print(f"{zh:<12}{cells}")
+
+    # Gate 5: Strict American English, General American IPA, and Phrase 100% coverage
+    missing_en = set()
+    missing_ipa = set()
+    missing_phrase = set()
+    missing_cat_en = set()
+
+    for lid in target_ids:
+        lvl = levels[str(lid)]
+        for it in lvl["items"]:
+            lbl = it["label"]
+            en = item_en.get(lbl)
+            if not en:
+                missing_en.add((lid, lbl))
+            else:
+                if not item_ipa.get(en):
+                    missing_ipa.add(en)
+                ph = item_phrase.get(en)
+                if not ph or not ph.get("en") or not ph.get("zh"):
+                    missing_phrase.add(en)
+        for c in lvl["categories"]:
+            cm = cat_en.get(c["id"])
+            if not cm or not cm.get("label") or not cm.get("ipa") or not cm.get("audio"):
+                missing_cat_en.add((lid, c["id"], c["name"]))
+
+    if missing_en:
+        errors.append(f"Gate 5 · 缺少 ITEM_EN_MAP 英文映射: {sorted(missing_en)[:8]}")
+    if missing_ipa:
+        errors.append(f"Gate 5 · 缺少 ITEM_IPA_MAP 美式音标: {sorted(missing_ipa)[:8]}")
+    if missing_phrase:
+        errors.append(f"Gate 5 · 缺少 ITEM_PHRASE_MAP 日常短语: {sorted(missing_phrase)[:8]}")
+    if missing_cat_en:
+        errors.append(f"Gate 5 · 缺少 CAT_EN_MAP 分类英文/音标: {sorted(missing_cat_en)[:8]}")
+
+    # Check RP IPA symbols & British vocabulary
+    rp_hits = []
+    for word, ipa in item_ipa.items():
+        for sym in RP_IPA_PATTERNS:
+            if sym in ipa:
+                rp_hits.append(f"{word}:{ipa}")
+    for cid, meta in cat_en.items():
+        ipa = meta.get("ipa", "")
+        for sym in RP_IPA_PATTERNS:
+            if sym in ipa:
+                rp_hits.append(f"cat:{cid}:{ipa}")
+    if rp_hits:
+        errors.append(f"Gate 5 · 检测到英式 RP 音标符号: {rp_hits[:6]}")
+
+    uk_hits = []
+    all_en_texts = (
+        [(f"word:{w}", w) for w in item_en.values()]
+        + [(f"phrase:{k}", v.get("en", "")) for k, v in item_phrase.items()]
+        + [(f"cat:{k}", v.get("label", "")) for k, v in cat_en.items()]
+    )
+    for tag, txt in all_en_texts:
+        for pat in BRITISH_VOCAB_BLACKLIST:
+            if re.search(pat, txt, flags=re.I):
+                uk_hits.append(f"{tag}='{txt}'")
+    if uk_hits:
+        errors.append(f"Gate 5 · 检测到英式词汇/拼写: {uk_hits[:6]}")
+
+    # Gate 6: Critical UI / Modal z-index checks
+    if 'id="quiz-modal"' not in html_text or "z-[70]" not in html_text:
+        errors.append("Gate 6 · #quiz-modal 缺失或未设置 z-[70] 层级（可能被结算弹窗遮挡）")
+    if 'id="word-dock"' not in html_text:
+        errors.append("Gate 6 · 缺失 #word-dock 双行常驻词条栏")
+
+    # Summary
+    print("\n" + "=" * 68)
+    if warnings:
+        print(f"[WARN] 共 {len(warnings)} 条提醒：")
+        for w in warnings:
+            print(f"  - {w}")
+    if errors:
+        print(f"[FAIL] 门禁未通过！共发现 {len(errors)} 项红线违规：")
+        for e in errors:
+            print(f"  ✗ {e}")
+        print("=" * 68)
+        sys.exit(1)
+    else:
+        print(f"[PASS] 全部 6 项工程门禁全绿通过！（共校验 {len(check_ids)} 关，{len(set(item_en.values()))} 个美式词条）")
+        print("=" * 68)
+        sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()
