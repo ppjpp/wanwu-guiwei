@@ -217,55 +217,55 @@
     .check-pop { animation: checkPop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
 
     @keyframes flapFoldL {
-      0% { transform: perspective(260px) rotateY(96deg); opacity: 0.92; filter: brightness(0.84); }
-      72% { transform: perspective(260px) rotateY(-6deg); opacity: 1; filter: brightness(1.02); }
+      0% { transform: perspective(260px) rotateY(98deg); opacity: 0.94; filter: brightness(0.8); }
+      70% { transform: perspective(260px) rotateY(-8deg); opacity: 1; filter: brightness(1.04); }
       100% { transform: perspective(260px) rotateY(0deg); opacity: 1; filter: brightness(1); }
     }
     @keyframes flapFoldR {
-      0% { transform: perspective(260px) rotateY(-96deg); opacity: 0.92; filter: brightness(0.84); }
-      72% { transform: perspective(260px) rotateY(6deg); opacity: 1; filter: brightness(1.02); }
+      0% { transform: perspective(260px) rotateY(-98deg); opacity: 0.94; filter: brightness(0.8); }
+      70% { transform: perspective(260px) rotateY(8deg); opacity: 1; filter: brightness(1.04); }
       100% { transform: perspective(260px) rotateY(0deg); opacity: 1; filter: brightness(1); }
     }
     @keyframes tapeZip {
-      0% { transform: translateX(-50%) scaleY(0); opacity: 0.95; }
-      85% { transform: translateX(-50%) scaleY(1.03); opacity: 1; }
+      0% { transform: translateX(-50%) scaleY(0); opacity: 0.98; }
+      82% { transform: translateX(-50%) scaleY(1.05); opacity: 1; }
       100% { transform: translateX(-50%) scaleY(1); opacity: 1; }
     }
     @keyframes stampSlam {
-      0% { transform: translate(-50%, -50%) scale(2.1) rotate(-20deg); opacity: 0; }
-      55% { transform: translate(-50%, -50%) scale(0.92) rotate(-6deg); opacity: 1; }
-      78% { transform: translate(-50%, -50%) scale(1.06) rotate(-8deg); opacity: 1; }
-      100% { transform: translate(-50%, -50%) scale(1) rotate(-7deg); opacity: 1; }
+      0% { transform: translate(-50%, -50%) scale(2.4) rotate(-22deg); opacity: 0; }
+      52% { transform: translate(-50%, -50%) scale(0.9) rotate(-6deg); opacity: 1; }
+      76% { transform: translate(-50%, -50%) scale(1.1) rotate(-8deg); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.04) rotate(-7deg); opacity: 1; }
     }
     @keyframes sealSparkle {
-      0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 1; }
-      65% { transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.1) rotate(95deg); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--sx) * 1.25), calc(-50% + var(--sy) * 1.25)) scale(0.2) rotate(160deg); opacity: 0; }
+      0% { transform: translate(-50%, -50%) scale(0.35) rotate(0deg); opacity: 1; }
+      62% { transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.22) rotate(105deg); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--sx) * 1.32), calc(-50% + var(--sy) * 1.32)) scale(0.2) rotate(175deg); opacity: 0; }
     }
     .box-flap {
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 50.5%;
+      width: 50.6%;
       background:
-        repeating-linear-gradient(90deg, rgba(120, 78, 34, 0.05) 0 4px, transparent 4px 10px),
-        linear-gradient(180deg, #f1d4a0 0%, #dfb472 58%, #cf9e59 100%);
+        repeating-linear-gradient(90deg, rgba(110, 68, 24, 0.08) 0 4px, transparent 4px 10px),
+        linear-gradient(180deg, #f5d8a2 0%, #dda860 56%, #c98f46 100%);
       border-top: 2px solid #4a3525;
       border-bottom: 2px solid #4a3525;
       pointer-events: none;
       z-index: 25;
       opacity: 0;
-      box-shadow: inset 0 2px 0 rgba(255, 246, 224, 0.55), inset 0 -3px 6px rgba(92, 58, 24, 0.16);
+      box-shadow: inset 0 2px 0 rgba(255, 248, 228, 0.65), inset 0 -4px 8px rgba(92, 58, 24, 0.22);
     }
     .box-flap-l {
       left: 0;
-      border-right: 1.5px solid rgba(74, 53, 37, 0.78);
+      border-right: 2px solid rgba(74, 53, 37, 0.88);
       border-radius: 10px 0 0 10px;
       transform-origin: left center;
     }
     .box-flap-r {
       right: 0;
-      border-left: 1.5px solid rgba(74, 53, 37, 0.78);
+      border-left: 2px solid rgba(74, 53, 37, 0.88);
       border-radius: 0 10px 10px 0;
       transform-origin: right center;
     }
@@ -274,14 +274,14 @@
       top: -1px;
       bottom: -1px;
       left: 50%;
-      width: 22px;
+      width: 26px;
       transform: translateX(-50%) scaleY(0);
       transform-origin: top center;
       background:
-        linear-gradient(90deg, rgba(255, 250, 232, 0.45) 0%, rgba(246, 214, 146, 0.88) 28%, rgba(255, 246, 212, 0.92) 52%, rgba(232, 187, 108, 0.86) 100%);
-      border-left: 1px dashed rgba(114, 78, 36, 0.45);
-      border-right: 1px dashed rgba(114, 78, 36, 0.45);
-      box-shadow: 0 0 6px rgba(92, 58, 24, 0.22);
+        linear-gradient(90deg, rgba(251, 191, 36, 0.92) 0%, rgba(254, 243, 199, 0.96) 46%, rgba(255, 251, 235, 0.98) 54%, rgba(245, 158, 11, 0.92) 100%);
+      border-left: 1.5px dashed rgba(120, 53, 15, 0.72);
+      border-right: 1.5px dashed rgba(120, 53, 15, 0.72);
+      box-shadow: 0 0 10px rgba(217, 119, 6, 0.42);
       pointer-events: none;
       z-index: 28;
       opacity: 0;
@@ -289,63 +289,63 @@
     .box-stamp {
       position: absolute;
       left: 50%;
-      top: 52%;
-      transform: translate(-50%, -50%) scale(2) rotate(-18deg);
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(255, 250, 240, 0.95);
-      border: 2px solid #059669;
-      color: #047857;
-      font-size: 10px;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(2.2) rotate(-20deg);
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #059669;
+      border: 2.5px solid #fffbeb;
+      color: #ffffff;
+      font-size: 12.5px;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(4, 120, 87, 0.25);
+      box-shadow: 0 3px 10px rgba(4, 120, 87, 0.45), 0 0 0 2px #047857;
       pointer-events: none;
       z-index: 32;
       opacity: 0;
     }
-    .box-card.seal-out .box-flap-l { animation: flapFoldL 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .box-card.seal-out .box-flap-r { animation: flapFoldR 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .box-card.seal-out .box-tape   { animation: tapeZip 0.20s cubic-bezier(0.2, 0.9, 0.3, 1) 0.21s forwards; }
-    .box-card.seal-out .box-stamp  { animation: stampSlam 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) 0.37s forwards; }
+    .box-card.seal-out .box-flap-l { animation: flapFoldL 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .box-card.seal-out .box-flap-r { animation: flapFoldR 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .box-card.seal-out .box-tape   { animation: tapeZip 0.34s cubic-bezier(0.2, 0.9, 0.3, 1) 0.34s forwards; }
+    .box-card.seal-out .box-stamp  { animation: stampSlam 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) 0.62s forwards; }
 
     @keyframes boxSealOutV3 {
-      0%   { transform: scale(1) rotate(0deg); opacity: 1; }
-      26%  { transform: scale(1.03, 0.96) rotate(0deg); opacity: 1; }
-      45%  { transform: scale(1.07, 0.91) rotate(-1.5deg); opacity: 1; }
-      58%  { transform: scale(0.98, 1.03) rotate(1deg); opacity: 1; }
-      72%  { transform: translateY(-2px) scale(1.01) rotate(-1deg); opacity: 1; }
-      100% { transform: translateY(-30px) scale(0.72) rotate(-6deg); opacity: 0; }
+      0%   { transform: scale(1) rotate(0deg); opacity: 1; box-shadow: 0 3px 0 #c9b393; }
+      18%  { transform: scale(1.07, 0.96) rotate(0deg); opacity: 1; box-shadow: 0 0 0 3px #f59e0b, 0 8px 20px rgba(217, 119, 6, 0.38); }
+      44%  { transform: scale(1.11, 0.93) rotate(-1.5deg); opacity: 1; box-shadow: 0 0 0 4px #fbbf24, 0 10px 24px rgba(217, 119, 6, 0.45); }
+      56%  { transform: scale(1.03, 1.07) rotate(1.2deg); opacity: 1; box-shadow: 0 0 0 4px #10b981, 0 10px 26px rgba(5, 150, 105, 0.42); }
+      78%  { transform: translateY(-3px) scale(1.06) rotate(-1deg); opacity: 1; box-shadow: 0 0 0 3px #10b981, 0 10px 22px rgba(5, 150, 105, 0.35); }
+      100% { transform: translateY(-38px) scale(0.74) rotate(-6deg); opacity: 0; box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
     }
-    .box-card.seal-out { animation: boxSealOutV3 0.86s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .box-card.seal-out { position: relative; z-index: 20; animation: boxSealOutV3 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .seal-sparkle {
       position: fixed;
       pointer-events: none;
       z-index: 65;
-      font-size: 13px;
+      font-size: 16px;
       line-height: 1;
-      animation: sealSparkle 0.56s ease-out forwards;
+      animation: sealSparkle 0.78s ease-out forwards;
     }
 
     @keyframes floatNiceBox {
       0% { transform: translate(-50%, 0) scale(0.55); opacity: 0; }
-      28% { transform: translate(-50%, -14px) scale(1.15); opacity: 1; }
-      70% { transform: translate(-50%, -26px) scale(1); opacity: 1; }
-      100% { transform: translate(-50%, -40px) scale(0.95); opacity: 0; }
+      20% { transform: translate(-50%, -16px) scale(1.2); opacity: 1; }
+      74% { transform: translate(-50%, -30px) scale(1.04); opacity: 1; }
+      100% { transform: translate(-50%, -48px) scale(0.95); opacity: 0; }
     }
     .nice-float-box {
       position: fixed;
       z-index: 65;
       pointer-events: none;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 900;
-      color: #fcd34d;
+      color: #fde047;
       text-shadow:
-        -2px -2px 0 #7c2d12, 2px -2px 0 #7c2d12,
-        -2px  2px 0 #7c2d12, 2px  2px 0 #7c2d12,
-        0 3px 0 #7c2d12;
-      animation: floatNiceBox 0.85s ease-out forwards;
+        -2.5px -2.5px 0 #7c2d12, 2.5px -2.5px 0 #7c2d12,
+        -2.5px  2.5px 0 #7c2d12, 2.5px  2.5px 0 #7c2d12,
+        0 3.5px 0 #7c2d12;
+      animation: floatNiceBox 1.35s ease-out forwards;
       white-space: nowrap;
     }
   </style>
@@ -369,7 +369,7 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.3.1</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.3.2</div>
         </div>
       </div>
 
@@ -712,7 +712,7 @@
         toy_truck: 'assets/sprites/toy_truck.png',
         watering_can: 'assets/sprites/watering_can.png',
       };
-      const ASSET_VER = '3.3.1';
+      const ASSET_VER = '3.3.2';
       Object.keys(ASSETS_SRC).forEach(k => { ASSETS_SRC[k] += `?v=${ASSET_VER}`; });
 
       const LEVELS = {
@@ -2901,9 +2901,9 @@
       function spawnSealSparkles(rect) {
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        const icons = ['✨', '⭐', '✨', '💫', '⭐', '✨'];
+        const icons = ['✨', '⭐', '🌟', '💫', '⭐', '✨', '🌟', '✨'];
         const offsets = [
-          [-38, -26], [38, -26], [-44, 4], [44, 4], [-26, 26], [26, 26]
+          [-48, -32], [48, -32], [-56, 2], [56, 2], [-36, 32], [36, 32], [0, -40], [0, 36]
         ];
         offsets.forEach(([dx, dy], idx) => {
           const sp = document.createElement('div');
@@ -2914,7 +2914,7 @@
           sp.style.setProperty('--sx', `${dx}px`);
           sp.style.setProperty('--sy', `${dy}px`);
           flyLayer.appendChild(sp);
-          setTimeout(() => sp.remove(), 600);
+          setTimeout(() => sp.remove(), 820);
         });
       }
 
@@ -2926,10 +2926,10 @@
         el.className = 'nice-float-box';
         el.textContent = phraseText ? `${phraseText} ✓` : 'All packed! ✓';
         el.style.left = `${r.left + r.width / 2}px`;
-        el.style.top = `${r.top + 6}px`;
+        el.style.top = `${r.top + 4}px`;
         flyLayer.appendChild(el);
-        setTimeout(() => el.remove(), 960);
-        setTimeout(() => spawnSealSparkles(r), 360);
+        setTimeout(() => el.remove(), 1420);
+        setTimeout(() => spawnSealSparkles(r), 640);
       }
 
       function checkBoxComplete(boxIdx) {
@@ -2963,7 +2963,7 @@
               renderBoxes();
             }
           }, 290);
-        }, 860);
+        }, 1450);
       }
 
       function checkWin() {
