@@ -292,7 +292,7 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v2.9.3</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v2.9.4</div>
         </div>
       </div>
 
@@ -1751,6 +1751,10 @@
           this.audio = new Audio();
           this.audio.preload = 'auto';
           this.fallbackTimer = null;
+          this.queueTimer = null;
+          this.isSpeaking = false;
+          this.lastWord = '';
+          this.queuedWord = null;
           this.enVoice = null;
           this._loadVoices();
           this._unlocked = false;
@@ -1782,14 +1786,36 @@
             this.enVoice = (enUS.length ? pickBest(enUS) : (enNA.length ? pickBest(enNA) : null));
           } catch (_) {}
         }
+        _clearQueue() {
+          this.queuedWord = null;
+          if (this.queueTimer) {
+            clearTimeout(this.queueTimer);
+            this.queueTimer = null;
+          }
+        }
+        _onSpeechFinish(seq) {
+          if (seq !== this.seq) return;
+          this.isSpeaking = false;
+          if (this.queuedWord) {
+            const nextWord = this.queuedWord;
+            this.queuedWord = null;
+            this.queueTimer = setTimeout(() => {
+              this.queueTimer = null;
+              if (seq === this.seq) this.speakWord(nextWord);
+            }, 140);
+          }
+        }
         stop() {
           this.seq += 1;
+          this.isSpeaking = false;
+          this._clearQueue();
           if (this.fallbackTimer) {
             clearTimeout(this.fallbackTimer);
             this.fallbackTimer = null;
           }
           try {
             this.audio.onplaying = null;
+            this.audio.onended = null;
             this.audio.onerror = null;
             this.audio.pause();
             this.audio.currentTime = 0;
@@ -1803,17 +1829,39 @@
           if (!word) return;
           this.speakWord(word);
         }
+        speakAfterCurrent(word) {
+          if (!this.enabled || !word) return;
+          if (this.sfx && this.sfx.sfxVol <= 0.01) return;
+          const norm = word.trim().toLowerCase();
+          if (this.isSpeaking && norm === this.lastWord) return;
+          if (this.isSpeaking) {
+            this.queuedWord = word;
+            return;
+          }
+          this._clearQueue();
+          const snapSeq = this.seq;
+          this.queueTimer = setTimeout(() => {
+            this.queueTimer = null;
+            if (snapSeq === this.seq && !this.isSpeaking) {
+              this.speakWord(word);
+            }
+          }, 110);
+        }
         speakWord(word) {
           if (!this.enabled || !word) return;
           if (this.sfx && this.sfx.sfxVol <= 0.01) return;
           this._unlockLocal();
+          this._clearQueue();
           const seq = ++this.seq;
+          this.isSpeaking = true;
+          this.lastWord = word.trim().toLowerCase();
           if (this.fallbackTimer) {
             clearTimeout(this.fallbackTimer);
             this.fallbackTimer = null;
           }
           try {
             this.audio.onplaying = null;
+            this.audio.onended = null;
             this.audio.onerror = null;
             this.audio.pause();
           } catch (_) {}
@@ -1836,6 +1884,7 @@
             }
             try {
               this.audio.onplaying = null;
+              this.audio.onended = null;
               this.audio.onerror = null;
               this.audio.pause();
             } catch (_) {}
@@ -1852,6 +1901,7 @@
               this.fallbackTimer = null;
             }
           };
+          this.audio.onended = () => this._onSpeechFinish(seq);
           this.audio.onerror = () => triggerFallback();
           this.audio.src = url;
 
@@ -1868,7 +1918,10 @@
         }
         _speakLocal(word, seq) {
           if (seq !== this.seq || !this.enabled) return;
-          if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+          if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+            this._onSpeechFinish(seq);
+            return;
+          }
           try {
             if (!this.enVoice) this._loadVoices();
             window.speechSynthesis.cancel();
@@ -1878,8 +1931,12 @@
             u.rate = 0.96;
             u.pitch = 1.0;
             u.volume = this.sfx ? Math.min(1, Math.max(0.2, this.sfx.sfxVol)) : 0.85;
+            u.onend = () => this._onSpeechFinish(seq);
+            u.onerror = () => this._onSpeechFinish(seq);
             window.speechSynthesis.speak(u);
-          } catch (_) {}
+          } catch (_) {
+            this._onSpeechFinish(seq);
+          }
         }
       }
 
@@ -2480,7 +2537,7 @@
         sfx.play('nice');
         const catMeta = CAT_EN_MAP[b.catId];
         if (catMeta && catMeta.audio) {
-          setTimeout(() => voice.speakWord(catMeta.audio), 120);
+          voice.speakAfterCurrent(catMeta.audio);
         }
         state.sealingBoxIdx = boxIdx;
         renderBoxes();
