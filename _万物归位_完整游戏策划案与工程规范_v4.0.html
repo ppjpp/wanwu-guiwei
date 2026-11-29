@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《万物归位》完整游戏策划案与工程规范 v4.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Utilitarian · Technical GDD v2.1 · Answer-first hero · 6 sections · Inter + Noto Sans SC + JetBrains Mono · Crisp White #FFFFFF + Cobalt #1D4ED8 · 0px radius · Scale-anchor & wide-panoramic specs · SVG architecture & surface diagrams */
+    :root {
+      --paper: #FFFFFF;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent: #1D4ED8;
+      --accent-text: #1E3A8A;
+      --accent-2: #D97706;
+      --accent-2-text: #92400E;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      padding: 68px clamp(24px, 10.4vw, 112px) 92px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .measure { max-width: 68ch; }
+    h1 {
+      font-size: clamp(36px, 4.4vw, 54px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .deck {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--ink2);
+      max-width: 64ch;
+      margin: 0 0 36px;
+    }
+    .verdict {
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--hair);
+      padding: 20px 0;
+      margin-bottom: 56px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+      align-items: baseline;
+    }
+    .verdict-num {
+      grid-column: span 4;
+      font-size: clamp(30px, 3.4vw, 44px);
+      font-weight: 800;
+      color: var(--accent-text);
+      line-height: 1.1;
+      font-family: 'Inter', sans-serif;
+      white-space: nowrap;
+    }
+    .verdict-copy {
+      grid-column: span 8;
+      font-size: 16px;
+      color: var(--ink2);
+      margin: 0;
+    }
+    .sec {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--hair);
+    }
+    h2 {
+      font-size: clamp(24px, 2.5vw, 30px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 24px 0 8px;
+      color: var(--ink);
+    }
+    p {
+      margin: 0 0 14px;
+      color: var(--ink2);
+    }
+    ul, ol {
+      margin: 0 0 18px;
+      padding-left: 20px;
+      color: var(--ink2);
+    }
+    li { margin-bottom: 8px; }
+    strong { color: var(--ink); }
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+    pre {
+      background: #F4F6F8;
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      overflow-x: auto;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 18px 0 24px;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+    .col-6 { grid-column: span 6; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      font-size: 14px;
+    }
+    th {
+      text-align: left;
+      font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mute);
+      padding: 10px 12px 10px 0;
+      border-bottom: 2px solid var(--ink);
+    }
+    td {
+      padding: 12px 12px 12px 0;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+      color: var(--ink2);
+    }
+    .num { white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink); }
+    figure {
+      margin: 28px 0;
+      padding: 0;
+    }
+    .fig-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    figcaption {
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: 8px;
+    }
+    .quote {
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--accent-text);
+      border-left: 4px solid var(--accent);
+      padding-left: 22px;
+      margin: 36px 0;
+      max-width: 56ch;
+    }
+    @media (max-width: 760px) {
+      .verdict-num, .verdict-copy, .col-6 { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>《万物归位》完整游戏策划案与工程规范 v4.0</h1>
+    <p class="deck">综合两份完整录屏（第 1 关“我的书房”、第 2 关“谁的房间”及第 3 关“混乱的客厅”）的逐帧复盘，补全横向超宽全景拖拽、上层遮挡锁定机制、多平面放置规范与商业化关卡节奏。</p>
+
+    <section class="verdict">
+      <div class="verdict-num">宽幅全景 · 遮挡解锁</div>
+      <p class="verdict-copy">结合第二份“混乱的客厅”录屏可见：中后期关卡不再局限于单屏，而是采用<strong>1.8x–2.0x 超宽横向全景场景</strong>（支持左右拖拽与双指缩放），将 40+ 件物品分散在沙发、茶几、电视柜、单人椅与地毯上；同时坚持<strong>“上层遮挡锁定”</strong>规则——被上方物品压住的底层物品无法直接点击，必须先移走上层遮挡物，点击即出绿色 ✓ 飞入箱内或 5+2 槽位。</p>
+      <h3>量化关卡难度梯度规范（核心数值标准）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>关卡定位</th>
+            <th>物品总数</th>
+            <th>堆叠层数</th>
+            <th>单箱容量</th>
+            <th>镜头交互</th>
+            <th>目标耗时</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>第 1 关（引导爽关）</strong></td>
+            <td class="num">20 件</td>
+            <td class="num">1–2 层</td>
+            <td class="num">4 个</td>
+            <td>固定单屏</td>
+            <td class="num">00:40–01:00</td>
+          </tr>
+          <tr>
+            <td><strong>第 2 关（首次卡点）</strong></td>
+            <td class="num">45–50 件</td>
+            <td class="num">3–4 层（高密度交错）</td>
+            <td class="num">5–6 个</td>
+            <td><strong>双指缩放 + 拖拽</strong></td>
+            <td class="num">03:00–04:30</td>
+          </tr>
+          <tr>
+            <td><strong>第 3 关（超宽全景）</strong></td>
+            <td class="num">100 件（原型实装）</td>
+            <td class="num">4–5 层（含电视柜镂空）</td>
+            <td class="num">5–6 个</td>
+            <td><strong>1.8x–2.0x 横向卷轴 + 缩放</strong></td>
+            <td class="num">04:30–06:00</td>
+          </tr>
+          <tr>
+            <td><strong>第 4 关 · 天台小花园</strong></td>
+            <td class="num">115 件（原型实装）</td>
+            <td class="num">4–5 层（含躺椅挂件）</td>
+            <td class="num">4–6 个</td>
+            <td><strong>1.8x–2.0x 超宽卷轴 + 缩放</strong></td>
+            <td class="num">06:00+</td>
+          </tr>
+          <tr>
+            <td><strong>第 5 关 · 森林露营地（原创户外）</strong></td>
+            <td class="num">115 件（原型实装）</td>
+            <td class="num">4–5 层（含月亮椅/挂架/小推车内底）</td>
+            <td class="num">4–6 个（前序置顶降难）</td>
+            <td><strong>1.8x–2.0x 超宽卷轴 + 缩放</strong></td>
+            <td class="num">05:00–07:00</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 1 -->
+    <section class="sec">
+      <h2>一、 三关递进结构与录屏关键发现</h2>
+      <p class="measure">对比两段录屏，游戏通过“单屏引导 → 密集叠放 → 超宽全景搜寻”三段式节奏迅速拉升难度与广告转化：</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>关卡阶段</th>
+            <th>镜头与交互</th>
+            <th>放置面与物品规模</th>
+            <th>核心体验与转化卡点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>第 1 关 · 我的书房</strong></td>
+            <td>固定单屏，聚光灯 + 语音气泡引导</td>
+            <td>桌面、椅面、窗台；约 20 件物品、5 个分类箱</td>
+            <td>30 秒建立“点消→集满 NICE!”正反馈，通关展示前后对比图。</td>
+          </tr>
+          <tr>
+            <td><strong>第 2 关 · 谁的房间</strong></td>
+            <td>引入双指缩放与单指拖拽</td>
+            <td>床面、床头柜、地板；物品密度翻倍</td>
+            <td>同类物品分散、易点错进临时槽，引导解锁第 3 箱与额外槽位。</td>
+          </tr>
+          <tr>
+            <td><strong>第 3 关 · 混乱的客厅</strong></td>
+            <td><strong>1.8x–2.0x 超宽横向卷轴</strong> + 左右平滑拖拽</td>
+            <td>沙发、茶几、电视柜、单人椅、地毯；<strong>8 大分类共 39+ 件物品</strong></td>
+            <td>部分目标物藏在屏幕视野外，需左右扫图寻找；第 5 格槽位占满即触发失败复活弹窗。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="measure"><strong>遮挡与点击判定规范：</strong>被上层物品（更高 <code>zIndex</code>）压住的底层物品<strong>不可直接点击取走</strong>，必须先收走上方遮挡物才能解锁。只有在前后景深分离时（例如第 3 关茶几上的衣物与茶几前方地板上的显示器互不遮挡），前方的完整物品才可直接点取并弹出绿色 ✓ 飞出。</p>
+    </section>
+
+    <!-- Section 1.5: Main Lobby & Level Select UI -->
+    <section class="sec">
+      <h2>二、 主界面与关卡列表架构（外围 UI 拆解）</h2>
+      <p class="measure">根据主界面与“关卡列表”截图，游戏的外围结构采用极简高饱和暖黄星纹底色，核心功能全部围绕<strong>“低门槛开局 + 长线关卡消耗 + 强广告/体力驱动”</strong>布局：</p>
+
+      <div class="split">
+        <div class="col-6">
+          <h3>主界面布局规范</h3>
+          <ul>
+            <li><strong>顶部状态栏</strong>：设置按钮、体力胶囊（<code>❤️ 5 体力已满</code>）、侧边栏收藏引流图标。</li>
+            <li><strong>右侧悬浮角标</strong>：<code>免广告</code> 激励入口（可关闭）。</li>
+            <li><strong>底部主操作区</strong>：左侧 <code>关卡列表</code>（带 <code>上新了！</code> 动态气泡提示内容持续更新），中央超大 <code>开始游戏 ❤️</code> 按钮（下方标注当前进度如 <code>第3关</code>），右侧 <code>记忆相册</code> 与 <code>排行榜</code>。</li>
+          </ul>
+        </div>
+        <div class="col-6">
+          <h3>关卡列表（3×4 分页网格 · 21 页共 250+ 关）</h3>
+          <ul>
+            <li><strong>单页 12 关（3 列 × 4 行）</strong>：底部配备 <code>上一页 / 1/21 / 下一页</code> 分页器，支撑超长线 250+ 关内容量。</li>
+            <li><strong>已解锁卡片</strong>：白底卡片 + 橙色关卡号胶囊 + 场景名（如 <code>我的书房</code>、<code>谁的房间</code>、<code>混乱的客厅</code>）+ 三星评定 + 最佳耗时（如 <code>00:47</code>、<code>04:05</code>）。</li>
+            <li><strong>未解锁卡片</strong>：灰底锁态 + 右上角绿色 <code>新</code> 角标，强化“海量新关卡待解锁”的视觉预期。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="sec">
+      <h2>三、 核心循环与第 3 关分类队列拆解</h2>
+      <p class="measure">局内由“超宽场景层”、“5+2 临时暂存槽”与“2+1 顶部收集箱”构成闭环。以第 3 关“混乱的客厅”为例，系统按以下顺序依次放出分类箱：<code>手提包(4) → 热水瓶(5) → 乐器(4) → 零食袋(5) → 书籍(6) → 易拉罐(5) → 长裤(5) → 电脑配件(5)</code>。</p>
+
+      <figure>
+        <div class="fig-title">解除遮挡后点击收取：箱子匹配、槽位暂存与自动吸纳状态机</div>
+        <svg viewBox="0 0 700 320" width="100%" role="img" aria-label="核心循环状态机示意图">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8" />
+            </marker>
+            <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706" />
+            </marker>
+          </defs>
+          <rect x="24" y="110" width="150" height="84" rx="6" fill="#F4F6F8" stroke="#0F172A" stroke-width="2" />
+          <text x="99" y="144" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">1. 点击露出物品</text>
+          <text x="99" y="168" text-anchor="middle" font-size="13" fill="#475569">Alpha 像素 + 遮挡校验</text>
+
+          <rect x="234" y="34" width="175" height="82" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2" />
+          <text x="321" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#1E3A8A">2A. 命中顶部箱子</text>
+          <text x="321" y="92" text-anchor="middle" font-size="13" fill="#334155">弹绿色 ✓ · 飞入箱内 +1</text>
+
+          <rect x="234" y="188" width="175" height="82" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="2" />
+          <text x="321" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#92400E">2B. 未命中当前箱</text>
+          <text x="321" y="246" text-anchor="middle" font-size="13" fill="#334155">飞入 5+2 临时槽位</text>
+
+          <rect x="478" y="34" width="195" height="82" rx="6" fill="#F4F6F8" stroke="#0F172A" stroke-width="2" />
+          <text x="575" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">3A. 满箱切换新分类</text>
+          <text x="575" y="92" text-anchor="middle" font-size="13" fill="#475569">触发 NICE! · 自动吸纳槽位</text>
+
+          <rect x="478" y="188" width="195" height="82" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2" />
+          <text x="575" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#991B1B">3B. 第 5 格占满即失败</text>
+          <text x="575" y="246" text-anchor="middle" font-size="13" fill="#334155">看广告解锁第 6/7 格复活</text>
+
+          <line x1="174" y1="132" x2="230" y2="85" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="174" y1="172" x2="230" y2="220" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber)" />
+          <line x1="409" y1="75" x2="474" y2="75" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="409" y1="229" x2="474" y2="229" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber)" />
+          <path d="M 575 116 L 575 152 L 321 152 L 321 184" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow)" />
+        </svg>
+        <figcaption>注：第 3 关实测中，第 5 个可用槽位被占满时（<code>02:26</code>）直接触发“失败”弹窗，无需等第 6 次误点。</figcaption>
+      </figure>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="sec">
+      <h2>四、 空间美术与放置面规范（修复飘浮与比例失调）</h2>
+      <p class="measure">综合两份视频的构图规律，房间场景与物品必须满足以下四条硬性美术与坐标规范，才能彻底消除“贴纸悬空”和“尺寸失真”：</p>
+
+      <div class="split">
+        <div class="col-6">
+          <h3>1. 高俯视 3/4 轴测 + 超宽全景画布</h3>
+          <p>采用 <strong>45°~55° 高俯视轴测视角</strong>，确保桌面、沙发、茶几、地板等可放置平面占据中下部 <strong>65% 以上空间</strong>。第 3 关起画布宽度扩展至屏幕宽度的 <code>1.8x–2.0x</code>，支持单指左右拖拽与双指缩放。</p>
+          <h3>2. 多层级放置面（Surface Zone）白名单</h3>
+          <p>每关必须先划分合法的放置面多边形（如：沙发坐垫、茶几面、电视柜台面、单人椅面、地毯区），明确标记<strong>禁放区</strong>（椅背、窗框、墙面）。物品中心点与接触底边必须严格落在合法放置面内部。</p>
+        </div>
+        <div class="col-6">
+          <h3>3. 环境参照物比例基准（Scale Anchor）</h3>
+          <p>以固定家具（如第 1 关的<strong>显示器宽度</strong>、第 3 关的<strong>茶几短边/单人椅座宽</strong>）作为 <code>1.0x</code> 基准，所有物品按真实物理体积换算宽度系数，并允许同一物件在场景中出现 2~3 个复用实例（如多把吉他、多罐饮料）。</p>
+          <h3>4. 统一轴测朝向与贴地接触阴影</h3>
+          <p>平放物品（长裤、杂志、书本、键盘）必须与家具轴测边缘对齐，施加 <code>scaleY(0.75~0.85)</code> 透视压扁；直立物品（热水瓶、易拉罐、吉他、哑铃）保持竖直比例并附带贴地接触阴影。</p>
+        </div>
+      </div>
+
+      <figure>
+        <div class="fig-title">第 3 关“混乱的客厅”超宽全景分区与真实比例基准示意图</div>
+        <svg viewBox="0 0 700 280" width="100%" role="img" aria-label="超宽客厅放置面与比例示意图">
+          <!-- Wide panoramic canvas -->
+          <rect x="20" y="34" width="660" height="190" fill="#F8FAFC" stroke="#0F172A" stroke-width="2" />
+          <!-- Screen viewport box -->
+          <rect x="190" y="24" width="320" height="210" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="6 4" />
+          <text x="350" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">当前手机屏幕可视区域 (可左右拖拽 1.8x–2.0x)</text>
+
+          <!-- Left zone -->
+          <rect x="36" y="64" width="130" height="62" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" />
+          <text x="101" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">左侧电视柜台面</text>
+          <rect x="36" y="142" width="130" height="66" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+          <text x="101" y="179" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">左地毯 (球/哑铃/鞋)</text>
+
+          <!-- Center zone -->
+          <rect x="205" y="54" width="290" height="58" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5" />
+          <text x="350" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">沙发坐垫与靠垫区 (书/长裤/玩偶)</text>
+          <rect x="205" y="126" width="190" height="46" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5" />
+          <text x="300" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">茶几桌面 (键盘/热水瓶)</text>
+          <rect x="410" y="126" width="85" height="46" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" />
+          <text x="452" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">单人椅面</text>
+          <rect x="205" y="182" width="290" height="32" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+          <text x="350" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">前排地板 (吉他 / 显示器 / 杂志 / 羽毛球拍)</text>
+
+          <!-- Right zone -->
+          <rect x="524" y="64" width="140" height="68" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" />
+          <text x="594" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">右侧边柜 (热水瓶/书)</text>
+          <rect x="524" y="146" width="140" height="62" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+          <text x="594" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">右地板 (拖鞋/手套/钢琴)</text>
+        </svg>
+        <figcaption>多放置面分区 + 超宽卷轴设计让单关可自然容纳 40+ 件物品而不显得杂乱失真。</figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr>
+            <th>物品分级</th>
+            <th>代表物件（含第 3 关实测）</th>
+            <th>相对基准宽度</th>
+            <th>透视压扁 (scaleY)</th>
+            <th>摆放规则</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>L1 大型织物/乐器</strong></td>
+            <td>长裤、毛衣、吉他、电子琴</td>
+            <td class="num">0.45x–0.60x</td>
+            <td class="num">0.80–0.92</td>
+            <td>铺在沙发、椅面或靠墙地板，作为大面积视觉锚点。</td>
+          </tr>
+          <tr>
+            <td><strong>L2 中型平面/电器</strong></td>
+            <td>书籍、杂志、键盘、显示器、手提包</td>
+            <td class="num">0.30x–0.42x</td>
+            <td class="num">0.75–0.85</td>
+            <td>贴合茶几或地毯斜边放置，允许交错堆叠。</td>
+          </tr>
+          <tr>
+            <td><strong>L3 小型物件</strong></td>
+            <td>热水瓶、毛绒玩偶、零食袋、哑铃</td>
+            <td class="num">0.20x–0.28x</td>
+            <td class="num">0.82–0.95</td>
+            <td>立体罐/瓶保持竖直比例，靠底部接触阴影扎根。</td>
+          </tr>
+          <tr>
+            <td><strong>L4 微型物件</strong></td>
+            <td>易拉罐、鼠标、墨镜、手套、香蕉皮</td>
+            <td class="num">0.12x–0.18x</td>
+            <td class="num">0.85–0.96</td>
+            <td>散落在缝隙或高层物品上方，用于制造视野盲区。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 3.5: Art Review -->
+    <section class="sec">
+      <h2>五、 审图规范与多层空间构图标准（Art Review Gate）</h2>
+      <p class="measure">放置面不准、衣物飘在椅背上的根源，在于<strong>缺少前置“审图阶段”</strong>。在进入程序布阵前，策划与主美必须联合对空房底图和物品资产执行以下硬性审图验收：</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>审图维度</th>
+            <th>验收硬标准（不达标打回重绘）</th>
+            <th>反面案例与避坑指南</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 有效放置面展开度</strong></td>
+            <td>桌面、床面、茶几、椅面必须充分露出，避免被前方家具遮挡或塞进桌底；有效放置区占画布 <strong>65% 以上</strong>。</td>
+            <td>椅子若深深塞在桌下，露出的窄椅面加上弧形椅背根本放不下正常比例的毛衣，应拉出椅子或改用单人沙发。</td>
+          </tr>
+          <tr>
+            <td><strong>2. 多层景深阶梯</strong></td>
+            <td>参考第 2/3 关构图，每张底图必须具备<strong>高（置物架/窗台）—中（沙发/茶几/边柜）—低（地毯/地板）</strong>至少 3 层物理高度差。</td>
+            <td>只有单一桌面会导致物品全部挤在同一平面，失去第 3 关客厅那种立体层次感与前后景深遮挡。</td>
+          </tr>
+          <tr>
+            <td><strong>3. 垂挂态（Draped）专项出图</strong></td>
+            <td>挂在沙发靠背上的<strong>外套/长裤</strong>、搭在椅背上的<strong>围巾/毛巾</strong>，必须单独按“贴合靠背弧度”的立体垂挂透视绘制。</td>
+            <td>严禁把“平铺折叠态”的衣服硬贴在沙发靠背或椅背上，否则必然产生贴纸悬空感。</td>
+          </tr>
+          <tr>
+            <td><strong>4. 锚点与轮廓贴合</strong></td>
+            <td>物品按形态分为 <code>flat</code>（平铺）、<code>upright</code>（直立）、<code>draped</code>（垂挂）三类，落位时分别校验平面多边形或靠背边缘线。</td>
+            <td>直立物（吉他、热水瓶、哑铃）底边接触阴影必须踩在水平面上，不能跨过桌沿或浮在半空。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="sec">
+      <h2>六、 关卡配置数据结构（支持超宽全景的 JSON Schema）</h2>
+      <p class="measure">升级后的关卡配置支持 <code>worldWidthRatio</code>（画布相对屏幕宽度倍率）、<code>surfaces</code> 多边形边界与每件物品的透视参数：</p>
+      <pre>{
+  "levelId": 3,
+  "title": "混乱的客厅",
+  "bgImage": "living_room_wide.jpg",
+  "worldWidthRatio": 1.9,
+  "allowPan": true,
+  "allowPinchZoom": true,
+  "scaleAnchor": { "name": "coffee_table_width", "percentWidth": 28 },
+  "surfaces": [
+    { "id": "sofa_seat", "polygon": [[32,36], [76,36], [78,56], [30,56]] },
+    { "id": "coffee_table", "polygon": [[28,58], [58,58], [56,75], [26,75]] },
+    { "id": "floor_front", "polygon": [[4,76], [96,76], [96,96], [4,96]] }
+  ],
+  "boxQueue": [
+    { "catId": "bag", "name": "手提包", "total": 4 },
+    { "catId": "thermos", "name": "热水瓶", "total": 5 },
+    { "catId": "instrument", "name": "乐器", "total": 4 },
+    { "catId": "snack", "name": "零食袋", "total": 5 },
+    { "catId": "book", "name": "书籍", "total": 6 },
+    { "catId": "can", "name": "易拉罐", "total": 5 },
+    { "catId": "pants", "name": "长裤", "total": 5 },
+    { "catId": "pc", "name": "电脑配件", "total": 5 }
+  ]
+}</pre>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="sec">
+      <h2>七、 美术与关卡量产流水线（SOP）</h2>
+      <p class="quote">先定高俯视超宽空房底图，再划定多层级放置面与比例基准，最后批量生成同透视物品图集并严格校验层级遮挡关系，是百关量产的最优解。</p>
+      <ol class="measure">
+        <li><strong>超宽空场景生成</strong>：第 3 关起使用 <code>16:9</code> 或 <code>3:2</code> 横向高俯视提示词生成无杂物客厅/厨房/卧室，确保沙发、茶几、地板等平面宽阔。</li>
+        <li><strong>放置面标注与基准锁定</strong>：在编辑器内划定 <code>surfaces</code> 多边形并锁定基准家具宽度，程序自动校验物品落位不越界、不放到椅背或墙面上。</li>
+        <li><strong>同透视物品图集批量生产</strong>：按品类生成纯白底 4×2 物品图集，Python 连通域脚本一键去白底、居中裁剪导出透明 PNG（支持同品类多款变体或适量复用）。</li>
+        <li><strong>遮挡校验与动效反馈</strong>：前端基于 <code>zIndex</code> 与包围盒/像素重叠做遮挡锁定（被上层压住时不可点）；点中无遮挡物品瞬间弹出绿色 ✓ 徽章并沿贝塞尔曲线飞入顶部箱子或 5+2 槽位。</li>
+      </ol>
+    </section>
+    <!-- Section 8: Engineering Precision & Cost Reduction -->
+    <section class="sec">
+      <h2>八、 开发精度与降本增效实战指南（三段视频深挖总结）</h2>
+      <p class="measure">结合第 2 关“谁的房间”与第 3 关“混乱的客厅”的同屏资产对比，我们发现原版团队在<strong>降低美术成本</strong>和<strong>点击判定精度</strong>上采用了非常聪明的工程取巧方案：</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>优化维度</th>
+            <th>原版实测规律（降本增效关键）</th>
+            <th>落地开发 / 生图建议</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 跨关复用 + 换色衍生</strong></td>
+            <td>第 2 关的衣架(6)、袜子(6)、帽子(6)、小熊(3)、手机(4)大量使用<strong>同一套线稿换色</strong>；且短裤、毛衣、小熊、墨镜在第 3 关直接跨关复用。</td>
+            <td>建立<strong>共享物品图鉴库</strong>（不按关卡画物品）：先画 1 套基础款，再用色相/贴图微调批量生成 3~4 个配色变体，美术成本直降 <strong>75%</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>2. 像素级命中（禁矩形拦截）</strong></td>
+            <td>弯曲衣架、斜放长裤等不规则物体密集交错时，露出的部分必须可点；只有被上层实心像素盖住的底层物体才点不到。</td>
+            <td>按 <code>zIndex</code> 从高到低遍历，使用 <strong>Canvas/离屏 Alpha 像素采样（alpha &gt; 20）</strong> 命中顶层即终止穿透，绝不用矩形包围盒做遮挡锁。</td>
+          </tr>
+          <tr>
+            <td><strong>3. 3/4 轴测空房生图模板</strong></td>
+            <td>第 2 关床面占屏幕 65%+，第 3 关超宽客厅保证沙发、茶几、地板三大平面全部展开。</td>
+            <td>固定生图模板：<code>45-degree isometric high-angle view</code> + 指定主家具占比（<code>occupying 65% of lower frame</code>）+ 强净空词（<code>completely empty surface, no clutter</code>）。</td>
+          </tr>
+          <tr>
+            <td><strong>4. 关卡编辑器校验</strong></td>
+            <td>避免人工肉眼拼图导致“衣服挂到椅背上”或“物品比例倒挂”。</td>
+            <td>开发轻量网页版关卡编辑器：导入底图后先框出 <code>surfaces</code> 多边形并设好 <code>scaleAnchor</code>，拖入物品时自动提示越界与比例偏差。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>第 3 关收官与第 4 关（顶楼阳台）深挖补充（v3.0）</h3>
+      <ul class="measure">
+        <li><strong>家具镂空格内嵌放置面</strong>：第 3 关电视柜中层镂空格内可塞入长裤与小熊，第 4 关阳台躺椅、手推车与猫窝旁同样承担多层收纳；规划 <code>surfaces</code> 时需把“柜内格层”纳入合法放置面。</li>
+        <li><strong>去程序阴影，靠线稿与透视融合</strong>：实测原版第 3、4 关，独立物品<strong>不额外叠加程序投影或椭圆底影</strong>，完全依靠统一的粗黑棕手绘描边、3/4 轴测透视与暖色调明度融入背景。</li>
+        <li><strong>第 4 关跨关复用率超 40%</strong>：阳台新关仅需新增 <code>纸箱</code>、<code>纸袋</code>、<code>手套</code>、<code>洗衣液</code>、<code>扫把拖把</code> 等主题件，篮球、足球、草帽、长裤、手提包、耳机与玩偶全部直接复用前 3 关共享库。</li>
+        <li><strong>结算对比动效</strong>：通关弹窗内嵌“整理前凌乱缩略图 → 闪光过渡 → 整理后整洁缩略图”的对比动画，强化治愈感。</li>
+      </ul>
+
+      <h3>AI 批量生图与换色衍生标准工作流</h3>
+      <p class="measure">按“<strong>1 张空房底图 + N 个共享物品库 + 脚本色相衍生</strong>”跑通管线后，每新增 1 个全新关卡（如厨房、浴室、露营地），团队仅需制作 <strong>1 张新房间背景 + 1~2 张特色物品图集</strong>，其余 60% 以上日用品直接从共享库调用与换色即可快速拼装上线。</p>
+      <h3>对标原版与防错效率铁律（v3.1 永久规范）</h3>
+      <ol class="measure">
+        <li><strong>改前必对标原版录屏</strong>：任何改动或新关制作前，必须先对照原版核对<strong>家具朝向（如椅子侧放露坐垫）</strong>、<strong>堆叠密度（第2关起 3–4 层 45+ 件）</strong>、<strong>跨边缘垂挂物</strong>与<strong>相对大小</strong>，禁止凭空估算。</li>
+        <li><strong>紧密裁切 + 物理实心像素密度（1cm = 3px）</strong>：切图必须先做 <strong>Tight BBox 紧贴裁切（去除透明留白）</strong>再按现实物理最大边换算像素（如热水瓶按实心高度 <code>30cm → 90px</code>、易拉罐 <code>12cm → 36px</code>），彻底杜绝细长物体因透明方框留白导致的缩水。</li>
+        <li><strong>垂挂物走“底图重绘 + 高阈值防粘连差分”</strong>：椅背毛衣、躺椅挂包、床边长裤一律通过原图重绘 + 高阈值欧氏距离差分提取，仅填充小孔洞（<code>&lt;600px</code>）并清理提手封闭白底，严防背景矩形底色吃进透明框导致误判遮挡；直立物仅保留 <code>0px, 2px</code> 贴底接触暗线（无假椭圆）。</li>
+        <li><strong>每关必有可挂物家具（垂直层次铁律）</strong>：每个关卡必须配置至少 1 件可挂/可搭物品的家具（如躺椅、扶手椅、栏杆、衣架），通过垂挂态道具丰富垂直空间层次，严禁将普通平放道具强行顶在竖直靠背上。</li>
+        <li><strong>底边锚定 + 边缘内缩 + 最远点均匀铺面</strong>：全部道具改按底部接触中心锚定在 <code>surfaces</code> 多边形内，并按物品半宽内缩边距；大件（吉他）仅限地面/地毯、镂空柜仅放小件；采用最远点均匀采样铺满整块台面，杜绝随机扎堆导致茶几半空。</li>
+        <li><strong>局部放大自检</strong>：每次修改后必须裁剪左/中/右局部放大图逐区核对贴底、比例、遮挡与白边，确认无误再交付。</li>
+        <li><strong>全量清场与可重复分类原则</strong>：场景内<strong>不存在任何无箱可收的纯干扰物</strong>，100% 的物品在队列后段均有对应箱子；同一分类（如 <code>书籍</code>、<code>衣物</code>）可在 <code>boxQueue</code> 中分段重复出现（每次 4–6 件），既保持单箱爽感又支撑 60+ 件大关。</li>
+        <li><strong>物品分类四项纯度原则</strong>：严禁使用跨品类混合词（如“玩偶服饰”“随身物品”）；每箱必须使用<strong>单一具象名词</strong>（如<code>易拉罐</code>、<code>零食袋</code>、<code>短裤</code>、<code>手机</code>、<code>毛绒玩偶</code>），依靠同款换色凑齐 4–6 件，宁缺毋滥。</li>
+      </ol>
+    </section>
+
+    <section class="sec">
+      <h2>九、 品牌原创化、第 5 关拓展与工程避坑总表（v4.0）</h2>
+      <h3>1. 版权合规与最小差异化方案</h3>
+      <ul class="measure">
+        <li><strong>原创命名</strong>：正式定名<strong>《万物归位》</strong>（副标题：轻点归位 · 治愈解压），前 5 关命名为《午后小书斋》《周末次卧》《阳光大客厅》《天台小花园》《森林露营地》，解锁图标改为礼物盒 <code>🎁</code>、连消提示改为 <code>搞定!</code>。</li>
+        <li><strong>构图与视觉区分</strong>：第 1、2 关底图与垂挂衣物做水平镜像翻转，彻底拉开室内构图相似度；第 5 关切入户外露营题材，从视觉基调上摆脱单一家居审美疲劳；大厅与选关底色规划更换为低饱和鼠尾草绿/奶油格纹皮肤。</li>
+      </ul>
+
+      <h3>2. 工程级防错与手感铁律（实战踩坑沉淀）</h3>
+      <ol class="measure">
+        <li><strong>全局统一物理尺寸表 + 全量 Tight BBox 紧贴裁切</strong>：严禁按单关手填宽度；所有非垂挂精灵必须先剥离透明留白并校验真实长宽比（如手机收窄至 <code>0.50</code> 真机比例），再按 <code>REAL_WIDTH_CM × CM_TO_WIDE_PCT</code> 自动计算宽度，并按新宽高比重算底边锚点 <code>cy</code>。</li>
+        <li><strong>凹槽家具下沉内底放置面</strong>：对于洗衣池、露营小推车等带围挡的容器家具，放置面多边形必须下沉至<strong>车斗/池底内部平面</strong>并限制仅放入中小件，严禁踩在车沿或池框上产生悬空感。</li>
+        <li><strong>绘制顺序与点击命中严格互逆</strong>：<code>hitTestItem</code> 必须采用 <code>sort((a,b) =&gt; a.z - b.z).reverse()</code>，保证同 <code>z</code> 值物品永远优先命中视觉最上层，杜绝“点上面却穿透命中底层被压物”的卡死 Bug。</li>
+        <li><strong>离屏实心压暗缓存替代 <code>ctx.filter</code> / <code>globalAlpha</code></strong>：iOS WebKit 不支持 Canvas <code>ctx.filter</code>，而 <code>globalAlpha</code> 会产生透底虚影；统一在加载时用 <code>source-atop</code> 预生成实心压暗贴图（<code>DARKENED</code>），并将遮挡判定阈值设为 <code>8/144</code> 采样点，兼顾真实压盖感与不误锁轻微擦边。</li>
+        <li><strong>不减量降难度（队列驱动分层）</strong>：大关保持 100–115 件高满足感堆叠，同时将前序箱子目标分配至顶层（<code>z: 5–6</code>）、前期每箱收紧为 4–5 件并扩大草地/外围分流，保证开局顺畅连消不卡槽。</li>
+      </ol>
+    </section>
+
+    <section class="card" id="sec-10">
+      <h2>十、 工程红线、四档尺寸校验与双语学习规范（v4.1 永久生效）</h2>
+      <p>以下条款为《万物归位》v2.5–v2.9.7 实战迭代沉淀的硬性工程规范，<strong>凡涉及关卡、物品、尺寸、遮挡或核心交互的重大改动，动手前必读本章，改后必跑自动校验脚本</strong>。</p>
+      <ol>
+        <li><strong>四档可玩尺寸红线（严禁盲目保面积跨档放大）</strong>：
+          <ul>
+            <li>宽屏关（<code>1376×768</code>，L3 起）全关最大/最小宽度比严控在 <code>3.5x–4.5x</code>：<strong>S 档</strong> <code>2.4%–3.2%</code>（易拉罐/瓶装水/钥匙/手机/水杯/水果等）、<strong>M 档</strong> <code>3.5%–5.0%</code>（零食/铃鼓/手刷/玩具车/童鞋等）、<strong>L 档</strong> <code>5.4%–6.9%</code>（尤克里里/书包/衣物等）、<strong>XL 档</strong> <code>7.2%–8.8%</code>（吉他/大抱枕等）。</li>
+            <li>单屏关（L1/L2）以同关家具和手机为真实比例锚点（如 L2 手机高 <code>8.2%</code>，袜子宽 <code>8.2%</code> 高约 <code>8.5%</code>，避免出现袜子比手机小的失真）。</li>
+            <li>替换或新增物品时必须按真实体型重新定档，并在脚本末尾强制断言全部新物品落在 <code>2.4%–8.8%</code> 范围内，越界即阻断提交。</li>
+          </ul>
+        </li>
+        <li><strong>拒绝强行归类（用丰富物品解耦分类）</strong>：严禁将跨类物品强塞进窄分类（如饮料进零食、手机进电脑配件、洒水壶进清洁用品、毛毯进衣物）；遇到品类单薄时通过新增同画风细描边手绘 PNG 扩充独立分类。</li>
+        <li><strong>纯美式英语与美式通用音标（General American）</strong>：全游戏分类箱英文、物品英文、音标及语音一律采用地道美式英语（如 <code>chips</code>/<code>cookies</code>/<code>sweater</code>/<code>sneakers</code>/<code>jump rope</code>），严禁英式用词及英式 RP 音标符号（<code>ɒ/əʊ/ɪə/eə</code>）；在线语音固定有道美音（<code>type=2</code>），离线回退仅选 <code>en-US</code> 音色并在首次点击静默解锁移动端音频。</li>
+        <li><strong>双语学习与四段式封箱交互</strong>：点中可拾取物品即时飘出「英文 + 美式音标 + 中文」胶囊词卡并朗读；分类箱展示中英标签与独立美式音标行，支持设置内一键切换「纯英文挑战模式」；过关弹窗附带可点击重听的本关词汇小结墙。封箱采用四段式立体动画（3D 双盖合拢 <code>z-25</code> → 封箱胶带拉封 <code>z-28</code> → 印章盖下 <code>z-32</code> + 纸箱 Q 弹与星光 → 飞走换箱），语音队列按「最后一件物品 → 130ms → 美式封箱短语 → 130ms → 下一分类箱英文提示」自然顺接，玩家连点新物品时即时打断待播队列。</li>
+        <li><strong>资源独立拆分与按关懒加载</strong>：背景图存放 <code>assets/bg/</code>、物品贴图存放 <code>assets/sprites/</code>，严禁将全部图片 Base64 打入 <code>index.html</code>；首页空闲时后台预载第 1 关，关内稳定后后台预载下一关，直跳关卡在虹膜遮罩中显示实时加载进度。</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
