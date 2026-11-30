@@ -381,25 +381,33 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.4.0</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.4.1</div>
         </div>
       </div>
 
-      <div class="flex items-end justify-between gap-3 pb-3">
-        <div class="relative">
+      <div class="flex items-end justify-between gap-2.5 pb-3">
+        <div class="relative shrink-0">
           <span class="absolute -top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-white border-2 border-[#4a3525] text-[10px] font-black text-[#e07a5f] whitespace-nowrap shadow">新关!</span>
-          <button id="btn-open-levels" type="button" class="btn-3d w-20 h-16 rounded-2xl bg-[#f29f4b] flex flex-col items-center justify-center">
+          <button id="btn-open-levels" type="button" class="btn-3d w-[76px] h-16 rounded-2xl bg-[#f29f4b] flex flex-col items-center justify-center">
             <span class="text-xl leading-none">📋</span>
             <span class="text-[11px] font-black text-[#3d291a] mt-1">关卡列表</span>
           </button>
         </div>
 
-        <div class="flex-1 flex flex-col items-center">
-          <button id="btn-quick-play" type="button" class="btn-3d w-full h-16 rounded-2xl bg-[#4eb89c] hover:bg-[#43a78c] text-white font-black text-xl flex items-center justify-center gap-2">
+        <div class="flex-1 flex flex-col items-center min-w-0">
+          <button id="btn-quick-play" type="button" class="btn-3d w-full h-16 rounded-2xl bg-[#4eb89c] hover:bg-[#43a78c] text-white font-black text-lg flex items-center justify-center gap-1.5">
             <span>开始游戏</span>
             <span class="text-rose-400">❤️</span>
           </button>
           <span id="lobby-cur-lvl" class="text-xs font-black text-white drop-shadow-[0_1.5px_0_#4a3525] mt-1.5">第1关</span>
+        </div>
+
+        <div class="relative shrink-0">
+          <span id="lobby-vocab-badge" class="absolute -top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-white border-2 border-[#4a3525] text-[10px] font-black text-[#047857] whitespace-nowrap shadow">复习</span>
+          <button id="btn-open-vocab" type="button" class="btn-3d w-[76px] h-16 rounded-2xl bg-[#f5c76b] flex flex-col items-center justify-center">
+            <span class="text-xl leading-none">📖</span>
+            <span class="text-[11px] font-black text-[#3d291a] mt-1">单词本</span>
+          </button>
         </div>
       </div>
     </div>
@@ -419,6 +427,36 @@
         <span id="page-indicator" class="text-sm font-black text-[#4a3525]">1 / 21</span>
         <button id="btn-next-page" type="button" class="btn-3d px-4 py-2 rounded-xl bg-[#f5b041] text-xs font-black text-[#3d291a]">下一页</button>
       </footer>
+    </div>
+
+    <!-- ==================== SCREEN 2B: VOCABULARY NOTEBOOK ==================== -->
+    <div id="screen-vocab" class="hidden lobby-bg flex-1 flex flex-col p-4 overflow-hidden">
+      <header class="flex items-center justify-between mb-3 shrink-0">
+        <button id="btn-vocab-back" type="button" class="btn-3d w-9 h-9 rounded-xl bg-white flex items-center justify-center font-black text-[#4a3525]">‹</button>
+        <div class="text-center">
+          <h2 class="text-xl font-black text-white drop-shadow-[0_2px_0_#4a3525] leading-tight">📖 美式单词本</h2>
+          <div id="vocab-count" class="text-[10px] font-extrabold text-[#4a3525] bg-white/80 rounded-full px-2.5 py-0.5 inline-block mt-0.5">共 0 词</div>
+        </div>
+        <button id="btn-vocab-quiz" type="button" class="btn-3d px-2.5 h-9 rounded-xl bg-[#4eb89c] text-white text-xs font-black flex items-center gap-1" title="用当前筛选词库抽查复习">
+          <span>🎓</span><span>抽查</span>
+        </button>
+      </header>
+
+      <div class="flex items-center gap-1.5 mb-2 shrink-0">
+        <div class="relative flex-1">
+          <input id="vocab-search" type="text" placeholder="搜索英文或中文..." class="w-full h-9 pl-3 pr-7 rounded-xl bg-[#fffcf5] border-2 border-[#4a3525] text-xs font-bold text-[#3d291a] placeholder-[#a89074] focus:outline-none focus:bg-white" />
+          <button id="btn-vocab-clear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#e5d5b7] text-[#4a3525] text-xs font-black flex items-center justify-center">×</button>
+        </div>
+        <div id="vocab-mode-group" class="flex items-center bg-[#fffcf5] border-2 border-[#4a3525] rounded-xl p-0.5 shrink-0">
+          <button type="button" data-vocab-mode="all" class="px-2 py-1 rounded-lg text-[10px] font-black transition bg-[#4a3525] text-white">双语</button>
+          <button type="button" data-vocab-mode="hide-zh" class="px-2 py-1 rounded-lg text-[10px] font-black transition text-[#6b5038]">遮中</button>
+          <button type="button" data-vocab-mode="hide-en" class="px-2 py-1 rounded-lg text-[10px] font-black transition text-[#6b5038]">遮英</button>
+        </div>
+      </div>
+
+      <div id="vocab-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-1 shrink-0" style="scrollbar-width:none;-ms-overflow-style:none;"></div>
+
+      <div id="vocab-list" class="flex-1 overflow-y-auto space-y-2 pb-3 pr-0.5"></div>
     </div>
 
     <!-- ==================== SCREEN 3: GAMEPLAY ==================== -->
@@ -2985,9 +3023,11 @@
 
       const screenLobby = document.getElementById('screen-lobby');
       const screenLevels = document.getElementById('screen-levels');
+      const screenVocab = document.getElementById('screen-vocab');
       const screenGame = document.getElementById('screen-game');
       const levelsGrid = document.getElementById('levels-grid');
       const lobbyCurLvl = document.getElementById('lobby-cur-lvl');
+      const lobbyVocabBadge = document.getElementById('lobby-vocab-badge');
 
       const hdrLvlBadge = document.getElementById('hdr-lvl-badge');
       const hdrLvlTitle = document.getElementById('hdr-lvl-title');
@@ -3036,9 +3076,14 @@
         state.screen = name;
         screenLobby.classList.toggle('hidden', name !== 'lobby');
         screenLevels.classList.toggle('hidden', name !== 'levels');
+        if (screenVocab) screenVocab.classList.toggle('hidden', name !== 'vocab');
         screenGame.classList.toggle('hidden', name !== 'game');
         if (name === 'levels') renderLevelSelect();
-        if (name === 'lobby') lobbyCurLvl.textContent = `第${state.currentLevelId}关`;
+        if (name === 'vocab' && typeof renderVocabScreen === 'function') renderVocabScreen();
+        if (name === 'lobby') {
+          lobbyCurLvl.textContent = `第${state.currentLevelId}关`;
+          if (typeof updateLobbyVocabBadge === 'function') updateLobbyVocabBadge();
+        }
         if (name === 'game') requestAnimationFrame(resizeCanvas);
       }
 
@@ -4204,10 +4249,10 @@
 
       if (btnQuizClose) btnQuizClose.addEventListener('click', closeEnglishQuiz);
 
-      function openEnglishQuiz({ title, required, onSuccess }) {
+      function openEnglishQuiz({ title, required, onSuccess, customPool }) {
         if (state.quizOpen) return;
         state.quizOpen = true;
-        quizSession = { title, required, solved: 0, onSuccess, locked: false, timer: null };
+        quizSession = { title, required, solved: 0, onSuccess, customPool: customPool || null, usedInSession: new Set(), locked: false, timer: null };
         quizTitleEl.textContent = title;
         quizModal.classList.remove('hidden');
         renderNextQuizQuestion();
@@ -4223,16 +4268,17 @@
           if (cb) cb();
           return;
         }
-        // Prefer unused words from current level
-        let targetPool = cur.filter(x => !state.usedQuizWords.has(x.en));
-        if (!targetPool.length) targetPool = cur.length ? cur : all;
+        const primaryPool = (quizSession.customPool && quizSession.customPool.length) ? quizSession.customPool : cur;
+        const usedSet = quizSession.customPool ? quizSession.usedInSession : state.usedQuizWords;
+        let targetPool = primaryPool.filter(x => !usedSet.has(x.en));
+        if (!targetPool.length) targetPool = primaryPool.length ? primaryPool : all;
         const target = targetPool[Math.floor(Math.random() * targetPool.length)];
-        state.usedQuizWords.add(target.en);
+        usedSet.add(target.en);
 
-        // Pick 3 unique distractors (preferring current level first for richer relevance)
+        // Pick 3 unique distractors (preferring primary pool first for richer relevance)
         const distPool = [
-          ...cur.filter(x => x.en !== target.en),
-          ...all.filter(x => x.en !== target.en && !cur.some(c => c.en === x.en))
+          ...primaryPool.filter(x => x.en !== target.en),
+          ...all.filter(x => x.en !== target.en && !primaryPool.some(c => c.en === x.en))
         ];
         const distractors = [];
         const usedEn = new Set([target.en]);
@@ -4388,6 +4434,309 @@
             targetRow.classList.add('speaking');
             setTimeout(() => targetRow.classList.remove('speaking'), 380);
           }
+        });
+      }
+
+      // ==================== VOCABULARY NOTEBOOK (HOME REVIEW) ====================
+      const VOCAB_STARS_KEY = 'wanwu_vocab_stars';
+      const vocabTabsEl = document.getElementById('vocab-tabs');
+      const vocabListEl = document.getElementById('vocab-list');
+      const vocabCountEl = document.getElementById('vocab-count');
+      const vocabSearchEl = document.getElementById('vocab-search');
+      const btnVocabClear = document.getElementById('btn-vocab-clear');
+      const vocabModeGroup = document.getElementById('vocab-mode-group');
+      const btnOpenVocab = document.getElementById('btn-open-vocab');
+      const btnVocabBack = document.getElementById('btn-vocab-back');
+      const btnVocabQuiz = document.getElementById('btn-vocab-quiz');
+
+      function loadVocabStars() {
+        try {
+          const raw = localStorage.getItem(VOCAB_STARS_KEY);
+          if (!raw) return new Set();
+          const arr = JSON.parse(raw);
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function saveVocabStars(set) {
+        try {
+          localStorage.setItem(VOCAB_STARS_KEY, JSON.stringify(Array.from(set)));
+        } catch (e) {}
+      }
+
+      const vocabState = {
+        filter: 'all',
+        mode: 'all',
+        query: '',
+        stars: loadVocabStars(),
+        revealed: new Set()
+      };
+
+      function buildVocabIndex() {
+        const map = new Map();
+        const lvlIds = Object.keys(LEVELS).map(Number).sort((a, b) => a - b);
+        for (const lvlId of lvlIds) {
+          const lvl = LEVELS[lvlId];
+          if (!lvl || !lvl.items) continue;
+          for (const it of lvl.items) {
+            const en = ITEM_EN_MAP[it.label];
+            if (!en || !ASSETS_SRC[it.img]) continue;
+            if (!map.has(en)) {
+              map.set(en, {
+                en,
+                ipa: ITEM_IPA_MAP[en] || '',
+                zh: it.label,
+                img: it.img,
+                phrase: ITEM_PHRASE_MAP[en] || null,
+                levels: [lvlId]
+              });
+            } else {
+              const entry = map.get(en);
+              if (!entry.levels.includes(lvlId)) entry.levels.push(lvlId);
+              if (entry.img.includes('draped') && !it.img.includes('draped')) {
+                entry.img = it.img;
+              }
+            }
+          }
+        }
+        return Array.from(map.values());
+      }
+
+      const VOCAB_INDEX = buildVocabIndex();
+
+      function speakReviewText(text) {
+        if (!text) return;
+        sfx.init();
+        const prevEnabled = voice.enabled;
+        voice.enabled = true;
+        voice.speakWord(text);
+        voice.enabled = prevEnabled;
+      }
+
+      function updateLobbyVocabBadge() {
+        if (!lobbyVocabBadge) return;
+        const starCount = vocabState.stars.size;
+        lobbyVocabBadge.textContent = starCount > 0 ? `⭐${starCount}/${VOCAB_INDEX.length}` : `${VOCAB_INDEX.length}词`;
+      }
+
+      function getFilteredVocab() {
+        const q = vocabState.query.trim().toLowerCase();
+        return VOCAB_INDEX.filter(item => {
+          if (vocabState.filter === 'starred' && !vocabState.stars.has(item.en)) return false;
+          if (typeof vocabState.filter === 'number' && !item.levels.includes(vocabState.filter)) return false;
+          if (q) {
+            const phraseEn = item.phrase ? item.phrase.en.toLowerCase() : '';
+            const phraseZh = item.phrase ? item.phrase.zh : '';
+            if (
+              !item.en.toLowerCase().includes(q) &&
+              !item.zh.includes(q) &&
+              !phraseEn.includes(q) &&
+              !phraseZh.includes(q)
+            ) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderVocabTabs() {
+        if (!vocabTabsEl) return;
+        const lvlIds = Object.keys(LEVELS).map(Number).sort((a, b) => a - b);
+        const tabs = [
+          { id: 'all', label: `全部 (${VOCAB_INDEX.length})` },
+          { id: 'starred', label: `⭐ 收藏 (${vocabState.stars.size})` },
+          ...lvlIds.map(id => ({ id, label: `L${id} ${LEVELS[id].title}` }))
+        ];
+        vocabTabsEl.innerHTML = '';
+        tabs.forEach(t => {
+          const active = vocabState.filter === t.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = active
+            ? 'shrink-0 px-3 py-1 rounded-full bg-[#4a3525] text-white border-2 border-[#4a3525] text-[11px] font-black shadow-xs'
+            : 'shrink-0 px-3 py-1 rounded-full bg-[#fffcf5] text-[#5c432c] border-2 border-[#c9b393] hover:bg-white text-[11px] font-bold';
+          btn.textContent = t.label;
+          btn.addEventListener('click', () => {
+            vocabState.filter = t.id;
+            vocabState.revealed.clear();
+            renderVocabTabs();
+            renderVocabList();
+          });
+          vocabTabsEl.appendChild(btn);
+        });
+      }
+
+      function renderVocabList() {
+        if (!vocabListEl) return;
+        const items = getFilteredVocab();
+        if (vocabCountEl) vocabCountEl.textContent = `当前 ${items.length} / ${VOCAB_INDEX.length} 词`;
+        vocabListEl.innerHTML = '';
+
+        if (!items.length) {
+          const empty = document.createElement('div');
+          empty.className = 'rounded-2xl bg-[#fffcf5]/90 border-2 border-[#c9b393] p-6 text-center mt-4';
+          empty.innerHTML = vocabState.filter === 'starred'
+            ? '<div class="text-2xl mb-1">⭐</div><div class="text-sm font-black text-[#4a3525]">还没有收藏的单词</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">点击词卡右上角 ☆ 即可加入重点复习本</div>'
+            : '<div class="text-2xl mb-1">🔍</div><div class="text-sm font-black text-[#4a3525]">未找到匹配的单词</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">试试清空搜索关键词或切换全部关卡</div>';
+          vocabListEl.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        items.forEach(item => {
+          const isStarred = vocabState.stars.has(item.en);
+          const isRevealed = vocabState.revealed.has(item.en);
+          const hideEn = vocabState.mode === 'hide-en' && !isRevealed;
+          const hideZh = vocabState.mode === 'hide-zh' && !isRevealed;
+
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl bg-[#fffcf5] border-2 border-[#4a3525] p-2.5 shadow-[0_2px_0_#c9b393] transition';
+
+          const lvlBadges = item.levels.slice(0, 3).map(l => `<span class="px-1.5 py-0.2 rounded bg-[#f5e3be] text-[#7a5a3a] text-[9px] font-black">L${l}</span>`).join('');
+          const extraLvls = item.levels.length > 3 ? `<span class="text-[9px] font-bold text-[#9c8265]">+${item.levels.length - 3}</span>` : '';
+
+          const enHtml = hideEn
+            ? '<span class="inline-block px-2 py-0.5 rounded-lg bg-[#e5d5b7] text-[#6b5038] text-xs font-black">点击显英文 · 听美音</span>'
+            : `<span class="text-[15px] font-black text-[#3d291a] leading-tight">${item.en}</span><span class="text-[11px] font-semibold text-[#8c6d4f] ml-1.5">${item.ipa}</span>`;
+
+          const zhHtml = hideZh
+            ? '<span class="inline-block px-2 py-0.5 rounded-lg bg-[#e5d5b7] text-[#6b5038] text-[11px] font-black">点击显中文</span>'
+            : `<span class="text-xs font-extrabold text-[#b45309]">${item.zh}</span>`;
+
+          let phraseHtml = '';
+          if (item.phrase) {
+            const pEn = hideEn ? '•••• ••••' : item.phrase.en;
+            const pZh = hideZh ? '（点击查看释义）' : item.phrase.zh;
+            phraseHtml = `
+              <button type="button" class="vocab-phrase-btn w-full mt-2 px-2.5 py-1.5 rounded-xl bg-[#fef6e4] hover:bg-[#fdecc8] border border-[#e5d5b7] flex items-center justify-between gap-2 text-left transition">
+                <div class="min-w-0 leading-snug">
+                  <span class="text-[11px] font-black text-[#3d291a]">🗣️ ${pEn}</span>
+                  <span class="text-[10px] font-bold text-[#8c6d4f] ml-1.5">${pZh}</span>
+                </div>
+                <span class="text-xs shrink-0">🔊</span>
+              </button>
+            `;
+          }
+
+          card.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              <div class="w-12 h-12 rounded-xl bg-[#fef6e4] border border-[#e5d5b7] flex items-center justify-center shrink-0">
+                <img src="${ASSETS_SRC[item.img]}" alt="${item.en}" loading="lazy" class="w-10 h-10 object-contain" />
+              </div>
+              <button type="button" class="vocab-main-btn flex-1 min-w-0 text-left">
+                <div class="flex flex-wrap items-baseline gap-y-0.5">${enHtml}</div>
+                <div class="flex items-center gap-1.5 mt-1 flex-wrap">${zhHtml}${lvlBadges}${extraLvls}</div>
+              </button>
+              <div class="flex flex-col gap-1 shrink-0">
+                <button type="button" class="vocab-speak-btn w-8 h-8 rounded-xl bg-[#e6f7f1] hover:bg-[#d1fae5] border border-[#4eb89c] flex items-center justify-center text-sm" title="朗读单词">🔊</button>
+                <button type="button" class="vocab-star-btn w-8 h-8 rounded-xl ${isStarred ? 'bg-[#fef3c7] border-[#d97706]' : 'bg-white border-[#c9b393]'} border flex items-center justify-center text-sm" title="收藏重点复习">${isStarred ? '⭐' : '☆'}</button>
+              </div>
+            </div>
+            ${phraseHtml}
+          `;
+
+          const mainBtn = card.querySelector('.vocab-main-btn');
+          const speakBtn = card.querySelector('.vocab-speak-btn');
+          const starBtn = card.querySelector('.vocab-star-btn');
+          const phraseBtn = card.querySelector('.vocab-phrase-btn');
+
+          if (mainBtn) {
+            mainBtn.addEventListener('click', () => {
+              speakReviewText(item.en);
+              if (vocabState.mode !== 'all' && !vocabState.revealed.has(item.en)) {
+                vocabState.revealed.add(item.en);
+                renderVocabList();
+              }
+            });
+          }
+          if (speakBtn) {
+            speakBtn.addEventListener('click', () => speakReviewText(item.en));
+          }
+          if (starBtn) {
+            starBtn.addEventListener('click', () => {
+              if (vocabState.stars.has(item.en)) {
+                vocabState.stars.delete(item.en);
+              } else {
+                vocabState.stars.add(item.en);
+              }
+              saveVocabStars(vocabState.stars);
+              updateLobbyVocabBadge();
+              renderVocabTabs();
+              renderVocabList();
+            });
+          }
+          if (phraseBtn && item.phrase) {
+            phraseBtn.addEventListener('click', () => {
+              speakReviewText(item.phrase.en);
+              if (vocabState.mode !== 'all' && !vocabState.revealed.has(item.en)) {
+                vocabState.revealed.add(item.en);
+                renderVocabList();
+              }
+            });
+          }
+
+          frag.appendChild(card);
+        });
+        vocabListEl.appendChild(frag);
+      }
+
+      function renderVocabScreen() {
+        renderVocabTabs();
+        renderVocabList();
+      }
+
+      if (btnOpenVocab) btnOpenVocab.addEventListener('click', () => { sfx.init(); switchScreen('vocab'); });
+      if (btnVocabBack) btnVocabBack.addEventListener('click', () => switchScreen('lobby'));
+
+      if (vocabSearchEl) {
+        vocabSearchEl.addEventListener('input', () => {
+          vocabState.query = vocabSearchEl.value;
+          if (btnVocabClear) btnVocabClear.classList.toggle('hidden', !vocabState.query);
+          renderVocabList();
+        });
+      }
+      if (btnVocabClear) {
+        btnVocabClear.addEventListener('click', () => {
+          vocabState.query = '';
+          if (vocabSearchEl) vocabSearchEl.value = '';
+          btnVocabClear.classList.add('hidden');
+          renderVocabList();
+        });
+      }
+      if (vocabModeGroup) {
+        vocabModeGroup.addEventListener('click', (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest('[data-vocab-mode]') : null;
+          if (!btn) return;
+          vocabState.mode = btn.dataset.vocabMode;
+          vocabState.revealed.clear();
+          vocabModeGroup.querySelectorAll('[data-vocab-mode]').forEach(b => {
+            const active = b.dataset.vocabMode === vocabState.mode;
+            b.className = active
+              ? 'px-2 py-1 rounded-lg text-[10px] font-black transition bg-[#4a3525] text-white'
+              : 'px-2 py-1 rounded-lg text-[10px] font-black transition text-[#6b5038]';
+          });
+          renderVocabList();
+        });
+      }
+      if (btnVocabQuiz) {
+        btnVocabQuiz.addEventListener('click', () => {
+          sfx.init();
+          const pool = getFilteredVocab();
+          if (!pool.length) {
+            showToast('当前筛选下没有可抽查的单词');
+            return;
+          }
+          const req = Math.min(5, pool.length);
+          const scopeLabel = vocabState.filter === 'starred'
+            ? '收藏词'
+            : (typeof vocabState.filter === 'number' ? `第${vocabState.filter}关` : '全部词库');
+          openEnglishQuiz({
+            title: `🎓 单词本抽查 · ${scopeLabel}`,
+            required: req,
+            customPool: pool,
+            onSuccess: () => showToast(`太棒了！完成 ${req} 题复习抽查 🎉`)
+          });
         });
       }
 
