@@ -381,7 +381,7 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.4.2</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.5.0</div>
         </div>
       </div>
 
@@ -431,16 +431,37 @@
 
     <!-- ==================== SCREEN 2B: VOCABULARY NOTEBOOK ==================== -->
     <div id="screen-vocab" class="hidden lobby-bg flex-1 flex flex-col p-4 overflow-hidden">
-      <header class="flex items-center justify-between mb-3 shrink-0">
+      <header class="flex items-center justify-between mb-2.5 shrink-0">
         <button id="btn-vocab-back" type="button" class="btn-3d w-9 h-9 rounded-xl bg-white flex items-center justify-center font-black text-[#4a3525]">‹</button>
         <div class="text-center">
           <h2 class="text-xl font-black text-white drop-shadow-[0_2px_0_#4a3525] leading-tight">📖 美式单词本</h2>
           <div id="vocab-count" class="text-[10px] font-extrabold text-[#4a3525] bg-white/80 rounded-full px-2.5 py-0.5 inline-block mt-0.5">共 0 词</div>
         </div>
-        <button id="btn-vocab-quiz" type="button" class="btn-3d px-2.5 h-9 rounded-xl bg-[#4eb89c] text-white text-xs font-black flex items-center gap-1" title="用当前筛选词库抽查复习">
+        <button id="btn-vocab-quiz" type="button" class="btn-3d px-2.5 h-9 rounded-xl bg-[#4eb89c] text-white text-xs font-black flex items-center gap-1" title="自选题型抽查复习">
           <span>🎓</span><span>抽查</span>
         </button>
       </header>
+
+      <!-- Study Plan & Wrong-Answer Quick Card -->
+      <div id="vocab-plan-card" class="rounded-2xl bg-[#fffcf5] border-2 border-[#4a3525] p-2.5 mb-2 shrink-0 shadow-[0_2px_0_#c9b393]">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="vocab-plan-progress" class="text-xs font-black text-[#3d291a]">今日 0/10 词</span>
+            <span id="vocab-plan-streak" class="px-1.5 py-0.5 rounded-full bg-[#fef3c7] text-[#b45309] text-[10px] font-black">🔥 连续 0 天</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="vocab-plan-mastered" class="text-[10px] font-bold text-[#047857]">已掌握 0/106</span>
+            <button id="btn-vocab-goal" type="button" class="px-1.5 py-0.5 rounded-lg bg-[#f5e3be] hover:bg-[#ecd3a1] text-[#5c432c] text-[10px] font-black border border-[#c9b393]">目标 10词/天 ▾</button>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[#efe3cc] overflow-hidden mb-2 border border-[#d4b88c]">
+          <div id="vocab-plan-bar" class="h-full bg-[#4eb89c] rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btn-vocab-today-start" type="button" class="py-1.5 px-2 rounded-xl bg-[#4eb89c] hover:bg-[#43a78c] text-white border-2 border-[#4a3525] text-[11px] font-black shadow-[0_2px_0_#317a67] active:translate-y-0.5 transition">🎯 开始今日计划</button>
+          <button id="btn-vocab-wrong-start" type="button" class="py-1.5 px-2 rounded-xl bg-[#fee2e2] hover:bg-[#fecaca] text-[#b91c1c] border-2 border-[#b91c1c] text-[11px] font-black shadow-[0_2px_0_#fca5a5] active:translate-y-0.5 transition">❌ 错题复习 (<span id="vocab-wrong-count-badge">0</span>)</button>
+        </div>
+      </div>
 
       <div class="flex items-center gap-1.5 mb-2 shrink-0">
         <div class="relative flex-1">
@@ -620,6 +641,60 @@
             再来一局
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- ==================== VOCAB QUIZ SETUP MODAL ==================== -->
+    <div id="vocab-quiz-setup-modal" class="hidden fixed inset-0 z-[75] bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4" style="z-index: 75;">
+      <div class="w-full max-w-[360px] rounded-3xl bg-[#fffcf5] border-4 border-[#4a3525] shadow-[0_8px_0_#4a3525] p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-black text-[#3d291a]">🎓 自定义抽查测验</h3>
+          <button id="btn-quiz-setup-close" type="button" class="w-7 h-7 rounded-full bg-[#f5e3be] text-[#4a3525] font-black text-sm flex items-center justify-center">×</button>
+        </div>
+
+        <div class="mb-3">
+          <div class="text-[11px] font-black text-[#7a5a3a] mb-1.5">1. 选择词库范围</div>
+          <div id="quiz-setup-scope-group" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="mb-3">
+          <div class="text-[11px] font-black text-[#7a5a3a] mb-1.5">2. 自选抽查题型</div>
+          <div id="quiz-setup-type-group" class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-qtype="mix" class="p-2 rounded-xl bg-[#fef3c7] border-2 border-[#4a3525] text-left shadow-[0_2px_0_#4a3525] transition col-span-2">
+              <div class="text-xs font-black text-[#3d291a]">🔀 混合题型（推荐）</div>
+              <div class="text-[10px] font-semibold text-[#7a5a3a]">看图、听音、盲听、汉译英轮换</div>
+            </button>
+            <button type="button" data-qtype="img2en" class="p-2 rounded-xl bg-white border-2 border-[#d4b88c] hover:bg-[#fef6e4] text-left transition">
+              <div class="text-xs font-black text-[#3d291a]">🖼️ 看图选英文</div>
+              <div class="text-[10px] font-semibold text-[#8c6d4f]">看物品选美式单词</div>
+            </button>
+            <button type="button" data-qtype="en2img" class="p-2 rounded-xl bg-white border-2 border-[#d4b88c] hover:bg-[#fef6e4] text-left transition">
+              <div class="text-xs font-black text-[#3d291a]">🎧 听音看词选图</div>
+              <div class="text-[10px] font-semibold text-[#8c6d4f]">听音看词选对应图</div>
+            </button>
+            <button type="button" data-qtype="listen2zh" class="p-2 rounded-xl bg-white border-2 border-[#d4b88c] hover:bg-[#fef6e4] text-left transition">
+              <div class="text-xs font-black text-[#3d291a]">🔊 纯听音选中文</div>
+              <div class="text-[10px] font-semibold text-[#8c6d4f]">盲听美音练听力</div>
+            </button>
+            <button type="button" data-qtype="zh2en" class="p-2 rounded-xl bg-white border-2 border-[#d4b88c] hover:bg-[#fef6e4] text-left transition">
+              <div class="text-xs font-black text-[#3d291a]">🔤 看中文选英文</div>
+              <div class="text-[10px] font-semibold text-[#8c6d4f]">汉译英强化记忆</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <div class="text-[11px] font-black text-[#7a5a3a] mb-1.5">3. 选择题量</div>
+          <div id="quiz-setup-count-group" class="flex gap-1.5">
+            <button type="button" data-qcount="5" class="flex-1 py-1.5 rounded-xl bg-[#4a3525] text-white border-2 border-[#4a3525] text-xs font-black transition">5 题</button>
+            <button type="button" data-qcount="10" class="flex-1 py-1.5 rounded-xl bg-white text-[#5c432c] border-2 border-[#c9b393] text-xs font-bold transition">10 题</button>
+            <button type="button" data-qcount="15" class="flex-1 py-1.5 rounded-xl bg-white text-[#5c432c] border-2 border-[#c9b393] text-xs font-bold transition">15 题</button>
+            <button type="button" data-qcount="0" class="flex-1 py-1.5 rounded-xl bg-white text-[#5c432c] border-2 border-[#c9b393] text-xs font-bold transition">全部</button>
+          </div>
+        </div>
+
+        <div id="quiz-setup-summary" class="text-[11px] font-bold text-[#7a5a3a] text-center mb-2.5"></div>
+        <button id="btn-quiz-setup-start" type="button" class="btn-3d w-full py-2.5 rounded-2xl bg-[#4eb89c] hover:bg-[#43a78c] text-white font-black text-sm transition">🚀 开始测验</button>
       </div>
     </div>
 
@@ -4255,10 +4330,10 @@
 
       if (btnQuizClose) btnQuizClose.addEventListener('click', closeEnglishQuiz);
 
-      function openEnglishQuiz({ title, required, onSuccess, customPool }) {
+      function openEnglishQuiz({ title, required, onSuccess, customPool, quizType }) {
         if (state.quizOpen) return;
         state.quizOpen = true;
-        quizSession = { title, required, solved: 0, onSuccess, customPool: customPool || null, usedInSession: new Set(), locked: false, timer: null };
+        quizSession = { title, required, solved: 0, onSuccess, customPool: customPool || null, quizType: quizType || null, usedInSession: new Set(), locked: false, timer: null };
         quizTitleEl.textContent = title;
         quizModal.classList.remove('hidden');
         renderNextQuizQuestion();
@@ -4288,7 +4363,6 @@
         ];
         const distractors = [];
         const usedEn = new Set([target.en]);
-        // Shuffle first chunk of current level + rest
         const shuffled = distPool.sort(() => Math.random() - 0.5);
         for (const item of shuffled) {
           if (usedEn.has(item.en)) continue;
@@ -4297,7 +4371,16 @@
           if (distractors.length >= 3) break;
         }
         const choices = [target, ...distractors].sort(() => Math.random() - 0.5);
-        const mode = (quizTypeParity++ % 2 === 0) ? 'A' : 'B';
+
+        const allModes = ['img2en', 'en2img', 'listen2zh', 'zh2en'];
+        let mode;
+        if (!quizSession.quizType) {
+          mode = (quizTypeParity++ % 2 === 0) ? 'img2en' : 'en2img';
+        } else if (quizSession.quizType === 'mix') {
+          mode = allModes[quizTypeParity++ % allModes.length];
+        } else {
+          mode = quizSession.quizType;
+        }
 
         quizProgressEl.textContent = `${quizSession.solved + 1} / ${quizSession.required}`;
         quizFeedbackEl.textContent = '';
@@ -4305,8 +4388,12 @@
         quizStimulusEl.innerHTML = '';
         quizOptionsEl.innerHTML = '';
 
-        if (mode === 'A') {
-          // Type A: Visual -> Choose US English Word
+        const speakQuizWord = (word) => {
+          if (typeof speakReviewText === 'function') speakReviewText(word);
+          else voice.speakWord(word);
+        };
+
+        if (mode === 'img2en') {
           quizPromptEl.textContent = '🖼️ 看图选出对应的美式英文';
           quizStimulusEl.innerHTML = `
             <img src="${ASSETS_SRC[target.img]}" alt="quiz item" class="w-20 h-20 object-contain drop-shadow-sm" />
@@ -4315,7 +4402,7 @@
             </button>
           `;
           const hintBtn = document.getElementById('btn-quiz-hint-audio');
-          if (hintBtn) hintBtn.addEventListener('click', () => voice.speakWord(target.en));
+          if (hintBtn) hintBtn.addEventListener('click', () => speakQuizWord(target.en));
 
           quizOptionsEl.className = 'grid grid-cols-1 gap-2';
           choices.forEach(ch => {
@@ -4330,8 +4417,7 @@
             btn.addEventListener('click', () => handleQuizAnswer(ch, target, btn));
             quizOptionsEl.appendChild(btn);
           });
-        } else {
-          // Type B: US English Audio + Word -> Choose Matching Sprite (2x2)
+        } else if (mode === 'en2img') {
           quizPromptEl.textContent = '🎧 听发音看词，选出对应物品';
           quizStimulusEl.innerHTML = `
             <div class="text-xl font-black text-[#3d291a] tracking-wide">${target.en}</div>
@@ -4341,8 +4427,8 @@
             </button>
           `;
           const replayBtn = document.getElementById('btn-quiz-replay');
-          if (replayBtn) replayBtn.addEventListener('click', () => voice.speakWord(target.en));
-          voice.speakWord(target.en);
+          if (replayBtn) replayBtn.addEventListener('click', () => speakQuizWord(target.en));
+          speakQuizWord(target.en);
 
           quizOptionsEl.className = 'grid grid-cols-2 gap-2';
           choices.forEach(ch => {
@@ -4351,6 +4437,53 @@
             btn.dataset.en = ch.en;
             btn.className = 'p-2.5 rounded-xl bg-white hover:bg-[#fef6e4] border-2 border-[#4a3525] flex flex-col items-center justify-center min-h-[82px] transition shadow-[0_2px_0_#c9b393]';
             btn.innerHTML = `<img src="${ASSETS_SRC[ch.img]}" alt="option" class="w-14 h-14 object-contain" />`;
+            btn.addEventListener('click', () => handleQuizAnswer(ch, target, btn));
+            quizOptionsEl.appendChild(btn);
+          });
+        } else if (mode === 'listen2zh') {
+          quizPromptEl.textContent = '🔊 纯听美式发音，选出对应中文';
+          quizStimulusEl.innerHTML = `
+            <button id="btn-quiz-replay" type="button" class="w-16 h-16 rounded-full bg-[#4eb89c] hover:bg-[#43a78c] text-white border-3 border-[#4a3525] text-2xl flex items-center justify-center shadow-[0_3px_0_#4a3525] active:translate-y-0.5 transition">
+              🔊
+            </button>
+            <div class="text-[11px] font-bold text-[#7a5a3a] mt-2">点击喇叭重听美式发音</div>
+          `;
+          const replayBtn = document.getElementById('btn-quiz-replay');
+          if (replayBtn) replayBtn.addEventListener('click', () => speakQuizWord(target.en));
+          speakQuizWord(target.en);
+
+          quizOptionsEl.className = 'grid grid-cols-2 gap-2';
+          choices.forEach(ch => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.en = ch.en;
+            btn.className = 'px-3 py-3 rounded-xl bg-white hover:bg-[#fef6e4] border-2 border-[#4a3525] flex items-center justify-center text-center transition shadow-[0_2px_0_#c9b393]';
+            btn.innerHTML = `<span class="text-sm font-black text-[#3d291a]">${ch.zh}</span>`;
+            btn.addEventListener('click', () => handleQuizAnswer(ch, target, btn));
+            quizOptionsEl.appendChild(btn);
+          });
+        } else {
+          // zh2en: Chinese -> US English
+          quizPromptEl.textContent = '🔤 看中文词义，选出对应的美式英文';
+          quizStimulusEl.innerHTML = `
+            <div class="text-2xl font-black text-[#3d291a] tracking-wide py-1">${target.zh}</div>
+            <button id="btn-quiz-hint-audio" type="button" class="mt-1.5 px-2.5 py-0.5 rounded-full bg-white/90 hover:bg-white border border-[#c9b393] text-[10px] font-bold text-[#7a5a3a] flex items-center gap-1">
+              <span>🔊</span><span>听发音提示</span>
+            </button>
+          `;
+          const hintBtn = document.getElementById('btn-quiz-hint-audio');
+          if (hintBtn) hintBtn.addEventListener('click', () => speakQuizWord(target.en));
+
+          quizOptionsEl.className = 'grid grid-cols-1 gap-2';
+          choices.forEach(ch => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.en = ch.en;
+            btn.className = 'w-full px-3 py-2 rounded-xl bg-white hover:bg-[#fef6e4] border-2 border-[#4a3525] flex items-center justify-between text-left transition shadow-[0_2px_0_#c9b393]';
+            btn.innerHTML = `
+              <span class="text-sm font-black text-[#3d291a]">${ch.en}</span>
+              <span class="text-[11px] font-semibold text-[#8c6d4f]">${ch.ipa}</span>
+            `;
             btn.addEventListener('click', () => handleQuizAnswer(ch, target, btn));
             quizOptionsEl.appendChild(btn);
           });
@@ -4364,10 +4497,16 @@
           btnEl.style.background = '#d1fae5';
           btnEl.style.borderColor = '#059669';
           sfx.play('pick');
-          voice.speakWord(target.en);
+          if (typeof speakReviewText === 'function') speakReviewText(target.en);
+          else voice.speakWord(target.en);
+          const clearedWrong = (typeof recordVocabCorrect === 'function') ? recordVocabCorrect(target.en) : false;
           quizSession.solved += 1;
           const done = quizSession.solved >= quizSession.required;
-          quizFeedbackEl.textContent = done ? `✓ 答对了！${target.en} = ${target.zh}` : `✓ 答对了！继续下一题 (${quizSession.solved}/${quizSession.required})`;
+          if (clearedWrong) {
+            quizFeedbackEl.textContent = `✓ 答对了！${target.en} 已移出错题本 🎉`;
+          } else {
+            quizFeedbackEl.textContent = done ? `✓ 答对了！${target.en} = ${target.zh}` : `✓ 答对了！继续下一题 (${quizSession.solved}/${quizSession.required})`;
+          }
           quizFeedbackEl.className = 'h-5 text-center text-xs font-extrabold mb-2 text-[#047857]';
           quizSession.timer = setTimeout(() => {
             if (!quizSession) return;
@@ -4384,15 +4523,16 @@
           btnEl.style.background = '#fee2e2';
           btnEl.style.borderColor = '#dc2626';
           btnEl.classList.add('quiz-shake');
-          // Reveal correct answer so the player learns it, then swap to a fresh question
+          if (typeof recordVocabWrong === 'function') recordVocabWrong(target.en);
           const correctBtn = Array.from(quizOptionsEl.children).find(el => el.dataset.en === target.en);
           if (correctBtn) {
             correctBtn.style.background = '#d1fae5';
             correctBtn.style.borderColor = '#059669';
           }
           sfx.play('blocked');
-          voice.speakWord(target.en);
-          quizFeedbackEl.textContent = `正确答案：${target.en}（${target.zh}），换一题再试！`;
+          if (typeof speakReviewText === 'function') speakReviewText(target.en);
+          else voice.speakWord(target.en);
+          quizFeedbackEl.textContent = `正确答案：${target.en}（${target.zh}）· 已记入错题本`;
           quizFeedbackEl.className = 'h-5 text-center text-xs font-extrabold mb-2 text-[#b91c1c]';
           quizSession.timer = setTimeout(() => {
             if (quizSession) renderNextQuizQuestion();
@@ -4443,8 +4583,9 @@
         });
       }
 
-      // ==================== VOCABULARY NOTEBOOK (HOME REVIEW) ====================
+      // ==================== VOCABULARY NOTEBOOK & STUDY PLAN (v3.5.0) ====================
       const VOCAB_STARS_KEY = 'wanwu_vocab_stars';
+      const VOCAB_PLAN_KEY = 'wanwu_vocab_plan_v1';
       const vocabTabsEl = document.getElementById('vocab-tabs');
       const vocabListEl = document.getElementById('vocab-list');
       const vocabCountEl = document.getElementById('vocab-count');
@@ -4454,6 +4595,38 @@
       const btnOpenVocab = document.getElementById('btn-open-vocab');
       const btnVocabBack = document.getElementById('btn-vocab-back');
       const btnVocabQuiz = document.getElementById('btn-vocab-quiz');
+      const vocabPlanProgressEl = document.getElementById('vocab-plan-progress');
+      const vocabPlanBarEl = document.getElementById('vocab-plan-bar');
+      const vocabPlanStreakEl = document.getElementById('vocab-plan-streak');
+      const vocabPlanMasteredEl = document.getElementById('vocab-plan-mastered');
+      const btnVocabGoal = document.getElementById('btn-vocab-goal');
+      const btnVocabTodayStart = document.getElementById('btn-vocab-today-start');
+      const btnVocabWrongStart = document.getElementById('btn-vocab-wrong-start');
+      const vocabWrongCountBadge = document.getElementById('vocab-wrong-count-badge');
+
+      const quizSetupModal = document.getElementById('vocab-quiz-setup-modal');
+      const btnQuizSetupClose = document.getElementById('btn-quiz-setup-close');
+      const quizSetupScopeGroup = document.getElementById('quiz-setup-scope-group');
+      const quizSetupTypeGroup = document.getElementById('quiz-setup-type-group');
+      const quizSetupCountGroup = document.getElementById('quiz-setup-count-group');
+      const btnQuizSetupStart = document.getElementById('btn-quiz-setup-start');
+      const quizSetupSummaryEl = document.getElementById('quiz-setup-summary');
+
+      function getTodayKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getYesterdayKey() {
+        const d = new Date(Date.now() - 86400000);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
 
       function loadVocabStars() {
         try {
@@ -4472,13 +4645,106 @@
         } catch (e) {}
       }
 
+      function loadVocabPlan() {
+        const today = getTodayKey();
+        const defaults = {
+          dailyGoal: 10,
+          streak: 0,
+          lastStudyDate: '',
+          todayDate: today,
+          todayWords: [],
+          mastered: [],
+          wrong: {},
+          quizType: 'mix',
+          quizCount: 5
+        };
+        try {
+          const raw = localStorage.getItem(VOCAB_PLAN_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+          const merged = { ...defaults, ...parsed };
+          if (merged.todayDate !== today) {
+            merged.todayDate = today;
+            merged.todayWords = [];
+          }
+          if (!Array.isArray(merged.todayWords)) merged.todayWords = [];
+          if (!Array.isArray(merged.mastered)) merged.mastered = [];
+          if (!merged.wrong || typeof merged.wrong !== 'object') merged.wrong = {};
+          return merged;
+        } catch (e) {
+          return defaults;
+        }
+      }
+
+      const vocabPlanData = loadVocabPlan();
+
+      function saveVocabPlan() {
+        try {
+          localStorage.setItem(VOCAB_PLAN_KEY, JSON.stringify({
+            dailyGoal: vocabPlanData.dailyGoal,
+            streak: vocabPlanData.streak,
+            lastStudyDate: vocabPlanData.lastStudyDate,
+            todayDate: vocabPlanData.todayDate,
+            todayWords: Array.from(vocabState.todayWords),
+            mastered: Array.from(vocabState.mastered),
+            wrong: vocabState.wrong,
+            quizType: vocabState.quizType,
+            quizCount: vocabState.quizCount
+          }));
+        } catch (e) {}
+      }
+
       const vocabState = {
-        filter: 'all',
+        filter: 'all', // 'all' | 'wrong' | 'unmastered' | 'mastered' | 'starred' | levelId
         mode: 'all',
         query: '',
         stars: loadVocabStars(),
+        mastered: new Set(vocabPlanData.mastered),
+        todayWords: new Set(vocabPlanData.todayWords),
+        wrong: vocabPlanData.wrong || {},
+        quizType: vocabPlanData.quizType || 'mix',
+        quizCount: typeof vocabPlanData.quizCount === 'number' ? vocabPlanData.quizCount : 5,
+        quizScope: 'current', // 'current' | 'today' | 'wrong' | 'unmastered' | 'starred'
         revealed: new Set()
       };
+
+      function touchStudyDay(en) {
+        const today = getTodayKey();
+        if (vocabPlanData.todayDate !== today) {
+          vocabPlanData.todayDate = today;
+          vocabState.todayWords.clear();
+        }
+        if (en) vocabState.todayWords.add(en);
+        if (vocabPlanData.lastStudyDate !== today) {
+          const yest = getYesterdayKey();
+          vocabPlanData.streak = (vocabPlanData.lastStudyDate === yest) ? (vocabPlanData.streak + 1) : 1;
+          vocabPlanData.lastStudyDate = today;
+        }
+      }
+
+      function recordVocabWrong(en) {
+        if (!en) return;
+        const prev = vocabState.wrong[en];
+        vocabState.wrong[en] = {
+          count: (prev && prev.count ? prev.count : 0) + 1,
+          lastAt: Date.now()
+        };
+        vocabState.mastered.delete(en);
+        saveVocabPlan();
+        updateLobbyVocabBadge();
+        if (state.screen === 'vocab') renderVocabScreen();
+      }
+
+      function recordVocabCorrect(en) {
+        if (!en) return false;
+        const wasWrong = Boolean(vocabState.wrong[en]);
+        if (wasWrong) delete vocabState.wrong[en];
+        touchStudyDay(en);
+        saveVocabPlan();
+        updateLobbyVocabBadge();
+        if (state.screen === 'vocab') renderVocabScreen();
+        return wasWrong;
+      }
 
       function buildVocabIndex() {
         const map = new Map();
@@ -4521,15 +4787,32 @@
         voice.enabled = prevEnabled;
       }
 
+      function getWrongCount() {
+        return Object.keys(vocabState.wrong).length;
+      }
+
       function updateLobbyVocabBadge() {
         if (!lobbyVocabBadge) return;
-        const starCount = vocabState.stars.size;
-        lobbyVocabBadge.textContent = starCount > 0 ? `⭐${starCount}/${VOCAB_INDEX.length}` : `${VOCAB_INDEX.length}词`;
+        const wrongCnt = getWrongCount();
+        const todayCnt = vocabState.todayWords.size;
+        if (wrongCnt > 0) {
+          lobbyVocabBadge.textContent = `错题${wrongCnt}`;
+          lobbyVocabBadge.className = 'absolute -top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-white border-2 border-[#4a3525] text-[10px] font-black text-[#dc2626] whitespace-nowrap shadow';
+        } else if (todayCnt > 0) {
+          lobbyVocabBadge.textContent = `今日${todayCnt}/${vocabPlanData.dailyGoal}`;
+          lobbyVocabBadge.className = 'absolute -top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-white border-2 border-[#4a3525] text-[10px] font-black text-[#047857] whitespace-nowrap shadow';
+        } else {
+          lobbyVocabBadge.textContent = `${VOCAB_INDEX.length}词`;
+          lobbyVocabBadge.className = 'absolute -top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-white border-2 border-[#4a3525] text-[10px] font-black text-[#047857] whitespace-nowrap shadow';
+        }
       }
 
       function getFilteredVocab() {
         const q = vocabState.query.trim().toLowerCase();
         return VOCAB_INDEX.filter(item => {
+          if (vocabState.filter === 'wrong' && !vocabState.wrong[item.en]) return false;
+          if (vocabState.filter === 'unmastered' && vocabState.mastered.has(item.en)) return false;
+          if (vocabState.filter === 'mastered' && !vocabState.mastered.has(item.en)) return false;
           if (vocabState.filter === 'starred' && !vocabState.stars.has(item.en)) return false;
           if (typeof vocabState.filter === 'number' && !item.levels.includes(vocabState.filter)) return false;
           if (q) {
@@ -4546,11 +4829,46 @@
         });
       }
 
+      function getTodayPlanPool() {
+        const wrongItems = VOCAB_INDEX.filter(it => vocabState.wrong[it.en]);
+        const unmasteredNotToday = VOCAB_INDEX.filter(it => !vocabState.wrong[it.en] && !vocabState.mastered.has(it.en) && !vocabState.todayWords.has(it.en));
+        const restUnmastered = VOCAB_INDEX.filter(it => !vocabState.wrong[it.en] && !vocabState.mastered.has(it.en) && vocabState.todayWords.has(it.en));
+        const combined = [...wrongItems, ...unmasteredNotToday, ...restUnmastered];
+        if (!combined.length) return VOCAB_INDEX.slice(0, vocabPlanData.dailyGoal);
+        const remain = Math.max(5, vocabPlanData.dailyGoal - vocabState.todayWords.size);
+        return combined.slice(0, Math.max(remain, Math.min(vocabPlanData.dailyGoal, combined.length)));
+      }
+
+      function renderVocabPlanCard() {
+        const today = getTodayKey();
+        if (vocabPlanData.todayDate !== today) {
+          vocabPlanData.todayDate = today;
+          vocabState.todayWords.clear();
+          saveVocabPlan();
+        }
+        const done = vocabState.todayWords.size;
+        const goal = vocabPlanData.dailyGoal;
+        const pct = Math.min(100, Math.round((done / Math.max(1, goal)) * 100));
+        const wrongCnt = getWrongCount();
+        if (vocabPlanProgressEl) vocabPlanProgressEl.textContent = `今日 ${done}/${goal} 词`;
+        if (vocabPlanBarEl) vocabPlanBarEl.style.width = `${pct}%`;
+        if (vocabPlanStreakEl) vocabPlanStreakEl.textContent = `🔥 连续 ${vocabPlanData.streak} 天`;
+        if (vocabPlanMasteredEl) vocabPlanMasteredEl.textContent = `已掌握 ${vocabState.mastered.size}/${VOCAB_INDEX.length}`;
+        if (btnVocabGoal) btnVocabGoal.textContent = `目标 ${goal}词/天 ▾`;
+        if (vocabWrongCountBadge) vocabWrongCountBadge.textContent = `${wrongCnt}`;
+      }
+
       function renderVocabTabs() {
         if (!vocabTabsEl) return;
         const lvlIds = Object.keys(LEVELS).map(Number).sort((a, b) => a - b);
+        const wrongCnt = getWrongCount();
+        const masteredCnt = vocabState.mastered.size;
+        const unmasteredCnt = VOCAB_INDEX.length - masteredCnt;
         const tabs = [
           { id: 'all', label: `全部 (${VOCAB_INDEX.length})` },
+          { id: 'wrong', label: `❌ 错题 (${wrongCnt})`, alert: wrongCnt > 0 },
+          { id: 'unmastered', label: `🆕 未掌握 (${unmasteredCnt})` },
+          { id: 'mastered', label: `✅ 已掌握 (${masteredCnt})` },
           { id: 'starred', label: `⭐ 收藏 (${vocabState.stars.size})` },
           ...lvlIds.map(id => ({ id, label: `L${id} ${LEVELS[id].title}` }))
         ];
@@ -4559,9 +4877,13 @@
           const active = vocabState.filter === t.id;
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = active
-            ? 'shrink-0 px-3 py-1 rounded-full bg-[#4a3525] text-white border-2 border-[#4a3525] text-[11px] font-black shadow-xs'
-            : 'shrink-0 px-3 py-1 rounded-full bg-[#fffcf5] text-[#5c432c] border-2 border-[#c9b393] hover:bg-white text-[11px] font-bold';
+          if (active) {
+            btn.className = 'shrink-0 px-3 py-1 rounded-full bg-[#4a3525] text-white border-2 border-[#4a3525] text-[11px] font-black shadow-xs';
+          } else if (t.alert) {
+            btn.className = 'shrink-0 px-3 py-1 rounded-full bg-[#fee2e2] text-[#b91c1c] border-2 border-[#ef4444] hover:bg-[#fecaca] text-[11px] font-black';
+          } else {
+            btn.className = 'shrink-0 px-3 py-1 rounded-full bg-[#fffcf5] text-[#5c432c] border-2 border-[#c9b393] hover:bg-white text-[11px] font-bold';
+          }
           btn.textContent = t.label;
           btn.addEventListener('click', () => {
             vocabState.filter = t.id;
@@ -4582,9 +4904,17 @@
         if (!items.length) {
           const empty = document.createElement('div');
           empty.className = 'rounded-2xl bg-[#fffcf5]/90 border-2 border-[#c9b393] p-6 text-center mt-4';
-          empty.innerHTML = vocabState.filter === 'starred'
-            ? '<div class="text-2xl mb-1">⭐</div><div class="text-sm font-black text-[#4a3525]">还没有收藏的单词</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">点击词卡右上角 ☆ 即可加入重点复习本</div>'
-            : '<div class="text-2xl mb-1">🔍</div><div class="text-sm font-black text-[#4a3525]">未找到匹配的单词</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">试试清空搜索关键词或切换全部关卡</div>';
+          if (vocabState.filter === 'wrong') {
+            empty.innerHTML = '<div class="text-2xl mb-1">🎉</div><div class="text-sm font-black text-[#4a3525]">错题本已清空！</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">局内或单词本抽查中答错的词会自动记到这里</div>';
+          } else if (vocabState.filter === 'starred') {
+            empty.innerHTML = '<div class="text-2xl mb-1">⭐</div><div class="text-sm font-black text-[#4a3525]">还没有收藏的单词</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">点击词卡右侧 ☆ 即可加入重点复习本</div>';
+          } else if (vocabState.filter === 'mastered') {
+            empty.innerHTML = '<div class="text-2xl mb-1">✅</div><div class="text-sm font-black text-[#4a3525]">还没有标记已掌握的单词</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">点击词卡右侧 ✓ 即可标记掌握并计入今日计划</div>';
+          } else if (vocabState.filter === 'unmastered') {
+            empty.innerHTML = '<div class="text-2xl mb-1">🏆</div><div class="text-sm font-black text-[#4a3525]">全部 106 个单词都已掌握！</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">可以用右上角「抽查」做全词库混合测验巩固</div>';
+          } else {
+            empty.innerHTML = '<div class="text-2xl mb-1">🔍</div><div class="text-sm font-black text-[#4a3525]">未找到匹配的单词</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">试试清空搜索关键词或切换全部关卡</div>';
+          }
           vocabListEl.appendChild(empty);
           return;
         }
@@ -4592,15 +4922,22 @@
         const frag = document.createDocumentFragment();
         items.forEach(item => {
           const isStarred = vocabState.stars.has(item.en);
+          const isMastered = vocabState.mastered.has(item.en);
+          const wrongInfo = vocabState.wrong[item.en];
           const isRevealed = vocabState.revealed.has(item.en);
           const hideEn = vocabState.mode === 'hide-en' && !isRevealed;
           const hideZh = vocabState.mode === 'hide-zh' && !isRevealed;
 
           const card = document.createElement('div');
-          card.className = 'rounded-2xl bg-[#fffcf5] border-2 border-[#4a3525] p-2.5 shadow-[0_2px_0_#c9b393] transition';
+          card.className = isMastered
+            ? 'rounded-2xl bg-[#f0fdf4] border-2 border-[#4a3525] p-2.5 shadow-[0_2px_0_#a7f3d0] transition'
+            : (wrongInfo
+              ? 'rounded-2xl bg-[#fff5f5] border-2 border-[#b91c1c] p-2.5 shadow-[0_2px_0_#fecaca] transition'
+              : 'rounded-2xl bg-[#fffcf5] border-2 border-[#4a3525] p-2.5 shadow-[0_2px_0_#c9b393] transition');
 
           const lvlBadges = item.levels.slice(0, 3).map(l => `<span class="px-1.5 py-0.2 rounded bg-[#f5e3be] text-[#7a5a3a] text-[9px] font-black">L${l}</span>`).join('');
           const extraLvls = item.levels.length > 3 ? `<span class="text-[9px] font-bold text-[#9c8265]">+${item.levels.length - 3}</span>` : '';
+          const wrongBadge = wrongInfo ? `<span class="px-1.5 py-0.2 rounded bg-[#fee2e2] text-[#b91c1c] text-[9px] font-black">错×${wrongInfo.count}</span>` : '';
 
           const enHtml = hideEn
             ? '<span class="inline-block px-2 py-0.5 rounded-lg bg-[#e5d5b7] text-[#6b5038] text-xs font-black">点击显英文 · 听美音</span>'
@@ -4626,17 +4963,18 @@
           }
 
           card.innerHTML = `
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2">
               <div class="w-12 h-12 rounded-xl bg-[#fef6e4] border border-[#e5d5b7] flex items-center justify-center shrink-0">
                 <img src="${ASSETS_SRC[item.img]}" alt="${item.en}" loading="lazy" class="w-10 h-10 object-contain" />
               </div>
               <button type="button" class="vocab-main-btn flex-1 min-w-0 text-left">
                 <div class="flex flex-wrap items-baseline gap-y-0.5">${enHtml}</div>
-                <div class="flex items-center gap-1.5 mt-1 flex-wrap">${zhHtml}${lvlBadges}${extraLvls}</div>
+                <div class="flex items-center gap-1 mt-1 flex-wrap">${zhHtml}${wrongBadge}${lvlBadges}${extraLvls}</div>
               </button>
-              <div class="flex flex-col gap-1 shrink-0">
-                <button type="button" class="vocab-speak-btn w-8 h-8 rounded-xl bg-[#e6f7f1] hover:bg-[#d1fae5] border border-[#4eb89c] flex items-center justify-center text-sm" title="朗读单词">🔊</button>
-                <button type="button" class="vocab-star-btn w-8 h-8 rounded-xl ${isStarred ? 'bg-[#fef3c7] border-[#d97706]' : 'bg-white border-[#c9b393]'} border flex items-center justify-center text-sm" title="收藏重点复习">${isStarred ? '⭐' : '☆'}</button>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" class="vocab-speak-btn w-7 h-7 rounded-lg bg-[#e6f7f1] hover:bg-[#d1fae5] border border-[#4eb89c] flex items-center justify-center text-xs" title="朗读单词">🔊</button>
+                <button type="button" class="vocab-master-btn w-7 h-7 rounded-lg ${isMastered ? 'bg-[#10b981] text-white border-[#047857]' : 'bg-white text-[#8c6d4f] border-[#c9b393]'} border flex items-center justify-center text-xs font-black" title="${isMastered ? '取消已掌握' : '标记已掌握'}">✓</button>
+                <button type="button" class="vocab-star-btn w-7 h-7 rounded-lg ${isStarred ? 'bg-[#fef3c7] border-[#d97706]' : 'bg-white border-[#c9b393]'} border flex items-center justify-center text-xs" title="收藏重点复习">${isStarred ? '⭐' : '☆'}</button>
               </div>
             </div>
             ${phraseHtml}
@@ -4644,6 +4982,7 @@
 
           const mainBtn = card.querySelector('.vocab-main-btn');
           const speakBtn = card.querySelector('.vocab-speak-btn');
+          const masterBtn = card.querySelector('.vocab-master-btn');
           const starBtn = card.querySelector('.vocab-star-btn');
           const phraseBtn = card.querySelector('.vocab-phrase-btn');
 
@@ -4658,6 +4997,20 @@
           }
           if (speakBtn) {
             speakBtn.addEventListener('click', () => speakReviewText(item.en));
+          }
+          if (masterBtn) {
+            masterBtn.addEventListener('click', () => {
+              if (vocabState.mastered.has(item.en)) {
+                vocabState.mastered.delete(item.en);
+              } else {
+                vocabState.mastered.add(item.en);
+                if (vocabState.wrong[item.en]) delete vocabState.wrong[item.en];
+                touchStudyDay(item.en);
+              }
+              saveVocabPlan();
+              updateLobbyVocabBadge();
+              renderVocabScreen();
+            });
           }
           if (starBtn) {
             starBtn.addEventListener('click', () => {
@@ -4688,12 +5041,182 @@
       }
 
       function renderVocabScreen() {
+        renderVocabPlanCard();
         renderVocabTabs();
         renderVocabList();
       }
 
+      function getQuizPoolForScope(scope) {
+        if (scope === 'today') return getTodayPlanPool();
+        if (scope === 'wrong') return VOCAB_INDEX.filter(it => vocabState.wrong[it.en]);
+        if (scope === 'unmastered') return VOCAB_INDEX.filter(it => !vocabState.mastered.has(it.en));
+        if (scope === 'starred') return VOCAB_INDEX.filter(it => vocabState.stars.has(it.en));
+        return getFilteredVocab();
+      }
+
+      function getScopeDisplayName(scope) {
+        if (scope === 'today') return '今日计划';
+        if (scope === 'wrong') return '错题本';
+        if (scope === 'unmastered') return '未掌握词';
+        if (scope === 'starred') return '收藏词';
+        if (vocabState.filter === 'wrong') return '错题本';
+        if (vocabState.filter === 'unmastered') return '未掌握词';
+        if (vocabState.filter === 'mastered') return '已掌握词';
+        if (vocabState.filter === 'starred') return '收藏词';
+        if (typeof vocabState.filter === 'number') return `第${vocabState.filter}关`;
+        return '全部词库';
+      }
+
+      function renderQuizSetupModal() {
+        if (!quizSetupModal) return;
+        const scopes = [
+          { id: 'current', label: `当前列表 (${getFilteredVocab().length})` },
+          { id: 'today', label: `🎯 今日计划 (${getTodayPlanPool().length})` },
+          { id: 'wrong', label: `❌ 错题本 (${getWrongCount()})` },
+          { id: 'unmastered', label: `🆕 未掌握 (${VOCAB_INDEX.length - vocabState.mastered.size})` },
+          { id: 'starred', label: `⭐ 收藏 (${vocabState.stars.size})` }
+        ];
+        if (quizSetupScopeGroup) {
+          quizSetupScopeGroup.innerHTML = '';
+          scopes.forEach(sc => {
+            const active = vocabState.quizScope === sc.id;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = active
+              ? 'px-2.5 py-1.5 rounded-xl bg-[#4a3525] text-white border-2 border-[#4a3525] text-[11px] font-black transition'
+              : 'px-2.5 py-1.5 rounded-xl bg-white text-[#5c432c] border-2 border-[#c9b393] hover:bg-[#fef6e4] text-[11px] font-bold transition';
+            btn.textContent = sc.label;
+            btn.addEventListener('click', () => {
+              vocabState.quizScope = sc.id;
+              renderQuizSetupModal();
+            });
+            quizSetupScopeGroup.appendChild(btn);
+          });
+        }
+        if (quizSetupTypeGroup) {
+          quizSetupTypeGroup.querySelectorAll('[data-qtype]').forEach(btn => {
+            const active = btn.dataset.qtype === vocabState.quizType;
+            const spanCls = btn.dataset.qtype === 'mix' ? ' col-span-2' : '';
+            btn.className = (active
+              ? 'p-2 rounded-xl bg-[#fef3c7] border-2 border-[#4a3525] text-left shadow-[0_2px_0_#4a3525] transition'
+              : 'p-2 rounded-xl bg-white border-2 border-[#d4b88c] hover:bg-[#fef6e4] text-left transition') + spanCls;
+          });
+        }
+        if (quizSetupCountGroup) {
+          quizSetupCountGroup.querySelectorAll('[data-qcount]').forEach(btn => {
+            const val = Number(btn.dataset.qcount);
+            const active = val === vocabState.quizCount;
+            btn.className = active
+              ? 'flex-1 py-1.5 rounded-xl bg-[#4a3525] text-white border-2 border-[#4a3525] text-xs font-black transition'
+              : 'flex-1 py-1.5 rounded-xl bg-white text-[#5c432c] border-2 border-[#c9b393] hover:bg-[#fef6e4] text-xs font-bold transition';
+          });
+        }
+        const pool = getQuizPoolForScope(vocabState.quizScope);
+        const actualCount = vocabState.quizCount === 0 ? pool.length : Math.min(vocabState.quizCount, pool.length);
+        if (quizSetupSummaryEl) {
+          quizSetupSummaryEl.textContent = pool.length
+            ? `范围：${getScopeDisplayName(vocabState.quizScope)} · 实际抽取 ${actualCount} 题`
+            : `当前范围暂无单词，请切换其他词库`;
+        }
+        if (btnQuizSetupStart) {
+          btnQuizSetupStart.disabled = pool.length === 0;
+          btnQuizSetupStart.className = pool.length
+            ? 'btn-3d w-full py-2.5 rounded-2xl bg-[#4eb89c] hover:bg-[#43a78c] text-white font-black text-sm transition'
+            : 'w-full py-2.5 rounded-2xl bg-[#d4b88c] text-white/80 font-black text-sm cursor-not-allowed';
+          btnQuizSetupStart.textContent = pool.length ? `🚀 开始测验 (${actualCount} 题)` : '当前范围暂无可测单词';
+        }
+      }
+
+      function openQuizSetup(defaultScope) {
+        if (!quizSetupModal) return;
+        vocabState.quizScope = defaultScope || 'current';
+        renderQuizSetupModal();
+        quizSetupModal.classList.remove('hidden');
+      }
+
+      function closeQuizSetup() {
+        if (quizSetupModal) quizSetupModal.classList.add('hidden');
+      }
+
       if (btnOpenVocab) btnOpenVocab.addEventListener('click', () => { sfx.init(); switchScreen('vocab'); });
       if (btnVocabBack) btnVocabBack.addEventListener('click', () => switchScreen('lobby'));
+
+      if (btnVocabGoal) {
+        btnVocabGoal.addEventListener('click', () => {
+          const goals = [10, 20, 30];
+          const nextIdx = (goals.indexOf(vocabPlanData.dailyGoal) + 1) % goals.length;
+          vocabPlanData.dailyGoal = goals[nextIdx];
+          saveVocabPlan();
+          renderVocabPlanCard();
+          updateLobbyVocabBadge();
+          showToast(`每日学习计划已设为 ${vocabPlanData.dailyGoal} 词/天`);
+        });
+      }
+      if (btnVocabTodayStart) {
+        btnVocabTodayStart.addEventListener('click', () => {
+          sfx.init();
+          openQuizSetup('today');
+        });
+      }
+      if (btnVocabWrongStart) {
+        btnVocabWrongStart.addEventListener('click', () => {
+          sfx.init();
+          if (getWrongCount() > 0) {
+            openQuizSetup('wrong');
+          } else {
+            vocabState.filter = 'wrong';
+            renderVocabTabs();
+            renderVocabList();
+            showToast('错题本目前是空的，太棒啦！');
+          }
+        });
+      }
+      if (btnVocabQuiz) {
+        btnVocabQuiz.addEventListener('click', () => {
+          sfx.init();
+          openQuizSetup('current');
+        });
+      }
+      if (btnQuizSetupClose) btnQuizSetupClose.addEventListener('click', closeQuizSetup);
+      if (quizSetupTypeGroup) {
+        quizSetupTypeGroup.addEventListener('click', (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest('[data-qtype]') : null;
+          if (!btn) return;
+          vocabState.quizType = btn.dataset.qtype;
+          saveVocabPlan();
+          renderQuizSetupModal();
+        });
+      }
+      if (quizSetupCountGroup) {
+        quizSetupCountGroup.addEventListener('click', (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest('[data-qcount]') : null;
+          if (!btn) return;
+          vocabState.quizCount = Number(btn.dataset.qcount);
+          saveVocabPlan();
+          renderQuizSetupModal();
+        });
+      }
+      if (btnQuizSetupStart) {
+        btnQuizSetupStart.addEventListener('click', () => {
+          const pool = getQuizPoolForScope(vocabState.quizScope);
+          if (!pool.length) return;
+          const req = vocabState.quizCount === 0 ? pool.length : Math.min(vocabState.quizCount, pool.length);
+          const scopeName = getScopeDisplayName(vocabState.quizScope);
+          const typeLabels = { mix: '混合', img2en: '看图选英', en2img: '听音选图', listen2zh: '纯听选汉', zh2en: '看汉选英' };
+          const chosenType = vocabState.quizType;
+          closeQuizSetup();
+          openEnglishQuiz({
+            title: `🎓 ${scopeName} · ${typeLabels[chosenType] || '混合'}`,
+            required: req,
+            customPool: pool,
+            quizType: chosenType,
+            onSuccess: () => {
+              renderVocabScreen();
+              showToast(`太棒了！完成 ${req} 题复习测验 🎉`);
+            }
+          });
+        });
+      }
 
       if (vocabSearchEl) {
         vocabSearchEl.addEventListener('input', () => {
@@ -4723,26 +5246,6 @@
               : 'px-2 py-1 rounded-lg text-[10px] font-black transition text-[#6b5038]';
           });
           renderVocabList();
-        });
-      }
-      if (btnVocabQuiz) {
-        btnVocabQuiz.addEventListener('click', () => {
-          sfx.init();
-          const pool = getFilteredVocab();
-          if (!pool.length) {
-            showToast('当前筛选下没有可抽查的单词');
-            return;
-          }
-          const req = Math.min(5, pool.length);
-          const scopeLabel = vocabState.filter === 'starred'
-            ? '收藏词'
-            : (typeof vocabState.filter === 'number' ? `第${vocabState.filter}关` : '全部词库');
-          openEnglishQuiz({
-            title: `🎓 单词本抽查 · ${scopeLabel}`,
-            required: req,
-            customPool: pool,
-            onSuccess: () => showToast(`太棒了！完成 ${req} 题复习抽查 🎉`)
-          });
         });
       }
 
