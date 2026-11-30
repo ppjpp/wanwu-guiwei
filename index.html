@@ -381,7 +381,7 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.4.1</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.4.2</div>
         </div>
       </div>
 
@@ -668,6 +668,10 @@
         broom: 'assets/sprites/broom.png',
         camp_backpack: 'assets/sprites/camp_backpack.png',
         camp_draped_jacket: 'assets/sprites/camp_draped_jacket.png',
+        draped_jacket_clean: 'assets/sprites/draped_jacket_clean.png',
+        draped_sweater_clean: 'assets/sprites/draped_sweater_clean.png',
+        draped_pants_clean: 'assets/sprites/draped_pants_clean.png',
+        draped_scarf_clean: 'assets/sprites/draped_scarf_clean.png',
         camp_hung_bag: 'assets/sprites/camp_hung_bag.png',
         camp_hung_hat: 'assets/sprites/camp_hung_hat.png',
         camp_kettle: 'assets/sprites/camp_kettle.png',
@@ -787,7 +791,7 @@
         beach_seashell: 'assets/sprites/beach_seashell.png',
         beach_conch: 'assets/sprites/beach_conch.png',
       };
-      const ASSET_VER = '3.4.0';
+      const ASSET_VER = '3.4.2';
       Object.keys(ASSETS_SRC).forEach(k => { ASSETS_SRC[k] += `?v=${ASSET_VER}`; });
 
       const LEVELS = {
@@ -1698,7 +1702,7 @@
             { id: 'l8_h5', cat: 'backpack', label: '登山包', img: 'l6_rack_backpack', x: 85.4, y: 51.0, w: 6.4, rot: 0, sy: 1.0, z: 22, bgAligned: true },
             { id: 'l8_h6', cat: 'tools', label: '扳手', img: 'rv_wrench', x: 22.2, y: 41.2, w: 4.1, rot: -12, sy: 0.85, z: 22, bgAligned: true },
             { id: 'l8_h7', cat: 'tools', label: '手电筒', img: 'rv_flashlight', x: 25.4, y: 42.6, w: 4.0, rot: 8, sy: 0.88, z: 22, bgAligned: true },
-            { id: 'l8_h8', cat: 'cloth', label: '户外外套', img: 'camp_draped_jacket', x: 67.2, y: 49.0, w: 7.4, rot: 0, sy: 1.0, z: 22, bgAligned: true },
+            { id: 'l8_h8', cat: 'cloth', label: '户外外套', img: 'draped_jacket_clean', x: 68.5, y: 47.4, w: 6.4, rot: 4, sy: 1.0, flipX: true, z: 22, bgAligned: true },
             { id: 'l8_1', cat: 'thermos', label: '红热水瓶', img: 'thermos_red', x: 76.81, y: 77.38, w: 2.95, rot: 0, sy: 0.96, z: 5, bgAligned: true },
             { id: 'l8_2', cat: 'kettle', label: '露营水壶', img: 'camp_kettle', x: 47.05, y: 52.55, w: 4.3, rot: 0, sy: 0.94, z: 8, bgAligned: true },
             { id: 'l8_3', cat: 'tools', label: '扳手', img: 'rv_wrench', x: 61.09, y: 80.55, w: 4.1, rot: 10, sy: 0.85, z: 20, bgAligned: true },
@@ -1749,7 +1753,7 @@
             { id: 'l8_48', cat: 'cloth', label: '绿短袖', img: 'top_mint', x: 52.88, y: 51.98, w: 6.4, rot: 4, sy: 0.8, z: 4, bgAligned: true },
             { id: 'l8_49', cat: 'kettle', label: '露营水壶', img: 'camp_kettle', x: 39.94, y: 80.53, w: 4.3, rot: 0, sy: 0.94, z: 14, bgAligned: true },
             { id: 'l8_50', cat: 'kettle', label: '露营水壶', img: 'camp_kettle', x: 36.6, y: 81.46, w: 4.3, rot: 0, sy: 0.94, z: 14, bgAligned: true },
-            { id: 'l8_51', cat: 'cloth', label: '粉毛衣', img: 'cloth_2', x: 21.42, y: 55.67, w: 6.7, rot: -11, sy: 0.8, z: 5, bgAligned: true },
+            { id: 'l8_51', cat: 'cloth', label: '粉毛衣', img: 'draped_sweater_clean', x: 61.5, y: 62.8, w: 6.2, rot: -4, sy: 1.0, flipX: false, z: 22, bgAligned: true },
             { id: 'l8_52', cat: 'can', label: '红易拉罐', img: 'soda_can', x: 75.83, y: 72.08, w: 2.7, rot: 0, sy: 0.95, z: 9, bgAligned: true },
             { id: 'l8_53', cat: 'backpack', label: '登山包', img: 'camp_backpack', x: 68.95, y: 58.39, w: 5.8, rot: -7, sy: 0.94, z: 12, bgAligned: true },
             { id: 'l8_54', cat: 'cloth', label: '橙短袖', img: 'top_orange', x: 79.28, y: 63.57, w: 6.4, rot: -14, sy: 0.8, z: 13, bgAligned: true },
@@ -1848,7 +1852,7 @@
             { id: 'l9_h2', cat: 'pan', label: '露营煎锅', img: 'l6_rack_pan', x: 82.8, y: 47.0, w: 4.9, rot: 0, sy: 1.0, z: 22, bgAligned: true },
             { id: 'l9_h3', cat: 'lantern', label: '露营灯', img: 'l6_rope_lantern', x: 85.4, y: 47.8, w: 3.7, rot: 0, sy: 1.0, z: 22, bgAligned: true },
             { id: 'l9_h4', cat: 'hat', label: '毛线帽', img: 'snow_beanie', x: 87.8, y: 48.0, w: 4.5, rot: 0, sy: 0.94, z: 22, bgAligned: true },
-            { id: 'l9_h5', cat: 'cloth', label: '羽绒马甲', img: 'snow_vest', x: 51.5, y: 49.0, w: 6.2, rot: -6, sy: 0.88, z: 22, bgAligned: true },
+            { id: 'l9_h5', cat: 'cloth', label: '户外外套', img: 'draped_jacket_clean', x: 53.6, y: 45.4, w: 6.2, rot: 2, sy: 1.0, flipX: true, z: 22, bgAligned: true },
             { id: 'l9_h6', cat: 'goggles', label: '橙滑雪镜', img: 'snow_goggles_orange', x: 61.2, y: 54.0, w: 4.4, rot: 8, sy: 0.88, z: 22, bgAligned: true },
             { id: 'l9_1', cat: 'can', label: '果汁', img: 'snack_4', x: 50.81, y: 64.5, w: 2.85, rot: 0, sy: 0.95, z: 13, bgAligned: true },
             { id: 'l9_2', cat: 'lantern', label: '露营灯', img: 'camping_lantern', x: 38.4, y: 58.81, w: 3.55, rot: 0, sy: 0.96, z: 17, bgAligned: true },
@@ -1902,13 +1906,13 @@
             { id: 'l9_50', cat: 'goggles', label: '蓝滑雪镜', img: 'snow_goggles_blue', x: 42.74, y: 61.3, w: 4.4, rot: 7, sy: 0.88, z: 12, bgAligned: true },
             { id: 'l9_51', cat: 'book', label: '太空杂志', img: 'mag_1', x: 36.95, y: 70.84, w: 4.7, rot: 1, sy: 0.78, z: 3, bgAligned: true },
             { id: 'l9_52', cat: 'hat', label: '绿渔夫帽', img: 'hat_green', x: 68.9, y: 59.09, w: 5.4, rot: -11, sy: 0.82, z: 18, bgAligned: true },
-            { id: 'l9_53', cat: 'cloth', label: '粉毛衣', img: 'cloth_2', x: 44.98, y: 76.41, w: 6.7, rot: 7, sy: 0.8, z: 8, bgAligned: true },
+            { id: 'l9_53', cat: 'cloth', label: '粉毛衣', img: 'draped_sweater_clean', x: 63.3, y: 50.6, w: 6.0, rot: 2, sy: 1.0, flipX: true, z: 22, bgAligned: true },
             { id: 'l9_54', cat: 'mug', label: '露营杯', img: 'camping_mug', x: 75.74, y: 74.7, w: 3.25, rot: 0, sy: 0.95, z: 8, bgAligned: true },
             { id: 'l9_55', cat: 'pan', label: '露营煎锅', img: 'camping_pan', x: 25.76, y: 78.77, w: 5.4, rot: 13, sy: 0.84, z: 5, bgAligned: true },
             { id: 'l9_56', cat: 'cloth', label: '蓝卫衣', img: 'cloth_3', x: 35.52, y: 45.54, w: 6.7, rot: 11, sy: 0.8, z: 17, bgAligned: true },
             { id: 'l9_57', cat: 'hat', label: '绿渔夫帽', img: 'hat_green', x: 41.37, y: 55.32, w: 5.4, rot: -8, sy: 0.82, z: 9, bgAligned: true },
             { id: 'l9_58', cat: 'hat', label: '蓝鸭舌帽', img: 'hat_cap_blue', x: 48.42, y: 67.3, w: 4.8, rot: -3, sy: 0.82, z: 9, bgAligned: true },
-            { id: 'l9_59', cat: 'cloth', label: '条纹围巾', img: 'cloth_scarf_v2', x: 35.05, y: 87.72, w: 6.2, rot: 10, sy: 0.84, z: 10, bgAligned: true },
+            { id: 'l9_59', cat: 'cloth', label: '条纹围巾', img: 'draped_scarf_clean', x: 24.4, y: 70.5, w: 5.2, rot: 5, sy: 1.0, flipX: true, z: 22, bgAligned: true },
             { id: 'l9_60', cat: 'snack', label: '爆米花', img: 'snack_3', x: 74.35, y: 88.01, w: 3.6, rot: 0, sy: 0.94, z: 16, bgAligned: true },
             { id: 'l9_61', cat: 'mug', label: '露营杯', img: 'camping_mug', x: 80.33, y: 70.54, w: 3.25, rot: 0, sy: 0.95, z: 16, bgAligned: true },
             { id: 'l9_62', cat: 'sleep', label: '睡袋', img: 'sleeping_bag', x: 76.95, y: 79.65, w: 6.7, rot: -6, sy: 0.88, z: 3, bgAligned: true },
@@ -3208,7 +3212,8 @@
         const dx = px - cx;
         const dy = (py - cy) / (item.sy || 1);
         const rad = -(item.rot * Math.PI) / 180;
-        const lx = dx * Math.cos(rad) - dy * Math.sin(rad);
+        const fx = item.flipX ? -1 : 1;
+        const lx = (dx * Math.cos(rad) - dy * Math.sin(rad)) * fx;
         const ly = dx * Math.sin(rad) + dy * Math.cos(rad);
 
         if (Math.abs(lx) <= w / 2 && Math.abs(ly) <= h / 2) {
@@ -3228,6 +3233,7 @@
         const size = Math.max(w, h);
         const rad = (item.rot * Math.PI) / 180;
         const sy = item.sy || 1;
+        const fx = item.flipX ? -1 : 1;
         const buf = HIT_BUFFERS[item.img];
         const myIdx = state.items.indexOf(item);
 
@@ -3247,7 +3253,7 @@
         const steps = 14;
         for (let gx = 0; gx < steps; gx++) {
           for (let gy = 0; gy < steps; gy++) {
-            const lx = ((gx + 0.5) / steps - 0.5) * w;
+            const lx = (((gx + 0.5) / steps - 0.5) * w) * fx;
             const ly = ((gy + 0.5) / steps - 0.5) * h;
             if (buf) {
               const u = Math.floor(((gx + 0.5) / steps) * buf.w);
@@ -3324,7 +3330,7 @@
           ctx.save();
           ctx.translate(cx + shakeDx, cy);
           ctx.rotate((item.rot * Math.PI) / 180);
-          ctx.scale(1, item.sy || 1);
+          ctx.scale(item.flipX ? -1 : 1, item.sy || 1);
           const drawSrc = (occluded && DARKENED[item.img]) ? DARKENED[item.img] : im;
           if (!isDraped) {
             ctx.shadowColor = 'rgba(42, 24, 10, 0.16)';
