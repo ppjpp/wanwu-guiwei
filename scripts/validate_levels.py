@@ -189,6 +189,12 @@ def simulate_level_difficulty(lvl, bg_size, sprite_sizes, runs=15):
                 ax = (1.0 - hx) if it.get("flipX") else hx
                 cx = dx + (it["hookX"] / 100.0) * dw + (0.5 - ax) * w
                 cy = dy + (it["hookY"] / 100.0) * dh + (0.5 - hy) * h_tmp * sy_v
+            elif it.get("edgeX") is not None and it.get("edgeY") is not None:
+                ex, ey = (0.54, 0.37)
+                sy_v = it.get("sy", 1.0)
+                ax = (1.0 - ex) if it.get("flipX") else ex
+                cx = dx + (it["edgeX"] / 100.0) * dw + (0.5 - ax) * w
+                cy = dy + (it["edgeY"] / 100.0) * dh + (0.5 - ey) * h_tmp * sy_v
             else:
                 cx = dx + (it["x"] / 100.0) * dw
                 cy = dy + (it["y"] / 100.0) * dh
@@ -367,7 +373,7 @@ def main():
     warnings = []
 
     print("=" * 68)
-    print("  《万物归位》工程规范自动门禁校验 (v4.4)")
+    print("  《万物归位》工程规范自动门禁校验 (v4.5)")
     print("=" * 68)
 
     # Read index.html
@@ -691,6 +697,28 @@ print(issues.joined(separator: ", "))
                 missing_hang.append(f"L{lid}:{it['id']}({it['img']})")
     if missing_hang:
         errors.append(f"Gate 7 · 使用 hookX/hookY 的挂件未在 HANG_ANCHORS 注册: {missing_hang[:6]}")
+
+    # Check all draped_edge_* items declare edgeX/edgeY/edgeDir, register in EDGE_ANCHORS, and match flipX
+    edge_map = {}
+    for m_e in re.finditer(r"([a-zA-Z0-9_]+)\s*:\s*\[\s*[\d.]+\s*,\s*[\d.]+\s*,\s*'([^']+)'\s*\]", script_code):
+        edge_map[m_e.group(1)] = m_e.group(2).replace("\\\\", "\\")
+    edge_errors = []
+    for lid in target_ids:
+        for it in levels[str(lid)]["items"]:
+            img_k = it["img"]
+            if img_k.startswith("draped_edge_"):
+                if img_k not in edge_map:
+                    edge_errors.append(f"L{lid}:{it['id']}({img_k}未在EDGE_ANCHORS注册)")
+                elif it.get("edgeX") is None or it.get("edgeY") is None or it.get("edgeDir") not in ("/", "\\"):
+                    edge_errors.append(f"L{lid}:{it['id']}(缺少edgeX/edgeY/edgeDir)")
+                else:
+                    expected_flip = (it["edgeDir"] != edge_map[img_k])
+                    if bool(it.get("flipX", False)) != expected_flip:
+                        edge_errors.append(f"L{lid}:{it['id']}(edgeDir={it['edgeDir']}要求flipX={expected_flip})")
+    if edge_errors:
+        errors.append(f"Gate 7 · 90°边缘搭放件锚点或朝向违规: {edge_errors[:6]}")
+    else:
+        print("[PASS] Gate 7 · 全部 90° 边缘搭放件折痕锚点与 flipX 朝向校验通过")
 
     # Summary
     print("\n" + "=" * 68)
