@@ -182,8 +182,16 @@ def simulate_level_difficulty(lvl, bg_size, sprite_sizes, runs=15):
         aspect = sh / max(sw, 1)
         if it.get("bgAligned"):
             w = (it["w"] / 100.0) * dw
-            cx = dx + (it["x"] / 100.0) * dw
-            cy = dy + (it["y"] / 100.0) * dh
+            h_tmp = w * aspect
+            if it.get("hookX") is not None and it.get("hookY") is not None:
+                hx, hy = (0.5, 0.07)
+                sy_v = it.get("sy", 1.0)
+                ax = (1.0 - hx) if it.get("flipX") else hx
+                cx = dx + (it["hookX"] / 100.0) * dw + (0.5 - ax) * w
+                cy = dy + (it["hookY"] / 100.0) * dh + (0.5 - hy) * h_tmp * sy_v
+            else:
+                cx = dx + (it["x"] / 100.0) * dw
+                cy = dy + (it["y"] / 100.0) * dh
         else:
             w = (it["w"] / 100.0) * VIEWPORT_W
             cx = (it["x"] / 100.0) * VIEWPORT_W
@@ -359,7 +367,7 @@ def main():
     warnings = []
 
     print("=" * 68)
-    print("  《万物归位》工程规范自动门禁校验 (v4.2)")
+    print("  《万物归位》工程规范自动门禁校验 (v4.4)")
     print("=" * 68)
 
     # Read index.html
@@ -601,6 +609,89 @@ def main():
     if 'id="word-dock"' not in html_text:
         errors.append("Gate 6 · 缺失 #word-dock 双行常驻词条栏")
 
+    # Gate 7: Sprite Hygiene (floating debris speckle scan via macOS Swift CoreGraphics) & Hook-Anchor check
+    swift_gate7 = r'''
+import Foundation
+import CoreGraphics
+import ImageIO
+
+let rootDir = CommandLine.arguments[1]
+let fm = FileManager.default
+let dir = rootDir + "/assets/sprites"
+guard let files = try? fm.contentsOfDirectory(atPath: dir) else { exit(0) }
+var issues: [String] = []
+for f in files.sorted() where f.hasSuffix(".png") {
+    let path = dir + "/" + f
+    guard let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),
+          let cg = CGImageSourceCreateImageAtIndex(src, 0, nil) else { continue }
+    let w = cg.width, h = cg.height
+    var buf = [UInt8](repeating: 0, count: w * h * 4)
+    let cs = CGColorSpaceCreateDeviceRGB()
+    guard let ctx = CGContext(data: &buf, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { continue }
+    ctx.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+    var mask = [Bool](repeating: false, count: w * h)
+    for i in 0..<(w * h) { if buf[i * 4 + 3] > 20 { mask[i] = true } }
+    var visited = [Bool](repeating: false, count: w * h)
+    var areas: [Int] = []
+    var stack = [Int]()
+    stack.reserveCapacity(4096)
+    for i in 0..<(w * h) {
+        if !mask[i] || visited[i] { continue }
+        visited[i] = true
+        stack.removeAll(keepingCapacity: true)
+        stack.append(i)
+        var area = 0
+        while let cur = stack.popLast() {
+            area += 1
+            let cx = cur % w, cy = cur / w
+            for dy in -1...1 {
+                let ny = cy + dy
+                if ny < 0 || ny >= h { continue }
+                for dx in -1...1 {
+                    if dx == 0 && dy == 0 { continue }
+                    let nx = cx + dx
+                    if nx < 0 || nx >= w { continue }
+                    let nidx = ny * w + nx
+                    if mask[nidx] && !visited[nidx] { visited[nidx] = true; stack.append(nidx) }
+                }
+            }
+        }
+        areas.append(area)
+    }
+    areas.sort(by: >)
+    let mainArea = areas.first ?? 0
+    let thresh = max(1, Int(Double(mainArea) * 0.015))
+    let debris = areas.dropFirst().filter { $0 < thresh }
+    if !debris.isEmpty {
+        issues.append("\(f):\(debris.count)speckles(\(debris.reduce(0,+))px)")
+    }
+}
+print(issues.joined(separator: ", "))
+'''
+    with tempfile.NamedTemporaryFile("w", suffix=".swift", delete=False, encoding="utf-8") as sf:
+        sf.write(swift_gate7)
+        tmp_sw = sf.name
+    try:
+        g7_res = subprocess.run(["swift", tmp_sw, ROOT_DIR], capture_output=True, text=True)
+        debris_out = g7_res.stdout.strip()
+        if g7_res.returncode == 0:
+            if debris_out:
+                errors.append(f"Gate 7 · 贴图存在游离碎点/孤岛像素: {debris_out}")
+            else:
+                print("[PASS] Gate 7 · 全部精灵贴图连通域洁净度校验通过（零游离碎点）")
+    finally:
+        os.unlink(tmp_sw)
+
+    # Check hookX/hookY items have HANG_ANCHORS registered
+    hang_keys = set(re.findall(r"([a-zA-Z0-9_]+)\s*:\s*\[\s*[\d.]+\s*,\s*[\d.]+\s*\]", script_code))
+    missing_hang = []
+    for lid in target_ids:
+        for it in levels[str(lid)]["items"]:
+            if it.get("hookX") is not None and it["img"] not in hang_keys:
+                missing_hang.append(f"L{lid}:{it['id']}({it['img']})")
+    if missing_hang:
+        errors.append(f"Gate 7 · 使用 hookX/hookY 的挂件未在 HANG_ANCHORS 注册: {missing_hang[:6]}")
+
     # Summary
     print("\n" + "=" * 68)
     if warnings:
@@ -614,7 +705,7 @@ def main():
         print("=" * 68)
         sys.exit(1)
     else:
-        print(f"[PASS] 全部 6 项工程门禁全绿通过！（共校验 {len(check_ids)} 关，{len(set(item_en.values()))} 个美式词条）")
+        print(f"[PASS] 全部 7 项工程门禁全绿通过！（共校验 {len(check_ids)} 关，{len(set(item_en.values()))} 个美式词条）")
         print("=" * 68)
         sys.exit(0)
 

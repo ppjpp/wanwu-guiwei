@@ -689,8 +689,8 @@
     </section>
 
     <section class="card" id="sec-10">
-      <h2>十、 工程红线、四档尺寸校验与双语学习规范（v4.3 永久生效）</h2>
-      <p>以下条款为《万物归位》v2.5–v3.6.0（15 关完整原型 · 199 项独立资源 · 126 个美式英语词条 · 含自动色相换色衍生变体）实战迭代沉淀的硬性工程规范，<strong>凡涉及关卡、物品、尺寸、遮挡、分类或核心交互的重大改动，动手前必读本章，改后必跑自动校验脚本</strong>。</p>
+      <h2>十、 工程红线、四档尺寸校验与双语学习规范（v4.4 永久生效）</h2>
+      <p>以下条款为《万物归位》v2.5–v3.6.1（15 关完整原型 · 199 项独立资源 · 126 个美式英语词条 · 含自动色相换色、挂钩锚点机制与 Gate 7 贴图洁净度门禁）实战迭代沉淀的硬性工程规范，<strong>凡涉及关卡、物品、尺寸、遮挡、分类或核心交互的重大改动，动手前必读本章，改后必跑自动校验脚本</strong>。</p>
       <ol>
         <li><strong>四档可玩尺寸红线（严禁盲目保面积跨档放大）</strong>：
           <ul>
@@ -785,6 +785,13 @@
               </tr>
             </tbody>
           </table>
+        </li>
+        <li><strong>Gate 7 贴图洁净度与挂钩锚点机制（v4.4 新增）</strong>：
+          <ul>
+            <li><strong>全库连通域碎点拦截（Gate 7）</strong>：<code>scripts/validate_levels.py</code> 自动扫描 <code>assets/sprites/*.png</code> 全部精灵的 Alpha 连通域，凡存在游离碎点/孤岛像素直接红线阻断提交；全部跨关复用挂件（帽、杯、包、锅、灯、围裙）一律采用纯白底独立绘制闭合描边 PNG 并清除挂环/提手内部纯白镂空，彻底淘汰旧差分毛边挂件。</li>
+            <li><strong>挂钩锚点自动对齐（<code>HANG_ANCHORS + hookX/hookY</code>）</strong>：墙面木钉与 A 字挂架物品不再手填中心点 <code>(x, y)</code>，改为按 1% 网格实测挂钉尖端坐标 <code>(hookX, hookY)</code>，由 <code>getItemMetrics</code> 根据每张挂件的归一化受力点 <code>HANG_ANCHORS[img]</code> 自动换算中心坐标，渲染、点击命中与遮挡判定同步锁死在挂钉上。</li>
+            <li><strong>90° 直角垂边与挂架 2.5× 特写复查</strong>：所有 90° 裤子/毛毯搭放件必须核对 <code>flipX</code> 与家具斜边朝向一致，且折痕线严格压在家具前缘（<code>/</code> 或 <code>\</code>），发布前必看 2.5× 局部特写拼版确认无悬空与错向。</li>
+          </ul>
         </li>
       </ol>
     </section>
