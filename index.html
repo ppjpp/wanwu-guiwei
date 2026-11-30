@@ -457,9 +457,13 @@
         <div class="w-full h-2 rounded-full bg-[#efe3cc] overflow-hidden mb-2 border border-[#d4b88c]">
           <div id="vocab-plan-bar" class="h-full bg-[#4eb89c] rounded-full transition-all duration-300" style="width:0%"></div>
         </div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button id="btn-vocab-today-start" type="button" class="py-1.5 px-2 rounded-xl bg-[#4eb89c] hover:bg-[#43a78c] text-white border-2 border-[#4a3525] text-[11px] font-black shadow-[0_2px_0_#317a67] active:translate-y-0.5 transition">🎯 开始今日计划</button>
-          <button id="btn-vocab-wrong-start" type="button" class="py-1.5 px-2 rounded-xl bg-[#fee2e2] hover:bg-[#fecaca] text-[#b91c1c] border-2 border-[#b91c1c] text-[11px] font-black shadow-[0_2px_0_#fca5a5] active:translate-y-0.5 transition">❌ 错题复习 (<span id="vocab-wrong-count-badge">0</span>)</button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-vocab-today-start" type="button" class="btn-3d py-2.5 px-2.5 rounded-2xl bg-gradient-to-b from-[#34d399] to-[#10b981] hover:from-[#2ec78f] hover:to-[#059669] text-white text-[13px] font-black flex items-center justify-center gap-1 tracking-wide">
+            <span class="text-sm">🎯</span><span>开始今日计划</span>
+          </button>
+          <button id="btn-vocab-wrong-start" type="button" class="btn-3d py-2.5 px-2.5 rounded-2xl bg-gradient-to-b from-[#f87171] to-[#ef4444] hover:from-[#ef4444] hover:to-[#dc2626] text-white text-[13px] font-black flex items-center justify-center gap-1 tracking-wide">
+            <span class="text-sm">🔥</span><span>错题复习</span><span id="vocab-wrong-count-badge" class="px-1.5 py-0.2 rounded-full bg-white text-[#dc2626] text-[11px] font-black">0</span>
+          </button>
         </div>
       </div>
 
