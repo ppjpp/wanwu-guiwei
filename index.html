@@ -381,7 +381,7 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.5.3</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.5.4</div>
         </div>
       </div>
 
@@ -4505,11 +4505,17 @@
           sfx.play('pick');
           if (typeof speakReviewText === 'function') speakReviewText(target.en);
           else voice.speakWord(target.en);
-          const clearedWrong = (typeof recordVocabCorrect === 'function') ? recordVocabCorrect(target.en) : false;
+          const vocabRes = (typeof recordVocabCorrect === 'function')
+            ? recordVocabCorrect(target.en)
+            : { clearedWrong: false, autoMastered: false, count: 0 };
           quizSession.solved += 1;
           const done = quizSession.solved >= quizSession.required;
-          if (clearedWrong) {
+          if (vocabRes.autoMastered) {
+            quizFeedbackEl.textContent = `🎉 累计答对 ${vocabRes.count} 次，${target.en} 已自动掌握！`;
+          } else if (vocabRes.clearedWrong) {
             quizFeedbackEl.textContent = `✓ 答对了！${target.en} 已移出错题本 🎉`;
+          } else if (vocabRes.count > 0 && vocabRes.count < 3) {
+            quizFeedbackEl.textContent = `✓ 答对了！${target.en} 掌握进度 ${vocabRes.count}/3`;
           } else {
             quizFeedbackEl.textContent = done ? `✓ 答对了！${target.en} = ${target.zh}` : `✓ 答对了！继续下一题 (${quizSession.solved}/${quizSession.required})`;
           }
@@ -4661,6 +4667,7 @@
           todayWords: [],
           mastered: [],
           wrong: {},
+          correctCounts: {},
           quizType: 'mix',
           quizCount: 5
         };
@@ -4676,12 +4683,14 @@
           if (!Array.isArray(merged.todayWords)) merged.todayWords = [];
           if (!Array.isArray(merged.mastered)) merged.mastered = [];
           if (!merged.wrong || typeof merged.wrong !== 'object') merged.wrong = {};
+          if (!merged.correctCounts || typeof merged.correctCounts !== 'object') merged.correctCounts = {};
           return merged;
         } catch (e) {
           return defaults;
         }
       }
 
+      const AUTO_MASTER_THRESHOLD = 3;
       const vocabPlanData = loadVocabPlan();
 
       function saveVocabPlan() {
@@ -4694,6 +4703,7 @@
             todayWords: Array.from(vocabState.todayWords),
             mastered: Array.from(vocabState.mastered),
             wrong: vocabState.wrong,
+            correctCounts: vocabState.correctCounts,
             quizType: vocabState.quizType,
             quizCount: vocabState.quizCount
           }));
@@ -4708,6 +4718,7 @@
         mastered: new Set(vocabPlanData.mastered),
         todayWords: new Set(vocabPlanData.todayWords),
         wrong: vocabPlanData.wrong || {},
+        correctCounts: vocabPlanData.correctCounts || {},
         quizType: vocabPlanData.quizType || 'mix',
         quizCount: typeof vocabPlanData.quizCount === 'number' ? vocabPlanData.quizCount : 5,
         quizScope: 'current', // 'current' | 'today' | 'wrong' | 'unmastered' | 'starred'
@@ -4742,14 +4753,21 @@
       }
 
       function recordVocabCorrect(en) {
-        if (!en) return false;
+        if (!en) return { clearedWrong: false, autoMastered: false, count: 0 };
         const wasWrong = Boolean(vocabState.wrong[en]);
         if (wasWrong) delete vocabState.wrong[en];
+        const nextCount = (vocabState.correctCounts[en] || 0) + 1;
+        vocabState.correctCounts[en] = nextCount;
+        let autoMastered = false;
+        if (!wasWrong && !vocabState.mastered.has(en) && !vocabState.wrong[en] && nextCount >= AUTO_MASTER_THRESHOLD) {
+          vocabState.mastered.add(en);
+          autoMastered = true;
+        }
         touchStudyDay(en);
         saveVocabPlan();
         updateLobbyVocabBadge();
         if (state.screen === 'vocab') renderVocabScreen();
-        return wasWrong;
+        return { clearedWrong: wasWrong, autoMastered, count: nextCount };
       }
 
       function buildVocabIndex() {
@@ -4915,7 +4933,7 @@
           } else if (vocabState.filter === 'starred') {
             empty.innerHTML = '<div class="text-2xl mb-1">⭐</div><div class="text-sm font-black text-[#4a3525]">还没有收藏的单词</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">点击词卡右侧 ☆ 即可加入重点复习本</div>';
           } else if (vocabState.filter === 'mastered') {
-            empty.innerHTML = '<div class="text-2xl mb-1">✅</div><div class="text-sm font-black text-[#4a3525]">还没有标记已掌握的单词</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">点击词卡右侧 ✓ 即可标记掌握并计入今日计划</div>';
+            empty.innerHTML = '<div class="text-2xl mb-1">✅</div><div class="text-sm font-black text-[#4a3525]">还没有已掌握的单词</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">点击词卡右侧 ✓，或在抽查中累计答对 3 次（且不在错题本）即自动掌握</div>';
           } else if (vocabState.filter === 'unmastered') {
             empty.innerHTML = '<div class="text-2xl mb-1">🏆</div><div class="text-sm font-black text-[#4a3525]">全部 106 个单词都已掌握！</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">可以用右上角「抽查」做全词库混合测验巩固</div>';
           } else {
@@ -4930,6 +4948,7 @@
           const isStarred = vocabState.stars.has(item.en);
           const isMastered = vocabState.mastered.has(item.en);
           const wrongInfo = vocabState.wrong[item.en];
+          const okCount = vocabState.correctCounts[item.en] || 0;
           const isRevealed = vocabState.revealed.has(item.en);
           const hideEn = vocabState.mode === 'hide-en' && !isRevealed;
           const hideZh = vocabState.mode === 'hide-zh' && !isRevealed;
@@ -4944,6 +4963,7 @@
           const lvlBadges = item.levels.slice(0, 3).map(l => `<span class="px-1.5 py-0.2 rounded bg-[#f5e3be] text-[#7a5a3a] text-[9px] font-black">L${l}</span>`).join('');
           const extraLvls = item.levels.length > 3 ? `<span class="text-[9px] font-bold text-[#9c8265]">+${item.levels.length - 3}</span>` : '';
           const wrongBadge = wrongInfo ? `<span class="px-1.5 py-0.2 rounded bg-[#fee2e2] text-[#b91c1c] text-[9px] font-black">错×${wrongInfo.count}</span>` : '';
+          const progBadge = (!isMastered && okCount > 0) ? `<span class="px-1.5 py-0.2 rounded bg-[#d1fae5] text-[#047857] text-[9px] font-black">答对${Math.min(okCount, AUTO_MASTER_THRESHOLD)}/${AUTO_MASTER_THRESHOLD}</span>` : '';
 
           const enHtml = hideEn
             ? '<span class="inline-block px-2 py-0.5 rounded-lg bg-[#e5d5b7] text-[#6b5038] text-xs font-black">点击显英文 · 听美音</span>'
@@ -4975,7 +4995,7 @@
               </div>
               <button type="button" class="vocab-main-btn flex-1 min-w-0 text-left">
                 <div class="flex flex-wrap items-baseline gap-y-0.5">${enHtml}</div>
-                <div class="flex items-center gap-1 mt-1 flex-wrap">${zhHtml}${wrongBadge}${lvlBadges}${extraLvls}</div>
+                <div class="flex items-center gap-1 mt-1 flex-wrap">${zhHtml}${wrongBadge}${progBadge}${lvlBadges}${extraLvls}</div>
               </button>
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" class="vocab-speak-btn w-7 h-7 rounded-lg bg-[#e6f7f1] hover:bg-[#d1fae5] border border-[#4eb89c] flex items-center justify-center text-xs" title="朗读单词">🔊</button>
