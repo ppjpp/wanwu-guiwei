@@ -381,7 +381,7 @@
       <div class="flex flex-col items-center text-center my-auto">
         <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.5.0</div>
+          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.5.1</div>
         </div>
       </div>
 
@@ -747,6 +747,8 @@
         draped_sweater_clean: 'assets/sprites/draped_sweater_clean.png',
         draped_pants_clean: 'assets/sprites/draped_pants_clean.png',
         draped_scarf_clean: 'assets/sprites/draped_scarf_clean.png',
+        draped_edge_blanket_clean: 'assets/sprites/draped_edge_blanket_clean.png',
+        draped_edge_pants_clean: 'assets/sprites/draped_edge_pants_clean.png',
         camp_hung_bag: 'assets/sprites/camp_hung_bag.png',
         camp_hung_hat: 'assets/sprites/camp_hung_hat.png',
         camp_kettle: 'assets/sprites/camp_kettle.png',
@@ -866,7 +868,7 @@
         beach_seashell: 'assets/sprites/beach_seashell.png',
         beach_conch: 'assets/sprites/beach_conch.png',
       };
-      const ASSET_VER = '3.4.2';
+      const ASSET_VER = '3.5.1';
       Object.keys(ASSETS_SRC).forEach(k => { ASSETS_SRC[k] += `?v=${ASSET_VER}`; });
 
       const LEVELS = {
@@ -1981,7 +1983,7 @@
             { id: 'l9_50', cat: 'goggles', label: '蓝滑雪镜', img: 'snow_goggles_blue', x: 42.74, y: 61.3, w: 4.4, rot: 7, sy: 0.88, z: 12, bgAligned: true },
             { id: 'l9_51', cat: 'book', label: '太空杂志', img: 'mag_1', x: 36.95, y: 70.84, w: 4.7, rot: 1, sy: 0.78, z: 3, bgAligned: true },
             { id: 'l9_52', cat: 'hat', label: '绿渔夫帽', img: 'hat_green', x: 68.9, y: 59.09, w: 5.4, rot: -11, sy: 0.82, z: 18, bgAligned: true },
-            { id: 'l9_53', cat: 'cloth', label: '粉毛衣', img: 'cloth_2', x: 44.98, y: 76.41, w: 6.7, rot: 7, sy: 0.8, z: 8, bgAligned: true },
+            { id: 'l9_53', cat: 'cloth', label: '牛仔长裤', img: 'draped_edge_pants_clean', x: 23.6, y: 69.8, w: 6.2, rot: 0, sy: 1.0, flipX: true, z: 20, bgAligned: true },
             { id: 'l9_54', cat: 'mug', label: '露营杯', img: 'camping_mug', x: 75.74, y: 74.7, w: 3.25, rot: 0, sy: 0.95, z: 8, bgAligned: true },
             { id: 'l9_55', cat: 'pan', label: '露营煎锅', img: 'camping_pan', x: 25.76, y: 78.77, w: 5.4, rot: 13, sy: 0.84, z: 5, bgAligned: true },
             { id: 'l9_56', cat: 'cloth', label: '蓝卫衣', img: 'cloth_3', x: 35.52, y: 45.54, w: 6.7, rot: 11, sy: 0.8, z: 17, bgAligned: true },
