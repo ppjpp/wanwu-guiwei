@@ -3079,7 +3079,41 @@
         const cx = c.getContext('2d');
         cx.drawImage(img, 0, 0);
         try {
-          HIT_BUFFERS[key] = { w: c.width, h: c.height, data: cx.getImageData(0, 0, c.width, c.height).data };
+          const bw = c.width, bh = c.height;
+          const rawData = cx.getImageData(0, 0, bw, bh).data;
+          // Build interior-filled hit mask so hollow objects (hangers, triangles, rings, glasses) can be tapped inside their holes
+          const totalPx = bw * bh;
+          const exterior = new Uint8Array(totalPx);
+          const queue = new Int32Array(totalPx);
+          let qHead = 0, qTail = 0;
+          const tryPush = function (idx) {
+            if (!exterior[idx] && rawData[idx * 4 + 3] <= 25) {
+              exterior[idx] = 1;
+              queue[qTail++] = idx;
+            }
+          };
+          for (let x = 0; x < bw; x++) {
+            tryPush(x);
+            tryPush((bh - 1) * bw + x);
+          }
+          for (let y = 0; y < bh; y++) {
+            tryPush(y * bw);
+            tryPush(y * bw + (bw - 1));
+          }
+          while (qHead < qTail) {
+            const cur = queue[qHead++];
+            const x = cur % bw;
+            const y = (cur - x) / bw;
+            if (x > 0) tryPush(cur - 1);
+            if (x + 1 < bw) tryPush(cur + 1);
+            if (y > 0) tryPush(cur - bw);
+            if (y + 1 < bh) tryPush(cur + bw);
+          }
+          const filledMask = new Uint8Array(totalPx);
+          for (let i = 0; i < totalPx; i++) {
+            filledMask[i] = exterior[i] ? 0 : 1;
+          }
+          HIT_BUFFERS[key] = { w: bw, h: bh, data: rawData, filledMask: filledMask };
         } catch (_) {}
         const dc = document.createElement('canvas');
         dc.width = c.width;
@@ -4348,7 +4382,7 @@
         drawScene();
       }
 
-      function pointHitsItem(item, px, py) {
+      function pointHitsItem(item, px, py, useFilledMask) {
         const { cx, cy, w, h } = getItemMetrics(item);
         const dx = px - cx;
         const dy = (py - cy) / (item.sy || 1);
@@ -4363,6 +4397,9 @@
           const u = Math.floor(((lx + w / 2) / w) * buf.w);
           const v = Math.floor(((ly + h / 2) / h) * buf.h);
           if (u >= 0 && u < buf.w && v >= 0 && v < buf.h) {
+            if (useFilledMask && buf.filledMask) {
+              return buf.filledMask[v * buf.w + u] === 1;
+            }
             return buf.data[(v * buf.w + u) * 4 + 3] > 25;
           }
         }
@@ -4418,8 +4455,26 @@
 
       function hitTestItem(px, py) {
         const sorted = [...state.items].sort((a, b) => a.z - b.z).reverse();
+        // Pass 1: exact solid-pixel hit (highest priority so stacked items never get stolen)
         for (const item of sorted) {
-          if (pointHitsItem(item, px, py)) return item;
+          if (pointHitsItem(item, px, py, false)) return item;
+        }
+        // Pass 2: enclosed hollow-interior hit (hangers, triangles, scissors, glasses, rings)
+        for (const item of sorted) {
+          if (pointHitsItem(item, px, py, true)) return item;
+        }
+        // Pass 3: finger-friendly touch forgiveness (5px then 11px ring) for slender/small objects
+        const radii = [5, 11];
+        for (let rIdx = 0; rIdx < radii.length; rIdx++) {
+          const r = radii[rIdx];
+          for (const item of sorted) {
+            for (let a = 0; a < 8; a++) {
+              const ang = (a * Math.PI) / 4;
+              if (pointHitsItem(item, px + Math.cos(ang) * r, py + Math.sin(ang) * r, true)) {
+                return item;
+              }
+            }
+          }
         }
         return null;
       }
