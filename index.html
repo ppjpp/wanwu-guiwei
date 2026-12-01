@@ -451,7 +451,7 @@
         </div>
       </div>
 
-      <div id="levels-grid" class="grid grid-cols-2 gap-3 flex-1 content-start overflow-y-auto pb-1"></div>
+      <div id="levels-grid" class="grid grid-cols-2 gap-2.5 flex-1 content-start overflow-y-auto pb-1"></div>
 
       <footer class="flex items-center justify-between pt-2.5 shrink-0">
         <button id="btn-prev-page" type="button" class="btn-3d px-3.5 py-1.5 rounded-xl bg-[#fffaf0] text-xs font-black text-[#3d291a] transition">‹ 上一页</button>
@@ -5068,7 +5068,7 @@
 
       let _levelThemeFilter = 'all';
       let _levelPage = 1;
-      const LEVELS_PER_PAGE = 4;
+      const LEVELS_PER_PAGE = 6;
       const LEVEL_THEME_MAP = {
         1: 'home', 2: 'home', 3: 'home', 4: 'home',
         5: 'outdoor', 6: 'outdoor', 8: 'outdoor', 9: 'outdoor', 10: 'outdoor',
@@ -5163,17 +5163,21 @@
           card.className = 'relative rounded-2xl bg-[#fffcf5] border-2 ' +
             (isCurrent ? 'border-[#e07a5f] shadow-[0_3px_0_#e07a5f]' : 'border-[#4a3525] shadow-[0_3px_0_#c9b393]') +
             ' overflow-hidden flex flex-col text-left active:translate-y-0.5 transition';
+          const seqStr = String(lvl.id).padStart(2, '0');
           card.innerHTML =
-            '<div class="relative w-full h-36 bg-[#efe3cc] overflow-hidden border-b-2 border-[#4a3525]">' +
+            '<div class="relative w-full h-24 bg-[#efe3cc] overflow-hidden border-b-2 border-[#4a3525]">' +
               (bgUrl ? '<img src="' + bgUrl + '" alt="' + lvl.title + '" class="w-full h-full object-cover" />' : '') +
-              '<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#3d291a]/88 text-white text-[10px] font-black">第' + lvl.id + '关</span>' +
+              '<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#3d291a]/90 text-[#ffe6a7] text-[10px] font-black tabular-nums shadow-sm">No.' + seqStr + '</span>' +
               (prog.stars > 0
                 ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-[#10b981] text-white text-[9.5px] font-black">已整理</span>'
                 : (isCurrent ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-[#e07a5f] text-white text-[9.5px] font-black">当前</span>' : '')) +
             '</div>' +
-            '<div class="p-2.5 flex flex-col gap-1">' +
-              '<div class="text-xs font-black text-[#3d291a] truncate">' + lvl.title + '</div>' +
-              '<div class="flex items-center justify-between text-[11px]">' +
+            '<div class="px-2 py-1.5 flex flex-col gap-0.5">' +
+              '<div class="flex items-center gap-1 min-w-0">' +
+                '<span class="shrink-0 inline-flex items-center justify-center px-1.5 py-0.5 rounded-md bg-[#f3e1c0] text-[#5c3d22] text-[9.5px] font-black tabular-nums leading-none">第' + lvl.id + '关</span>' +
+                '<span class="text-[11.5px] font-black text-[#3d291a] truncate">' + lvl.title + '</span>' +
+              '</div>' +
+              '<div class="flex items-center justify-between text-[10.5px]">' +
                 '<span class="tracking-tight text-amber-400 font-bold">' + starsStr + '</span>' +
                 '<span class="text-[#8c6d4f] font-bold tabular-nums">' + (prog.best !== null ? fmtTime(prog.best) : (itemCnt + ' 件')) + '</span>' +
               '</div>' +
