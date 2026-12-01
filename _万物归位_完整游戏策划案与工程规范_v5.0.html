@@ -41,9 +41,9 @@
     <p style="margin:0;color:var(--muted);">唯一现行事实源（Single Source of Truth）· 清理历史版本冗余与前后冲突，直接对齐 <code>index.html</code> 与 <code>scripts/validate_levels.py</code>（Gate 1–8 全 20 关生效）。</p>
     <div class="meta-row">
       <span class="pill accent">v5.0 权威基线</span>
-      <span class="pill mint">20 关 · 4 大主题系列</span>
-      <span class="pill">239 注册/换色资源</span>
-      <span class="pill">143 美式英语词条（General American IPA）</span>
+      <span class="pill mint">30 关 · 5 大主题（各满 6 关）</span>
+      <span class="pill">285 注册资源（含 13 预烘焙变体）</span>
+      <span class="pill">179 美式英语词条（General American IPA）</span>
       <span class="pill">Gate 1–8 全量门禁</span>
     </div>
   </header>
@@ -60,12 +60,13 @@
 
   <section id="s1" class="card">
     <h2>一、全局总览与 20 关量化总表</h2>
-    <p><strong>《万物归位》</strong>是一款融合<strong>高俯视 3/4 轴测手绘整理收纳</strong>与<strong>轻量化美式英语听读记忆</strong>的竖屏 H5 小游戏（单源码 <code>index.html</code>，支持 GitHub Pages 试玩与小红书迷你工具离线包）。当前实装 <strong>20 关</strong>，覆盖 4 大主题：</p>
+    <p><strong>《万物归位》</strong>是一款融合<strong>高俯视 3/4 轴测手绘整理收纳</strong>与<strong>轻量化美式英语听读记忆</strong>的竖屏 H5 小游戏（单源码 <code>index.html</code>，支持 GitHub Pages 试玩与小红书迷你工具离线包）。当前实装 <strong>30 关</strong>（每主题各 6 关，手账刚好 5 满页），覆盖 5 大主题：</p>
     <ul>
       <li><strong>🏠 居家系列（L1–L4）</strong>：L1《童趣小书房》、L2《周末次卧》、L3《阳光大客厅》、L4《天台小花园》</li>
       <li><strong>🏕️ 户外露营系列（L5–L6, L8–L10）</strong>：L5《森林露营地》、L6《湖畔天幕营地》、L8《房车露营》、L9《雪山露营》、L10《海边露营》</li>
       <li><strong>🎒 校园幼儿园系列（L7, L11–L15）</strong>：L7《阳光幼儿园》、L11《创意美工室》、L12《温馨午睡室》、L13《阳光小食堂》、L14《快乐音乐角》、L15《户外大操场》</li>
-      <li><strong>🎡 游乐园系列（L16–L20）</strong>：L16《欢乐入口广场》、L17《梦幻旋转木马》、L18《甜心小吃街》、L19《欢乐嘉年华摊位》、L20《奇趣纪念品屋》</li>
+      <li><strong>🎡 游乐园系列（L16–L20）</strong>：L16《欢乐入口广场》、L17《梦幻旋转木马》、L18《甜心小吃街》、L19《欢乐嘉年华摊位》、L20《奇趣纪念品屋》、L24《梦幻摩天轮广场》</li>
+      <li><strong>🌊 水上乐园系列（L25–L30）</strong>：L25《造浪池太阳伞岸》、L26《彩虹大滑道水寨》、L27《漂流河码头小屋》、L28《热带果汁冰吧台》、L29《亲子浅水戏水区》、L30《竹林温泉泡池院》（支持大面积泳池/河道/汤池水面摆放泳圈、浮具、护目镜与戏水玩具）</li>
     </ul>
     <table>
       <thead>
@@ -81,6 +82,7 @@
         <tr><td class="num">L8–L10</td><td>房车 / 雪山 / 海边露营</td><td>🏕️ 户外</td><td class="num">115</td><td>1376×768（1.79 宽屏）</td><td class="num">2.7%–7.6%</td><td class="num">43.6–45.0px</td><td class="num">≤ 4★</td></tr>
         <tr><td class="num">L11–L15</td><td>美工 / 午睡 / 食堂 / 音乐 / 操场</td><td>🎒 校园</td><td class="num">115</td><td>1376×668（2.06 裁切）</td><td class="num">3.0%–6.8%</td><td class="num">48.7–57.4px</td><td class="num">≤ 4★</td></tr>
         <tr><td class="num">L16–L20</td><td>入口广场 / 木马 / 小吃街 / 嘉年华 / 纪念品屋</td><td>🎡 游乐园</td><td class="num">115</td><td>1376×688（2.00 裁切）</td><td class="num">2.6%–6.4%</td><td class="num">45.6–54.9px</td><td class="num">2★（峰值 ≤ 1.4/5）</td></tr>
+        <tr><td class="num">L21–L24</td><td>暖心小厨房 / 阳光衣帽间 / 秋日枫林营地 / 梦幻摩天轮广场</td><td>🏠×2 / 🏕️×1 / 🎡×1</td><td class="num">115</td><td>1376×688（2.00 先裁后布）</td><td class="num">2.6%–6.4%</td><td class="num">45.5–56.6px</td><td class="num">3★（峰值 ~2.5/5）</td></tr>
       </tbody>
     </table>
     <div class="callout"><strong>新宽幅关数值铁律（L4+ 统一标准）</strong>：每关固定 <code>115</code> 件、零纯干扰物（箱物账目核平）、初始 <code>5</code> 个临时槽（第 6/7 槽答题解锁）、策略临时槽位峰值 <code>≤ 4.1 / 5</code>、综合难度 <code>≤ 4★</code>、400×540 均宽 <code>≥ 42.0px</code>。</div>
@@ -124,6 +126,7 @@
     <h2>四、分类纯度与纯美式词库规范</h2>
     <ul>
       <li><strong>0.5 秒一眼归类原则</strong>：禁止使用抽象大类（黑名单：<code>小衣服 / 随身物品 / 杂物 / 玩偶服饰 / 其他 / 小物件 / 日用品 / 嘉年华奖品</code>）以及「A 与 B」复合分类名（如「门票与相机」拆分为「游园门票」+「拍立得相机」）。</li>
+      <li><strong>单品唯一归属原则（1 物品贴图 = 1 标准分类，Gate 2 自动阻断）</strong>：同一张物品贴图（<code>img</code>）在全游戏只能绑定唯一标准分类 ID，严禁跨关改换门庭（例如曲奇饼干/巧克力棒全游戏 100% 归「零食」，绝不得混入「甜点糖果」或「早餐」；沙滩彩球 100% 归「运动器材」，绝不得混入「游园玩具」；三明治不混入「游园小食」）。仅历史 L2 单屏卧室细分（上衣/短裤）及既有老关白名单豁免，任何新增串类由 Gate 2 直接红线拦截。</li>
       <li><strong>跨关命名全局统一</strong>：全 20 关同一分类 ID 同名同义——<code>pic_book</code> 统一为<strong>「绘本图书」</strong>，<code>backpack</code> 统一为<strong>「背包」</strong>，<code>blanket</code> 独立为<strong>「毛毯」</strong>（不混入「衣物」），<code>headband</code> 独立为<strong>「发箍」</strong>（不混入「帽子」），<code>can</code>「饮料」不含空杯。</li>
       <li><strong>100% 纯美式英语与 General American IPA</strong>：全量 <code>ITEM_EN_MAP / ITEM_IPA_MAP / ITEM_PHRASE_MAP / CAT_EN_MAP</code> 与语音播报（有道 <code>type=2</code> + 本地 <code>en-US</code> 兜底）严禁英式用词与 RP 音标符号（<code>ɒ / əʊ / ɪə / eə</code>）。</li>
     </ul>
@@ -137,7 +140,7 @@
       </thead>
       <tbody>
         <tr><td class="num">Gate 1</td><td>JS 语法校验（macOS <code>jsc</code>）+ 全部 <code>ASSETS_SRC</code> / <code>COLOR_VARIANTS</code> 文件存在性</td><td>语法报错或资源缺失直接阻断</td></tr>
-        <tr><td class="num">Gate 2</td><td>箱物账目核平 + 分类纯度黑名单 + 跨关分类命名一致性</td><td>件数不等、黑名单名直接阻断</td></tr>
+        <tr><td class="num">Gate 2</td><td>箱物账目核平 + 分类纯度黑名单 + 跨关分类命名一致性 + 单品唯一归属（<code>img → cat</code> 防串类）</td><td>件数不等、黑名单名直接阻断</td></tr>
         <tr><td class="num">Gate 3</td><td>四档物理尺寸（2.4%–8.8%, max/min ≤ 4.5x）+ 400×540 均宽 ≥ 42px</td><td>越界或均宽 &lt; 42px 直接阻断</td></tr>
         <tr><td class="num">Gate 4</td><td>5/3/5% 遮挡模拟 + 策略临时槽位峰值 ≤ 4.1/5 + 综合难度 ≤ 4★</td><td>峰值 &gt; 4.1 或难度 5★ 阻断</td></tr>
         <tr><td class="num">Gate 5</td><td>纯美式英语、General American IPA 与短语 100% 覆盖（零 RP/英式词）</td><td>漏配或含英式词/RP 音标阻断</td></tr>

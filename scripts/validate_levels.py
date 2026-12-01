@@ -486,6 +486,31 @@ def main():
             detail = ", ".join(f"L{l}:{n}" for n, l in sorted(pairs, key=lambda x: x[1]))
             warnings.append(f"分类 ID '{cid}' 跨关中文名不统一: {detail}")
 
+    # Gate 2B: Reverse uniqueness check (1 sprite img = 1 canonical category across all levels)
+    LEGACY_ITEM_CAT_ALLOWLIST = {
+        "cloth_1": {"cloth", "top"},
+        "cloth_2": {"cloth", "top"},
+        "cloth_3": {"cloth", "top"},
+        "top_mint": {"cloth", "top"},
+        "top_orange": {"cloth", "top"},
+        "shorts": {"cloth", "shorts"},
+        "book_open": {"book", "pic_book"},
+        "camping_mug": {"cups", "mug"},
+        "l6_rack_mug": {"cups", "mug"},
+        "kg_pinwheel": {"park_toy", "sandbox"},
+        "kg_sandwich": {"breakfast", "dining"},
+    }
+    img_to_cats = defaultdict(lambda: defaultdict(list))
+    for _lid in sorted(levels.keys(), key=int):
+        for _it in levels[_lid]["items"]:
+            img_to_cats[_it["img"]][_it["cat"]].append(f"L{_lid}")
+    for _img, _cmap in sorted(img_to_cats.items()):
+        if len(_cmap) > 1:
+            allowed = LEGACY_ITEM_CAT_ALLOWLIST.get(_img, set())
+            if not set(_cmap.keys()).issubset(allowed):
+                detail = ", ".join(f"{c}({','.join(sorted(set(ls))[:3])})" for c, ls in sorted(_cmap.items()))
+                errors.append(f"Gate 2 · 单品跨关串类违规: 贴图 '{_img}' 出现在多个分类 [{detail}]")
+
     # Gate 3 & 4: 4-tier physical scale + 400x540 rendered px width + strategy difficulty
     print("\n--- 关卡尺寸、像素宽度与策略难度总表 ---")
     print(f"{'关卡':<14} {'件数':>4} {'底图尺寸':<11} {'宽高比':>6} {'w范围(%)':<13} {'比值':>5} {'均宽px':>7} {'槽位峰值':>8} {'难度':>4}")
