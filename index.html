@@ -535,7 +535,7 @@
           <button id="btn-zoom-reset" type="button" class="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold">↺</button>
         </div>
 
-        <div id="tut-hint" class="pointer-events-none absolute z-20 flex flex-col items-center pointer-bob" style="left: 26%; top: 41%;">
+        <div id="tut-hint" class="pointer-events-none absolute z-20 flex flex-col items-center pointer-bob" style="left: 63%; top: 49%;">
           <div class="px-2.5 py-1 rounded-full bg-[#3d291a] text-[#fdf6e9] text-[11px] font-bold shadow-lg whitespace-nowrap mb-1 border border-amber-300/60">
             点击收集同类物品
           </div>
@@ -837,6 +837,7 @@
         lakeside_camp_wide: 'assets/bg/lakeside_camp_wide.jpg',
         living_room_wide: 'assets/bg/living_room_wide.jpg',
         study_bg: 'assets/bg/study_bg.jpg',
+        kids_study_bg: 'assets/bg/kids_study_bg.jpg',
         basketball: 'assets/sprites/basketball.png',
         book_open: 'assets/sprites/book_open.png',
         broom: 'assets/sprites/broom.png',
@@ -1008,39 +1009,39 @@
       const LEVELS = {
         1: {
           id: 1,
-          title: '午后小书斋',
-          bg: 'study_bg',
+          title: '童趣小书房',
+          bg: 'kids_study_bg',
           tutorial: true,
           allowZoom: false,
           allowPan: false,
           categories: [
-            { id: 'mag', name: '杂志', total: 4, icon: 'mag_1' },
-            { id: 'photo', name: '照片', total: 4, icon: 'photo_1' },
-            { id: 'snack', name: '零食', total: 4, icon: 'snack_1' },
-            { id: 'elec', name: '电子产品', total: 4, icon: 'elec_2' },
-            { id: 'cloth', name: '衣物', total: 4, icon: 'cloth_1' }
+            { id: 'pic_book', name: '绘本图书', total: 4, icon: 'kg_book_dino' },
+            { id: 'art', name: '画笔文具', total: 4, icon: 'kg_crayon' },
+            { id: 'plush', name: '毛绒玩偶', total: 4, icon: 'plush_bear' },
+            { id: 'blocks', name: '积木玩具', total: 4, icon: 'kg_block_color' },
+            { id: 'pillow', name: '午睡抱枕', total: 4, icon: 'kg_pillow_cloud' }
           ],
           items: [
-            { id: 'l1_20', cat: 'snack', label: '棒棒糖', img: 'snack_2', x: 90.0, y: 27, w: 4.8, rot: -20, sy: 0.85, z: 3 },
-            { id: 'l1_9', cat: 'snack', label: '曲奇饼干', img: 'snack_cookie', x: 82.0, y: 22, w: 6.09, rot: 0, sy: 0.94, z: 2 },
-            { id: 'l1_10', cat: 'snack', label: '爆米花', img: 'snack_3', x: 29.0, y: 12.2, w: 8.5, rot: 0, sy: 0.94, z: 2 },
-            { id: 'l1_19', cat: 'snack', label: '薯片', img: 'snack_1', x: 16.0, y: 17.2, w: 10.5, rot: 10, sy: 0.88, z: 3 },
-            { id: 'l1_11', cat: 'photo', label: '多肉照', img: 'photo_3', x: 65.0, y: 36, w: 11, rot: -14, sy: 0.76, z: 1 },
-            { id: 'l1_4', cat: 'photo', label: '宇航员照', img: 'photo_4', x: 59.0, y: 38, w: 11.5, rot: 15, sy: 0.76, z: 2 },
-            { id: 'l1_16', cat: 'photo', label: '猫咪照', img: 'photo_1', x: 55.0, y: 41, w: 11.5, rot: -10, sy: 0.76, z: 4 },
-            { id: 'l1_17', cat: 'photo', label: '狗狗照', img: 'photo_2', x: 51.0, y: 43, w: 11.5, rot: 6, sy: 0.76, z: 6 },
-            { id: 'l1_3', cat: 'elec', label: '游戏机', img: 'elec_4', x: 42.0, y: 39, w: 6.5, rot: 18, sy: 0.80, z: 2 },
-            { id: 'l1_8', cat: 'elec', label: '耳机', img: 'elec_1', x: 33.0, y: 43, w: 14, rot: -12, sy: 0.82, z: 4 },
-            { id: 'l1_18', cat: 'elec', label: '手柄', img: 'elec_2', x: 24.0, y: 47, w: 12.5, rot: 10, sy: 0.82, z: 6 },
-            { id: 'l1_7', cat: 'elec', label: '鼠标', img: 'elec_3', x: 31.0, y: 51, w: 4.6, rot: 22, sy: 0.82, z: 3 },
-            { id: 'l1_12', cat: 'mag', label: '露营杂志', img: 'mag_4', x: 45.0, y: 49, w: 15.5, rot: 18, sy: 0.75, z: 1 },
-            { id: 'l1_13', cat: 'mag', label: '公主杂志', img: 'mag_3', x: 42.0, y: 51, w: 15.5, rot: 7, sy: 0.75, z: 3 },
-            { id: 'l1_14', cat: 'mag', label: '机械杂志', img: 'mag_2', x: 39.0, y: 53, w: 15.5, rot: -6, sy: 0.75, z: 5 },
-            { id: 'l1_15', cat: 'mag', label: '太空杂志', img: 'mag_1', x: 36.0, y: 55, w: 15.5, rot: -16, sy: 0.75, z: 7 },
-            { id: 'l1_1', cat: 'cloth', label: '黄毛衣', img: 'cloth_yellow_v2', x: 39.66, y: 80.86, w: 22.77, rot: 0, sy: 1.0, z: 2, bgAligned: true },
-            { id: 'l1_5', cat: 'cloth', label: '开衫外套', img: 'draped_coat', x: 81.32, y: 72.15, w: 34.08, rot: 0, sy: 1.0, z: 5, bgAligned: true },
-            { id: 'l1_2', cat: 'cloth', label: '蓝卫衣', img: 'cloth_hoodie_v2', x: 14.96, y: 88.39, w: 29.32, rot: 0, sy: 1.0, z: 2, bgAligned: true },
-            { id: 'l1_6', cat: 'cloth', label: '条纹围巾', img: 'cloth_scarf_v2', x: 16.44, y: 46.15, w: 23.36, rot: 0, sy: 1.0, z: 4, bgAligned: true }
+            { id: 'l1_1', cat: 'pic_book', label: '恐龙绘本', img: 'kg_book_dino', x: 58.0, y: 15.5, w: 12.5, rot: -4, sy: 0.92, z: 3 },
+            { id: 'l1_2', cat: 'pic_book', label: '星空绘本', img: 'kg_book_star', x: 56.5, y: 24.5, w: 12.5, rot: 3, sy: 0.92, z: 3 },
+            { id: 'l1_3', cat: 'pic_book', label: '精装书', img: 'book_open', x: 54.0, y: 45.5, w: 15.5, rot: -10, sy: 0.82, z: 2 },
+            { id: 'l1_4', cat: 'pic_book', label: '贴纸本', img: 'kg_sticker_book', x: 63.0, y: 49.5, w: 14.0, rot: 12, sy: 0.84, z: 5 },
+            { id: 'l1_5', cat: 'art', label: '蜡笔', img: 'kg_crayon', x: 19.0, y: 36.5, w: 9.5, rot: -20, sy: 0.88, z: 3 },
+            { id: 'l1_6', cat: 'art', label: '画笔', img: 'kg_paintbrush', x: 43.0, y: 46.0, w: 11.0, rot: -26, sy: 0.88, z: 3 },
+            { id: 'l1_7', cat: 'art', label: '胶水棒', img: 'kg_glue_stick', x: 74.5, y: 50.0, w: 8.0, rot: 14, sy: 0.90, z: 4 },
+            { id: 'l1_8', cat: 'art', label: '儿童剪刀', img: 'kg_scissors', x: 69.0, y: 56.5, w: 11.0, rot: -16, sy: 0.86, z: 5 },
+            { id: 'l1_9', cat: 'plush', label: '泰迪熊', img: 'plush_bear_cream', x: 31.0, y: 31.0, w: 11.5, rot: -4, sy: 0.94, z: 3 },
+            { id: 'l1_10', cat: 'plush', label: '小白兔', img: 'plush_bunny', x: 65.5, y: 26.0, w: 10.0, rot: 2, sy: 0.94, z: 3 },
+            { id: 'l1_11', cat: 'plush', label: '泰迪熊', img: 'plush_bear_pink', x: 47.0, y: 80.5, w: 13.0, rot: 6, sy: 0.94, z: 4 },
+            { id: 'l1_12', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 83.2, y: 81.8, w: 11.5, rot: -4, sy: 0.94, z: 5 },
+            { id: 'l1_13', cat: 'blocks', label: '字母木块', img: 'kg_block_wood', x: 68.5, y: 18.5, w: 9.0, rot: 4, sy: 0.94, z: 3 },
+            { id: 'l1_14', cat: 'blocks', label: '拼插积木', img: 'kg_block_color', x: 49.0, y: 52.5, w: 10.5, rot: 8, sy: 0.92, z: 4 },
+            { id: 'l1_15', cat: 'blocks', label: '积木塔', img: 'kg_block_tower', x: 26.0, y: 86.5, w: 10.5, rot: -3, sy: 0.94, z: 5 },
+            { id: 'l1_16', cat: 'blocks', label: '拼插积木', img: 'kg_block_color', x: 43.0, y: 88.0, w: 10.0, rot: 14, sy: 0.92, z: 5 },
+            { id: 'l1_17', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 40.2, y: 64.5, w: 13.5, rot: -6, sy: 0.90, z: 4 },
+            { id: 'l1_18', cat: 'pillow', label: '月亮抱枕', img: 'kg_pillow_moon', x: 20.0, y: 79.0, w: 14.5, rot: -10, sy: 0.90, z: 2 },
+            { id: 'l1_19', cat: 'pillow', label: '猫咪抱枕', img: 'kg_pillow_cat', x: 34.5, y: 84.5, w: 14.5, rot: 4, sy: 0.90, z: 3 },
+            { id: 'l1_20', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 75.5, y: 85.5, w: 13.2, rot: -8, sy: 0.90, z: 3 }
           ]
         },
         2: {
