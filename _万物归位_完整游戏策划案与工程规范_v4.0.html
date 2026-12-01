@@ -820,6 +820,15 @@
       <li><strong>挂件与 90° 搭挂 4 层景深硬规</strong>：严格执行 <code>后墙/挂架挂件 (z=5) &lt; 长椅/木凳前缘 90° 搭挂件 (z=16–18) &lt; 同家具坐面/桌面静物 (z=20–24) &lt; 前景地面散件</code>；全部 19 处木钉/挂钩与 12 处 90° 折痕搭挂（含 L16 右下长椅与 L20 左下木凳的 <code>edgeDir: &#39;\&#39;</code> 反向透视）均通过 <code>audit_anchors.py</code> 4× 空底红十字核验与 115 件全量合成图目视验收。</li>
       <li><strong>关卡手账新增「🎡 游乐园」主题筛选标签</strong>：<code>#levels-theme-tabs</code> 与 <code>LEVEL_THEME_MAP</code> 同步扩展 <code>park</code> 分类，支持一键筛选第 16–20 关。</li>
       <li><strong>自动门禁全绿通过</strong>：<code>validate_levels.py --levels 16 17 18 19 20</code> 7 项门禁 0 违规通过（槽位峰值 0.00–1.73 / 5，难度 2★，400×540 均宽 43.2–47.7px）。</li>
+      <li><strong>关卡手账升级（每页 6 关 + 双序号）</strong>：关卡选择页调整为 2×3 每页 6 张场景明信片（缩略图 <code>h-24</code>），每张卡片同时配备缩略图角标（<code>No.01</code>–<code>No.20</code>）与标题行内嵌序号标签（<code>第1关</code>–<code>第20关</code>）。</li>
+      <li><strong>游乐园复盘沉淀的新增工程红线（Gate 8，已写入 <code>validate_levels.py</code>）</strong>：
+        <ol>
+          <li><strong>底图先裁 2.0 再布点 + 细长竖图比例红线</strong>：5 张游乐园底图统一垂直紧凑裁切至 <code>1376×688</code>（宽高比 <code>2.00</code>）；细长竖图小件（易拉罐、水瓶、汽水杯、甜筒，<code>高/宽 ≥ 1.6</code>）在宽幅关中宽度严格锁定 <code>≤ 3.2%</code>（易拉罐 <code>2.6%</code>、水瓶 <code>2.7%</code>、甜筒 <code>2.8%</code>），严禁靠拉大小件凑均宽。</li>
+          <li><strong>无包装食物严禁落地</strong>：热狗棒、椒盐卷饼、甜筒、棉花糖、三明治、爆米花、棒棒糖等所有食物类强制只分布在桌台、柜台、餐车、长椅、货架等高处表面，物理隔离地面采样区。</li>
+          <li><strong>分类零交叉纯度规范</strong>：禁用「嘉年华奖品」类抽象大类及“A 与 B”复合类；「毛毯」「发箍」「游园门票」「拍立得相机」各自独立成纯类，「衣物」仅含真实服饰，「帽子」不含发箍，「饮料」不含空杯。</li>
+          <li><strong>四边外接框零出框 + 闭合白孔复检</strong>：布点及裁图重算后强制按每张贴图真实宽高比夹紧四边安全边距（Gate 8 自动拦截出框）；含镂空洞的新素材必须执行内部纯白孔洞挖空并通过棋盘格接触表目视确认。</li>
+        </ol>
+      </li>
     </ul>
   </section>
 

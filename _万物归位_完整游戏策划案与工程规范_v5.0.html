@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《万物归位》完整游戏策划案与工程规范 v5.0</title>
+  <style>
+    :root { --bg:#faf4e8; --card:#fffdf8; --ink:#3d291a; --muted:#6e553e; --border:#d9c5a7; --accent:#e07a5f; --mint:#3d9970; --tag:#f3e4cb; --warn:#fff3e0; --warnbd:#f0b25c; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:28px 18px 64px; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif; line-height:1.65; font-size:15px; }
+    main { max-width:1040px; margin:0 auto; }
+    header.hero { background:linear-gradient(135deg,#fffaf0 0%,#f5e6cc 100%); border:2px solid var(--ink); border-radius:20px; padding:26px 28px; box-shadow:0 5px 0 #c9b393; margin-bottom:22px; }
+    header.hero h1 { margin:0 0 8px; font-size:26px; }
+    .meta-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .pill { display:inline-block; padding:3px 10px; border-radius:999px; background:var(--tag); border:1px solid var(--border); font-size:12px; font-weight:700; color:var(--ink); }
+    .pill.accent { background:var(--accent); color:#fff; border-color:var(--ink); }
+    .pill.mint { background:var(--mint); color:#fff; border-color:var(--ink); }
+    nav.toc { background:var(--card); border:1.5px solid var(--border); border-radius:14px; padding:14px 18px; margin-bottom:22px; display:flex; flex-wrap:wrap; gap:10px 18px; }
+    nav.toc a { color:var(--ink); text-decoration:none; font-weight:700; font-size:13.5px; }
+    nav.toc a:hover { color:var(--accent); text-decoration:underline; }
+    section.card { background:var(--card); border:1.5px solid var(--border); border-radius:16px; padding:22px 26px; margin-bottom:20px; box-shadow:0 2px 0 #e6d5bc; }
+    h2 { margin:0 0 14px; font-size:19px; color:var(--ink); border-left:5px solid var(--accent); padding-left:10px; }
+    h3 { margin:16px 0 8px; font-size:15.5px; color:#5c3d22; }
+    ul,ol { margin:6px 0 12px; padding-left:22px; }
+    li { margin-bottom:6px; }
+    code { background:#f5ead6; padding:1px 6px; border-radius:5px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:#7a2e1d; }
+    table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13.5px; }
+    th,td { border:1px solid var(--border); padding:7px 10px; text-align:left; }
+    th { background:#f3e4cb; font-weight:800; color:var(--ink); }
+    tr:nth-child(even) td { background:#fdf9f2; }
+    .callout { background:var(--warn); border:1.5px solid var(--warnbd); border-radius:12px; padding:12px 16px; margin:12px 0; font-size:14px; }
+    details.archive { background:#f7efe0; border:1.5px dashed var(--border); border-radius:14px; padding:14px 18px; margin-top:24px; }
+    details.archive summary { cursor:pointer; font-weight:800; color:var(--muted); font-size:14.5px; }
+    .num { font-variant-numeric:tabular-nums; text-align:center; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>《万物归位》完整游戏策划案与工程规范 v5.0</h1>
+    <p style="margin:0;color:var(--muted);">唯一现行事实源（Single Source of Truth）· 清理历史版本冗余与前后冲突，直接对齐 <code>index.html</code> 与 <code>scripts/validate_levels.py</code>（Gate 1–8 全 20 关生效）。</p>
+    <div class="meta-row">
+      <span class="pill accent">v5.0 权威基线</span>
+      <span class="pill mint">20 关 · 4 大主题系列</span>
+      <span class="pill">239 注册/换色资源</span>
+      <span class="pill">143 美式英语词条（General American IPA）</span>
+      <span class="pill">Gate 1–8 全量门禁</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#s1">一、全局总览与 20 关总表</a>
+    <a href="#s2">二、核心玩法、手账 UI 与双语学习</a>
+    <a href="#s3">三、空间美术、物理比例与挂/搭分层</a>
+    <a href="#s4">四、分类纯度与纯美式词库规范</a>
+    <a href="#s5">五、Gate 1–8 门禁与视觉验收 SOP</a>
+    <a href="#s6">六、技术架构、小红书合图与发布铁律</a>
+    <a href="#s7">七、版本变更与历史归档</a>
+  </nav>
+
+  <section id="s1" class="card">
+    <h2>一、全局总览与 20 关量化总表</h2>
+    <p><strong>《万物归位》</strong>是一款融合<strong>高俯视 3/4 轴测手绘整理收纳</strong>与<strong>轻量化美式英语听读记忆</strong>的竖屏 H5 小游戏（单源码 <code>index.html</code>，支持 GitHub Pages 试玩与小红书迷你工具离线包）。当前实装 <strong>20 关</strong>，覆盖 4 大主题：</p>
+    <ul>
+      <li><strong>🏠 居家系列（L1–L4）</strong>：L1《童趣小书房》、L2《周末次卧》、L3《阳光大客厅》、L4《天台小花园》</li>
+      <li><strong>🏕️ 户外露营系列（L5–L6, L8–L10）</strong>：L5《森林露营地》、L6《湖畔天幕营地》、L8《房车露营》、L9《雪山露营》、L10《海边露营》</li>
+      <li><strong>🎒 校园幼儿园系列（L7, L11–L15）</strong>：L7《阳光幼儿园》、L11《创意美工室》、L12《温馨午睡室》、L13《阳光小食堂》、L14《快乐音乐角》、L15《户外大操场》</li>
+      <li><strong>🎡 游乐园系列（L16–L20）</strong>：L16《欢乐入口广场》、L17《梦幻旋转木马》、L18《甜心小吃街》、L19《欢乐嘉年华摊位》、L20《奇趣纪念品屋》</li>
+    </ul>
+    <table>
+      <thead>
+        <tr><th>关次</th><th>关卡名称</th><th>主题</th><th class="num">件数</th><th>底图规格（宽高比）</th><th class="num">w 范围</th><th class="num">400×540 均宽</th><th class="num">目标难度</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">L1</td><td>童趣小书房（原创 3:4）</td><td>🏠 居家</td><td class="num">20</td><td>672×896（0.75 单屏）</td><td class="num">8.0%–15.5%</td><td class="num">47.7px</td><td class="num">2★ 新手引导</td></tr>
+        <tr><td class="num">L2</td><td>周末次卧</td><td>🏠 居家</td><td class="num">42</td><td>672×896（0.75 单屏）</td><td class="num">4.1%–21.0%</td><td class="num">50.2px</td><td class="num">进阶单屏</td></tr>
+        <tr><td class="num">L3</td><td>阳光大客厅</td><td>🏠 居家</td><td class="num">100</td><td>1280×720（1.78 宽屏）</td><td class="num">2.5%–8.6%</td><td class="num">44.6px</td><td class="num">首个宽幅</td></tr>
+        <tr><td class="num">L4</td><td>天台小花园</td><td>🏠 居家</td><td class="num">115</td><td>1376×768（1.79 宽屏）</td><td class="num">2.6%–6.8%</td><td class="num">48.1px</td><td class="num">≤ 4★</td></tr>
+        <tr><td class="num">L5–L6</td><td>森林露营地 / 湖畔天幕营地</td><td>🏕️ 户外</td><td class="num">115</td><td>1376×768（1.79 宽屏）</td><td class="num">2.5%–7.8%</td><td class="num">44.7–46.0px</td><td class="num">≤ 4★</td></tr>
+        <tr><td class="num">L7</td><td>阳光幼儿园</td><td>🎒 校园</td><td class="num">115</td><td>1376×668（2.06 裁切）</td><td class="num">2.6%–7.0%</td><td class="num">46.2px</td><td class="num">≤ 4★</td></tr>
+        <tr><td class="num">L8–L10</td><td>房车 / 雪山 / 海边露营</td><td>🏕️ 户外</td><td class="num">115</td><td>1376×768（1.79 宽屏）</td><td class="num">2.7%–7.6%</td><td class="num">43.6–45.0px</td><td class="num">≤ 4★</td></tr>
+        <tr><td class="num">L11–L15</td><td>美工 / 午睡 / 食堂 / 音乐 / 操场</td><td>🎒 校园</td><td class="num">115</td><td>1376×668（2.06 裁切）</td><td class="num">3.0%–6.8%</td><td class="num">48.7–57.4px</td><td class="num">≤ 4★</td></tr>
+        <tr><td class="num">L16–L20</td><td>入口广场 / 木马 / 小吃街 / 嘉年华 / 纪念品屋</td><td>🎡 游乐园</td><td class="num">115</td><td>1376×688（2.00 裁切）</td><td class="num">2.6%–6.4%</td><td class="num">45.6–54.9px</td><td class="num">2★（峰值 ≤ 1.4/5）</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>新宽幅关数值铁律（L4+ 统一标准）</strong>：每关固定 <code>115</code> 件、零纯干扰物（箱物账目核平）、初始 <code>5</code> 个临时槽（第 6/7 槽答题解锁）、策略临时槽位峰值 <code>≤ 4.1 / 5</code>、综合难度 <code>≤ 4★</code>、400×540 均宽 <code>≥ 42.0px</code>。</div>
+  </section>
+
+  <section id="s2" class="card">
+    <h2>二、核心玩法、手账 UI 与双语学习系统</h2>
+    <ul>
+      <li><strong>暖调鼠尾草绿首页</strong>：主进度按钮、关卡手账入口、「📖 单词本」、排行榜（小红书 9.51+ 接口，45s 缓存 + 本地降级）、关注作者（站内复制小红书号 <code>294921436</code>）与分享。</li>
+      <li><strong>2×3 分页手账关卡页（每页 6 关）</strong>：顶部 5 个主题筛选（全部 / 🏠 居家 / 🏕️ 户外 / 🎒 校园 / 🎡 游乐园）；每张明信片固定 <code>h-24</code> 缩略图 + <strong>双序号标识</strong>（角标 <code>No.01</code>–<code>No.20</code> + 标题行 <code>第1关</code>–<code>第20关</code>），底部翻页。</li>
+      <li><strong>紧凑双行 HUD</strong>：顶部收纳箱「进度条 + <code>x/y</code>（满箱 ✓）」合一胶囊（高 68px），下方 5+2 临时槽位与<strong>双行常驻美式词条栏</strong>（单词 + General American IPA + 高频美式短语点读）。</li>
+      <li><strong>三层镂空点击容错（<code>hitTestItem</code>）</strong>：① 实心像素精确命中 → ② <code>filledMask</code> 闭合镂空命中（衣架/三角铁/剪刀/眼镜/套圈/椒盐卷饼等）→ ③ 5px/11px 八方向触控容错。</li>
+      <li><strong>60 秒轮廓呼吸提示 &amp; 默认背景对齐</strong>：空闲 60s（3 分钟冷却）沿透明 PNG 轮廓绘双层暖金呼吸辉光并自动平移居中；<code>getItemMetrics</code> 默认 <code>bgAligned !== false</code> 彻底防漂浮。</li>
+      <li><strong>英文答题解锁与语音防冲突</strong>：第 3 箱答对 2 题、第 6/7 槽与复活答对 1 题（<code>#quiz-modal z-[70]</code>）；选项按钮禁用 <code>hover:</code> 改用 <code>active:</code> 防 iOS 粘滞；<code>scheduleQuizAdvance</code> 等待 <code>voice.isSpeaking</code> 结束 + <code>160ms</code> 间隔再播下一题。</li>
+    </ul>
+  </section>
+
+  <section id="s3" class="card">
+    <h2>三、空间美术、物理比例与挂/搭 4 层景深规范</h2>
+    <h3>1. 宽幅底图构图与「先裁 2.0 后布点」铁律</h3>
+    <ul>
+      <li><strong>空场景纯净生成</strong>：宽幅新关底图须为高俯视 3/4 轴测空场景，严禁包含任何人物、文字、LOGO 或可收集小杂物，且每关预置明确的<strong>可挂墙钉/挂架</strong>与<strong>无扶手直边长椅/木桌</strong>。</li>
+      <li><strong>先裁至 2.00–2.06 再布点</strong>：新生成 <code>1376×768</code>（1.79）底图须先垂直裁切去掉顶部/底部多余留白至 <code>1376×688</code>（2.00）或 <code>1376×668</code>（2.06），再读取 5% 网格坐标布点，杜绝后期补裁导致底部物品出框。</li>
+    </ul>
+    <h3>2. 四档物理比例与细长竖图红线</h3>
+    <ul>
+      <li><strong>宽幅关 4 档宽度标准</strong>（<code>w</code> 严格落在 <code>2.4%–8.8%</code>，全关 <code>max/min ≤ 4.5x</code>）：S 档 <code>2.4%–3.2%</code>（易拉罐、矿泉水瓶、冰茶、甜筒、汽水杯、徽章、钥匙、手机、水果）；M 档 <code>3.5%–5.0%</code>（小食、相机、水晶球、鸭舌帽、发箍、墨镜、泰迪熊、套圈、气球）；L 档 <code>5.2%–6.8%</code>（背包、叠放毛衣卫衣、草帽/遮阳帽、抱枕、平铺/搭挂毛毯、牛仔长裤）；XL 档 <code>7.0%–8.8%</code>（睡袋、吉他、大纸箱、呼啦圈）。</li>
+      <li><strong>细长竖图小件红线（Gate 8）</strong>：高/宽比 ≥ 1.6 的小件（<code>soda_*</code>、<code>drink_*</code>、<code>park_soda_cup</code>、<code>park_ice_cream</code>）在宽幅关宽度强制 <code>≤ 3.2%</code>（易拉罐 <code>2.6%</code>、水瓶 <code>2.7%</code>、甜筒 <code>2.8%</code>），严禁为凑均宽盲目拉大小件。</li>
+      <li><strong>跨关复用锁死基准宽</strong>：复用已有素材（毛衣、卫衣、泰迪熊、背包、曲奇等）必须沿用既有宽幅关基准 <code>w%</code>。</li>
+    </ul>
+    <h3>3. 挂件与 90° 搭挂 4 层景深硬规 &amp; 放置常识</h3>
+    <ol>
+      <li><strong>严格 4 层景深顺序</strong>：<code>后墙/挂架挂件 (z=5)</code> ＜ <code>长椅/木凳前缘 90° 搭挂件 (z=16–18)</code> ＜ <code>同家具坐面/桌面静物 (z=20–24)</code> ＜ <code>前景地面散件</code>。</li>
+      <li><strong>双锚点强绑定</strong>：挂钩件用 <code>HANG_ANCHORS + hookX/hookY</code>（单钩单件）；90° 搭挂件用 <code>EDGE_ANCHORS + edgeX/edgeY/edgeDir</code>（斜右下 `'/'`、斜左下 `'\'`，仅落无扶手直边前缘）。</li>
+      <li><strong>无包装/裸露食物严禁落地</strong>：热狗棒、椒盐卷饼、甜筒、棉花糖、三明治、爆米花、棒棒糖等所有食物类强制仅采样于 <code>elevated_zones</code>（桌台、柜台、餐车、长椅、货架），物理隔离地面多边形。</li>
+      <li><strong>非搭挂/非挂钩件统一贴地柔影</strong>：渲染器自动绘制暖棕椭圆接触阴影；直立件角度严控 <code>±4°</code> 内，地面扁平散件（拖鞋/贝壳）宽角度散落 + 随机镜像。</li>
+    </ol>
+  </section>
+
+  <section id="s4" class="card">
+    <h2>四、分类纯度与纯美式词库规范</h2>
+    <ul>
+      <li><strong>0.5 秒一眼归类原则</strong>：禁止使用抽象大类（黑名单：<code>小衣服 / 随身物品 / 杂物 / 玩偶服饰 / 其他 / 小物件 / 日用品 / 嘉年华奖品</code>）以及「A 与 B」复合分类名（如「门票与相机」拆分为「游园门票」+「拍立得相机」）。</li>
+      <li><strong>跨关命名全局统一</strong>：全 20 关同一分类 ID 同名同义——<code>pic_book</code> 统一为<strong>「绘本图书」</strong>，<code>backpack</code> 统一为<strong>「背包」</strong>，<code>blanket</code> 独立为<strong>「毛毯」</strong>（不混入「衣物」），<code>headband</code> 独立为<strong>「发箍」</strong>（不混入「帽子」），<code>can</code>「饮料」不含空杯。</li>
+      <li><strong>100% 纯美式英语与 General American IPA</strong>：全量 <code>ITEM_EN_MAP / ITEM_IPA_MAP / ITEM_PHRASE_MAP / CAT_EN_MAP</code> 与语音播报（有道 <code>type=2</code> + 本地 <code>en-US</code> 兜底）严禁英式用词与 RP 音标符号（<code>ɒ / əʊ / ɪə / eə</code>）。</li>
+    </ul>
+  </section>
+
+  <section id="s5" class="card">
+    <h2>五、Gate 1–8 自动化门禁与双图视觉验收 SOP</h2>
+    <table>
+      <thead>
+        <tr><th class="num">门禁</th><th>校验项（<code>python3 scripts/validate_levels.py</code>）</th><th>阻断红线</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">Gate 1</td><td>JS 语法校验（macOS <code>jsc</code>）+ 全部 <code>ASSETS_SRC</code> / <code>COLOR_VARIANTS</code> 文件存在性</td><td>语法报错或资源缺失直接阻断</td></tr>
+        <tr><td class="num">Gate 2</td><td>箱物账目核平 + 分类纯度黑名单 + 跨关分类命名一致性</td><td>件数不等、黑名单名直接阻断</td></tr>
+        <tr><td class="num">Gate 3</td><td>四档物理尺寸（2.4%–8.8%, max/min ≤ 4.5x）+ 400×540 均宽 ≥ 42px</td><td>越界或均宽 &lt; 42px 直接阻断</td></tr>
+        <tr><td class="num">Gate 4</td><td>5/3/5% 遮挡模拟 + 策略临时槽位峰值 ≤ 4.1/5 + 综合难度 ≤ 4★</td><td>峰值 &gt; 4.1 或难度 5★ 阻断</td></tr>
+        <tr><td class="num">Gate 5</td><td>纯美式英语、General American IPA 与短语 100% 覆盖（零 RP/英式词）</td><td>漏配或含英式词/RP 音标阻断</td></tr>
+        <tr><td class="num">Gate 6</td><td>关键 UI 层级红线（<code>#quiz-modal z-[70]</code>、<code>#word-dock</code>）</td><td>缺失直接阻断</td></tr>
+        <tr><td class="num">Gate 7</td><td>全库精灵连通域零游离碎点 + <code>HANG_ANCHORS</code> / <code>EDGE_ANCHORS</code> 与 <code>flipX</code> 校验</td><td>存在孤岛碎点或斜边反向阻断</td></tr>
+        <tr><td class="num">Gate 8</td><td><strong>全 20 关统一生效</strong>：四边外接框零出框 + 细长竖图小件 <code>w ≤ 3.2%</code> + 复合分类名告警</td><td>任何出框或竖图小件超宽阻断</td></tr>
+      </tbody>
+    </table>
+    <h3>人工视觉验收三件套</h3>
+    <ol>
+      <li><strong>棋盘格接触表复查</strong>：白底 3×3 切片外围漫水抠图后，对含镂空洞素材补跑闭合纯白孔洞挖空，目视确认零白洞、零白边、无畸形。</li>
+      <li><strong>4× 空底红十字锚点巡检（<code>python3 scripts/audit_anchors.py</code>）</strong>：在空底图上以 4× 放大逐一核对每件 90° 折痕搭挂件是否严丝合缝咬合家具前缘。</li>
+      <li><strong>115 件全量合成预览图目视核验</strong>：核对前景/后排景深、椅背/立柱避让、食物离地及四边余量后方可收尾。</li>
+    </ol>
+  </section>
+
+  <section id="s6" class="card">
+    <h2>六、技术架构、小红书合图与按需发布铁律</h2>
+    <ul>
+      <li><strong>单源码架构</strong>：<code>index.html</code> + <code>assets/bg/</code> + <code>assets/sprites/</code> 为唯一开发真源，禁止把图片 Base64 塞进主 HTML；按关懒加载 + 后台预载下一关。</li>
+      <li><strong>零文件运行时换色引擎（<code>COLOR_VARIANTS</code>）</strong>：玩具熊（5 色）、羽绒马甲（4 色）、画画围裙（4 色，保留口袋彩绘）通过离屏 Canvas HSL 动态生成（<code>ll &gt; 0.26</code> 保护深色描边），不增加 PNG 文件数。</li>
+      <li><strong>小红书迷你工具 200 文件上限方案（自动精灵图集）</strong>：打包时自动将全部活跃精灵按 <code>1024px</code> 宽拼合成透明 PNG 图集 + <code>atlas_manifest.json</code>，整包仅 ~22–28 个文件，远低于 200 文件上限。</li>
+    </ul>
+    <div class="callout">
+      <strong>协作与发布两条硬铁律</strong>：<br />
+      1. <strong>按需推送 GitHub</strong>：日常改关、修 Bug、调参数仅在本地修改并跑完门禁校验，<strong>只有用户明确指令「推 git / 推 GitHub」时</strong>才通过 Git MCP 提交并推送到 <code>origin/main</code>。<br />
+      2. <strong>按需打包小红书离线包</strong>：日常迭代不重打 <code>minitool_dist_atlas/</code> 与 <code>wanwu-guiwei-minitool.zip</code>，仅在用户明确要求打包小红书测试时执行合图构建与 <code>audit_artifact.py</code> 审计，且不代为上传创服平台。
+    </div>
+  </section>
+
+  <section id="s7" class="card">
+    <h2>七、版本变更摘要与历史归档</h2>
+    <ul>
+      <li><strong>v5.0（2026-12-01）</strong>：全文去冗余重写为单一事实源；全局统一 <code>pic_book → 绘本图书</code>、<code>backpack → 背包</code>；Gate 8（四边零出框 + 细长竖图比例红线 + 复合分类检查）升级为全 20 关统一门禁并兼容 <code>COLOR_VARIANTS</code> 动态换色。</li>
+      <li><strong>v4.7（2026-12-01）</strong>：新增游乐园系列 L16–L20（5 关 <code>1376×688</code> + 18 个专属素材）、挂/搭 4 层景深规范、食物严禁落地与关卡手账 2×3 每页 6 关双序号。</li>
+      <li><strong>v4.6（2026-12-01）</strong>：原创第 1 关《童趣小书房》、三层镂空点击容错、60s 轮廓提示、测验语音队列防冲突、<code>COLOR_VARIANTS</code> 换色引擎、社交与小红书 22 文件自动图集方案。</li>
+      <li><strong>v4.0–v4.5（2026-11-29–11-30）</strong>：定名《万物归位》、L1–L15 全量落地（居家/露营/校园三系列）、双语学习与答题解锁、<code>HANG_ANCHORS / EDGE_ANCHORS</code> 与 Gate 1–7 门禁体系建立。</li>
+    </ul>
+    <details class="archive">
+      <summary>📦 历史调研与早期踩坑归档（点击展开备查，不作为现行冲突依据）</summary>
+      <div style="margin-top:12px;font-size:13.5px;color:var(--muted);">
+        <p><strong>1. 早期参考调研（v1–v3 阶段）</strong>：早期曾参考市面 3×4 网格 250 关收纳游戏与三段录屏拆解，验证了「高俯视 3/4 轴测 + 宽屏横向卷轴 + 5/3/5% 轻量遮挡 + 队列驱动分层」的核心手感。现已全面升级为原创暖色手账 UI（2×3 每页 6 关 + 主题筛选）、原创《童趣小书房》首关与美式英语学习闭环。</p>
+        <p><strong>2. L8–L10 露营三部曲历史踩坑沉淀（原 v4.3）</strong>：曾暴露旧差分抠图残边、AI 合图多袖畸形、180° 薄边围巾误贴宽箱盖、正面椅贴直立外套、立柱/窄框漏抠禁放区、地面拖鞋角度呆板等问题；上述全部教训已彻底吸收进正文第三章与 Gate 7/8 门禁（全面废弃差分抠图，统一白底闭合描边 + <code>HANG_ANCHORS / EDGE_ANCHORS</code> + 全量合成图验收）。</p>
+        <p><strong>3. 旧版文档留存</strong>：历史迭代详版保留在 <code>_万物归位_完整游戏策划案与工程规范_v4.0.html</code>，后续所有开发与评估一律以本 <code>v5.0</code> 为准。</p>
+      </div>
+    </details>
+  </section>
+</main>
+</body>
+</html>

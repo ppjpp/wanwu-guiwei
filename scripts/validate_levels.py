@@ -37,7 +37,7 @@ JSC_CANDIDATES = [
 VIEWPORT_W = 400.0
 VIEWPORT_H = 540.0
 
-BANNED_CAT_NAMES = {"小衣服", "随身物品", "杂物", "玩偶服饰", "其他", "小物件", "日用品"}
+BANNED_CAT_NAMES = {"小衣服", "随身物品", "杂物", "玩偶服饰", "其他", "小物件", "日用品", "嘉年华奖品"}
 RP_IPA_PATTERNS = ["ɒ", "əʊ", "ɪə", "eə"]
 BRITISH_VOCAB_BLACKLIST = [
     r"\bcrisps\b", r"\bbiscuits?\b", r"\bjumper\b", r"\btrainers\b",
@@ -98,13 +98,16 @@ def run_jsc_syntax_and_extract(jsc_path, script_code):
 
     # Also remove AudioEngine / DOM references if any appear in that slice
     data_slice = script_code[m_start.start():m_end.start()]
-    # Remove AudioEngine class + sfx instantiation so pure data evaluates in headless jsc
-    data_slice = re.sub(r"const LOADED\s*=[\s\S]*?const sfx\s*=\s*new AudioEngine\(\);", "", data_slice)
+    # Preserve COLOR_VARIANTS while removing AudioEngine/DOM code for headless jsc
+    m_cv = re.search(r"const COLOR_VARIANTS\s*=\s*\{[\s\S]*?\};", data_slice)
+    cv_decl = m_cv.group(0) if m_cv else "const COLOR_VARIANTS = {};"
+    data_slice = re.sub(r"const LOADED\s*=[\s\S]*?const sfx\s*=\s*new AudioEngine\(\);", cv_decl, data_slice)
 
     extractor_js = f"""
 {data_slice}
 print(JSON.stringify({{
   ASSETS_SRC,
+  COLOR_VARIANTS,
   LEVELS,
   LEVEL_LIST_META,
   ITEM_EN_MAP,
@@ -373,7 +376,7 @@ def main():
     warnings = []
 
     print("=" * 68)
-    print("  《万物归位》工程规范自动门禁校验 (v4.5)")
+    print("  《万物归位》工程规范自动门禁校验 (v5.0)")
     print("=" * 68)
 
     # Read index.html
@@ -397,6 +400,10 @@ def main():
     print("[PASS] Gate 1 · JS 语法校验通过 (jsc -c RC=0)")
 
     assets_src = data["ASSETS_SRC"]
+    for _vk, _vcfg in (data.get("COLOR_VARIANTS") or {}).items():
+        _bk = _vcfg.get("base") if isinstance(_vcfg, dict) else None
+        if _bk and _bk in assets_src and _vk not in assets_src:
+            assets_src[_vk] = assets_src[_bk]
     levels = data["LEVELS"]
     meta_list = data["LEVEL_LIST_META"]
     item_en = data["ITEM_EN_MAP"]
@@ -720,6 +727,76 @@ print(issues.joined(separator: ", "))
     else:
         print("[PASS] Gate 7 · 全部 90° 边缘搭放件折痕锚点与 flipX 朝向校验通过")
 
+
+    # Gate 8: Frame Bounding-Box Safety + Tall-Sprite Proportion Guard + Compound Category Check
+    SMALL_TALL_PREFIXES = ("soda_", "drink_", "park_soda_cup", "park_ice_cream")
+    bound_errors = []
+    tall_errors = []
+    compound_cat_warns = []
+    img_dim_cache = {}
+    def get_img_dims(rel_path):
+        if rel_path in img_dim_cache:
+            return img_dim_cache[rel_path]
+        full = os.path.join(ROOT_DIR, rel_path.split("?")[0])
+        if not os.path.exists(full):
+            return None
+        try:
+            with open(full, "rb") as fh:
+                hdr = fh.read(24)
+                if hdr[:8] == b"\x89PNG\r\n\x1a\n":
+                    w, h = struct.unpack(">II", hdr[16:24])
+                    img_dim_cache[rel_path] = (w, h)
+                    return (w, h)
+        except Exception:
+            pass
+        return None
+
+    for lid in check_ids:
+        lv = levels[str(lid)]
+        is_wide = lv.get("worldWidthRatio", 1.0) > 1.2
+        bg_rel = assets_src.get(lv["bg"], "").split("?")[0]
+        bg_full = os.path.join(ROOT_DIR, bg_rel)
+        # Get bg dimensions via sips/header (reuse existing bg_dims if present, else fallback 1376x688)
+        bw, bh = 1376.0, 688.0
+        if os.path.exists(bg_full):
+            s_out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", bg_full], capture_output=True, text=True).stdout
+            mw = re.search(r"pixelWidth:\s*(\d+)", s_out)
+            mh = re.search(r"pixelHeight:\s*(\d+)", s_out)
+            if mw and mh:
+                bw, bh = float(mw.group(1)), float(mh.group(1))
+        for cat in lv["categories"]:
+            if "与" in cat["name"] or "和" in cat["name"]:
+                compound_cat_warns.append(f"L{lid}:{cat['name']}")
+        for it in lv["items"]:
+            img_k = it["img"]
+            w_pct = float(it.get("w", 4.0))
+            sy = float(it.get("sy", 1.0))
+            # 8B: Small tall drinks/cones must never exceed 3.2% width on wide levels
+            if is_wide and any(img_k.startswith(p) for p in SMALL_TALL_PREFIXES) and w_pct > 3.2:
+                tall_errors.append(f"L{lid}:{it['id']}({img_k} w={w_pct}%>3.2%)")
+            # 8A: Bounding-box frame overflow check (strict for L16+ wide levels; warn for legacy)
+            if is_wide and it.get("hookX") is None and it.get("edgeX") is None:
+                rel = assets_src.get(img_k, "")
+                dims = get_img_dims(rel)
+                if dims:
+                    pw, ph = dims
+                    half_w = w_pct / 2.0
+                    half_h = (w_pct * (ph / max(1, pw)) * sy * (bw / max(1.0, bh))) / 2.0
+                    x = float(it["x"]); y = float(it["y"])
+                    if x - half_w < -0.5 or x + half_w > 100.5 or y - half_h < -0.5 or y + half_h > 100.5:
+                        bound_errors.append(f"L{lid}:{it['id']}({img_k} @ {x},{y})")
+
+    if bound_errors:
+        errors.append(f"Gate 8 · 物品外接框超出底图边界: {bound_errors[:8]}")
+    else:
+        print("[PASS] Gate 8 · 全部物品四边外接框零出框校验通过")
+    if tall_errors:
+        errors.append(f"Gate 8 · 细长竖图小件（易拉罐/水瓶/甜筒）宽度超标 (>3.2%): {tall_errors[:8]}")
+    else:
+        print("[PASS] Gate 8 · 细长竖图小件物理比例红线校验通过")
+    if compound_cat_warns:
+        warnings.append(f"Gate 8 · 发现复合分类名（建议拆分纯类）: {sorted(set(compound_cat_warns))}")
+
     # Summary
     print("\n" + "=" * 68)
     if warnings:
@@ -733,7 +810,7 @@ print(issues.joined(separator: ", "))
         print("=" * 68)
         sys.exit(1)
     else:
-        print(f"[PASS] 全部 7 项工程门禁全绿通过！（共校验 {len(check_ids)} 关，{len(set(item_en.values()))} 个美式词条）")
+        print(f"[PASS] 全部 8 项工程门禁全绿通过！（共校验 {len(check_ids)} 关，{len(set(item_en.values()))} 个美式词条）")
         print("=" * 68)
         sys.exit(0)
 
