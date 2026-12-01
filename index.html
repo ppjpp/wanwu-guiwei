@@ -6824,7 +6824,7 @@
           const statusCornerBadge = !playable
             ? (isDevMode()
                 ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-[#d97706] text-white text-[9.5px] font-black shadow-sm">🔓 点此解锁</span>'
-                : '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-[#3d291a]/80 text-[#ffe6a7] text-[9.5px] font-black shadow-sm">🔒 待解锁</span>')
+                : '')
             : (prog.stars > 0
                 ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-[#10b981] text-white text-[9.5px] font-black">已整理</span>'
                 : (isCurrent ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-[#e07a5f] text-white text-[9.5px] font-black">当前</span>' : ''));
