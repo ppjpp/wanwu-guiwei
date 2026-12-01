@@ -793,6 +793,17 @@
             <li><strong>90° 折痕锚点与斜边朝向强绑定（<code>EDGE_ANCHORS + edgeX/edgeY/edgeDir</code>）</strong>：所有 <code>draped_edge_*</code>（90° 裤子/毛毯）禁止只靠手猜中心点 <code>(x, y)</code> 与肉眼猜 <code>flipX</code>，必须按 1% 网格实测家具前缘折痕点 <code>(edgeX, edgeY)</code> 并显式声明家具斜边方向 <code>edgeDir</code>（面向右前为 <code>'/'</code>，面向左前为 <code>'\'</code>）；渲染与碰撞由 <code>getItemMetrics</code> 根据 <code>EDGE_ANCHORS[img]</code> 自动反算中心点，<code>Gate 7</code> 自动拦截缺失 <code>edgeX/edgeY/edgeDir</code> 或 <code>flipX</code> 与 <code>edgeDir</code> 矛盾的配表；且 <code>EDGE_ANCHORS</code> 坐标必须用贴图 10% 网格实测折痕中点（如裤子 <code>[0.70, 0.34]</code>、毛毯 <code>[0.69, 0.32]</code>），禁止靠估算或从旧中心点反推；发布前必须运行 <code>python3 scripts/audit_anchors.py</code> 在<strong>空底图 4× 放大 + 折痕红十字线</strong>下逐件核查（避免 115 件杂物遮挡家具前缘导致漏检），确认每条红十字线严丝合缝压在家具前缘。</li>
           </ul>
         </li>
+        <li><strong>v4.6 近期迭代沉淀：交互手感、原创改版与小红书图集离线架构（2026-12-01 生效）</strong>：
+          <ul>
+            <li><strong>默认背景对齐防漂浮机制（<code>bgAligned !== false</code>）</strong>：<code>getItemMetrics</code> 默认按背景图实际渲染矩形（<code>getBgRect()</code>）计算物品位置，彻底杜绝新关漏写 <code>bgAligned: true</code> 导致的跨屏漂浮；新手引导手势 <code>#tut-hint</code> 同步改为按目标物品屏幕坐标动态定位在物品上方。</li>
+            <li><strong>三层镂空与纤细物品点击容错</strong>：<code>buildHitBuffer</code> 加载贴图时自动通过边界洪泛填充生成闭合区域掩码 <code>filledMask</code>；<code>hitTestItem</code> 按「① 实心像素精确命中 → ② 闭合镂空区域命中（衣架/三角铁/剪刀/眼镜/泳圈）→ ③ <code>5px / 11px</code> 八方向指尖容错」三层优先级判定，且遮挡计算 <code>isItemOccluded</code> 仍严格使用原始实心像素。</li>
+            <li><strong>60 秒无操作轮廓呼吸高亮（3 分钟冷却）</strong>：局内空闲满 <code>60s</code> 且距上次触发满 <code>180s</code> 时，优先选中当前激活收纳箱对应的未遮挡物品（宽屏自动平移居中），沿透明 PNG 轮廓绘制双层柔和暖金呼吸辉光（取消大圆光晕与缩放跳动），点击任意物品立即清零。</li>
+            <li><strong>测验交互去残留与语音防冲突（<code>scheduleQuizAdvance</code>）</strong>：全部 4 种测验题型选项按钮移除 <code>hover:</code> 改用 <code>active:</code>，消除 iOS Safari 悬停态残留变色；答题后等待 <code>voice.isSpeaking</code> 结束并留出 <code>160ms</code> 间隔再切入下一题播音（附最长超时兜底），彻底解决前后题语音抢播。</li>
+            <li><strong>原创差异化改版（第 1 关《童趣小书房》+「📖 收纳手账」翻页关卡页）</strong>：第 1 关全面替换为 3:4 原创儿童书房（<code>kids_study_bg.jpg</code>，绘本图书/画笔文具/毛绒玩偶/积木玩具/午睡抱枕 5 类 20 件）；关卡列表改版为每页 4 关（<code>2×2</code>）大缩略图实景明信片（<code>h-36</code>）+ 真实上下翻页 + 主题分区筛选（居家/户外/校园/游乐园）+ 总整理进度条与星数徽章。</li>
+            <li><strong>零文件多色变体引擎（<code>COLOR_VARIANTS</code>）与抱枕扩充</strong>：玩具熊（5 色：焦糖棕/暖奶油/草莓粉/蜂蜜黄/薄荷绿）、羽绒马甲（4 色）、画画围裙（4 色，仅换底布保留口袋彩绘）通过离屏 Canvas HSL 运行时换色（<code>ll &gt; 0.26</code> 保护深棕描边，附本地染色兜底），0 新增文件；抱枕扩充至 5 种造型（云朵、星星、月亮、爱心、猫咪）。</li>
+            <li><strong>社交与小红书迷你工具容器规范（单源码按需打包 + 自动精灵图集）</strong>：首页接入排行榜（小红书 <code>submitScore/getRankList/getMyRank</code> 9.51+，45s 缓存，本地战绩降级）、关注作者（小红书号 <code>294921436</code> 站内复制弹窗，避开已下线关注弹窗 API）、分享（<code>miniTool.share</code> / <code>navigator.share</code> / 文案复制）；通关页新增分享战绩、发评论（<code>interactionOpenApi</code> + <code>writeTempFile</code>）及本关单词巩固测验/精学引导。日常开发以 <code>index.html</code> 为唯一源码，发布小红书前按需一键执行「自动 <code>1024</code> 精灵合图（199 文件 → 22 文件，预留 178 文件余量）+ 离线样式内联 + ES2017/Chrome 61 兼容 + 容器 Storage/Vibrate 适配」；待全部关卡开发完成后统一制作离线真人美式发音音频雪碧图（Base64 <code>.json</code> 分片）。</li>
+          </ul>
+        </li>
       </ol>
     </section>
   </main>

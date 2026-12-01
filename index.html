@@ -426,20 +426,36 @@
       </div>
     </div>
 
-    <!-- ==================== SCREEN 2: LEVEL SELECT ==================== -->
+    <!-- ==================== SCREEN 2: LEVEL SELECT (COZY JOURNAL) ==================== -->
     <div id="screen-levels" class="hidden lobby-bg flex-1 flex flex-col p-4 overflow-hidden">
-      <header class="flex items-center justify-between mb-4 shrink-0">
+      <header class="flex items-center justify-between mb-2.5 shrink-0">
         <button id="btn-levels-back" type="button" class="btn-3d w-9 h-9 rounded-xl bg-white flex items-center justify-center font-black text-[#4a3525]">‹</button>
-        <h2 class="text-2xl font-black text-white drop-shadow-[0_2px_0_#4a3525]">关卡列表</h2>
-        <div class="w-9"></div>
+        <h2 class="text-xl font-black text-white drop-shadow-[0_2px_0_#4a3525]">📖 收纳手账</h2>
+        <div id="levels-star-badge" class="px-2.5 py-1 rounded-full bg-[#fffaf0] border-2 border-[#4a3525] text-[11px] font-black text-[#b45309] tabular-nums shadow-xs">⭐ 0/45</div>
       </header>
 
-      <div id="levels-grid" class="grid grid-cols-3 gap-2.5 flex-1 content-start overflow-y-auto pb-2"></div>
+      <div class="rounded-2xl bg-[#fffaf0] border-2 border-[#4a3525] p-2.5 mb-2.5 shrink-0 shadow-[0_2px_0_#4a3525]">
+        <div class="flex items-center justify-between text-[11px] font-extrabold text-[#5c432c] mb-1.5">
+          <span id="levels-progress-text">已整理 0 / 15 个场景</span>
+          <span id="levels-progress-pct" class="text-[#d96b43] font-black tabular-nums">0%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[#e7d4b5] overflow-hidden border border-[#c9b393]">
+          <div id="levels-progress-bar" class="h-full bg-[#4eb89c] transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div id="levels-theme-tabs" class="flex items-center gap-1.5 mt-2">
+          <button type="button" data-lvl-theme="all" class="flex-1 py-1 rounded-lg bg-[#4a3525] text-white text-[10px] font-black transition">全部</button>
+          <button type="button" data-lvl-theme="home" class="flex-1 py-1 rounded-lg bg-[#f7eedc] text-[#5c432c] text-[10px] font-bold transition">🏠 居家</button>
+          <button type="button" data-lvl-theme="outdoor" class="flex-1 py-1 rounded-lg bg-[#f7eedc] text-[#5c432c] text-[10px] font-bold transition">🏕️ 户外</button>
+          <button type="button" data-lvl-theme="campus" class="flex-1 py-1 rounded-lg bg-[#f7eedc] text-[#5c432c] text-[10px] font-bold transition">🎒 校园</button>
+        </div>
+      </div>
 
-      <footer class="flex items-center justify-between pt-3 shrink-0">
-        <button id="btn-prev-page" type="button" class="btn-3d px-4 py-2 rounded-xl bg-[#f5c76b] text-xs font-black text-[#3d291a] opacity-60">上一页</button>
-        <span id="page-indicator" class="text-sm font-black text-[#4a3525]">1 / 21</span>
-        <button id="btn-next-page" type="button" class="btn-3d px-4 py-2 rounded-xl bg-[#f5b041] text-xs font-black text-[#3d291a]">下一页</button>
+      <div id="levels-grid" class="grid grid-cols-2 gap-3 flex-1 content-start overflow-y-auto pb-1"></div>
+
+      <footer class="flex items-center justify-between pt-2.5 shrink-0">
+        <button id="btn-prev-page" type="button" class="btn-3d px-3.5 py-1.5 rounded-xl bg-[#fffaf0] text-xs font-black text-[#3d291a] transition">‹ 上一页</button>
+        <span id="page-indicator" class="px-3 py-1 rounded-full bg-[#4a3525]/80 text-white text-xs font-black tabular-nums">第 1 / 4 页</span>
+        <button id="btn-next-page" type="button" class="btn-3d px-3.5 py-1.5 rounded-xl bg-[#f5c76b] text-xs font-black text-[#3d291a] transition">下一页 ›</button>
       </footer>
     </div>
 
@@ -1022,26 +1038,26 @@
             { id: 'pillow', name: '午睡抱枕', total: 4, icon: 'kg_pillow_cloud' }
           ],
           items: [
-            { id: 'l1_1', cat: 'pic_book', label: '恐龙绘本', img: 'kg_book_dino', x: 58.0, y: 15.5, w: 12.5, rot: -4, sy: 0.92, z: 3 },
-            { id: 'l1_2', cat: 'pic_book', label: '星空绘本', img: 'kg_book_star', x: 56.5, y: 24.5, w: 12.5, rot: 3, sy: 0.92, z: 3 },
-            { id: 'l1_3', cat: 'pic_book', label: '精装书', img: 'book_open', x: 54.0, y: 45.5, w: 15.5, rot: -10, sy: 0.82, z: 2 },
-            { id: 'l1_4', cat: 'pic_book', label: '贴纸本', img: 'kg_sticker_book', x: 63.0, y: 49.5, w: 14.0, rot: 12, sy: 0.84, z: 5 },
-            { id: 'l1_5', cat: 'art', label: '蜡笔', img: 'kg_crayon', x: 19.0, y: 36.5, w: 9.5, rot: -20, sy: 0.88, z: 3 },
-            { id: 'l1_6', cat: 'art', label: '画笔', img: 'kg_paintbrush', x: 43.0, y: 46.0, w: 11.0, rot: -26, sy: 0.88, z: 3 },
-            { id: 'l1_7', cat: 'art', label: '胶水棒', img: 'kg_glue_stick', x: 74.5, y: 50.0, w: 8.0, rot: 14, sy: 0.90, z: 4 },
-            { id: 'l1_8', cat: 'art', label: '儿童剪刀', img: 'kg_scissors', x: 69.0, y: 56.5, w: 11.0, rot: -16, sy: 0.86, z: 5 },
-            { id: 'l1_9', cat: 'plush', label: '泰迪熊', img: 'plush_bear_cream', x: 31.0, y: 31.0, w: 11.5, rot: -4, sy: 0.94, z: 3 },
-            { id: 'l1_10', cat: 'plush', label: '小白兔', img: 'plush_bunny', x: 65.5, y: 26.0, w: 10.0, rot: 2, sy: 0.94, z: 3 },
-            { id: 'l1_11', cat: 'plush', label: '泰迪熊', img: 'plush_bear_pink', x: 47.0, y: 80.5, w: 13.0, rot: 6, sy: 0.94, z: 4 },
-            { id: 'l1_12', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 83.2, y: 81.8, w: 11.5, rot: -4, sy: 0.94, z: 5 },
-            { id: 'l1_13', cat: 'blocks', label: '字母木块', img: 'kg_block_wood', x: 68.5, y: 18.5, w: 9.0, rot: 4, sy: 0.94, z: 3 },
-            { id: 'l1_14', cat: 'blocks', label: '拼插积木', img: 'kg_block_color', x: 49.0, y: 52.5, w: 10.5, rot: 8, sy: 0.92, z: 4 },
-            { id: 'l1_15', cat: 'blocks', label: '积木塔', img: 'kg_block_tower', x: 26.0, y: 86.5, w: 10.5, rot: -3, sy: 0.94, z: 5 },
-            { id: 'l1_16', cat: 'blocks', label: '拼插积木', img: 'kg_block_color', x: 43.0, y: 88.0, w: 10.0, rot: 14, sy: 0.92, z: 5 },
-            { id: 'l1_17', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 40.2, y: 64.5, w: 13.5, rot: -6, sy: 0.90, z: 4 },
-            { id: 'l1_18', cat: 'pillow', label: '月亮抱枕', img: 'kg_pillow_moon', x: 20.0, y: 79.0, w: 14.5, rot: -10, sy: 0.90, z: 2 },
-            { id: 'l1_19', cat: 'pillow', label: '猫咪抱枕', img: 'kg_pillow_cat', x: 34.5, y: 84.5, w: 14.5, rot: 4, sy: 0.90, z: 3 },
-            { id: 'l1_20', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 75.5, y: 85.5, w: 13.2, rot: -8, sy: 0.90, z: 3 }
+            { id: 'l1_1', cat: 'pic_book', label: '恐龙绘本', img: 'kg_book_dino', x: 58.0, y: 15.5, w: 12.5, rot: -4, sy: 0.92, z: 3, bgAligned: true },
+            { id: 'l1_2', cat: 'pic_book', label: '星空绘本', img: 'kg_book_star', x: 56.5, y: 24.5, w: 12.5, rot: 3, sy: 0.92, z: 3, bgAligned: true },
+            { id: 'l1_3', cat: 'pic_book', label: '精装书', img: 'book_open', x: 54.0, y: 45.5, w: 15.5, rot: -10, sy: 0.82, z: 2, bgAligned: true },
+            { id: 'l1_4', cat: 'pic_book', label: '贴纸本', img: 'kg_sticker_book', x: 63.0, y: 49.5, w: 14.0, rot: 12, sy: 0.84, z: 5, bgAligned: true },
+            { id: 'l1_5', cat: 'art', label: '蜡笔', img: 'kg_crayon', x: 19.0, y: 36.5, w: 9.5, rot: -20, sy: 0.88, z: 3, bgAligned: true },
+            { id: 'l1_6', cat: 'art', label: '画笔', img: 'kg_paintbrush', x: 43.0, y: 46.0, w: 11.0, rot: -26, sy: 0.88, z: 3, bgAligned: true },
+            { id: 'l1_7', cat: 'art', label: '胶水棒', img: 'kg_glue_stick', x: 74.5, y: 50.0, w: 8.0, rot: 14, sy: 0.90, z: 4, bgAligned: true },
+            { id: 'l1_8', cat: 'art', label: '儿童剪刀', img: 'kg_scissors', x: 69.0, y: 56.5, w: 11.0, rot: -16, sy: 0.86, z: 5, bgAligned: true },
+            { id: 'l1_9', cat: 'plush', label: '泰迪熊', img: 'plush_bear_cream', x: 31.0, y: 31.0, w: 11.5, rot: -4, sy: 0.94, z: 3, bgAligned: true },
+            { id: 'l1_10', cat: 'plush', label: '小白兔', img: 'plush_bunny', x: 65.5, y: 26.0, w: 10.0, rot: 2, sy: 0.94, z: 3, bgAligned: true },
+            { id: 'l1_11', cat: 'plush', label: '泰迪熊', img: 'plush_bear_pink', x: 47.0, y: 80.5, w: 13.0, rot: 6, sy: 0.94, z: 4, bgAligned: true },
+            { id: 'l1_12', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 83.2, y: 81.8, w: 11.5, rot: -4, sy: 0.94, z: 5, bgAligned: true },
+            { id: 'l1_13', cat: 'blocks', label: '字母木块', img: 'kg_block_wood', x: 68.5, y: 18.5, w: 9.0, rot: 4, sy: 0.94, z: 3, bgAligned: true },
+            { id: 'l1_14', cat: 'blocks', label: '拼插积木', img: 'kg_block_color', x: 49.0, y: 52.5, w: 10.5, rot: 8, sy: 0.92, z: 4, bgAligned: true },
+            { id: 'l1_15', cat: 'blocks', label: '积木塔', img: 'kg_block_tower', x: 26.0, y: 86.5, w: 10.5, rot: -3, sy: 0.94, z: 5, bgAligned: true },
+            { id: 'l1_16', cat: 'blocks', label: '拼插积木', img: 'kg_block_color', x: 43.0, y: 88.0, w: 10.0, rot: 14, sy: 0.92, z: 5, bgAligned: true },
+            { id: 'l1_17', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 40.2, y: 64.5, w: 13.5, rot: -6, sy: 0.90, z: 4, bgAligned: true },
+            { id: 'l1_18', cat: 'pillow', label: '月亮抱枕', img: 'kg_pillow_moon', x: 20.0, y: 79.0, w: 14.5, rot: -10, sy: 0.90, z: 2, bgAligned: true },
+            { id: 'l1_19', cat: 'pillow', label: '猫咪抱枕', img: 'kg_pillow_cat', x: 34.5, y: 84.5, w: 14.5, rot: 4, sy: 0.90, z: 3, bgAligned: true },
+            { id: 'l1_20', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 75.5, y: 85.5, w: 13.2, rot: -8, sy: 0.90, z: 3, bgAligned: true }
           ]
         },
         2: {
@@ -3130,19 +3146,19 @@
       const PRELOADED_LEVELS = new Set();
 
       const COLOR_VARIANTS = {
-        plush_bear_cream: { base: 'plush_bear', sMul: 0.24, lAdd: 0.25 },
-        plush_bear_pink: { base: 'plush_bear', targetHue: 345, sMul: 0.85, lAdd: 0.16 },
-        plush_bear_honey: { base: 'plush_bear', targetHue: 40, sMul: 1.05, lAdd: 0.12 },
-        plush_bear_mint: { base: 'plush_bear', targetHue: 152, sMul: 0.72, lAdd: 0.14 },
-        snow_vest_coral: { base: 'snow_vest', targetHue: 10, sMul: 1.25, lAdd: 0.08 },
-        snow_vest_mustard: { base: 'snow_vest', targetHue: 42, sMul: 1.35, lAdd: 0.10 },
-        snow_vest_navy: { base: 'snow_vest', targetHue: 212, sMul: 0.95, lAdd: 0.04 },
-        kg_apron_pink: { base: 'kg_apron', targetHue: 348, sMul: 0.95, lAdd: 0.04, onlyHueRange: [170, 235] },
-        kg_apron_mint: { base: 'kg_apron', targetHue: 152, sMul: 0.88, lAdd: 0.02, onlyHueRange: [170, 235] },
-        kg_apron_yellow: { base: 'kg_apron', targetHue: 46, sMul: 1.05, lAdd: 0.04, onlyHueRange: [170, 235] },
-        kg_apron_hung_blue: { base: 'kg_apron_hung', targetHue: 200, sMul: 0.90, lAdd: 0.02, onlyHueRange: [32, 72] },
-        kg_apron_hung_pink: { base: 'kg_apron_hung', targetHue: 348, sMul: 0.85, lAdd: 0.03, onlyHueRange: [32, 72] },
-        kg_apron_hung_mint: { base: 'kg_apron_hung', targetHue: 150, sMul: 0.78, lAdd: 0.02, onlyHueRange: [32, 72] }
+        plush_bear_cream: { base: 'plush_bear', targetHue: 38, sMul: 0.68, lAdd: 0.28, tint: 'rgba(255, 232, 184, 0.42)' },
+        plush_bear_pink: { base: 'plush_bear', targetHue: 350, sMul: 1.28, lAdd: 0.24, tint: 'rgba(255, 148, 174, 0.45)' },
+        plush_bear_honey: { base: 'plush_bear', targetHue: 40, sMul: 1.30, lAdd: 0.20, tint: 'rgba(252, 196, 72, 0.42)' },
+        plush_bear_mint: { base: 'plush_bear', targetHue: 152, sMul: 0.98, lAdd: 0.22, tint: 'rgba(126, 216, 172, 0.42)' },
+        snow_vest_coral: { base: 'snow_vest', targetHue: 10, sMul: 1.25, lAdd: 0.08, tint: 'rgba(224, 108, 84, 0.52)' },
+        snow_vest_mustard: { base: 'snow_vest', targetHue: 42, sMul: 1.35, lAdd: 0.10, tint: 'rgba(234, 184, 68, 0.52)' },
+        snow_vest_navy: { base: 'snow_vest', targetHue: 212, sMul: 0.95, lAdd: 0.04, tint: 'rgba(78, 128, 188, 0.52)' },
+        kg_apron_pink: { base: 'kg_apron', targetHue: 348, sMul: 0.95, lAdd: 0.04, onlyHueRange: [170, 235], tint: 'rgba(244, 154, 178, 0.45)' },
+        kg_apron_mint: { base: 'kg_apron', targetHue: 152, sMul: 0.88, lAdd: 0.02, onlyHueRange: [170, 235], tint: 'rgba(134, 212, 174, 0.45)' },
+        kg_apron_yellow: { base: 'kg_apron', targetHue: 46, sMul: 1.05, lAdd: 0.04, onlyHueRange: [170, 235], tint: 'rgba(248, 214, 104, 0.45)' },
+        kg_apron_hung_blue: { base: 'kg_apron_hung', targetHue: 200, sMul: 0.90, lAdd: 0.02, onlyHueRange: [32, 72], tint: 'rgba(128, 198, 236, 0.45)' },
+        kg_apron_hung_pink: { base: 'kg_apron_hung', targetHue: 348, sMul: 0.85, lAdd: 0.03, onlyHueRange: [32, 72], tint: 'rgba(244, 154, 178, 0.45)' },
+        kg_apron_hung_mint: { base: 'kg_apron_hung', targetHue: 150, sMul: 0.78, lAdd: 0.02, onlyHueRange: [32, 72], tint: 'rgba(134, 212, 174, 0.45)' }
       };
 
       function _rgbToHsl(r, g, b) {
@@ -3191,7 +3207,7 @@
             if (d[i + 3] < 20) continue;
             const hsl = _rgbToHsl(d[i], d[i + 1], d[i + 2]);
             let hh = hsl[0], ss = hsl[1], ll = hsl[2];
-            if (ll <= 0.22 || ll >= 0.93 || ss <= 0.10) continue;
+            if (ll <= 0.26 || ll >= 0.93 || ss <= 0.10) continue;
             if (spec.onlyHueRange && (hh < spec.onlyHueRange[0] || hh > spec.onlyHueRange[1])) continue;
             if (typeof spec.targetHue === 'number') hh = spec.targetHue;
             if (typeof spec.sMul === 'number') ss = Math.min(1, Math.max(0, ss * spec.sMul));
@@ -3200,7 +3216,15 @@
             d[i] = rgb[0]; d[i + 1] = rgb[1]; d[i + 2] = rgb[2];
           }
           cx.putImageData(imgData, 0, 0);
-        } catch (_) {}
+        } catch (_) {
+          if (spec.tint) {
+            cx.save();
+            cx.globalCompositeOperation = 'source-atop';
+            cx.fillStyle = spec.tint;
+            cx.fillRect(0, 0, w, h);
+            cx.restore();
+          }
+        }
         c.complete = true;
         c.naturalWidth = w;
         c.naturalHeight = h;
@@ -4228,31 +4252,118 @@
         if (name === 'game') requestAnimationFrame(resizeCanvas);
       }
 
+      let _levelThemeFilter = 'all';
+      let _levelPage = 1;
+      const LEVELS_PER_PAGE = 4;
+      const LEVEL_THEME_MAP = {
+        1: 'home', 2: 'home', 3: 'home', 4: 'home',
+        5: 'outdoor', 6: 'outdoor', 8: 'outdoor', 9: 'outdoor', 10: 'outdoor',
+        7: 'campus', 11: 'campus', 12: 'campus', 13: 'campus', 14: 'campus', 15: 'campus'
+      };
+      const levelsThemeTabs = document.getElementById('levels-theme-tabs');
+      if (levelsThemeTabs) {
+        levelsThemeTabs.addEventListener('click', function (e) {
+          const btn = e.target && e.target.closest ? e.target.closest('[data-lvl-theme]') : null;
+          if (!btn) return;
+          _levelThemeFilter = btn.dataset.lvlTheme;
+          _levelPage = 1;
+          levelsThemeTabs.querySelectorAll('[data-lvl-theme]').forEach(function (b) {
+            const active = b.dataset.lvlTheme === _levelThemeFilter;
+            b.className = active
+              ? 'flex-1 py-1 rounded-lg bg-[#4a3525] text-white text-[10px] font-black transition'
+              : 'flex-1 py-1 rounded-lg bg-[#f7eedc] text-[#5c432c] text-[10px] font-bold transition';
+          });
+          renderLevelSelect();
+        });
+      }
+      const _btnPrevPage = document.getElementById('btn-prev-page');
+      const _btnNextPage = document.getElementById('btn-next-page');
+      if (_btnPrevPage) {
+        _btnPrevPage.addEventListener('click', function () {
+          if (_levelPage > 1) { sfx.init(); _levelPage -= 1; renderLevelSelect(); }
+        });
+      }
+      if (_btnNextPage) {
+        _btnNextPage.addEventListener('click', function () {
+          sfx.init();
+          _levelPage += 1;
+          renderLevelSelect();
+        });
+      }
+
       function renderLevelSelect() {
         levelsGrid.innerHTML = '';
-        LEVEL_LIST_META.forEach(lvl => {
+        const unlockedList = LEVEL_LIST_META.filter(function (l) { return l.unlocked && LEVELS[l.id]; });
+        let clearedCnt = 0;
+        let totalStars = 0;
+        unlockedList.forEach(function (l) {
+          const p = state.progress[l.id];
+          if (p && p.stars > 0) { clearedCnt += 1; totalStars += p.stars; }
+        });
+        const maxStars = unlockedList.length * 3;
+        const pct = unlockedList.length ? Math.round((clearedCnt / unlockedList.length) * 100) : 0;
+        const starBadge = document.getElementById('levels-star-badge');
+        const progText = document.getElementById('levels-progress-text');
+        const progPct = document.getElementById('levels-progress-pct');
+        const progBar = document.getElementById('levels-progress-bar');
+        if (starBadge) starBadge.textContent = '⭐ ' + totalStars + '/' + maxStars;
+        if (progText) progText.textContent = '已整理 ' + clearedCnt + ' / ' + unlockedList.length + ' 个场景';
+        if (progPct) progPct.textContent = pct + '%';
+        if (progBar) progBar.style.width = pct + '%';
+
+        const filtered = unlockedList.filter(function (l) {
+          if (_levelThemeFilter === 'all') return true;
+          return (LEVEL_THEME_MAP[l.id] || 'home') === _levelThemeFilter;
+        });
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / LEVELS_PER_PAGE));
+        if (_levelPage > totalPages) _levelPage = totalPages;
+        if (_levelPage < 1) _levelPage = 1;
+        const startIdx = (_levelPage - 1) * LEVELS_PER_PAGE;
+        const pageItems = filtered.slice(startIdx, startIdx + LEVELS_PER_PAGE);
+
+        const pageInd = document.getElementById('page-indicator');
+        if (pageInd) pageInd.textContent = '第 ' + _levelPage + ' / ' + totalPages + ' 页';
+        if (_btnPrevPage) {
+          _btnPrevPage.disabled = _levelPage <= 1;
+          _btnPrevPage.classList.toggle('opacity-40', _levelPage <= 1);
+          _btnPrevPage.classList.toggle('cursor-not-allowed', _levelPage <= 1);
+        }
+        if (_btnNextPage) {
+          _btnNextPage.disabled = _levelPage >= totalPages;
+          _btnNextPage.classList.toggle('opacity-40', _levelPage >= totalPages);
+          _btnNextPage.classList.toggle('cursor-not-allowed', _levelPage >= totalPages);
+        }
+
+        pageItems.forEach(function (lvl) {
+          const lvData = LEVELS[lvl.id];
+          const prog = state.progress[lvl.id] || { stars: 0, best: null };
+          const isCurrent = lvl.id === state.currentLevelId;
+          const starsStr = prog.stars > 0 ? ('⭐'.repeat(prog.stars) + '☆'.repeat(3 - prog.stars)) : '☆☆☆';
+          const bgUrl = (lvData && ASSETS_SRC[lvData.bg]) ? ASSETS_SRC[lvData.bg] : '';
+          const itemCnt = lvData ? lvData.items.length : 0;
+
           const card = document.createElement('button');
           card.type = 'button';
-          if (lvl.unlocked) {
-            const prog = state.progress[lvl.id] || { stars: 0, best: null };
-            const starsStr = '⭐'.repeat(prog.stars) + '☆'.repeat(3 - prog.stars);
-            card.className = 'relative rounded-2xl bg-[#fffcf5] border-2 border-[#4a3525] p-2 pt-3 flex flex-col items-center shadow-[0_3px_0_#c9b393] active:translate-y-0.5 transition';
-            card.innerHTML = `
-              <span class="px-2.5 py-0.5 rounded-full bg-[#e07a5f] text-white text-[10px] font-black mb-1">第${lvl.id}关</span>
-              <span class="text-xs font-extrabold text-[#3d291a] truncate w-full">${lvl.title}</span>
-              <span class="text-xs tracking-widest mt-1 text-amber-400">${starsStr}</span>
-              <span class="mt-1 px-2 py-0.5 rounded bg-[#efe4d0] text-[10px] font-bold text-[#7a6045] tabular-nums">🕒 ${prog.best !== null ? fmtTime(prog.best) : '--:--'}</span>
-            `;
-            card.addEventListener('click', () => { sfx.init(); startLevel(lvl.id); });
-          } else {
-            card.className = 'relative rounded-2xl bg-[#9ca3af] border-2 border-[#6b7280] p-2 pt-3 flex flex-col items-center justify-center min-h-[104px] overflow-hidden cursor-not-allowed opacity-90';
-            card.innerHTML = `
-              <span class="absolute top-0 right-0 px-1.5 py-0.5 bg-[#22c55e] text-white text-[9px] font-black rounded-bl-lg">新</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#4b5563] text-white text-[10px] font-black mb-2">第${lvl.id}关</span>
-              <span class="text-xs font-bold text-white/95">🔒 未解锁</span>
-            `;
-            card.addEventListener('click', () => sfx.play('blocked'));
-          }
+          card.className = 'relative rounded-2xl bg-[#fffcf5] border-2 ' +
+            (isCurrent ? 'border-[#e07a5f] shadow-[0_3px_0_#e07a5f]' : 'border-[#4a3525] shadow-[0_3px_0_#c9b393]') +
+            ' overflow-hidden flex flex-col text-left active:translate-y-0.5 transition';
+          card.innerHTML =
+            '<div class="relative w-full h-36 bg-[#efe3cc] overflow-hidden border-b-2 border-[#4a3525]">' +
+              (bgUrl ? '<img src="' + bgUrl + '" alt="' + lvl.title + '" class="w-full h-full object-cover" />' : '') +
+              '<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#3d291a]/88 text-white text-[10px] font-black">第' + lvl.id + '关</span>' +
+              (prog.stars > 0
+                ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-[#10b981] text-white text-[9.5px] font-black">已整理</span>'
+                : (isCurrent ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-[#e07a5f] text-white text-[9.5px] font-black">当前</span>' : '')) +
+            '</div>' +
+            '<div class="p-2.5 flex flex-col gap-1">' +
+              '<div class="text-xs font-black text-[#3d291a] truncate">' + lvl.title + '</div>' +
+              '<div class="flex items-center justify-between text-[11px]">' +
+                '<span class="tracking-tight text-amber-400 font-bold">' + starsStr + '</span>' +
+                '<span class="text-[#8c6d4f] font-bold tabular-nums">' + (prog.best !== null ? fmtTime(prog.best) : (itemCnt + ' 件')) + '</span>' +
+              '</div>' +
+            '</div>';
+          card.addEventListener('click', function () { sfx.init(); startLevel(lvl.id); });
           levelsGrid.appendChild(card);
         });
       }
@@ -4343,7 +4454,7 @@
       function getItemMetrics(item) {
         const im = LOADED[item.img];
         const aspect = (im && im.naturalWidth > 0) ? (im.naturalHeight / im.naturalWidth) : 1;
-        if (item.bgAligned) {
+        if (item.bgAligned !== false) {
           const { dx, dy, dw, dh } = getBgRect();
           const w = (item.w / 100) * dw;
           const h = w * aspect;
@@ -4552,6 +4663,16 @@
             ctx.drawImage(drawSrc, -w / 2, -h / 2, w, h);
           }
           ctx.restore();
+        }
+
+        if (!state.tutorialDone && tutHint && !tutHint.classList.contains('hidden')) {
+          const tutItem = state.items.find(function (it) { return it.id === 'l1_4'; }) || state.items[0];
+          if (tutItem) {
+            const tm = getItemMetrics(tutItem);
+            tutHint.style.left = Math.round(tm.cx) + 'px';
+            tutHint.style.top = Math.max(12, Math.round(tm.cy - tm.h * 0.65 - 38)) + 'px';
+            tutHint.style.transform = 'translateX(-50%)';
+          }
         }
 
         for (const b of state.badges) {
@@ -5435,8 +5556,7 @@
       document.getElementById('btn-levels-back').addEventListener('click', () => switchScreen('lobby'));
       document.getElementById('btn-quick-play').addEventListener('click', () => { sfx.init(); startLevel(state.currentLevelId); });
       document.getElementById('btn-game-back').addEventListener('click', () => { clearInterval(state.timerId); clearIdleHint(); switchScreen('levels'); });
-      document.getElementById('btn-prev-page').addEventListener('click', () => showToast('当前第 1 页'));
-      document.getElementById('btn-next-page').addEventListener('click', () => showToast('更多关卡敬请期待！'));
+
 
       function openSettings() {
         sfx.init();
@@ -5974,7 +6094,31 @@
         quizModal.classList.add('hidden');
       }
 
-      if (btnQuizClose) btnQuizClose.addEventListener('click', closeEnglishQuiz);
+      function scheduleQuizAdvance(minDelayMs, maxWaitMs, cb) {
+        if (!quizSession) return;
+        const startAt = Date.now();
+        const sessionRef = quizSession;
+        const check = function () {
+          if (quizSession !== sessionRef) return;
+          const elapsed = Date.now() - startAt;
+          if (elapsed < minDelayMs) {
+            sessionRef.timer = setTimeout(check, Math.min(80, minDelayMs - elapsed));
+            return;
+          }
+          if (voice && voice.isSpeaking && elapsed < maxWaitMs) {
+            sessionRef.timer = setTimeout(check, 90);
+            return;
+          }
+          // Brief 160ms breathing pause after previous word finishes before next question speaks
+          sessionRef.timer = setTimeout(function () {
+            if (quizSession !== sessionRef) return;
+            cb();
+          }, 160);
+        };
+        sessionRef.timer = setTimeout(check, minDelayMs);
+      }
+
+      if (btnQuizClose) btnQuizClose.addEventListener('click', function () { if (voice) voice.stop(); closeEnglishQuiz(); });
 
       function openEnglishQuiz({ title, required, onSuccess, customPool, quizType }) {
         if (state.quizOpen) return;
@@ -6160,7 +6304,7 @@
             quizFeedbackEl.textContent = done ? `✓ 答对了！${target.en} = ${target.zh}` : `✓ 答对了！继续下一题 (${quizSession.solved}/${quizSession.required})`;
           }
           quizFeedbackEl.className = 'h-5 text-center text-xs font-extrabold mb-2 text-[#047857]';
-          quizSession.timer = setTimeout(() => {
+          scheduleQuizAdvance(560, 1800, () => {
             if (!quizSession) return;
             if (done) {
               const cb = quizSession.onSuccess;
@@ -6170,7 +6314,7 @@
             } else {
               renderNextQuizQuestion();
             }
-          }, 560);
+          });
         } else {
           btnEl.style.background = '#fee2e2';
           btnEl.style.borderColor = '#dc2626';
@@ -6186,9 +6330,9 @@
           else voice.speakWord(target.en);
           quizFeedbackEl.textContent = `正确答案：${target.en}（${target.zh}）· 已记入错题本`;
           quizFeedbackEl.className = 'h-5 text-center text-xs font-extrabold mb-2 text-[#b91c1c]';
-          quizSession.timer = setTimeout(() => {
+          scheduleQuizAdvance(1150, 2200, () => {
             if (quizSession) renderNextQuizQuestion();
-          }, 1150);
+          });
         }
       }
 
