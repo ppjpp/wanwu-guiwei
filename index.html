@@ -383,6 +383,20 @@
           <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
           <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · v3.6.1</div>
         </div>
+        <div class="mt-4 flex items-center justify-center gap-1.5">
+          <button id="btn-lobby-rank" type="button" class="px-3 py-1.5 rounded-full bg-[#fffaf0] active:bg-[#fef6e4] border-2 border-[#4a3525] shadow-[0_2px_0_#4a3525] text-xs font-black text-[#4a3525] flex items-center gap-1 transition">
+            <span>🏆</span>
+            <span>排行榜</span>
+          </button>
+          <button id="btn-lobby-follow" type="button" class="px-3 py-1.5 rounded-full bg-[#fffaf0] active:bg-[#fef6e4] border-2 border-[#4a3525] shadow-[0_2px_0_#4a3525] text-xs font-black text-[#4a3525] flex items-center gap-1 transition">
+            <span>📕</span>
+            <span>关注作者</span>
+          </button>
+          <button id="btn-lobby-share" type="button" class="px-3 py-1.5 rounded-full bg-[#fffaf0] active:bg-[#fef6e4] border-2 border-[#4a3525] shadow-[0_2px_0_#4a3525] text-xs font-black text-[#4a3525] flex items-center gap-1 transition">
+            <span>📤</span>
+            <span>分享</span>
+          </button>
+        </div>
       </div>
 
       <div class="flex items-end justify-between gap-2.5 pb-3">
@@ -606,11 +620,70 @@
               <span id="enonly-knob" class="block w-5 h-5 rounded-full bg-white border-2 border-[#4a3525] absolute top-0.5 right-[28px] transition-all"></span>
             </button>
           </div>
+          <button id="btn-set-follow" type="button" class="w-full px-3 py-2 rounded-xl bg-[#f7eedc] active:bg-[#fef6e4] border-2 border-[#d4be98] flex items-center justify-between transition">
+            <span class="text-xs font-black text-[#4a3525] flex items-center gap-1.5"><span>📕</span><span>关注作者（小红书 294921436）</span></span>
+            <span class="text-[11px] font-black text-[#d96b43]">查看 ›</span>
+          </button>
           <div class="flex items-center gap-2.5 pt-2">
             <button id="btn-set-lobby" type="button" class="btn-3d w-14 h-11 rounded-2xl bg-[#f5c76b] text-lg flex items-center justify-center" title="返回大厅">🏠</button>
             <button id="btn-set-restart" type="button" class="btn-3d flex-1 h-11 rounded-2xl bg-[#f29f4b] text-[#3d291a] font-black text-sm flex items-center justify-center gap-1">重玩 <span class="text-rose-500">❤️</span></button>
           </div>
           <button id="btn-set-resume" type="button" class="btn-3d w-full h-12 rounded-2xl bg-[#4eb89c] text-white font-black text-base flex items-center justify-center gap-1.5">继续游戏 ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author Follow Modal -->
+    <div id="author-modal" class="hidden absolute inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-5">
+      <div class="w-full max-w-[310px] rounded-3xl bg-[#fffaf0] border-3 border-[#4a3525] shadow-2xl overflow-hidden">
+        <div class="bg-[#e07a5f] px-4 py-2.5 border-b-3 border-[#4a3525] flex items-center justify-between">
+          <div class="w-7"></div>
+          <h3 class="text-base font-black text-white drop-shadow-[0_1.5px_0_#4a3525]">📕 关注作者</h3>
+          <button id="btn-author-close" type="button" class="w-7 h-7 rounded-full bg-white/90 border-2 border-[#4a3525] text-xs font-black text-[#4a3525] flex items-center justify-center">✕</button>
+        </div>
+        <div class="p-5 text-center space-y-4">
+          <div class="rounded-2xl bg-[#f7eedc] border-2 border-[#d4be98] p-3.5">
+            <div class="text-[11px] font-extrabold text-[#8c6d4f]">作者小红书账号</div>
+            <div class="text-2xl font-black text-[#3d291a] tracking-wider tabular-nums mt-1">294921436</div>
+            <div class="text-[11px] font-bold text-[#7a5a3a] mt-1.5 leading-snug">欢迎关注催更新关、反馈建议，一起边收纳边学美式英语 ✨</div>
+          </div>
+          <button id="btn-copy-xhs-id" type="button" class="btn-3d w-full h-11 rounded-2xl bg-[#4eb89c] text-white font-black text-sm flex items-center justify-center gap-1.5">
+            <span>📋</span>
+            <span>一键复制小红书号</span>
+          </button>
+          <div class="text-[10px] font-bold text-[#8c6d4f] leading-snug">在小红书内也可直接点击页面常驻关注入口一键关注</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rank Modal -->
+    <div id="rank-modal" class="hidden absolute inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-5">
+      <div class="w-full max-w-[336px] max-h-[84vh] flex flex-col rounded-3xl bg-[#fffaf0] border-3 border-[#4a3525] shadow-2xl overflow-hidden">
+        <div class="bg-[#f29f4b] px-4 py-2.5 border-b-3 border-[#4a3525] flex items-center justify-between shrink-0">
+          <div class="w-7"></div>
+          <h3 class="text-base font-black text-white drop-shadow-[0_1.5px_0_#4a3525]">🏆 整理排行榜</h3>
+          <button id="btn-rank-close" type="button" class="w-7 h-7 rounded-full bg-white/90 border-2 border-[#4a3525] text-xs font-black text-[#4a3525] flex items-center justify-center">✕</button>
+        </div>
+        <div class="p-4 flex-1 flex flex-col min-h-0 overflow-hidden">
+          <div id="rank-period-tabs" class="flex items-center gap-1.5 mb-3 shrink-0">
+            <button type="button" data-rank-period="all" class="flex-1 py-1.5 rounded-xl bg-[#4a3525] text-white text-xs font-black border-2 border-[#4a3525] transition">总榜</button>
+            <button type="button" data-rank-period="week" class="flex-1 py-1.5 rounded-xl bg-white text-[#5c432c] text-xs font-bold border-2 border-[#c9b393] transition">周榜</button>
+            <button type="button" data-rank-period="day" class="flex-1 py-1.5 rounded-xl bg-white text-[#5c432c] text-xs font-bold border-2 border-[#c9b393] transition">日榜</button>
+          </div>
+          <div id="rank-my-card" class="rounded-2xl bg-[#f7eedc] border-2 border-[#d4be98] p-3 mb-3 shrink-0 text-left">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-[#4a3525]">我的收纳积分</span>
+              <span id="rank-my-pos" class="text-xs font-black text-[#d96b43]">暂未上榜</span>
+            </div>
+            <div class="flex items-baseline justify-between mt-1">
+              <span id="rank-my-score" class="text-2xl font-black text-[#3d291a] tabular-nums">0</span>
+              <span id="rank-my-meta" class="text-[11px] font-bold text-[#7a5a3a]">已通关 0 关 · 0 词已掌握</span>
+            </div>
+          </div>
+          <div id="rank-list" class="flex-1 overflow-y-auto space-y-2 pr-0.5 text-left"></div>
+          <div id="rank-footnote" class="text-[10px] font-bold text-[#8c6d4f] text-center mt-2.5 shrink-0 leading-snug">
+            积分规则：通关星级 + 速通奖励 + 已掌握美式单词
+          </div>
         </div>
       </div>
     </div>
@@ -633,6 +706,25 @@
             <span id="modal-vocab-count" class="text-[10px] font-bold text-[#8c6d4f]">点击词卡听发音</span>
           </div>
           <div id="modal-vocab-grid" class="grid grid-cols-2 gap-1.5 max-h-[156px] overflow-y-auto pr-0.5"></div>
+          <div id="modal-vocab-guide" class="mt-2.5 pt-2 border-t border-[#d4be98]">
+            <div id="modal-vocab-progress" class="text-[11px] font-extrabold text-[#6b4f35] mb-1.5 text-center">✨ 趁热打铁，巩固本关美式单词</div>
+            <div class="flex gap-1.5">
+              <button id="btn-modal-learn-quiz" type="button" class="flex-1 py-1.5 rounded-xl bg-[#4eb89c] active:bg-[#43a78c] border-2 border-[#4a3525] text-white font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_2px_0_#4a3525] transition">
+                <span>🎓</span><span>巩固本关测验</span>
+              </button>
+              <button id="btn-modal-learn-vocab" type="button" class="flex-1 py-1.5 rounded-xl bg-[#fffaf0] active:bg-[#fef6e4] border-2 border-[#4a3525] text-[#4a3525] font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_2px_0_#c9b393] transition">
+                <span>📖</span><span>精学本关单词</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="modal-social-row" class="hidden flex gap-2 mb-2.5">
+          <button id="btn-modal-share" type="button" class="flex-1 py-2 rounded-xl bg-[#fffcf5] active:bg-[#fef6e4] border-2 border-[#4a3525] text-[#4a3525] font-black text-xs flex items-center justify-center gap-1 shadow-[0_2px_0_#c9b393] transition">
+            <span>📤</span><span>分享战绩</span>
+          </button>
+          <button id="btn-modal-comment" type="button" class="flex-1 py-2 rounded-xl bg-[#fffcf5] active:bg-[#fef6e4] border-2 border-[#4a3525] text-[#4a3525] font-black text-xs flex items-center justify-center gap-1 shadow-[0_2px_0_#c9b393] transition">
+            <span>💬</span><span>发评论</span>
+          </button>
         </div>
         <div class="flex gap-2">
           <button id="btn-modal-unlock" type="button" class="hidden flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 border-2 border-[#4a3525] text-[#3d291a] font-extrabold text-sm transition">
@@ -730,6 +822,9 @@
         kg_orange: 'assets/sprites/kg_orange.png',
         kg_paintbrush: 'assets/sprites/kg_paintbrush.png',
         kg_pillow_cloud: 'assets/sprites/kg_pillow_cloud.png',
+        kg_pillow_moon: 'assets/sprites/kg_pillow_moon.png',
+        kg_pillow_heart: 'assets/sprites/kg_pillow_heart.png',
+        kg_pillow_cat: 'assets/sprites/kg_pillow_cat.png',
         kg_pillow_star: 'assets/sprites/kg_pillow_star.png',
         kg_scissors: 'assets/sprites/kg_scissors.png',
         kg_sneakers: 'assets/sprites/kg_sneakers.png',
@@ -1018,9 +1113,9 @@
 
             { id: 'l2_pl1', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 50.0, y: 36, w: 11.5, rot: 6, sy: 0.94, z: 10, bgAligned: true },
             { id: 'l2_pl2', cat: 'plush', label: '小白兔', img: 'plush_bunny', x: 67.0, y: 43, w: 11.5, rot: -10, sy: 0.94, z: 10, bgAligned: true },
-            { id: 'l2_pl3', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 42.0, y: 55, w: 11.5, rot: -8, sy: 0.94, z: 10, bgAligned: true },
+            { id: 'l2_pl3', cat: 'plush', label: '泰迪熊', img: 'plush_bear_cream', x: 42.0, y: 55, w: 11.5, rot: -8, sy: 0.94, z: 10, bgAligned: true },
             { id: 'l2_pl4', cat: 'plush', label: '小白兔', img: 'plush_bunny', x: 59.0, y: 62, w: 11.5, rot: 8, sy: 0.94, z: 10, bgAligned: true },
-            { id: 'l2_pl5', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 53.0, y: 53, w: 11, rot: -14, sy: 0.94, z: 10, bgAligned: true }
+            { id: 'l2_pl5', cat: 'plush', label: '泰迪熊', img: 'plush_bear_pink', x: 53.0, y: 53, w: 11, rot: -14, sy: 0.94, z: 10, bgAligned: true }
           ]
         },
         3: {
@@ -1069,7 +1164,7 @@
             { id: 'l3_109', cat: 'cloth', label: '粉毛衣', img: 'cloth_2', x: 14.27, y: 25.38, w: 6.85, rot: 5, sy: 0.8, z: 3, bgAligned: true },
             { id: 'l3_110', cat: 'pc', label: 'U盘', img: 'pc_usb', x: 47.42, y: 26.35, w: 3.06, rot: -14, sy: 0.8, z: 3, bgAligned: true },
             { id: 'l3_111', cat: 'hat', label: '蓝鸭舌帽', img: 'hat_cap_blue', x: 36.23, y: 46.34, w: 4.7, rot: 18, sy: 0.82, z: 1, bgAligned: true },
-            { id: 'l3_112', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 18.8, y: 24.4, w: 4.3, rot: 1, sy: 0.94, z: 2, bgAligned: true },
+            { id: 'l3_112', cat: 'plush', label: '泰迪熊', img: 'plush_bear_honey', x: 18.8, y: 24.4, w: 4.3, rot: 1, sy: 0.94, z: 2, bgAligned: true },
             { id: 'l3_113', cat: 'inst', label: '尤克里里', img: 'inst_ukulele', x: 39.14, y: 68.56, w: 6.1, rot: 2, sy: 0.9, z: 5, bgAligned: true },
             { id: 'l3_114', cat: 'inst', label: '尤克里里', img: 'inst_ukulele', x: 6.9, y: 74.56, w: 6.1, rot: -3, sy: 0.9, z: 6, bgAligned: true },
             { id: 'l3_115', cat: 'inst', label: '铃鼓', img: 'inst_tambourine', x: 20.69, y: 51.62, w: 4.6, rot: 7, sy: 0.9, z: 5, bgAligned: true },
@@ -1080,7 +1175,7 @@
             { id: 'l3_120', cat: 'book', label: '机械杂志', img: 'mag_2', x: 20.5, y: 26.19, w: 4.71, rot: 7, sy: 0.78, z: 6, bgAligned: true },
             { id: 'l3_121', cat: 'book', label: '精装书', img: 'book_open', x: 39.82, y: 45.67, w: 5.12, rot: -15, sy: 0.82, z: 5, bgAligned: true },
             { id: 'l3_122', cat: 'pc', label: '头戴耳机', img: 'elec_1', x: 88.61, y: 20.73, w: 3.89, rot: 14, sy: 0.84, z: 3, bgAligned: true },
-            { id: 'l3_123', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 44.18, y: 79.82, w: 4.3, rot: -5, sy: 0.94, z: 2, bgAligned: true },
+            { id: 'l3_123', cat: 'plush', label: '泰迪熊', img: 'plush_bear_mint', x: 44.18, y: 79.82, w: 4.3, rot: -5, sy: 0.94, z: 2, bgAligned: true },
             { id: 'l3_124', cat: 'bag', label: '手提包', img: 'handbag', x: 54.82, y: 32.98, w: 5.53, rot: -4, sy: 0.94, z: 6, bgAligned: true },
             { id: 'l3_125', cat: 'can', label: '果汁', img: 'snack_4', x: 45.97, y: 26.41, w: 2.63, rot: 0, sy: 0.95, z: 5, bgAligned: true },
             { id: 'l3_126', cat: 'thermos', label: '绿热水瓶', img: 'thermos', x: 43.31, y: 52.93, w: 2.75, rot: 0, sy: 0.96, z: 5, bgAligned: true },
@@ -1100,7 +1195,7 @@
             { id: 'l3_140', cat: 'keys', label: '钥匙', img: 'keys', x: 51.34, y: 29.96, w: 2.6, rot: -10, sy: 0.8, z: 1, bgAligned: true },
             { id: 'l3_141', cat: 'plush', label: '小白兔', img: 'plush_bunny', x: 52.72, y: 27.4, w: 4.1, rot: 9, sy: 0.94, z: 2, bgAligned: true },
             { id: 'l3_142', cat: 'keys', label: '钥匙', img: 'keys', x: 64.35, y: 36.5, w: 2.6, rot: -9, sy: 0.8, z: 2, bgAligned: true },
-            { id: 'l3_143', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 63.66, y: 29.57, w: 4.3, rot: 7, sy: 0.94, z: 1, bgAligned: true },
+            { id: 'l3_143', cat: 'plush', label: '泰迪熊', img: 'plush_bear_cream', x: 63.66, y: 29.57, w: 4.3, rot: 7, sy: 0.94, z: 1, bgAligned: true },
             { id: 'l3_144', cat: 'pc', label: '头戴耳机', img: 'elec_1', x: 33.23, y: 75.28, w: 3.89, rot: 12, sy: 0.84, z: 4, bgAligned: true },
             { id: 'l3_145', cat: 'bag', label: '手提包', img: 'handbag', x: 92.75, y: 72.74, w: 5.53, rot: -13, sy: 0.94, z: 5, bgAligned: true },
             { id: 'l3_146', cat: 'hat', label: '绿渔夫帽', img: 'hat_green', x: 12.75, y: 74.93, w: 5.53, rot: 10, sy: 0.82, z: 2, bgAligned: true },
@@ -1114,7 +1209,7 @@
             { id: 'l3_154', cat: 'book', label: '太空杂志', img: 'mag_1', x: 62.67, y: 32.27, w: 4.71, rot: -8, sy: 0.78, z: 5, bgAligned: true },
             { id: 'l3_155', cat: 'pc', label: '鼠标', img: 'elec_3', x: 58.62, y: 35.34, w: 2.65, rot: 3, sy: 0.82, z: 3, bgAligned: true },
             { id: 'l3_156', cat: 'sport', label: '哑铃', img: 'dumbbell', x: 60.0, y: 30.37, w: 4.92, rot: 3, sy: 0.88, z: 4, bgAligned: true },
-            { id: 'l3_157', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 45.05, y: 40.53, w: 4.3, rot: 7, sy: 0.94, z: 1, bgAligned: true },
+            { id: 'l3_157', cat: 'plush', label: '泰迪熊', img: 'plush_bear_pink', x: 45.05, y: 40.53, w: 4.3, rot: 7, sy: 0.94, z: 1, bgAligned: true },
             { id: 'l3_158', cat: 'pc', label: '移动硬盘', img: 'pc_ssd', x: 20.6, y: 21.8, w: 3.06, rot: -10, sy: 0.8, z: 4, bgAligned: true },
             { id: 'l3_159', cat: 'cloth', label: '橙短袖', img: 'top_orange', x: 29.73, y: 79.56, w: 6.6, rot: 1, sy: 0.8, z: 4, bgAligned: true },
             { id: 'l3_160', cat: 'sport', label: '篮球', img: 'basketball', x: 47.4, y: 52.1, w: 4.92, rot: 12, sy: 0.96, z: 3, bgAligned: true },
@@ -1217,7 +1312,7 @@
             { id: 'l4_119', cat: 'book', label: '太空杂志', img: 'mag_1', x: 53.31, y: 62.91, w: 4.71, rot: 0, sy: 0.76, z: 11, bgAligned: true },
             { id: 'l4_120', cat: 'book', label: '公主杂志', img: 'mag_3', x: 18.3, y: 44.28, w: 4.71, rot: 8, sy: 0.76, z: 15, bgAligned: true },
             { id: 'l4_121', cat: 'clean', label: '喷雾清洁剂', img: 'clean_spray', x: 29.89, y: 76.5, w: 3.6, rot: -7, sy: 0.9, z: 22, bgAligned: true },
-            { id: 'l4_122', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 57.6, y: 65.4, w: 4.3, rot: -5, sy: 0.94, z: 18, bgAligned: true },
+            { id: 'l4_122', cat: 'plush', label: '泰迪熊', img: 'plush_bear_honey', x: 57.6, y: 65.4, w: 4.3, rot: -5, sy: 0.94, z: 18, bgAligned: true },
             { id: 'l4_123', cat: 'sport', label: '羽毛球拍', img: 'sport_racket', x: 40.32, y: 40.33, w: 4.72, rot: 1, sy: 0.96, z: 8, bgAligned: true },
             { id: 'l4_124', cat: 'hat', label: '绿渔夫帽', img: 'hat_green', x: 77.24, y: 50.06, w: 5.53, rot: 6, sy: 0.8, z: 20, bgAligned: true },
             { id: 'l4_125', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 41.8, y: 38.6, w: 4.1, rot: 0, sy: 0.95, z: 10, bgAligned: true },
@@ -1235,7 +1330,7 @@
             { id: 'l4_137', cat: 'box', label: '纸箱', img: 'cardboard_box', x: 17.1, y: 78.28, w: 6.76, rot: -8, sy: 0.88, z: 25, bgAligned: true },
             { id: 'l4_138', cat: 'box', label: '纸箱', img: 'cardboard_box', x: 82.5, y: 81.8, w: 6.76, rot: -8, sy: 0.88, z: 25, bgAligned: true },
             { id: 'l4_139', cat: 'snack', label: '巧克力棒', img: 'snack_choco', x: 51.73, y: 78.12, w: 4.13, rot: 0, sy: 0.94, z: 14, bgAligned: true },
-            { id: 'l4_140', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 8.91, y: 54.53, w: 4.3, rot: 6, sy: 0.94, z: 18, bgAligned: true },
+            { id: 'l4_140', cat: 'plush', label: '泰迪熊', img: 'plush_bear_mint', x: 8.91, y: 54.53, w: 4.3, rot: 6, sy: 0.94, z: 18, bgAligned: true },
             { id: 'l4_141', cat: 'garden', label: '洒水壶', img: 'watering_can', x: 18.78, y: 91.03, w: 4.1, rot: 0, sy: 0.94, z: 12, bgAligned: true },
             { id: 'l4_142', cat: 'gloves', label: '橡胶手套', img: 'gloves_work', x: 48.9, y: 69.29, w: 3.85, rot: -5, sy: 0.76, z: 23, bgAligned: true },
             { id: 'l4_143', cat: 'keys', label: '钥匙', img: 'keys', x: 19.2, y: 42.4, w: 2.6, rot: 11, sy: 0.76, z: 5, bgAligned: true },
@@ -1286,7 +1381,7 @@
             { id: 'l4_188', cat: 'clean', label: '扫把', img: 'broom', x: 78.6, y: 48.4, w: 6.15, rot: 2, sy: 0.9, z: 2, bgAligned: true },
             { id: 'l4_189', cat: 'gloves', label: '橡胶手套', img: 'gloves_work', x: 37.89, y: 38.81, w: 3.85, rot: 13, sy: 0.76, z: 11, bgAligned: true },
             { id: 'l4_190', cat: 'keys', label: '钥匙', img: 'keys', x: 82.95, y: 49.28, w: 2.6, rot: -11, sy: 0.76, z: 21, bgAligned: true },
-            { id: 'l4_191', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 47.42, y: 61.2, w: 4.3, rot: 2, sy: 0.94, z: 18, bgAligned: true },
+            { id: 'l4_191', cat: 'plush', label: '泰迪熊', img: 'plush_bear_cream', x: 47.42, y: 61.2, w: 4.3, rot: 2, sy: 0.94, z: 18, bgAligned: true },
             { id: 'l4_192', cat: 'clean', label: '洗衣液', img: 'detergent', x: 70.53, y: 83.51, w: 3.65, rot: 0, sy: 0.96, z: 22, bgAligned: true },
             { id: 'l4_193', cat: 'gloves', label: '橡胶手套', img: 'gloves_work', x: 82.9, y: 54.67, w: 3.85, rot: -17, sy: 0.76, z: 23, bgAligned: true },
             { id: 'l4_194', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 79.4, y: 49.6, w: 4.1, rot: 6, sy: 0.95, z: 10, bgAligned: true },
@@ -1303,7 +1398,7 @@
             { id: 'l4_205', cat: 'hat', label: '绿渔夫帽', img: 'hat_green', x: 70.99, y: 87.07, w: 5.53, rot: 14, sy: 0.8, z: 20, bgAligned: true },
             { id: 'l4_206', cat: 'gloves', label: '橡胶手套', img: 'gloves_work', x: 54.96, y: 45.47, w: 3.85, rot: -12, sy: 0.76, z: 6, bgAligned: true },
             { id: 'l4_207', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 52.0, y: 69.41, w: 4.1, rot: 7, sy: 0.95, z: 10, bgAligned: true },
-            { id: 'l4_208', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 79.78, y: 52.35, w: 4.3, rot: 7, sy: 0.94, z: 7, bgAligned: true },
+            { id: 'l4_208', cat: 'plush', label: '泰迪熊', img: 'plush_bear_pink', x: 79.78, y: 52.35, w: 4.3, rot: 7, sy: 0.94, z: 7, bgAligned: true },
             { id: 'l4_209', cat: 'box', label: '纸箱', img: 'cardboard_box', x: 68.8, y: 84.8, w: 6.76, rot: 4, sy: 0.88, z: 13, bgAligned: true },
             { id: 'l4_210', cat: 'hat', label: '蓝鸭舌帽', img: 'hat_cap_blue', x: 38.29, y: 60.95, w: 4.7, rot: -14, sy: 0.8, z: 20, bgAligned: true },
             { id: 'l4_211', cat: 'snack', label: '薯片', img: 'snack_1', x: 51.49, y: 58.81, w: 4.1, rot: -8, sy: 0.88, z: 14, bgAligned: true },
@@ -1665,7 +1760,7 @@
             { id: 'l7_1', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 21.78, y: 85.48, w: 7.0, rot: -4, sy: 0.9, z: 7, bgAligned: true },
             { id: 'l7_15', cat: 'backpack', label: '小熊书包', img: 'kg_bag_bear', x: 51.65, y: 34.54, w: 5.5, rot: -12, sy: 0.9, z: 14, bgAligned: true },
             { id: 'l7_21', cat: 'apron', label: '画画围裙', img: 'kg_apron', x: 45.69, y: 39.62, w: 5.4, rot: -8, sy: 0.9, z: 11, bgAligned: true },
-            { id: 'l7_19', cat: 'apron', label: '画画围裙', img: 'kg_apron', x: 10.75, y: 48.80, w: 5.4, rot: 4, sy: 0.9, z: 3, bgAligned: true },
+            { id: 'l7_19', cat: 'apron', label: '画画围裙', img: 'kg_apron_pink', x: 10.75, y: 48.80, w: 5.4, rot: 4, sy: 0.9, z: 3, bgAligned: true },
             { id: 'l7_40', cat: 'sport', label: '篮球', img: 'basketball', x: 52.95, y: 54.13, w: 4.4, rot: 0, sy: 0.9, z: 10, bgAligned: true },
             { id: 'l7_6', cat: 'cloth', label: '黄毛衣', img: 'cloth_1', x: 54.7, y: 91.86, w: 5.8, rot: 8, sy: 0.9, z: 2, bgAligned: true },
             { id: 'l7_79', cat: 'inst', label: '沙锤', img: 'kg_maracas', x: 38.13, y: 31.94, w: 3.6, rot: -8, sy: 0.9, z: 14, bgAligned: true },
@@ -1681,17 +1776,17 @@
             { id: 'l7_12', cat: 'backpack', label: '恐龙书包', img: 'kg_bag_dino', x: 56.0, y: 61.10, w: 5.6, rot: 8, sy: 0.9, z: 11, bgAligned: true },
             { id: 'l7_18', cat: 'backpack', label: '小熊书包', img: 'kg_bag_bear', x: 37.1, y: 63.87, w: 5.5, rot: -8, sy: 0.9, z: 1, bgAligned: true },
             { id: 'l7_52', cat: 'shoes', label: '小雨靴', img: 'kg_boots', x: 59.65, y: 65.65, w: 4.2, rot: 0, sy: 0.9, z: 16, bgAligned: true },
-            { id: 'l7_20', cat: 'apron', label: '画画围裙', img: 'kg_apron', x: 53.4, y: 67.09, w: 5.4, rot: 12, sy: 0.9, z: 1, bgAligned: true },
+            { id: 'l7_20', cat: 'apron', label: '画画围裙', img: 'kg_apron_mint', x: 53.4, y: 67.09, w: 5.4, rot: 12, sy: 0.9, z: 1, bgAligned: true },
             { id: 'l7_26', cat: 'pic_book', label: '精装书', img: 'book_open', x: 95.35, y: 74.89, w: 4.5, rot: 12, sy: 0.9, z: 16, bgAligned: true },
             { id: 'l7_31', cat: 'pic_book', label: '星空绘本', img: 'kg_book_star', x: 16.21, y: 77.95, w: 4.4, rot: 0, sy: 0.9, z: 18, bgAligned: true },
-            { id: 'l7_2', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 11.43, y: 85.87, w: 7.0, rot: 4, sy: 0.9, z: 8, bgAligned: true },
+            { id: 'l7_2', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 11.43, y: 85.87, w: 7.0, rot: 4, sy: 0.9, z: 8, bgAligned: true },
             { id: 'l7_62', cat: 'snack', label: '曲奇饼干', img: 'snack_cookie', x: 15.33, y: 90.92, w: 3.9, rot: -12, sy: 0.9, z: 16, bgAligned: true },
             { id: 'l7_16', cat: 'backpack', label: '小熊书包', img: 'kg_bag_bear', x: 42.43, y: 92.05, w: 5.5, rot: 4, sy: 0.9, z: 1, bgAligned: true },
             { id: 'l7_17', cat: 'backpack', label: '小熊书包', img: 'kg_bag_bear', x: 30.35, y: 32.75, w: 5.5, rot: 12, sy: 0.9, z: 2, bgAligned: true },
-            { id: 'l7_4', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 14.83, y: 37.77, w: 6.8, rot: -4, sy: 0.9, z: 9, bgAligned: true },
+            { id: 'l7_4', cat: 'pillow', label: '月亮抱枕', img: 'kg_pillow_moon', x: 14.83, y: 37.77, w: 6.8, rot: -4, sy: 0.9, z: 9, bgAligned: true },
             { id: 'l7_29', cat: 'sport', label: '篮球', img: 'basketball', x: 40.57, y: 37.89, w: 4.4, rot: 4, sy: 0.9, z: 6, bgAligned: true },
             { id: 'l7_22', cat: 'inst', label: '木琴', img: 'kg_xylophone', x: 56.03, y: 41.47, w: 5.3, rot: 8, sy: 0.9, z: 14, bgAligned: true },
-            { id: 'l7_5', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 14.27, y: 55.44, w: 6.8, rot: -8, sy: 0.9, z: 12, bgAligned: true },
+            { id: 'l7_5', cat: 'pillow', label: '爱心抱枕', img: 'kg_pillow_heart', x: 14.27, y: 55.44, w: 6.8, rot: -8, sy: 0.9, z: 12, bgAligned: true },
             { id: 'l7_61', cat: 'toy', label: '红小车', img: 'toy_car', x: 5.59, y: 56.40, w: 4.1, rot: 0, sy: 0.9, z: 14, bgAligned: true },
             { id: 'l7_42', cat: 'pic_book', label: '恐龙绘本', img: 'kg_book_dino', x: 59.15, y: 56.67, w: 4.4, rot: 12, sy: 0.9, z: 17, bgAligned: true },
             { id: 'l7_60', cat: 'toy', label: '红小车', img: 'toy_car', x: 31.46, y: 58.72, w: 4.1, rot: -4, sy: 0.9, z: 20, bgAligned: true },
@@ -1699,7 +1794,7 @@
             { id: 'l7_83', cat: 'snack', label: '棒棒糖', img: 'snack_2', x: 78.06, y: 62.40, w: 3.3, rot: -4, sy: 0.9, z: 16, bgAligned: true },
             { id: 'l7_43', cat: 'sport', label: '小足球', img: 'kg_soccer', x: 41.47, y: 64.48, w: 4.4, rot: 8, sy: 0.9, z: 2, bgAligned: true },
             { id: 'l7_47', cat: 'toy', label: '工程车', img: 'toy_truck', x: 70.23, y: 68.39, w: 4.3, rot: 0, sy: 0.9, z: 8, bgAligned: true },
-            { id: 'l7_3', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 67.14, y: 70.84, w: 7.0, rot: 8, sy: 0.9, z: 12, bgAligned: true },
+            { id: 'l7_3', cat: 'pillow', label: '猫咪抱枕', img: 'kg_pillow_cat', x: 67.14, y: 70.84, w: 7.0, rot: 8, sy: 0.9, z: 12, bgAligned: true },
             { id: 'l7_27', cat: 'pic_book', label: '精装书', img: 'book_open', x: 42.85, y: 83.98, w: 4.5, rot: -12, sy: 0.9, z: 2, bgAligned: true },
             { id: 'l7_57', cat: 'shoes', label: '小雨靴', img: 'kg_boots', x: 49.31, y: 83.98, w: 4.2, rot: -8, sy: 0.9, z: 5, bgAligned: true },
             { id: 'l7_55', cat: 'inst', label: '铃鼓', img: 'inst_tambourine', x: 57.39, y: 85.83, w: 4.2, rot: -4, sy: 0.9, z: 18, bgAligned: true },
@@ -1717,7 +1812,7 @@
             { id: 'l7_72', cat: 'snack', label: '坚果袋', img: 'snack_nuts', x: 58.94, y: 34.87, w: 3.8, rot: -12, sy: 0.9, z: 7, bgAligned: true },
             { id: 'l7_67', cat: 'art', label: '水彩盘', img: 'kg_watercolor', x: 93.18, y: 35.14, w: 3.9, rot: 8, sy: 0.9, z: 20, bgAligned: true },
             { id: 'l7_99', cat: 'cups', label: '马克杯', img: 'camping_mug', x: 95.56, y: 35.14, w: 2.9, rot: 12, sy: 0.94, z: 16, bgAligned: true },
-            { id: 'l7_37', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 55.11, y: 35.20, w: 4.4, rot: -12, sy: 0.9, z: 18, bgAligned: true },
+            { id: 'l7_37', cat: 'plush', label: '泰迪熊', img: 'plush_bear_honey', x: 55.11, y: 35.20, w: 4.4, rot: -12, sy: 0.9, z: 18, bgAligned: true },
             { id: 'l7_108', cat: 'cups', label: '吸管杯', img: 'kg_cup_straw', x: 23.16, y: 35.37, w: 2.7, rot: -12, sy: 0.94, z: 15, bgAligned: true },
             { id: 'l7_104', cat: 'fruits', label: '草莓', img: 'kg_strawberry', x: 89.31, y: 36.24, w: 2.8, rot: 8, sy: 0.9, z: 20, bgAligned: true },
             { id: 'l7_110', cat: 'cups', label: '吸管杯', img: 'kg_cup_straw', x: 37.22, y: 41.36, w: 2.7, rot: 12, sy: 0.94, z: 17, bgAligned: true },
@@ -1730,7 +1825,7 @@
             { id: 'l7_23', cat: 'inst', label: '木琴', img: 'kg_xylophone', x: 42.04, y: 54.12, w: 5.3, rot: -4, sy: 0.9, z: 5, bgAligned: true },
             { id: 'l7_96', cat: 'cups', label: '学饮杯', img: 'kg_cup_sippy', x: 81.08, y: 57.73, w: 3.0, rot: 12, sy: 0.94, z: 17, bgAligned: true },
             { id: 'l7_66', cat: 'plush', label: '小白兔', img: 'plush_bunny', x: 69.65, y: 58.24, w: 3.9, rot: 4, sy: 0.9, z: 15, bgAligned: true },
-            { id: 'l7_35', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 87.56, y: 60.72, w: 4.4, rot: 0, sy: 0.9, z: 15, bgAligned: true },
+            { id: 'l7_35', cat: 'plush', label: '泰迪熊', img: 'plush_bear_mint', x: 87.56, y: 60.72, w: 4.4, rot: 0, sy: 0.9, z: 15, bgAligned: true },
             { id: 'l7_73', cat: 'snack', label: '爆米花', img: 'snack_3', x: 51.14, y: 60.76, w: 3.8, rot: 12, sy: 0.9, z: 3, bgAligned: true },
             { id: 'l7_111', cat: 'art', label: '蜡笔', img: 'kg_crayon', x: 43.66, y: 61.02, w: 2.6, rot: -12, sy: 0.9, z: 20, bgAligned: true },
             { id: 'l7_44', cat: 'pic_book', label: '星空绘本', img: 'kg_book_star', x: 72.29, y: 64.06, w: 4.4, rot: -8, sy: 0.9, z: 6, bgAligned: true },
@@ -1744,7 +1839,7 @@
             { id: 'l7_97', cat: 'cups', label: '马克杯', img: 'camping_mug', x: 24.61, y: 78.33, w: 2.9, rot: 12, sy: 0.94, z: 7, bgAligned: true },
             { id: 'l7_68', cat: 'art', label: '水彩盘', img: 'kg_watercolor', x: 54.73, y: 83.21, w: 3.9, rot: -8, sy: 0.9, z: 14, bgAligned: true },
             { id: 'l7_41', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 52.3, y: 87.41, w: 4.4, rot: 4, sy: 0.9, z: 17, bgAligned: true },
-            { id: 'l7_45', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 18.3, y: 91.82, w: 4.4, rot: 8, sy: 0.9, z: 10, bgAligned: true },
+            { id: 'l7_45', cat: 'plush', label: '泰迪熊', img: 'plush_bear_cream', x: 18.3, y: 91.82, w: 4.4, rot: 8, sy: 0.9, z: 10, bgAligned: true },
             { id: 'l7_71', cat: 'snack', label: '爆米花', img: 'snack_3', x: 57.86, y: 91.86, w: 3.8, rot: 8, sy: 0.9, z: 7, bgAligned: true },
             { id: 'l7_86', cat: 'blocks', label: '字母木块', img: 'kg_block_wood', x: 22.77, y: 6.63, w: 3.2, rot: -12, sy: 0.9, z: 20, bgAligned: true },
             { id: 'l7_88', cat: 'fruits', label: '香蕉', img: 'kg_banana', x: 28.1, y: 6.63, w: 3.2, rot: -4, sy: 0.9, z: 20, bgAligned: true },
@@ -2002,7 +2097,7 @@
             { id: 'l9_30', cat: 'pan', label: '露营煎锅', img: 'camping_pan', x: 77.11, y: 60.58, w: 5.4, rot: 9, sy: 0.84, z: 5, bgAligned: true },
             { id: 'l9_31', cat: 'backpack', label: '登山包', img: 'camp_backpack', x: 79.99, y: 77.69, w: 5.8, rot: 8, sy: 0.94, z: 4, bgAligned: true },
             { id: 'l9_32', cat: 'book', label: '露营杂志', img: 'mag_4', x: 52.16, y: 77.96, w: 4.7, rot: 11, sy: 0.78, z: 3, bgAligned: true },
-            { id: 'l9_33', cat: 'cloth', label: '羽绒马甲', img: 'snow_vest', x: 41.38, y: 83.0, w: 6.3, rot: -8, sy: 0.86, z: 8, bgAligned: true },
+            { id: 'l9_33', cat: 'cloth', label: '羽绒马甲', img: 'snow_vest_coral', x: 41.38, y: 83.0, w: 6.3, rot: -8, sy: 0.86, z: 8, bgAligned: true },
             { id: 'l9_34', cat: 'lantern', label: '露营灯', img: 'camping_lantern', x: 67.02, y: 73.87, w: 3.55, rot: 0, sy: 0.96, z: 16, bgAligned: true },
             { id: 'l9_35', cat: 'kettle', label: '露营水壶', img: 'camp_kettle', x: 49.2, y: 57.68, w: 4.3, rot: 0, sy: 0.94, z: 13, bgAligned: true },
             { id: 'l9_36', cat: 'backpack', label: '登山包', img: 'camp_backpack', x: 33.41, y: 70.5, w: 5.8, rot: -1, sy: 0.94, z: 14, bgAligned: true },
@@ -2017,7 +2112,7 @@
             { id: 'l9_45', cat: 'mug', label: '露营杯', img: 'camping_mug', x: 46.32, y: 59.83, w: 3.25, rot: 0, sy: 0.95, z: 16, bgAligned: true },
             { id: 'l9_46', cat: 'pan', label: '露营煎锅', img: 'camping_pan', x: 58.04, y: 78.18, w: 5.4, rot: 12, sy: 0.84, z: 14, bgAligned: true },
             { id: 'l9_47', cat: 'thermos', label: '绿热水瓶', img: 'thermos', x: 20.0, y: 65.72, w: 2.95, rot: 0, sy: 0.96, z: 17, bgAligned: true },
-            { id: 'l9_48', cat: 'cloth', label: '羽绒马甲', img: 'snow_vest', x: 65.83, y: 58.51, w: 6.3, rot: 0, sy: 0.86, z: 18, bgAligned: true },
+            { id: 'l9_48', cat: 'cloth', label: '羽绒马甲', img: 'snow_vest_mustard', x: 65.83, y: 58.51, w: 6.3, rot: 0, sy: 0.86, z: 18, bgAligned: true },
             { id: 'l9_49', cat: 'snack', label: '爆米花', img: 'snack_3', x: 52.85, y: 71.05, w: 3.6, rot: 0, sy: 0.94, z: 6, bgAligned: true },
             { id: 'l9_50', cat: 'goggles', label: '蓝滑雪镜', img: 'snow_goggles_blue', x: 42.74, y: 61.3, w: 4.4, rot: 7, sy: 0.88, z: 12, bgAligned: true },
             { id: 'l9_51', cat: 'book', label: '太空杂志', img: 'mag_1', x: 36.95, y: 70.84, w: 4.7, rot: 1, sy: 0.78, z: 3, bgAligned: true },
@@ -2058,7 +2153,7 @@
             { id: 'l9_86', cat: 'mug', label: '露营杯', img: 'camping_mug', x: 62.38, y: 79.67, w: 3.25, rot: 0, sy: 0.95, z: 9, bgAligned: true },
             { id: 'l9_87', cat: 'lantern', label: '露营灯', img: 'camping_lantern', x: 21.67, y: 81.41, w: 3.55, rot: 0, sy: 0.96, z: 7, bgAligned: true },
             { id: 'l9_88', cat: 'sleep', label: '睡袋', img: 'sleeping_bag', x: 30.42, y: 47.79, w: 6.7, rot: 12, sy: 0.88, z: 4, bgAligned: true },
-            { id: 'l9_89', cat: 'cloth', label: '羽绒马甲', img: 'snow_vest', x: 54.67, y: 74.26, w: 6.3, rot: -12, sy: 0.86, z: 8, bgAligned: true },
+            { id: 'l9_89', cat: 'cloth', label: '羽绒马甲', img: 'snow_vest_navy', x: 54.67, y: 74.26, w: 6.3, rot: -12, sy: 0.86, z: 8, bgAligned: true },
             { id: 'l9_90', cat: 'goggles', label: '橙滑雪镜', img: 'snow_goggles_orange', x: 49.81, y: 76.95, w: 4.4, rot: -7, sy: 0.88, z: 19, bgAligned: true },
             { id: 'l9_91', cat: 'cloth', label: '蓝卫衣', img: 'cloth_3', x: 70.32, y: 82.45, w: 6.7, rot: -1, sy: 0.8, z: 9, bgAligned: true },
             { id: 'l9_92', cat: 'mug', label: '露营杯', img: 'camping_mug', x: 43.17, y: 56.59, w: 3.25, rot: 0, sy: 0.95, z: 17, bgAligned: true },
@@ -2261,10 +2356,10 @@
             { id: 'hat', name: '帽子', total: 6, icon: 'hat_cap_blue' }
           ],
           items: [
-            { id: 'l11_h1', cat: 'apron', label: '画画围裙', img: 'kg_apron_hung', x: 5.0, y: 27.5, w: 4.4, rot: 0, sy: 1.0, z: 22, hookX: 5.0, hookY: 21.0, bgAligned: true },
+            { id: 'l11_h1', cat: 'apron', label: '画画围裙', img: 'kg_apron_hung_blue', x: 5.0, y: 27.5, w: 4.4, rot: 0, sy: 1.0, z: 22, hookX: 5.0, hookY: 21.0, bgAligned: true },
             { id: 'l11_h2', cat: 'backpack', label: '恐龙书包', img: 'kg_bag_hung', x: 9.2, y: 24.5, w: 5.3, rot: 0, sy: 1.0, z: 22, hookX: 9.0, hookY: 16.5, bgAligned: true },
             { id: 'l11_h3', cat: 'hat', label: '绿渔夫帽', img: 'l6_rack_hat', x: 13.3, y: 21.0, w: 4.7, rot: 0, sy: 1.0, z: 22, hookX: 13.2, hookY: 12.2, bgAligned: true },
-            { id: 'l11_h4', cat: 'apron', label: '画画围裙', img: 'kg_apron_hung', x: 17.3, y: 17.8, w: 4.4, rot: 0, sy: 1.0, z: 22, hookX: 17.5, hookY: 8.0, bgAligned: true },
+            { id: 'l11_h4', cat: 'apron', label: '画画围裙', img: 'kg_apron_hung_pink', x: 17.3, y: 17.8, w: 4.4, rot: 0, sy: 1.0, z: 22, hookX: 17.5, hookY: 8.0, bgAligned: true },
             { id: 'l11_d1', cat: 'cloth', label: '粉毛衣', img: 'draped_sweater_clean', x: 46.2, y: 73.5, w: 5.6, rot: 6, sy: 1.0, flipX: true, z: 22, bgAligned: true },
             { id: 'l11_d2', cat: 'cloth', label: '条纹围巾', img: 'draped_scarf_blue', x: 63.5, y: 44.8, w: 4.5, rot: 10, sy: 1.0, flipX: true, z: 22, bgAligned: true },
             { id: 'l11_d3', cat: 'cloth', label: '牛仔长裤', img: 'draped_edge_pants_clean', x: 89.2, y: 65.5, w: 5.6, rot: 0, sy: 1.0, flipX: false, z: 22, edgeX: 90.32, edgeY: 63.29, edgeDir: '/', bgAligned: true },
@@ -2340,9 +2435,9 @@
             { id: 'l11_70', cat: 'pic_book', label: '星空绘本', img: 'kg_book_star', x: 68.01, y: 80.22, w: 4.9, rot: -6, sy: 0.82, z: 13, bgAligned: true },
             { id: 'l11_71', cat: 'pic_book', label: '精装书', img: 'book_open', x: 28.34, y: 50.46, w: 4.8, rot: 6, sy: 0.82, z: 15, bgAligned: true },
             { id: 'l11_72', cat: 'pic_book', label: '贴纸本', img: 'kg_sticker_book', x: 77.86, y: 75.74, w: 5.2, rot: -4, sy: 0.84, z: 12, bgAligned: true },
-            { id: 'l11_73', cat: 'apron', label: '画画围裙', img: 'kg_apron', x: 19.94, y: 41.99, w: 5.6, rot: -2, sy: 0.86, z: 20, bgAligned: true },
+            { id: 'l11_73', cat: 'apron', label: '画画围裙', img: 'kg_apron_yellow', x: 19.94, y: 41.99, w: 5.6, rot: -2, sy: 0.86, z: 20, bgAligned: true },
             { id: 'l11_74', cat: 'apron', label: '画画围裙', img: 'kg_apron', x: 72.01, y: 80.22, w: 5.6, rot: 9, sy: 0.86, z: 18, bgAligned: true },
-            { id: 'l11_75', cat: 'apron', label: '画画围裙', img: 'kg_apron', x: 57.57, y: 66.15, w: 5.6, rot: -3, sy: 0.86, z: 15, bgAligned: true },
+            { id: 'l11_75', cat: 'apron', label: '画画围裙', img: 'kg_apron_pink', x: 57.57, y: 66.15, w: 5.6, rot: -3, sy: 0.86, z: 15, bgAligned: true },
             { id: 'l11_76', cat: 'art', label: '胶水棒', img: 'kg_glue_stick', x: 30.34, y: 68.41, w: 3.1, rot: 124, sy: 0.9, z: 16, bgAligned: true },
             { id: 'l11_77', cat: 'art', label: '橡皮泥', img: 'kg_clay', x: 75.18, y: 37.8, w: 3.8, rot: 6, sy: 0.94, z: 16, bgAligned: true },
             { id: 'l11_78', cat: 'art', label: '橡皮泥', img: 'kg_clay_blue', x: 17.62, y: 51.8, w: 3.8, rot: 9, sy: 0.94, z: 15, bgAligned: true },
@@ -2460,36 +2555,36 @@
             { id: 'l12_46', cat: 'cloth', label: '黄毛衣', img: 'cloth_1', x: 69.48, y: 60.03, w: 6.4, rot: -7, sy: 0.8, z: 14, bgAligned: true },
             { id: 'l12_47', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 32.48, y: 62.72, w: 5.6, rot: 5, sy: 0.88, z: 12, bgAligned: true },
             { id: 'l12_48', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 22.82, y: 54.59, w: 5.4, rot: -4, sy: 0.88, z: 13, bgAligned: true },
-            { id: 'l12_49', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 55.26, y: 86.35, w: 5.6, rot: -9, sy: 0.88, z: 12, bgAligned: true },
-            { id: 'l12_50', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 42.55, y: 50.67, w: 5.4, rot: 0, sy: 0.88, z: 15, bgAligned: true },
-            { id: 'l12_51', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 20.43, y: 29.62, w: 5.6, rot: -7, sy: 0.88, z: 13, bgAligned: true },
-            { id: 'l12_52', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 38.61, y: 24.88, w: 5.4, rot: 2, sy: 0.88, z: 13, bgAligned: true },
-            { id: 'l12_53', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 31.85, y: 41.18, w: 5.6, rot: 8, sy: 0.88, z: 10, bgAligned: true },
-            { id: 'l12_54', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 58.32, y: 22.12, w: 5.4, rot: 0, sy: 0.88, z: 13, bgAligned: true },
-            { id: 'l12_55', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 7.18, y: 27.77, w: 5.6, rot: -7, sy: 0.88, z: 12, bgAligned: true },
-            { id: 'l12_56', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 18.5, y: 81.68, w: 5.4, rot: -9, sy: 0.88, z: 13, bgAligned: true },
+            { id: 'l12_49', cat: 'pillow', label: '月亮抱枕', img: 'kg_pillow_moon', x: 55.26, y: 86.35, w: 5.6, rot: -9, sy: 0.88, z: 12, bgAligned: true },
+            { id: 'l12_50', cat: 'pillow', label: '爱心抱枕', img: 'kg_pillow_heart', x: 42.55, y: 50.67, w: 5.4, rot: 0, sy: 0.88, z: 15, bgAligned: true },
+            { id: 'l12_51', cat: 'pillow', label: '猫咪抱枕', img: 'kg_pillow_cat', x: 20.43, y: 29.62, w: 5.6, rot: -7, sy: 0.88, z: 13, bgAligned: true },
+            { id: 'l12_52', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 38.61, y: 24.88, w: 5.4, rot: 2, sy: 0.88, z: 13, bgAligned: true },
+            { id: 'l12_53', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 31.85, y: 41.18, w: 5.6, rot: 8, sy: 0.88, z: 10, bgAligned: true },
+            { id: 'l12_54', cat: 'pillow', label: '月亮抱枕', img: 'kg_pillow_moon', x: 58.32, y: 22.12, w: 5.4, rot: 0, sy: 0.88, z: 13, bgAligned: true },
+            { id: 'l12_55', cat: 'pillow', label: '爱心抱枕', img: 'kg_pillow_heart', x: 7.18, y: 27.77, w: 5.6, rot: -7, sy: 0.88, z: 12, bgAligned: true },
+            { id: 'l12_56', cat: 'pillow', label: '猫咪抱枕', img: 'kg_pillow_cat', x: 18.5, y: 81.68, w: 5.4, rot: -9, sy: 0.88, z: 13, bgAligned: true },
             { id: 'l12_57', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 49.72, y: 66.17, w: 5.6, rot: -6, sy: 0.88, z: 13, bgAligned: true },
             { id: 'l12_58', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 76.91, y: 50.12, w: 5.4, rot: -6, sy: 0.88, z: 13, bgAligned: true },
-            { id: 'l12_59', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 36.91, y: 81.65, w: 5.6, rot: 1, sy: 0.88, z: 11, bgAligned: true },
-            { id: 'l12_60', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 76.01, y: 68.37, w: 5.4, rot: 0, sy: 0.88, z: 11, bgAligned: true },
-            { id: 'l12_61', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 46.57, y: 14.67, w: 5.6, rot: -2, sy: 0.88, z: 15, bgAligned: true },
-            { id: 'l12_62', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 40.01, y: 69.29, w: 5.4, rot: -4, sy: 0.88, z: 15, bgAligned: true },
+            { id: 'l12_59', cat: 'pillow', label: '月亮抱枕', img: 'kg_pillow_moon', x: 36.91, y: 81.65, w: 5.6, rot: 1, sy: 0.88, z: 11, bgAligned: true },
+            { id: 'l12_60', cat: 'pillow', label: '爱心抱枕', img: 'kg_pillow_heart', x: 76.01, y: 68.37, w: 5.4, rot: 0, sy: 0.88, z: 11, bgAligned: true },
+            { id: 'l12_61', cat: 'pillow', label: '猫咪抱枕', img: 'kg_pillow_cat', x: 46.57, y: 14.67, w: 5.6, rot: -2, sy: 0.88, z: 15, bgAligned: true },
+            { id: 'l12_62', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 40.01, y: 69.29, w: 5.4, rot: -4, sy: 0.88, z: 15, bgAligned: true },
             { id: 'l12_63', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 27.56, y: 43.5, w: 4.7, rot: 4, sy: 0.94, z: 18, bgAligned: true },
-            { id: 'l12_64', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 43.69, y: 62.92, w: 4.6, rot: 7, sy: 0.94, z: 20, bgAligned: true },
+            { id: 'l12_64', cat: 'plush', label: '泰迪熊', img: 'plush_bear_pink', x: 43.69, y: 62.92, w: 4.6, rot: 7, sy: 0.94, z: 20, bgAligned: true },
             { id: 'l12_65', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 32.47, y: 80.72, w: 4.7, rot: -5, sy: 0.94, z: 15, bgAligned: true },
-            { id: 'l12_66', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 51.97, y: 31.27, w: 4.6, rot: 5, sy: 0.94, z: 15, bgAligned: true },
+            { id: 'l12_66', cat: 'plush', label: '泰迪熊', img: 'plush_bear_honey', x: 51.97, y: 31.27, w: 4.6, rot: 5, sy: 0.94, z: 15, bgAligned: true },
             { id: 'l12_67', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 88.18, y: 53.97, w: 4.7, rot: 0, sy: 0.94, z: 16, bgAligned: true },
-            { id: 'l12_68', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 24.94, y: 66.31, w: 4.6, rot: -8, sy: 0.94, z: 15, bgAligned: true },
+            { id: 'l12_68', cat: 'plush', label: '泰迪熊', img: 'plush_bear_mint', x: 24.94, y: 66.31, w: 4.6, rot: -8, sy: 0.94, z: 15, bgAligned: true },
             { id: 'l12_69', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 72.41, y: 75.74, w: 4.7, rot: 1, sy: 0.94, z: 15, bgAligned: true },
             { id: 'l12_70', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 38.83, y: 12.68, w: 4.6, rot: -2, sy: 0.94, z: 20, bgAligned: true },
             { id: 'l12_71', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 45.04, y: 86.29, w: 4.7, rot: 0, sy: 0.94, z: 17, bgAligned: true },
-            { id: 'l12_72', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 39.9, y: 45.28, w: 4.6, rot: -8, sy: 0.94, z: 18, bgAligned: true },
+            { id: 'l12_72', cat: 'plush', label: '泰迪熊', img: 'plush_bear_cream', x: 39.9, y: 45.28, w: 4.6, rot: -8, sy: 0.94, z: 18, bgAligned: true },
             { id: 'l12_73', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 11.69, y: 31.56, w: 4.7, rot: 4, sy: 0.94, z: 15, bgAligned: true },
-            { id: 'l12_74', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 50.57, y: 51.11, w: 4.6, rot: 5, sy: 0.94, z: 15, bgAligned: true },
+            { id: 'l12_74', cat: 'plush', label: '泰迪熊', img: 'plush_bear_pink', x: 50.57, y: 51.11, w: 4.6, rot: 5, sy: 0.94, z: 15, bgAligned: true },
             { id: 'l12_75', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 65.83, y: 61.34, w: 4.7, rot: -3, sy: 0.94, z: 19, bgAligned: true },
-            { id: 'l12_76', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 51.96, y: 78.71, w: 4.6, rot: -10, sy: 0.94, z: 19, bgAligned: true },
+            { id: 'l12_76', cat: 'plush', label: '泰迪熊', img: 'plush_bear_honey', x: 51.96, y: 78.71, w: 4.6, rot: -10, sy: 0.94, z: 19, bgAligned: true },
             { id: 'l12_77', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 63.67, y: 28.39, w: 4.7, rot: -7, sy: 0.94, z: 19, bgAligned: true },
-            { id: 'l12_78', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 16.78, y: 21.37, w: 4.6, rot: 6, sy: 0.94, z: 15, bgAligned: true },
+            { id: 'l12_78', cat: 'plush', label: '泰迪熊', img: 'plush_bear_mint', x: 16.78, y: 21.37, w: 4.6, rot: 6, sy: 0.94, z: 15, bgAligned: true },
             { id: 'l12_79', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 77.48, y: 60.67, w: 4.7, rot: -1, sy: 0.94, z: 17, bgAligned: true },
             { id: 'l12_80', cat: 'nap', label: '小夜灯', img: 'kg_nightlight', x: 52.88, y: 72.12, w: 4.0, rot: -10, sy: 0.96, z: 16, bgAligned: true },
             { id: 'l12_81', cat: 'nap', label: '眼罩', img: 'kg_sleep_mask', x: 46.3, y: 50.02, w: 4.4, rot: -113, sy: 0.86, z: 16, bgAligned: true },
@@ -2549,7 +2644,7 @@
             { id: 'backpack', name: '书包', total: 5, icon: 'kg_bag_dino' }
           ],
           items: [
-            { id: 'l13_h1', cat: 'apron', label: '画画围裙', img: 'kg_apron_hung', x: 8.0, y: 27.0, w: 4.4, rot: 0, sy: 1.0, z: 22, hookX: 8.0, hookY: 21.5, bgAligned: true },
+            { id: 'l13_h1', cat: 'apron', label: '画画围裙', img: 'kg_apron_hung_mint', x: 8.0, y: 27.0, w: 4.4, rot: 0, sy: 1.0, z: 22, hookX: 8.0, hookY: 21.5, bgAligned: true },
             { id: 'l13_h2', cat: 'cups', label: '露营杯', img: 'l6_rack_mug', x: 12.0, y: 23.0, w: 3.4, rot: 0, sy: 1.0, z: 22, hookX: 12.2, hookY: 17.8, bgAligned: true },
             { id: 'l13_h3', cat: 'backpack', label: '恐龙书包', img: 'kg_bag_hung', x: 16.0, y: 22.0, w: 5.3, rot: 0, sy: 1.0, z: 22, hookX: 16.3, hookY: 14.5, bgAligned: true },
             { id: 'l13_h4', cat: 'hat', label: '绿渔夫帽', img: 'l6_rack_hat', x: 20.0, y: 17.5, w: 4.7, rot: 0, sy: 1.0, z: 22, hookX: 20.3, hookY: 11.2, bgAligned: true },
@@ -2584,10 +2679,10 @@
             { id: 'l13_26', cat: 'cloth', label: '蓝卫衣', img: 'cloth_3', x: 78.57, y: 49.66, w: 6.4, rot: 10, sy: 0.8, z: 6, bgAligned: true },
             { id: 'l13_27', cat: 'cloth', label: '黄毛衣', img: 'cloth_1', x: 76.82, y: 78.84, w: 6.4, rot: 8, sy: 0.8, z: 11, bgAligned: true },
             { id: 'l13_28', cat: 'cloth', label: '粉毛衣', img: 'cloth_2', x: 65.58, y: 53.24, w: 6.4, rot: -10, sy: 0.8, z: 6, bgAligned: true },
-            { id: 'l13_29', cat: 'apron', label: '画画围裙', img: 'kg_apron', x: 58.0, y: 31.71, w: 5.6, rot: -7, sy: 0.86, z: 15, bgAligned: true },
-            { id: 'l13_30', cat: 'apron', label: '画画围裙', img: 'kg_apron', x: 77.93, y: 69.11, w: 5.6, rot: 2, sy: 0.86, z: 12, bgAligned: true },
+            { id: 'l13_29', cat: 'apron', label: '画画围裙', img: 'kg_apron_mint', x: 58.0, y: 31.71, w: 5.6, rot: -7, sy: 0.86, z: 15, bgAligned: true },
+            { id: 'l13_30', cat: 'apron', label: '画画围裙', img: 'kg_apron_yellow', x: 77.93, y: 69.11, w: 5.6, rot: 2, sy: 0.86, z: 12, bgAligned: true },
             { id: 'l13_31', cat: 'apron', label: '画画围裙', img: 'kg_apron', x: 31.59, y: 76.17, w: 5.6, rot: 3, sy: 0.86, z: 10, bgAligned: true },
-            { id: 'l13_32', cat: 'apron', label: '画画围裙', img: 'kg_apron', x: 41.86, y: 26.0, w: 5.6, rot: 0, sy: 0.86, z: 14, bgAligned: true },
+            { id: 'l13_32', cat: 'apron', label: '画画围裙', img: 'kg_apron_pink', x: 41.86, y: 26.0, w: 5.6, rot: 0, sy: 0.86, z: 14, bgAligned: true },
             { id: 'l13_33', cat: 'cups', label: '学饮杯', img: 'kg_cup_sippy', x: 40.41, y: 88.33, w: 3.5, rot: -6, sy: 0.95, z: 13, bgAligned: true },
             { id: 'l13_34', cat: 'cups', label: '吸管杯', img: 'kg_cup_straw', x: 91.95, y: 81.59, w: 3.3, rot: 4, sy: 0.95, z: 14, bgAligned: true },
             { id: 'l13_35', cat: 'cups', label: '露营杯', img: 'camping_mug', x: 37.34, y: 42.74, w: 3.2, rot: 7, sy: 0.95, z: 14, bgAligned: true },
@@ -2706,13 +2801,13 @@
             { id: 'l14_6', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 25.71, y: 88.85, w: 4.7, rot: -2, sy: 0.94, z: 3, bgAligned: true },
             { id: 'l14_7', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 20.61, y: 29.55, w: 4.6, rot: 4, sy: 0.94, z: 5, bgAligned: true },
             { id: 'l14_8', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 15.79, y: 46.36, w: 4.7, rot: 0, sy: 0.94, z: 3, bgAligned: true },
-            { id: 'l14_9', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 44.21, y: 71.12, w: 4.6, rot: 3, sy: 0.94, z: 4, bgAligned: true },
+            { id: 'l14_9', cat: 'plush', label: '泰迪熊', img: 'plush_bear_cream', x: 44.21, y: 71.12, w: 4.6, rot: 3, sy: 0.94, z: 4, bgAligned: true },
             { id: 'l14_10', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 75.6, y: 28.01, w: 4.7, rot: -3, sy: 0.94, z: 7, bgAligned: true },
-            { id: 'l14_11', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 85.38, y: 61.84, w: 4.6, rot: -6, sy: 0.94, z: 5, bgAligned: true },
+            { id: 'l14_11', cat: 'plush', label: '泰迪熊', img: 'plush_bear_pink', x: 85.38, y: 61.84, w: 4.6, rot: -6, sy: 0.94, z: 5, bgAligned: true },
             { id: 'l14_12', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 87.32, y: 84.38, w: 4.7, rot: 3, sy: 0.94, z: 7, bgAligned: true },
-            { id: 'l14_13', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 45.9, y: 26.27, w: 4.6, rot: 9, sy: 0.94, z: 5, bgAligned: true },
+            { id: 'l14_13', cat: 'plush', label: '泰迪熊', img: 'plush_bear_honey', x: 45.9, y: 26.27, w: 4.6, rot: 9, sy: 0.94, z: 5, bgAligned: true },
             { id: 'l14_14', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 28.88, y: 59.29, w: 4.7, rot: -2, sy: 0.94, z: 3, bgAligned: true },
-            { id: 'l14_15', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 93.57, y: 30.11, w: 4.6, rot: 10, sy: 0.94, z: 6, bgAligned: true },
+            { id: 'l14_15', cat: 'plush', label: '泰迪熊', img: 'plush_bear_mint', x: 93.57, y: 30.11, w: 4.6, rot: 10, sy: 0.94, z: 6, bgAligned: true },
             { id: 'l14_16', cat: 'plush', label: '毛绒兔', img: 'kg_plush_bunny', x: 31.11, y: 41.64, w: 4.7, rot: -2, sy: 0.94, z: 4, bgAligned: true },
             { id: 'l14_17', cat: 'hat', label: '绿渔夫帽', img: 'hat_green', x: 76.08, y: 81.45, w: 5.2, rot: 7, sy: 0.82, z: 7, bgAligned: true },
             { id: 'l14_18', cat: 'hat', label: '蓝鸭舌帽', img: 'hat_cap_blue', x: 16.45, y: 35.07, w: 4.7, rot: -8, sy: 0.82, z: 7, bgAligned: true },
@@ -2737,14 +2832,14 @@
             { id: 'l14_37', cat: 'cloth', label: '粉毛衣', img: 'cloth_2', x: 52.66, y: 77.8, w: 6.4, rot: 1, sy: 0.8, z: 11, bgAligned: true },
             { id: 'l14_38', cat: 'cloth', label: '蓝卫衣', img: 'cloth_3', x: 60.88, y: 56.67, w: 6.4, rot: 7, sy: 0.8, z: 11, bgAligned: true },
             { id: 'l14_39', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 80.47, y: 74.65, w: 5.4, rot: 2, sy: 0.88, z: 13, bgAligned: true },
-            { id: 'l14_40', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 58.38, y: 75.52, w: 5.6, rot: -8, sy: 0.88, z: 12, bgAligned: true },
-            { id: 'l14_41', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 10.07, y: 49.47, w: 5.4, rot: 8, sy: 0.88, z: 13, bgAligned: true },
-            { id: 'l14_42', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 23.39, y: 57.86, w: 5.6, rot: 0, sy: 0.88, z: 15, bgAligned: true },
-            { id: 'l14_43', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 20.81, y: 80.46, w: 5.4, rot: 6, sy: 0.88, z: 15, bgAligned: true },
-            { id: 'l14_44', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 35.42, y: 47.73, w: 5.6, rot: 3, sy: 0.88, z: 12, bgAligned: true },
-            { id: 'l14_45', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 51.09, y: 57.2, w: 5.4, rot: 9, sy: 0.88, z: 13, bgAligned: true },
-            { id: 'l14_46', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 88.84, y: 30.84, w: 5.6, rot: 6, sy: 0.88, z: 12, bgAligned: true },
-            { id: 'l14_47', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 26.0, y: 28.7, w: 5.4, rot: -1, sy: 0.88, z: 15, bgAligned: true },
+            { id: 'l14_40', cat: 'pillow', label: '月亮抱枕', img: 'kg_pillow_moon', x: 58.38, y: 75.52, w: 5.6, rot: -8, sy: 0.88, z: 12, bgAligned: true },
+            { id: 'l14_41', cat: 'pillow', label: '爱心抱枕', img: 'kg_pillow_heart', x: 10.07, y: 49.47, w: 5.4, rot: 8, sy: 0.88, z: 13, bgAligned: true },
+            { id: 'l14_42', cat: 'pillow', label: '猫咪抱枕', img: 'kg_pillow_cat', x: 23.39, y: 57.86, w: 5.6, rot: 0, sy: 0.88, z: 15, bgAligned: true },
+            { id: 'l14_43', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 20.81, y: 80.46, w: 5.4, rot: 6, sy: 0.88, z: 15, bgAligned: true },
+            { id: 'l14_44', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 35.42, y: 47.73, w: 5.6, rot: 3, sy: 0.88, z: 12, bgAligned: true },
+            { id: 'l14_45', cat: 'pillow', label: '月亮抱枕', img: 'kg_pillow_moon', x: 51.09, y: 57.2, w: 5.4, rot: 9, sy: 0.88, z: 13, bgAligned: true },
+            { id: 'l14_46', cat: 'pillow', label: '爱心抱枕', img: 'kg_pillow_heart', x: 88.84, y: 30.84, w: 5.6, rot: 6, sy: 0.88, z: 12, bgAligned: true },
+            { id: 'l14_47', cat: 'pillow', label: '猫咪抱枕', img: 'kg_pillow_cat', x: 26.0, y: 28.7, w: 5.4, rot: -1, sy: 0.88, z: 15, bgAligned: true },
             { id: 'l14_48', cat: 'pillow', label: '云朵抱枕', img: 'kg_pillow_cloud', x: 10.15, y: 74.67, w: 5.6, rot: 10, sy: 0.88, z: 12, bgAligned: true },
             { id: 'l14_49', cat: 'pillow', label: '星星抱枕', img: 'kg_pillow_star', x: 40.36, y: 74.01, w: 5.4, rot: -3, sy: 0.88, z: 11, bgAligned: true },
             { id: 'l14_50', cat: 'pic_book', label: '恐龙绘本', img: 'kg_book_dino', x: 22.99, y: 44.57, w: 4.9, rot: 0, sy: 0.82, z: 19, bgAligned: true },
@@ -2999,7 +3094,103 @@
       const LOAD_PROMISES = {};
       const PRELOADED_LEVELS = new Set();
 
+      const COLOR_VARIANTS = {
+        plush_bear_cream: { base: 'plush_bear', sMul: 0.24, lAdd: 0.25 },
+        plush_bear_pink: { base: 'plush_bear', targetHue: 345, sMul: 0.85, lAdd: 0.16 },
+        plush_bear_honey: { base: 'plush_bear', targetHue: 40, sMul: 1.05, lAdd: 0.12 },
+        plush_bear_mint: { base: 'plush_bear', targetHue: 152, sMul: 0.72, lAdd: 0.14 },
+        snow_vest_coral: { base: 'snow_vest', targetHue: 10, sMul: 1.25, lAdd: 0.08 },
+        snow_vest_mustard: { base: 'snow_vest', targetHue: 42, sMul: 1.35, lAdd: 0.10 },
+        snow_vest_navy: { base: 'snow_vest', targetHue: 212, sMul: 0.95, lAdd: 0.04 },
+        kg_apron_pink: { base: 'kg_apron', targetHue: 348, sMul: 0.95, lAdd: 0.04, onlyHueRange: [170, 235] },
+        kg_apron_mint: { base: 'kg_apron', targetHue: 152, sMul: 0.88, lAdd: 0.02, onlyHueRange: [170, 235] },
+        kg_apron_yellow: { base: 'kg_apron', targetHue: 46, sMul: 1.05, lAdd: 0.04, onlyHueRange: [170, 235] },
+        kg_apron_hung_blue: { base: 'kg_apron_hung', targetHue: 200, sMul: 0.90, lAdd: 0.02, onlyHueRange: [32, 72] },
+        kg_apron_hung_pink: { base: 'kg_apron_hung', targetHue: 348, sMul: 0.85, lAdd: 0.03, onlyHueRange: [32, 72] },
+        kg_apron_hung_mint: { base: 'kg_apron_hung', targetHue: 150, sMul: 0.78, lAdd: 0.02, onlyHueRange: [32, 72] }
+      };
+
+      function _rgbToHsl(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        let h = 0, s = 0;
+        const l = (max + min) / 2;
+        if (max !== min) {
+          const d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+          else if (max === g) h = (b - r) / d + 2;
+          else h = (r - g) / d + 4;
+          h *= 60;
+        }
+        return [h, s, l];
+      }
+
+      function _hslToRgb(h, s, l) {
+        h = ((h % 360) + 360) % 360;
+        const c = (1 - Math.abs(2 * l - 1)) * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = l - c / 2;
+        let r = 0, g = 0, b = 0;
+        if (h < 60) { r = c; g = x; }
+        else if (h < 120) { r = x; g = c; }
+        else if (h < 180) { g = c; b = x; }
+        else if (h < 240) { g = x; b = c; }
+        else if (h < 300) { r = x; b = c; }
+        else { r = c; b = x; }
+        return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+      }
+
+      function buildColorVariant(key, baseImg, spec) {
+        const w = baseImg.naturalWidth || baseImg.width || 160;
+        const h = baseImg.naturalHeight || baseImg.height || 160;
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const cx = c.getContext('2d');
+        cx.drawImage(baseImg, 0, 0, w, h);
+        try {
+          const imgData = cx.getImageData(0, 0, w, h);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            if (d[i + 3] < 20) continue;
+            const hsl = _rgbToHsl(d[i], d[i + 1], d[i + 2]);
+            let hh = hsl[0], ss = hsl[1], ll = hsl[2];
+            if (ll <= 0.22 || ll >= 0.93 || ss <= 0.10) continue;
+            if (spec.onlyHueRange && (hh < spec.onlyHueRange[0] || hh > spec.onlyHueRange[1])) continue;
+            if (typeof spec.targetHue === 'number') hh = spec.targetHue;
+            if (typeof spec.sMul === 'number') ss = Math.min(1, Math.max(0, ss * spec.sMul));
+            if (typeof spec.lAdd === 'number') ll = Math.min(0.92, Math.max(0.24, ll + spec.lAdd));
+            const rgb = _hslToRgb(hh, ss, ll);
+            d[i] = rgb[0]; d[i + 1] = rgb[1]; d[i + 2] = rgb[2];
+          }
+          cx.putImageData(imgData, 0, 0);
+        } catch (_) {}
+        c.complete = true;
+        c.naturalWidth = w;
+        c.naturalHeight = h;
+        LOADED[key] = c;
+        buildHitBuffer(key, c);
+        try { ASSETS_SRC[key] = c.toDataURL('image/png'); } catch (_) {}
+        return c;
+      }
+
       function loadAsset(key) {
+        if (COLOR_VARIANTS[key]) {
+          const existingVar = LOADED[key];
+          if (existingVar && existingVar.complete && existingVar.naturalWidth > 0) {
+            return Promise.resolve(existingVar);
+          }
+          if (LOAD_PROMISES[key]) return LOAD_PROMISES[key];
+          const spec = COLOR_VARIANTS[key];
+          LOAD_PROMISES[key] = loadAsset(spec.base).then(function (baseImg) {
+            if (!baseImg || !baseImg.naturalWidth) return null;
+            const variantCanvas = buildColorVariant(key, baseImg, spec);
+            if (state.screen === 'game') drawScene();
+            return variantCanvas;
+          });
+          return LOAD_PROMISES[key];
+        }
         const src = ASSETS_SRC[key];
         if (!src) return Promise.resolve(null);
         const existing = LOADED[key];
@@ -3329,6 +3520,9 @@
         '小雨靴': 'rain boots',
         '画画围裙': 'apron',
         '云朵抱枕': 'pillow',
+        '月亮抱枕': 'pillow',
+        '爱心抱枕': 'pillow',
+        '猫咪抱枕': 'pillow',
         '星星抱枕': 'pillow',
         '马克杯': 'mug',
         '粉色书包': 'backpack',
@@ -3925,7 +4119,12 @@
         usedQuizWords: new Set(),
         englishOnlyMode: (typeof localStorage !== 'undefined' && localStorage.getItem('wanwu_en_only') === '1'),
         slidingInBoxIdx: -1,
-        lastWordItem: null
+        lastWordItem: null,
+        idleSec: 0,
+        lastIdleHintAt: 0,
+        hintItemId: null,
+        hintStart: 0,
+        hintRaf: null
       };
 
       const screenLobby = document.getElementById('screen-lobby');
@@ -4269,18 +4468,33 @@
             ctx.restore();
           }
 
+          const isHinted = (state.hintItemId === item.id);
+          const hintPulse = isHinted ? (0.5 - 0.5 * Math.cos((performance.now() - state.hintStart) * 0.0038)) : 0;
+
           ctx.save();
           ctx.translate(cx + shakeDx, cy);
           ctx.rotate((item.rot * Math.PI) / 180);
           ctx.scale(item.flipX ? -1 : 1, item.sy || 1);
           const drawSrc = (occluded && DARKENED[item.img]) ? DARKENED[item.img] : im;
-          if (!isDraped) {
-            ctx.shadowColor = 'rgba(42, 24, 10, 0.16)';
-            ctx.shadowBlur = 1.2;
+          if (isHinted) {
+            // Subtle breathing outline glow tracing the item's exact transparent PNG contour
+            ctx.shadowColor = 'rgba(255, 210, 96, ' + (0.22 + hintPulse * 0.58).toFixed(3) + ')';
+            ctx.shadowBlur = 4 + hintPulse * 7;
             ctx.shadowOffsetX = 0;
-            ctx.shadowOffsetY = 1.4;
+            ctx.shadowOffsetY = 0;
+            ctx.drawImage(drawSrc, -w / 2, -h / 2, w, h);
+            ctx.shadowColor = 'rgba(255, 244, 196, ' + (0.18 + hintPulse * 0.52).toFixed(3) + ')';
+            ctx.shadowBlur = 1.5 + hintPulse * 3;
+            ctx.drawImage(drawSrc, -w / 2, -h / 2, w, h);
+          } else {
+            if (!isDraped) {
+              ctx.shadowColor = 'rgba(42, 24, 10, 0.16)';
+              ctx.shadowBlur = 1.2;
+              ctx.shadowOffsetX = 0;
+              ctx.shadowOffsetY = 1.4;
+            }
+            ctx.drawImage(drawSrc, -w / 2, -h / 2, w, h);
           }
-          ctx.drawImage(drawSrc, -w / 2, -h / 2, w, h);
           ctx.restore();
         }
 
@@ -4485,6 +4699,65 @@
         setTimeout(() => pill.remove(), 1420);
       }
 
+      const IDLE_HINT_DELAY_SEC = 60;
+      const IDLE_HINT_COOLDOWN_MS = 180000;
+
+      function clearIdleHint() {
+        if (state.hintRaf) {
+          cancelAnimationFrame(state.hintRaf);
+          state.hintRaf = null;
+        }
+        if (state.hintItemId !== null) {
+          state.hintItemId = null;
+          drawScene();
+        }
+      }
+
+      function pickIdleHintItem() {
+        if (!state.items || state.items.length === 0) return null;
+        const activeCats = new Set();
+        state.boxes.forEach(function (b) {
+          if (b && !b.locked && b.reserved < b.total) activeCats.add(b.catId);
+        });
+        const unoccluded = state.items.filter(function (it) { return !isItemOccluded(it); });
+        const matchingActive = unoccluded.filter(function (it) { return activeCats.has(it.cat); });
+        if (matchingActive.length > 0) return matchingActive[0];
+        if (unoccluded.length > 0) return unoccluded[0];
+        return state.items[0];
+      }
+
+      function focusCameraOnItem(item) {
+        const lvl = LEVELS[state.currentLevelId];
+        if (!lvl || !lvl.allowPan || !item) return;
+        const m = getItemMetrics(item);
+        if (m.cx >= 36 && m.cx <= stageW - 36) return;
+        const targetOffset = (stageW / 2) - m.cx;
+        state.camX += targetOffset;
+        clampCamera();
+      }
+
+      function triggerIdleHint() {
+        const now = Date.now();
+        if (state.hintItemId !== null) return;
+        if (now - state.lastIdleHintAt < IDLE_HINT_COOLDOWN_MS) return;
+        const target = pickIdleHintItem();
+        if (!target) return;
+        state.lastIdleHintAt = now;
+        state.hintItemId = target.id;
+        state.hintStart = performance.now();
+        focusCameraOnItem(target);
+        showToast('💡 试试点击发光的物品吧！');
+        const step = function () {
+          if (state.hintItemId === null || state.ended || state.screen !== 'game') {
+            state.hintRaf = null;
+            return;
+          }
+          drawScene();
+          state.hintRaf = requestAnimationFrame(step);
+        };
+        state.hintRaf = requestAnimationFrame(step);
+      }
+
       function triggerItemShake(itemId) {
         state.shakeItemId = itemId;
         state.shakeEnd = performance.now() + 260;
@@ -4681,7 +4954,10 @@
           modalTime.textContent = fmtTime(state.seconds);
           modalStars.textContent = '⭐'.repeat(stars);
           renderWinVocab(state.currentLevelId);
+          if (typeof submitRankScoreIfSupported === 'function') submitRankScoreIfSupported();
           btnModalUnlock.classList.add('hidden');
+          const socialRow = document.getElementById('modal-social-row');
+          if (socialRow) socialRow.classList.remove('hidden');
           btnModalNext.classList.toggle('hidden', !LEVELS[state.currentLevelId + 1]);
           resultModal.classList.remove('hidden');
         }
@@ -4702,6 +4978,16 @@
         }
         const entries = Array.from(seen.values());
         if (countEl) countEl.textContent = `${entries.length} 词 · 点击听发音`;
+        const progEl = document.getElementById('modal-vocab-progress');
+        if (progEl) {
+          let masteredCnt = 0;
+          if (typeof vocabState !== 'undefined' && vocabState && vocabState.mastered) {
+            entries.forEach(function (e) { if (vocabState.mastered.has(e.en)) masteredCnt += 1; });
+          }
+          progEl.textContent = masteredCnt >= entries.length && entries.length > 0
+            ? '🌟 本关 ' + entries.length + ' 个单词已全部掌握，可随时复习！'
+            : '✨ 趁热打铁学本关词（已掌握 ' + masteredCnt + ' / ' + entries.length + ' 词）';
+        }
         grid.innerHTML = '';
         for (const entry of entries) {
           const btn = document.createElement('button');
@@ -4743,6 +5029,8 @@
         modalStars.textContent = '💡 优先收集顶部箱子物品';
         const vocabSec = document.getElementById('modal-vocab-section');
         if (vocabSec) vocabSec.classList.add('hidden');
+        const socialRow = document.getElementById('modal-social-row');
+        if (socialRow) socialRow.classList.add('hidden');
         btnModalNext.classList.add('hidden');
         btnModalUnlock.classList.toggle('hidden', state.unlockedSlots >= 7);
         resultModal.classList.remove('hidden');
@@ -4753,6 +5041,9 @@
         sfx.init();
         const item = hitTestItem(px, py);
         if (!item) return;
+
+        state.idleSec = 0;
+        clearIdleHint();
 
         if (isItemOccluded(item)) {
           sfx.play('blocked');
@@ -4940,6 +5231,8 @@
         state.quizOpen = false;
         state.usedQuizWords = new Set();
         state.seconds = 0;
+        state.idleSec = 0;
+        clearIdleHint();
         state.ended = false;
         state.tutorialDone = !lvl.tutorial;
         state.badges = [];
@@ -5068,9 +5361,16 @@
         if (lvl.hintText) showToast(lvl.hintText);
 
         state.timerId = setInterval(() => {
-          if (!state.ended && !state.quizOpen && state.screen === 'game') {
+          const settingsHidden = !settingsModal || settingsModal.classList.contains('hidden');
+          if (!state.ended && !state.quizOpen && settingsHidden && state.screen === 'game') {
             state.seconds += 1;
             timerEl.textContent = fmtTime(state.seconds);
+            if (state.hintItemId === null) {
+              state.idleSec += 1;
+              if (state.idleSec >= IDLE_HINT_DELAY_SEC && (Date.now() - state.lastIdleHintAt >= IDLE_HINT_COOLDOWN_MS)) {
+                triggerIdleHint();
+              }
+            }
           }
         }, 1000);
       }
@@ -5078,7 +5378,7 @@
       document.getElementById('btn-open-levels').addEventListener('click', () => switchScreen('levels'));
       document.getElementById('btn-levels-back').addEventListener('click', () => switchScreen('lobby'));
       document.getElementById('btn-quick-play').addEventListener('click', () => { sfx.init(); startLevel(state.currentLevelId); });
-      document.getElementById('btn-game-back').addEventListener('click', () => { clearInterval(state.timerId); switchScreen('levels'); });
+      document.getElementById('btn-game-back').addEventListener('click', () => { clearInterval(state.timerId); clearIdleHint(); switchScreen('levels'); });
       document.getElementById('btn-prev-page').addEventListener('click', () => showToast('当前第 1 页'));
       document.getElementById('btn-next-page').addEventListener('click', () => showToast('更多关卡敬请期待！'));
 
@@ -5088,6 +5388,429 @@
       }
       function closeSettings() {
         settingsModal.classList.add('hidden');
+      }
+
+      const AUTHOR_XHS_ID = '294921436';
+      const authorModal = document.getElementById('author-modal');
+      const btnLobbyFollow = document.getElementById('btn-lobby-follow');
+      const btnSetFollow = document.getElementById('btn-set-follow');
+      const btnAuthorClose = document.getElementById('btn-author-close');
+      const btnCopyXhsId = document.getElementById('btn-copy-xhs-id');
+
+      function openAuthorModal() {
+        sfx.init();
+        if (settingsModal && !settingsModal.classList.contains('hidden')) closeSettings();
+        if (authorModal) authorModal.classList.remove('hidden');
+      }
+      function closeAuthorModal() {
+        if (authorModal) authorModal.classList.add('hidden');
+      }
+      function copyAuthorXhsId() {
+        const done = () => {
+          showToast('已复制小红书号：' + AUTHOR_XHS_ID + '，去小红书搜索即可关注！');
+          if (btnCopyXhsId) {
+            btnCopyXhsId.innerHTML = '<span>✅</span><span>已复制 ' + AUTHOR_XHS_ID + '</span>';
+            setTimeout(() => {
+              btnCopyXhsId.innerHTML = '<span>📋</span><span>一键复制小红书号</span>';
+            }, 2000);
+          }
+        };
+        const fallbackCopy = () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = AUTHOR_XHS_ID;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            done();
+          } catch (_) {
+            showToast('小红书号：' + AUTHOR_XHS_ID + '（请手动复制搜索）');
+          }
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(AUTHOR_XHS_ID).then(done).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+      if (btnLobbyFollow) btnLobbyFollow.addEventListener('click', openAuthorModal);
+      if (btnSetFollow) btnSetFollow.addEventListener('click', openAuthorModal);
+      if (btnAuthorClose) btnAuthorClose.addEventListener('click', closeAuthorModal);
+      if (btnCopyXhsId) btnCopyXhsId.addEventListener('click', copyAuthorXhsId);
+      if (authorModal) {
+        authorModal.addEventListener('click', (e) => {
+          if (e.target === authorModal) closeAuthorModal();
+        });
+      }
+
+      function copyTextWithFallback(text, okMsg, failMsg) {
+        const onOk = function () { showToast(okMsg); };
+        const fallback = function () {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            onOk();
+          } catch (_) {
+            showToast(failMsg || okMsg);
+          }
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(onOk).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      function getShareSummary(isWin) {
+        if (isWin) {
+          const lvl = LEVELS[state.currentLevelId] || { id: state.currentLevelId, title: '' };
+          const stars = state.seconds <= 60 ? 3 : state.seconds <= 120 ? 2 : 1;
+          return '我在《万物归位》第 ' + lvl.id + ' 关「' + lvl.title + '」整理完毕！耗时 ' + fmtTime(state.seconds) + '，拿到 ' + '⭐'.repeat(stars) + '，快来一起边收纳边学美式英语！';
+        }
+        return '推荐一款超治愈的收纳寻物 + 美式英语小游戏《万物归位》！轻点归位超解压，还能顺便记美式词汇和短语～';
+      }
+
+      function triggerGameShare(isWin) {
+        sfx.init();
+        const text = getShareSummary(isWin);
+        const mt = (typeof window !== 'undefined' && window.xhs && window.xhs.miniTool) ? window.xhs.miniTool : null;
+        if (mt && typeof mt.share === 'function') {
+          try {
+            mt.share({
+              success: function () { showToast('已打开分享面板'); },
+              fail: function () { copyTextWithFallback(text, '已复制分享文案，发给好友一起来玩吧！'); }
+            });
+            return;
+          } catch (_) {}
+        }
+        if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+          const shareData = { title: '万物归位 · 治愈收纳学美式英语', text: text };
+          if (typeof location !== 'undefined' && /^https?:/i.test(location.href)) {
+            shareData.url = location.href;
+          }
+          navigator.share(shareData).catch(function (err) {
+            if (!err || err.name !== 'AbortError') {
+              copyTextWithFallback(text, '已复制分享文案，发给好友一起来玩吧！');
+            }
+          });
+          return;
+        }
+        copyTextWithFallback(text, '已复制分享文案，发给好友一起来玩吧！');
+      }
+
+      function triggerWinComment() {
+        sfx.init();
+        const lvl = LEVELS[state.currentLevelId] || { id: state.currentLevelId, title: '' };
+        const stars = state.seconds <= 60 ? 3 : state.seconds <= 120 ? 2 : 1;
+        const commentText = getShareSummary(true);
+        const mt = (typeof window !== 'undefined' && window.xhs && window.xhs.miniTool) ? window.xhs.miniTool : null;
+        if (mt && typeof mt.interactionOpenApi === 'function') {
+          const openComment = function (filePath) {
+            const payload = {
+              action: 'post_comment',
+              content: commentText,
+              miniToolSnapshotInfo: JSON.stringify({ levelId: lvl.id, seconds: state.seconds, stars: stars })
+            };
+            if (filePath) {
+              payload.media_bean = [{ media_type: 'image', cover_image_url: filePath }];
+            }
+            try {
+              mt.interactionOpenApi({
+                payload: payload,
+                saveToAlbum: true,
+                fail: function () {
+                  copyTextWithFallback(commentText, '已复制战绩评论文案，去评论区粘贴即可发布！');
+                }
+              });
+            } catch (_) {
+              copyTextWithFallback(commentText, '已复制战绩评论文案，去评论区粘贴即可发布！');
+            }
+          };
+
+          if (typeof mt.writeTempFile === 'function' && canvas) {
+            try {
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+              mt.writeTempFile({
+                data: dataUrl,
+                success: function (res) { openComment(res && res.filePath ? res.filePath : ''); },
+                fail: function () { openComment(''); }
+              });
+              return;
+            } catch (_) {}
+          }
+          openComment('');
+          return;
+        }
+        copyTextWithFallback(commentText, '已复制战绩评论文案，去小红书评论区粘贴即可发布！');
+      }
+
+      const btnLobbyShare = document.getElementById('btn-lobby-share');
+      const btnModalShare = document.getElementById('btn-modal-share');
+      const btnModalComment = document.getElementById('btn-modal-comment');
+      if (btnLobbyShare) btnLobbyShare.addEventListener('click', () => triggerGameShare(false));
+      if (btnModalShare) btnModalShare.addEventListener('click', () => triggerGameShare(true));
+      if (btnModalComment) btnModalComment.addEventListener('click', triggerWinComment);
+
+      // ---- Guided Level-Vocab Learning from Win Result Modal ----
+      const btnModalLearnQuiz = document.getElementById('btn-modal-learn-quiz');
+      const btnModalLearnVocab = document.getElementById('btn-modal-learn-vocab');
+
+      function getCurrentLevelVocabEntries(lvlId) {
+        const lvl = LEVELS[lvlId];
+        if (!lvl) return [];
+        const seen = new Map();
+        for (const it of lvl.items) {
+          const en = ITEM_EN_MAP[it.label];
+          if (!en || seen.has(en)) continue;
+          seen.set(en, { en: en, ipa: ITEM_IPA_MAP[en] || '', zh: it.label, img: it.img });
+        }
+        return Array.from(seen.values());
+      }
+
+      if (btnModalLearnQuiz) {
+        btnModalLearnQuiz.addEventListener('click', function () {
+          sfx.init();
+          const lvlId = state.currentLevelId;
+          const entries = getCurrentLevelVocabEntries(lvlId);
+          if (!entries.length) return;
+          openEnglishQuiz({
+            title: '第 ' + lvlId + ' 关 · 单词巩固',
+            required: Math.min(5, entries.length),
+            customPool: entries,
+            quizType: 'mix',
+            onSuccess: function () {
+              showToast('🎉 本关单词巩固完成！');
+              renderWinVocab(lvlId);
+              if (typeof submitRankScoreIfSupported === 'function') submitRankScoreIfSupported();
+            }
+          });
+        });
+      }
+
+      if (btnModalLearnVocab) {
+        btnModalLearnVocab.addEventListener('click', function () {
+          sfx.init();
+          if (state.compareTimerId) {
+            clearInterval(state.compareTimerId);
+            state.compareTimerId = null;
+          }
+          clearInterval(state.timerId);
+          clearIdleHint();
+          resultModal.classList.add('hidden');
+          if (typeof vocabState !== 'undefined' && vocabState) {
+            vocabState.filter = Number(state.currentLevelId);
+            vocabState.query = '';
+            vocabState.revealed.clear();
+          }
+          switchScreen('vocab');
+        });
+      }
+
+      // ---- Lobby Leaderboard (XHS Rank API 9.51+ with 45s cache & local fallback) ----
+      const rankModal = document.getElementById('rank-modal');
+      const btnLobbyRank = document.getElementById('btn-lobby-rank');
+      const btnRankClose = document.getElementById('btn-rank-close');
+      const rankPeriodTabs = document.getElementById('rank-period-tabs');
+      const rankMyPos = document.getElementById('rank-my-pos');
+      const rankMyScore = document.getElementById('rank-my-score');
+      const rankMyMeta = document.getElementById('rank-my-meta');
+      const rankListEl = document.getElementById('rank-list');
+      const rankFootnote = document.getElementById('rank-footnote');
+      const _rankCache = Object.create(null);
+      let _rankPeriod = 'all';
+
+      function computeTotalRankScore() {
+        let cleared = 0;
+        let totalStars = 0;
+        let score = 0;
+        Object.keys(state.progress).forEach(function (k) {
+          const p = state.progress[k];
+          if (p && p.stars > 0) {
+            cleared += 1;
+            totalStars += p.stars;
+            const best = typeof p.best === 'number' ? p.best : 120;
+            score += p.stars * 100 + Math.max(0, 120 - Math.min(120, best));
+          }
+        });
+        const masteredCnt = (typeof vocabState !== 'undefined' && vocabState && vocabState.mastered) ? vocabState.mastered.size : 0;
+        score += masteredCnt * 10;
+        return { score: score, cleared: cleared, totalStars: totalStars, masteredCnt: masteredCnt };
+      }
+
+      function submitRankScoreIfSupported() {
+        const mt = (typeof window !== 'undefined' && window.xhs && window.xhs.miniTool) ? window.xhs.miniTool : null;
+        if (!mt || typeof mt.submitScore !== 'function') return;
+        const stats = computeTotalRankScore();
+        if (stats.score <= 0) return;
+        try {
+          mt.submitScore({ board: 1, score: stats.score, fail: function () {} });
+        } catch (_) {}
+      }
+
+      function renderLocalRankFallback(stats, reasonNote) {
+        if (rankMyPos) rankMyPos.textContent = stats.cleared > 0 ? ('已通关 ' + stats.cleared + ' 关') : '暂未通关';
+        if (rankListEl) {
+          const rows = [];
+          Object.keys(LEVELS).map(Number).sort(function (a, b) { return a - b; }).forEach(function (id) {
+            const p = state.progress[id];
+            if (p && p.stars > 0) {
+              const best = typeof p.best === 'number' ? p.best : 120;
+              const lvScore = p.stars * 100 + Math.max(0, 120 - Math.min(120, best));
+              rows.push({ id: id, title: LEVELS[id].title, stars: p.stars, best: best, score: lvScore });
+            }
+          });
+          if (!rows.length) {
+            rankListEl.innerHTML = '<div class="rounded-2xl bg-[#f7eedc] border border-[#d4be98] p-4 text-center text-xs font-bold text-[#7a5a3a]">完成第 1 关整理即可获得积分并登上排行榜！</div>';
+          } else {
+            rankListEl.innerHTML = rows.map(function (r) {
+              return '<div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-[#dfc79f]">' +
+                '<div class="min-w-0">' +
+                  '<div class="text-xs font-black text-[#3d291a] truncate">第 ' + r.id + ' 关 · ' + r.title + '</div>' +
+                  '<div class="text-[10px] font-bold text-[#8c6d4f]">' + '⭐'.repeat(r.stars) + ' · 最佳 ' + fmtTime(r.best) + '</div>' +
+                '</div>' +
+                '<span class="text-sm font-black text-[#d96b43] tabular-nums shrink-0">+' + r.score + '</span>' +
+              '</div>';
+            }).join('');
+          }
+        }
+        if (rankFootnote) {
+          rankFootnote.textContent = reasonNote || '在小红书内打开并通关，即可参与全站好友积分排行';
+        }
+      }
+
+      function renderXhsRankEntries(entries, myData) {
+        if (rankMyPos) {
+          if (myData && myData.status === 'EXACT' && myData.rank) {
+            rankMyPos.textContent = '第 ' + myData.rank + ' 名';
+          } else if (myData && myData.status === 'OVER_LIMIT') {
+            rankMyPos.textContent = '500+ 名';
+          } else {
+            rankMyPos.textContent = '暂未上榜';
+          }
+        }
+        if (rankListEl) {
+          if (!entries || !entries.length) {
+            rankListEl.innerHTML = '<div class="rounded-2xl bg-[#f7eedc] border border-[#d4be98] p-4 text-center text-xs font-bold text-[#7a5a3a]">本期暂无上榜玩家，通关即可抢占榜首！</div>';
+          } else {
+            rankListEl.innerHTML = entries.slice(0, 30).map(function (it) {
+              const medal = it.rank === 1 ? '🥇' : (it.rank === 2 ? '🥈' : (it.rank === 3 ? '🥉' : ('#' + it.rank)));
+              const name = it.nickname || '小红薯玩家';
+              return '<div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-[#dfc79f]">' +
+                '<div class="flex items-center gap-2 min-w-0">' +
+                  '<span class="w-7 text-center text-xs font-black text-[#d96b43] shrink-0">' + medal + '</span>' +
+                  '<span class="text-xs font-black text-[#3d291a] truncate">' + name + '</span>' +
+                '</div>' +
+                '<span class="text-sm font-black text-[#3d291a] tabular-nums shrink-0">' + it.score + ' 分</span>' +
+              '</div>';
+            }).join('');
+          }
+        }
+        if (rankFootnote) {
+          rankFootnote.textContent = '积分规则：通关星级 + 速通奖励 + 已掌握美式单词';
+        }
+      }
+
+      function loadRankBoard(period, retryIdx) {
+        const stats = computeTotalRankScore();
+        if (rankMyScore) rankMyScore.textContent = String(stats.score);
+        if (rankMyMeta) rankMyMeta.textContent = '已通关 ' + stats.cleared + ' 关 · ' + stats.masteredCnt + ' 词已掌握';
+
+        const mt = (typeof window !== 'undefined' && window.xhs && window.xhs.miniTool) ? window.xhs.miniTool : null;
+        if (!mt || typeof mt.getRankList !== 'function') {
+          renderLocalRankFallback(stats, '当前为本地战绩视图；在小红书内打开可查看全站排行');
+          return;
+        }
+        const cached = _rankCache[period];
+        if (cached && (Date.now() - cached.ts < 45000)) {
+          renderXhsRankEntries(cached.list, cached.my);
+          return;
+        }
+        if (rankListEl) {
+          rankListEl.innerHTML = '<div class="py-6 text-center text-xs font-bold text-[#8c6d4f]">正在加载榜单...</div>';
+        }
+        try {
+          mt.getRankList({
+            board: 1,
+            period: period,
+            success: function (res) {
+              const list = (res && Array.isArray(res.data)) ? res.data : [];
+              const finish = function (myRes) {
+                _rankCache[period] = { ts: Date.now(), list: list, my: myRes || null };
+                if (_rankPeriod === period) renderXhsRankEntries(list, myRes || null);
+              };
+              if (typeof mt.getMyRank === 'function') {
+                try {
+                  mt.getMyRank({
+                    board: 1,
+                    period: period,
+                    success: function (m) { finish(m); },
+                    fail: function () { finish(null); }
+                  });
+                } catch (_) { finish(null); }
+              } else {
+                finish(null);
+              }
+            },
+            fail: function (err) {
+              const code = err && err.errCode;
+              if (code === 2002 && (retryIdx || 0) < 2) {
+                setTimeout(function () { loadRankBoard(period, (retryIdx || 0) + 1); }, (retryIdx || 0) === 0 ? 600 : 1200);
+                return;
+              }
+              renderLocalRankFallback(stats, '全站榜单暂未开放或未授权，已展示本地个人战绩');
+            }
+          });
+        } catch (_) {
+          renderLocalRankFallback(stats, '当前为本地战绩视图；在小红书内打开可查看全站排行');
+        }
+      }
+
+      function syncRankTabUI() {
+        if (!rankPeriodTabs) return;
+        rankPeriodTabs.querySelectorAll('[data-rank-period]').forEach(function (b) {
+          const active = b.dataset.rankPeriod === _rankPeriod;
+          b.className = active
+            ? 'flex-1 py-1.5 rounded-xl bg-[#4a3525] text-white text-xs font-black border-2 border-[#4a3525] transition'
+            : 'flex-1 py-1.5 rounded-xl bg-white text-[#5c432c] text-xs font-bold border-2 border-[#c9b393] transition';
+        });
+      }
+
+      function openRankModal() {
+        sfx.init();
+        if (rankModal) rankModal.classList.remove('hidden');
+        syncRankTabUI();
+        loadRankBoard(_rankPeriod, 0);
+      }
+      function closeRankModal() {
+        if (rankModal) rankModal.classList.add('hidden');
+      }
+
+      if (btnLobbyRank) btnLobbyRank.addEventListener('click', openRankModal);
+      if (btnRankClose) btnRankClose.addEventListener('click', closeRankModal);
+      if (rankModal) {
+        rankModal.addEventListener('click', function (e) {
+          if (e.target === rankModal) closeRankModal();
+        });
+      }
+      if (rankPeriodTabs) {
+        rankPeriodTabs.addEventListener('click', function (e) {
+          const btn = e.target && e.target.closest ? e.target.closest('[data-rank-period]') : null;
+          if (!btn) return;
+          _rankPeriod = btn.dataset.rankPeriod;
+          syncRankTabUI();
+          loadRankBoard(_rankPeriod, 0);
+        });
       }
       btnSettings.addEventListener('click', openSettings);
       btnLobbySound.addEventListener('click', openSettings);
@@ -5276,7 +5999,7 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.dataset.en = ch.en;
-            btn.className = 'w-full px-3 py-2 rounded-xl bg-white hover:bg-[#fef6e4] border-2 border-[#4a3525] flex items-center justify-between text-left transition shadow-[0_2px_0_#c9b393]';
+            btn.className = 'w-full px-3 py-2 rounded-xl bg-white active:bg-[#fef6e4] border-2 border-[#4a3525] flex items-center justify-between text-left transition shadow-[0_2px_0_#c9b393]';
             btn.innerHTML = `
               <span class="text-sm font-black text-[#3d291a]">${ch.en}</span>
               <span class="text-[11px] font-semibold text-[#8c6d4f]">${ch.ipa}</span>
@@ -5302,7 +6025,7 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.dataset.en = ch.en;
-            btn.className = 'p-2.5 rounded-xl bg-white hover:bg-[#fef6e4] border-2 border-[#4a3525] flex flex-col items-center justify-center min-h-[82px] transition shadow-[0_2px_0_#c9b393]';
+            btn.className = 'p-2.5 rounded-xl bg-white active:bg-[#fef6e4] border-2 border-[#4a3525] flex flex-col items-center justify-center min-h-[82px] transition shadow-[0_2px_0_#c9b393]';
             btn.innerHTML = `<img src="${ASSETS_SRC[ch.img]}" alt="option" class="w-14 h-14 object-contain" />`;
             btn.addEventListener('click', () => handleQuizAnswer(ch, target, btn));
             quizOptionsEl.appendChild(btn);
@@ -5324,7 +6047,7 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.dataset.en = ch.en;
-            btn.className = 'px-3 py-3 rounded-xl bg-white hover:bg-[#fef6e4] border-2 border-[#4a3525] flex items-center justify-center text-center transition shadow-[0_2px_0_#c9b393]';
+            btn.className = 'px-3 py-3 rounded-xl bg-white active:bg-[#fef6e4] border-2 border-[#4a3525] flex items-center justify-center text-center transition shadow-[0_2px_0_#c9b393]';
             btn.innerHTML = `<span class="text-sm font-black text-[#3d291a]">${ch.zh}</span>`;
             btn.addEventListener('click', () => handleQuizAnswer(ch, target, btn));
             quizOptionsEl.appendChild(btn);
@@ -5346,7 +6069,7 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.dataset.en = ch.en;
-            btn.className = 'w-full px-3 py-2 rounded-xl bg-white hover:bg-[#fef6e4] border-2 border-[#4a3525] flex items-center justify-between text-left transition shadow-[0_2px_0_#c9b393]';
+            btn.className = 'w-full px-3 py-2 rounded-xl bg-white active:bg-[#fef6e4] border-2 border-[#4a3525] flex items-center justify-between text-left transition shadow-[0_2px_0_#c9b393]';
             btn.innerHTML = `
               <span class="text-sm font-black text-[#3d291a]">${ch.en}</span>
               <span class="text-[11px] font-semibold text-[#8c6d4f]">${ch.ipa}</span>
