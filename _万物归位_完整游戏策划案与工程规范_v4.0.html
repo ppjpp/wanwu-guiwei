@@ -806,6 +806,23 @@
         </li>
       </ol>
     </section>
-  </main>
+  
+  <section id="v47-park" class="card" style="margin-top:24px;">
+    <h2>v4.7 迭代记录：游乐园主题系列（第 16–20 关）与挂/搭层级规范</h2>
+    <ul>
+      <li><strong>新增 5 个游乐园宽幅大关（1376×768，115 件/关）</strong>：
+        第 16 关《欢乐入口广场》（<code>park_gate_wide.jpg</code>）、
+        第 17 关《梦幻旋转木马》（<code>park_carousel_wide.jpg</code>）、
+        第 18 关《甜心小吃街》（<code>park_snack_wide.jpg</code>）、
+        第 19 关《欢乐嘉年华摊位》（<code>park_carnival_wide.jpg</code>）、
+        第 20 关《奇趣纪念品屋》（<code>park_shop_wide.jpg</code>）。</li>
+      <li><strong>新增 18 个游乐园专属物品素材与纯美式词库</strong>：门票（Park Ticket）、爆米花（Popcorn）、棉花糖（Cotton Candy）、甜筒冰淇淋（Ice Cream Cone）、玉米热狗棒（Corn Dog）、椒盐卷饼（Pretzel）、彩虹棒棒糖（Lollipop）、游园汽水杯（Soda Cup）、拍立得相机（Instant Camera）、爱心气球（Heart Balloon）、熊耳发箍（Bear Headband）、旋转木马摆件（Carousel Horse）、嘉年华小黄鸭（Rubber Duck）、嘉年华套圈（Toss Rings）、摩天轮水晶球（Snow Globe）、摩天轮徽章（Pin Badge）、独角兽玩偶（Plush Unicorn）、星星泡泡瓶（Bubble Wand），全部配套 General American IPA 与日常美式短语，并完成闭合白孔挖空与 Gate 7 零碎点连通性验收。</li>
+      <li><strong>挂件与 90° 搭挂 4 层景深硬规</strong>：严格执行 <code>后墙/挂架挂件 (z=5) &lt; 长椅/木凳前缘 90° 搭挂件 (z=16–18) &lt; 同家具坐面/桌面静物 (z=20–24) &lt; 前景地面散件</code>；全部 19 处木钉/挂钩与 12 处 90° 折痕搭挂（含 L16 右下长椅与 L20 左下木凳的 <code>edgeDir: &#39;\&#39;</code> 反向透视）均通过 <code>audit_anchors.py</code> 4× 空底红十字核验与 115 件全量合成图目视验收。</li>
+      <li><strong>关卡手账新增「🎡 游乐园」主题筛选标签</strong>：<code>#levels-theme-tabs</code> 与 <code>LEVEL_THEME_MAP</code> 同步扩展 <code>park</code> 分类，支持一键筛选第 16–20 关。</li>
+      <li><strong>自动门禁全绿通过</strong>：<code>validate_levels.py --levels 16 17 18 19 20</code> 7 项门禁 0 违规通过（槽位峰值 0.00–1.73 / 5，难度 2★，400×540 均宽 43.2–47.7px）。</li>
+    </ul>
+  </section>
+
+</main>
 </body>
 </html>
