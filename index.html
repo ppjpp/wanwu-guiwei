@@ -1008,7 +1008,7 @@
   <script src="assets/sprite_masks.js"></script>
   <script>
     (() => {
-      const APP_VERSION = 'v5.4.8';
+      const APP_VERSION = 'v5.4.10';
       const ASSETS_SRC = {
         balcony_wide: 'assets/bg/balcony_wide.jpg',
         kindergarten_bg: 'assets/bg/kindergarten_bg.jpg?v=5.4.8',
@@ -1447,7 +1447,7 @@
           title: '童趣小书房',
           bg: 'kids_study_bg',
           tutorial: true,
-          allowZoom: false,
+          allowZoom: true,
           allowPan: false,
           categories: [
             { id: 'pic_book', name: '绘本图书', total: 4, icon: 'kg_book_dino' },
@@ -1835,7 +1835,7 @@
         },
         5: {
           id: 5, title: '暖心小厨房', bg: 'home_kitchen_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意左侧瓷砖墙木钉挂钩与右下长凳前缘搭放的衣物！',
           categories: [
             { id: 'kitchenware', name: '厨具', icon: 'kit_teapot', total: 6 },
@@ -1980,7 +1980,7 @@
         },
         6: {
           id: 6, title: '阳光衣帽间', bg: 'home_closet_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意右侧墙面木钉挂钩与中央换鞋长凳前缘！',
           categories: [
             { id: 'cloth', name: '衣物', icon: 'cloth_1', total: 5 },
@@ -2265,7 +2265,7 @@
         },
         8: {
           id: 8, title: '创意美工室', bg: 'kg_art_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           categories: [
             { id: 'art', name: '画笔文具', icon: 'kg_glue_stick', total: 6 },
             { id: 'pic_book', name: '绘本图书', icon: 'kg_sticker_book', total: 6 },
@@ -2409,7 +2409,7 @@
         },
         9: {
           id: 9, title: '阳光小食堂', bg: 'kg_dining_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           categories: [
             { id: 'dining', name: '餐具餐点', icon: 'kg_lunch_tray', total: 6 },
             { id: 'fruits', name: '水果', icon: 'kg_apple', total: 6 },
@@ -2569,7 +2569,7 @@
         },
         10: {
           id: 10, title: '快乐音乐角', bg: 'kg_music_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           categories: [
             { id: 'inst', name: '乐器', icon: 'kg_hand_drum', total: 6 },
             { id: 'pic_book', name: '绘本图书', icon: 'kg_book_dino', total: 6 },
@@ -2707,7 +2707,7 @@
         },
         11: {
           id: 11, title: '户外大操场', bg: 'kg_playground_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           categories: [
             { id: 'sandbox', name: '沙坑玩具', icon: 'kg_sand_bucket', total: 6 },
             { id: 'sport', name: '运动器材', icon: 'kg_hula_hoop', total: 6 },
@@ -2851,7 +2851,7 @@
         },
         12: {
           id: 12, title: '温馨午睡室', bg: 'kg_nap_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           categories: [
             { id: 'nap', name: '午睡用品', icon: 'kg_nightlight', total: 5 },
             { id: 'plush', name: '毛绒玩偶', icon: 'kg_plush_bunny', total: 5 },
@@ -3447,7 +3447,7 @@
         },
         16: {
           id: 16, title: '秋日枫林营地', bg: 'camp_autumn_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意右上木栈道 A 字挂架与中左露营长凳前缘！',
           categories: [
             { id: 'tools', name: '工具', icon: 'rv_wrench', total: 6 },
@@ -3901,7 +3901,7 @@
         },
         19: {
           id: 19, title: '欢乐入口广场', bg: 'park_gate_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意左侧木墙挂钩与长椅前缘搭放的衣物和毛毯！',
           categories: [
             { id: 'park_snack', name: '游园小食', icon: 'park_popcorn', total: 5 },
@@ -4022,7 +4022,7 @@
         },
         20: {
           id: 20, title: '甜心小吃街', bg: 'park_snack_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意右上角挂钩与两张野餐凳前缘搭放的毛毯！',
           categories: [
             { id: 'park_snack', name: '游园小食', icon: 'park_popcorn', total: 6 },
@@ -4167,7 +4167,7 @@
         },
         21: {
           id: 21, title: '梦幻旋转木马', bg: 'park_carousel_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意右上角木挂架与左侧长椅前缘的物品！',
           categories: [
             { id: 'souvenir', name: '纪念摆件', icon: 'park_carousel_horse', total: 5 },
@@ -4329,7 +4329,7 @@
         },
         22: {
           id: 22, title: '欢乐嘉年华摊位', bg: 'park_carnival_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意摊位后墙挂钩与中央展示长凳前缘！',
           categories: [
             { id: 'park_toy', name: '游园玩具', icon: 'park_ring_toss', total: 6 },
@@ -4469,7 +4469,7 @@
         },
         23: {
           id: 23, title: '奇趣纪念品屋', bg: 'park_shop_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意右上角挂轨、左侧三层货架与左下木凳前缘！',
           categories: [
             { id: 'souvenir', name: '纪念摆件', icon: 'park_snow_globe', total: 6 },
@@ -4614,7 +4614,7 @@
         },
         24: {
           id: 24, title: '梦幻摩天轮广场', bg: 'park_ferris_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意左侧木墙挂钩与中左观景长椅前缘搭放的衣物！',
           categories: [
             { id: 'park_snack', name: '游园小食', icon: 'park_popcorn', total: 6 },
@@ -4776,7 +4776,7 @@
         },
         25: {
           id: 25, title: '造浪池太阳伞岸', bg: 'water_wave_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意左侧木墙挂钩、直边长椅搭放毛毯与右侧造浪池水面浮具！',
           categories: [
             { id: 'swim_float', name: '充气浮具', icon: 'wp_swim_ring', total: 6 },
@@ -4902,7 +4902,7 @@
         },
         26: {
           id: 26, title: '彩虹大滑道水寨', bg: 'water_slide_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意中央长凳搭放毛毯与右侧彩虹滑道落水池中的泳圈玩具！',
           categories: [
             { id: 'swim_float', name: '充气浮具', icon: 'wp_swim_ring', total: 6 },
@@ -5051,7 +5051,7 @@
         },
         27: {
           id: 27, title: '漂流河码头小屋', bg: 'water_river_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意左上洞洞板挂钩、码头长椅与右侧漂流河道中的水上浮具！',
           categories: [
             { id: 'swim_float', name: '充气浮具', icon: 'wp_swim_ring', total: 6 },
@@ -5216,7 +5216,7 @@
         },
         28: {
           id: 28, title: '热带果汁冰吧台', bg: 'water_bar_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意竹篱笆挂钩、右下长椅搭放毛毯与吧台/双圆桌上的热带冰饮！',
           categories: [
             { id: 'swim_float', name: '充气浮具', icon: 'wp_swim_ring', total: 5 },
@@ -5358,7 +5358,7 @@
         },
         29: {
           id: 29, title: '亲子浅水戏水区', bg: 'water_kids_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意左侧长凳搭放毛毯与右侧浅水戏水池中的泳圈水枪玩具！',
           categories: [
             { id: 'swim_float', name: '充气浮具', icon: 'wp_swim_ring', total: 6 },
@@ -5507,7 +5507,7 @@
         },
         30: {
           id: 30, title: '竹林温泉泡池院', bg: 'water_spa_wide',
-          worldWidthRatio: 1.9, allowPan: true, allowPinchZoom: true,
+          worldWidthRatio: 1.9, allowPan: true, allowZoom: true,
           hintText: '💡 提示：留意右上竹墙挂钩、温泉长凳与左侧天然石池中的漂浮玩具！',
           categories: [
             { id: 'swim_float', name: '充气浮具', icon: 'wp_swim_ring', total: 5 },
@@ -5676,7 +5676,7 @@
           bg: 'garage_bay_wide',
           worldWidthRatio: 2,
           allowPan: true,
-          allowPinchZoom: true,
+          allowZoom: true,
           categories: [
             { id: 'tools', name: '工具', icon: 'gar_jack', total: 6 },
             { id: 'mech_part', name: '机械零件', icon: 'gar_gear', total: 5 },
@@ -5796,7 +5796,7 @@
           bg: 'garage_tire_wide',
           worldWidthRatio: 2,
           allowPan: true,
-          allowPinchZoom: true,
+          allowZoom: true,
           categories: [
             { id: 'tools', name: '工具', icon: 'gar_toolbox', total: 6 },
             { id: 'mech_part', name: '机械零件', icon: 'gar_piston', total: 6 },
@@ -5945,7 +5945,7 @@
           bg: 'garage_bike_wide',
           worldWidthRatio: 2,
           allowPan: true,
-          allowPinchZoom: true,
+          allowZoom: true,
           categories: [
             { id: 'tools', name: '工具', icon: 'gar_metal_file', total: 6 },
             { id: 'mech_part', name: '机械零件', icon: 'gar_gear', total: 6 },
@@ -6109,7 +6109,7 @@
           bg: 'garage_wash_wide',
           worldWidthRatio: 2,
           allowPan: true,
-          allowPinchZoom: true,
+          allowZoom: true,
           categories: [
             { id: 'car_wash', name: '洗车护理', icon: 'gar_wash_bucket', total: 5 },
             { id: 'auto_part', name: '汽车部件', icon: 'gar_headlight', total: 6 },
@@ -6252,7 +6252,7 @@
           bg: 'garage_paint_wide',
           worldWidthRatio: 2,
           allowPan: true,
-          allowPinchZoom: true,
+          allowZoom: true,
           categories: [
             { id: 'tools', name: '工具', icon: 'gar_hand_saw', total: 6 },
             { id: 'auto_paint', name: '喷漆涂装', icon: 'gar_spray_paint', total: 6 },
@@ -6400,7 +6400,7 @@
           bg: 'garage_lounge_wide',
           worldWidthRatio: 2,
           allowPan: true,
-          allowPinchZoom: true,
+          allowZoom: true,
           categories: [
             { id: 'tools', name: '工具', icon: 'gar_metal_file', total: 6 },
             { id: 'mech_part', name: '机械零件', icon: 'gar_gear', total: 5 },
@@ -6565,7 +6565,7 @@
           bg: 'adv_ship_wide',
           worldWidthRatio: 2,
           allowPan: true,
-          allowPinchZoom: true,
+          allowZoom: true,
           categories: [
             { id: 'backpack', name: '背包', icon: 'camp_backpack', total: 6 },
             { id: 'adv_tool', name: '探险工具', icon: 'adv_lantern', total: 6 },
@@ -6682,7 +6682,7 @@
           bg: 'adv_ruins_wide',
           worldWidthRatio: 2,
           allowPan: true,
-          allowPinchZoom: true,
+          allowZoom: true,
           categories: [
             { id: 'adv_map', name: '藏宝图册', icon: 'adv_map_scroll', total: 4 },
             { id: 'adv_weapon', name: '冒险武器', icon: 'adv_sword', total: 6 },
@@ -6829,7 +6829,7 @@
           bg: 'adv_crystal_cave_wide',
           worldWidthRatio: 2,
           allowPan: true,
-          allowPinchZoom: true,
+          allowZoom: true,
           categories: [
             { id: 'adv_nav', name: '导航仪器', icon: 'adv_compass', total: 5 },
             { id: 'adv_gem', name: '秘境宝石', icon: 'adv_gem_ruby', total: 6 },
@@ -6856,134 +6856,134 @@
             { id: 'adv_tool', name: '探险工具', icon: 'adv_lantern', total: 4 }
           ],
           items: [
-            { id: 'l39_1', img: 'adv_binoculars', label: '双筒望远镜', cat: 'adv_nav', x: 58.0, y: 52.0, w: 4.6, rot: -37, z: 149, flipX: true, bgAligned: true },
-            { id: 'l39_2', img: 'adv_message_bottle', label: '漂流瓶', cat: 'adv_map', x: 46.0, y: 22.0, w: 3.2, rot: -19, z: 150, flipX: true, bgAligned: true },
-            { id: 'l39_3', img: 'adv_magnifying_glass', label: '放大镜', cat: 'adv_nav', x: 51.0, y: 60.0, w: 4.0, rot: -40, z: 151, flipX: true, bgAligned: true },
-            { id: 'l39_4', img: 'adv_ancient_key', label: '古铜钥匙', cat: 'adv_key', x: 59.0, y: 17.0, w: 4.2, rot: -51, z: 152, flipX: false, bgAligned: true },
-            { id: 'l39_5', img: 'adv_canteen', label: '皮套水壶', cat: 'adv_tool', x: 78.0, y: 41.0, w: 4.2, rot: -54, z: 153, flipX: false, bgAligned: true },
-            { id: 'l39_6', img: 'adv_boomerang', label: '回旋镖', cat: 'adv_weapon', x: 34.0, y: 35.0, w: 4.8, rot: -53, z: 25, flipX: true, bgAligned: true },
-            { id: 'l39_7', img: 'adv_gem_sapphire', label: '蓝宝石', cat: 'adv_gem', x: 38.0, y: 9.0, w: 3.6, rot: -2, z: 26, flipX: false, bgAligned: true },
-            { id: 'l39_8', img: 'adv_shield', label: '橡木圆盾', cat: 'adv_weapon', x: 63.0, y: 21.0, w: 4.8, rot: -18, z: 27, flipX: false, bgAligned: true },
-            { id: 'l39_9', img: 'adv_lantern_teal', label: '海蓝手提灯', cat: 'adv_tool', x: 41.0, y: 24.0, w: 3.2, rot: 2, z: 28, flipX: false, bgAligned: true },
-            { id: 'l39_10', img: 'adv_gem_ruby', label: '红宝石', cat: 'adv_gem', x: 19.0, y: 32.0, w: 3.6, rot: 4, z: 29, flipX: false, bgAligned: true },
-            { id: 'l39_11', img: 'adv_pith_helmet_sage', label: '橄榄探险帽', cat: 'hat', x: 69.0, y: 28.0, w: 4.8, rot: -3, z: 30, flipX: false, bgAligned: true },
-            { id: 'l39_12', img: 'adv_boomerang_teal', label: '青纹回旋镖', cat: 'adv_weapon', x: 28.0, y: 24.0, w: 4.8, rot: -43, z: 31, flipX: false, bgAligned: true },
-            { id: 'l39_13', img: 'adv_gem_amethyst', label: '紫水晶', cat: 'adv_gem', x: 23.0, y: 48.0, w: 3.6, rot: 2, z: 154, flipX: false, bgAligned: true },
-            { id: 'l39_14', img: 'camp_backpack', label: '露营背包', cat: 'backpack', x: 88.0, y: 44.0, w: 5.8, rot: -3, z: 33, flipX: false, bgAligned: true },
-            { id: 'l39_15', img: 'adv_gem_sapphire', label: '蓝宝石', cat: 'adv_gem', x: 53.0, y: 55.0, w: 3.6, rot: -2, z: 34, flipX: true, bgAligned: true },
-            { id: 'l39_16', img: 'adv_gem_emerald', label: '绿宝石', cat: 'adv_gem', x: 30.0, y: 41.0, w: 3.2, rot: 4, z: 35, flipX: false, bgAligned: true },
-            { id: 'l39_17', img: 'adv_axe', label: '丛林手斧', cat: 'adv_weapon', x: 12.0, y: 55.0, w: 4.6, rot: -45, z: 36, flipX: true, bgAligned: true },
-            { id: 'l39_18', img: 'adv_gem_amethyst', label: '紫水晶', cat: 'adv_gem', x: 88.0, y: 50.0, w: 3.6, rot: -2, z: 37, flipX: true, bgAligned: true },
-            { id: 'l39_19', img: 'adv_gold_coin_pouch', label: '金币袋', cat: 'adv_gold', x: 39.0, y: 31.0, w: 4.2, rot: 4, z: 38, flipX: false, bgAligned: true },
-            { id: 'l39_20', img: 'adv_field_journal_teal', label: '蓝绿探险手账', cat: 'adv_map', x: 14.0, y: 34.0, w: 4.5, rot: -42, z: 155, flipX: false, bgAligned: true },
-            { id: 'l39_21', img: 'adv_pith_helmet', label: '探险遮阳帽', cat: 'hat', x: 34.0, y: 14.0, w: 4.8, rot: 0, z: 40, flipX: false, bgAligned: true },
-            { id: 'l39_22', img: 'adv_aviator_goggles', label: '飞行护目帽', cat: 'hat', x: 24.0, y: 43.0, w: 4.6, rot: 3, z: 148, flipX: false, bgAligned: true },
-            { id: 'l39_23', img: 'adv_fossil_ammonite', label: '菊石化石', cat: 'adv_fossil', x: 42.0, y: 6.0, w: 4.4, rot: -44, z: 42, flipX: true, bgAligned: true },
-            { id: 'l39_24', img: 'adv_pirate_hat', label: '船长三角帽', cat: 'hat', x: 17.0, y: 51.0, w: 5.0, rot: -3, z: 43, flipX: false, bgAligned: true },
-            { id: 'l39_25', img: 'adv_gem_amethyst', label: '紫水晶', cat: 'adv_gem', x: 10.0, y: 39.0, w: 3.6, rot: -4, z: 44, flipX: false, bgAligned: true },
-            { id: 'l39_26', img: 'adv_fossil_ammonite', label: '菊石化石', cat: 'adv_fossil', x: 26.8, y: 19.2, w: 4.4, rot: 26, z: 45, flipX: true, bgAligned: true },
-            { id: 'l39_27', img: 'adv_quiver', label: '箭筒', cat: 'adv_weapon', x: 54.0, y: 49.0, w: 4.2, rot: -25, z: 46, flipX: false, bgAligned: true },
-            { id: 'l39_28', img: 'adv_pickaxe', label: '考古小镐', cat: 'adv_tool', x: 22.0, y: 26.0, w: 4.6, rot: -37, z: 47, flipX: false, bgAligned: true },
-            { id: 'l39_29', img: 'adv_hourglass', label: '复古沙漏', cat: 'adv_nav', x: 65.0, y: 25.0, w: 3.2, rot: 2, z: 48, flipX: false, bgAligned: true },
-            { id: 'l39_30', img: 'adv_fossil_ammonite', label: '菊石化石', cat: 'adv_fossil', x: 50.0, y: 55.0, w: 4.4, rot: -44, z: 49, flipX: true, bgAligned: true },
-            { id: 'l39_31', img: 'adv_bow', label: '猎人长弓', cat: 'adv_weapon', x: 29.0, y: 35.0, w: 5.0, rot: -33, z: 50, flipX: true, bgAligned: true },
-            { id: 'l39_32', img: 'adv_ancient_key', label: '古铜钥匙', cat: 'adv_key', x: 29.2, y: 17.6, w: 4.2, rot: 15, z: 51, flipX: false, bgAligned: true },
-            { id: 'l39_33', img: 'adv_gem_sapphire', label: '蓝宝石', cat: 'adv_gem', x: 80.0, y: 45.0, w: 3.6, rot: 0, z: 52, flipX: false, bgAligned: true },
-            { id: 'l39_34', img: 'adv_goblet', label: '黄金圣杯', cat: 'adv_gold', x: 46.0, y: 59.0, w: 3.4, rot: -4, z: 53, flipX: false, bgAligned: true },
-            { id: 'l39_35', img: 'adv_magnifying_glass', label: '放大镜', cat: 'adv_nav', x: 17.2, y: 29.6, w: 4.0, rot: 14, z: 54, flipX: false, bgAligned: true },
-            { id: 'l39_36', img: 'adv_goblet', label: '黄金圣杯', cat: 'adv_gold', x: 84.0, y: 42.0, w: 3.4, rot: -2, z: 55, flipX: true, bgAligned: true },
-            { id: 'l39_37', img: 'adv_spyglass', label: '单筒望远镜', cat: 'adv_nav', x: 59.0, y: 57.0, w: 4.6, rot: -34, z: 56, flipX: false, bgAligned: true },
-            { id: 'l39_38', img: 'adv_lantern', label: '复古手提灯', cat: 'adv_tool', x: 23.6, y: 21.6, w: 3.2, rot: 4, z: 57, flipX: false, bgAligned: true },
-            { id: 'l39_39', img: 'adv_sword', label: '骑士短剑', cat: 'adv_weapon', x: 46.8, y: 19.2, w: 4.8, rot: -30, z: 58, flipX: true, bgAligned: true },
-            { id: 'l39_40', img: 'adv_canteen', label: '皮套水壶', cat: 'adv_tool', x: 85.0, y: 49.0, w: 4.2, rot: 19, z: 59, flipX: false, bgAligned: true },
-            { id: 'l39_41', img: 'adv_ancient_key', label: '古铜钥匙', cat: 'adv_key', x: 36.0, y: 30.0, w: 4.2, rot: -44, z: 60, flipX: false, bgAligned: true },
-            { id: 'l39_42', img: 'adv_quiver', label: '箭筒', cat: 'adv_weapon', x: 55.0, y: 57.0, w: 4.2, rot: 10, z: 61, flipX: true, bgAligned: true },
-            { id: 'l39_43', img: 'adv_gem_ruby', label: '红宝石', cat: 'adv_gem', x: 46.0, y: 25.0, w: 3.6, rot: 2, z: 62, flipX: true, bgAligned: true },
-            { id: 'l39_44', img: 'adv_canteen', label: '皮套水壶', cat: 'adv_tool', x: 52.0, y: 63.0, w: 4.2, rot: 50, z: 63, flipX: false, bgAligned: true },
-            { id: 'l39_45', img: 'adv_compass', label: '复古指南针', cat: 'adv_nav', x: 81.0, y: 39.0, w: 3.6, rot: -48, z: 64, flipX: false, bgAligned: true },
-            { id: 'l39_46', img: 'adv_bow', label: '猎人长弓', cat: 'adv_weapon', x: 49.0, y: 51.0, w: 5.0, rot: 24, z: 65, flipX: true, bgAligned: true },
-            { id: 'l39_47', img: 'adv_rope_coil', label: '攀岩绳卷', cat: 'adv_tool', x: 20.0, y: 48.0, w: 4.6, rot: -35, z: 66, flipX: false, bgAligned: true },
-            { id: 'l39_48', img: 'adv_slingshot', label: '木弹弓', cat: 'adv_weapon', x: 26.0, y: 40.0, w: 3.8, rot: -23, z: 67, flipX: false, bgAligned: true },
-            { id: 'l39_49', img: 'adv_goblet', label: '黄金圣杯', cat: 'adv_gold', x: 41.0, y: 27.0, w: 3.4, rot: 4, z: 68, flipX: false, bgAligned: true },
-            { id: 'l39_50', img: 'adv_pickaxe', label: '考古小镐', cat: 'adv_tool', x: 11.6, y: 35.2, w: 4.6, rot: 20, z: 69, flipX: false, bgAligned: true },
-            { id: 'l39_51', img: 'adv_boomerang_teal', label: '青纹回旋镖', cat: 'adv_weapon', x: 48.0, y: 64.0, w: 4.8, rot: 23, z: 70, flipX: true, bgAligned: true },
-            { id: 'l39_52', img: 'adv_axe', label: '丛林手斧', cat: 'adv_weapon', x: 70.8, y: 25.6, w: 4.6, rot: 18, z: 71, flipX: false, bgAligned: true },
-            { id: 'l39_53', img: 'adv_gem_ruby', label: '红宝石', cat: 'adv_gem', x: 14.0, y: 58.0, w: 3.6, rot: 2, z: 72, flipX: false, bgAligned: true },
-            { id: 'l39_54', img: 'adv_pickaxe', label: '考古小镐', cat: 'adv_tool', x: 25.0, y: 69.0, w: 4.6, rot: -54, z: 73, flipX: false, bgAligned: true },
-            { id: 'l39_55', img: 'adv_gem_amethyst', label: '紫水晶', cat: 'adv_gem', x: 68.0, y: 57.0, w: 3.6, rot: 0, z: 74, flipX: true, bgAligned: true },
-            { id: 'l39_56', img: 'adv_brush', label: '考古刷', cat: 'adv_tool', x: 46.0, y: 45.0, w: 4.0, rot: -25, z: 75, flipX: false, bgAligned: true },
-            { id: 'l39_57', img: 'adv_binoculars', label: '双筒望远镜', cat: 'adv_nav', x: 64.0, y: 44.0, w: 4.6, rot: 22, z: 76, flipX: true, bgAligned: true },
-            { id: 'l39_58', img: 'adv_brush', label: '考古刷', cat: 'adv_tool', x: 68.0, y: 48.0, w: 4.0, rot: -10, z: 77, flipX: false, bgAligned: true },
-            { id: 'l39_59', img: 'adv_gem_emerald', label: '绿宝石', cat: 'adv_gem', x: 38.0, y: 52.0, w: 3.2, rot: 2, z: 78, flipX: true, bgAligned: true },
-            { id: 'l39_60', img: 'adv_map_scroll', label: '卷轴藏宝图', cat: 'adv_map', x: 42.0, y: 81.0, w: 4.8, rot: -16, z: 79, flipX: true, bgAligned: true },
-            { id: 'l39_61', img: 'adv_ancient_key', label: '古铜钥匙', cat: 'adv_key', x: 55.0, y: 36.0, w: 4.2, rot: -37, z: 80, flipX: true, bgAligned: true },
-            { id: 'l39_62', img: 'adv_gem_sapphire', label: '蓝宝石', cat: 'adv_gem', x: 50.0, y: 81.0, w: 3.6, rot: 0, z: 81, flipX: true, bgAligned: true },
-            { id: 'l39_63', img: 'camp_backpack_red', label: '红色登山包', cat: 'backpack', x: 61.0, y: 36.0, w: 5.8, rot: 5, z: 82, flipX: false, bgAligned: true },
-            { id: 'l39_64', img: 'adv_map_scroll', label: '卷轴藏宝图', cat: 'adv_map', x: 59.0, y: 74.0, w: 4.8, rot: -11, z: 83, flipX: true, bgAligned: true },
-            { id: 'l39_65', img: 'adv_lantern_teal', label: '海蓝手提灯', cat: 'adv_tool', x: 47.0, y: 77.0, w: 3.2, rot: -4, z: 84, flipX: true, bgAligned: true },
-            { id: 'l39_66', img: 'adv_field_journal', label: '探险手账', cat: 'adv_map', x: 73.0, y: 57.0, w: 4.5, rot: -44, z: 85, flipX: false, bgAligned: true },
-            { id: 'l39_67', img: 'adv_pirate_hat', label: '船长三角帽', cat: 'hat', x: 76.0, y: 66.0, w: 5.0, rot: 5, z: 86, flipX: true, bgAligned: true },
-            { id: 'l39_68', img: 'camp_backpack', label: '露营背包', cat: 'backpack', x: 58.0, y: 40.0, w: 5.8, rot: 3, z: 87, flipX: true, bgAligned: true },
-            { id: 'l39_69', img: 'adv_sword', label: '骑士短剑', cat: 'adv_weapon', x: 33.0, y: 57.0, w: 4.8, rot: -20, z: 88, flipX: true, bgAligned: true },
-            { id: 'l39_70', img: 'adv_gem_sapphire', label: '蓝宝石', cat: 'adv_gem', x: 34.0, y: 74.0, w: 3.6, rot: -2, z: 89, flipX: false, bgAligned: true },
-            { id: 'l39_71', img: 'adv_message_bottle', label: '漂流瓶', cat: 'adv_map', x: 37.0, y: 78.0, w: 3.2, rot: 20, z: 90, flipX: true, bgAligned: true },
-            { id: 'l39_72', img: 'adv_spyglass', label: '单筒望远镜', cat: 'adv_nav', x: 84.4, y: 62.4, w: 4.6, rot: 24, z: 91, flipX: true, bgAligned: true },
-            { id: 'l39_73', img: 'adv_pith_helmet', label: '探险遮阳帽', cat: 'hat', x: 35.0, y: 64.0, w: 4.8, rot: -3, z: 92, flipX: true, bgAligned: true },
-            { id: 'l39_74', img: 'adv_gem_sapphire', label: '蓝宝石', cat: 'adv_gem', x: 72.0, y: 51.0, w: 3.6, rot: 0, z: 93, flipX: true, bgAligned: true },
-            { id: 'l39_75', img: 'adv_field_journal_teal', label: '蓝绿探险手账', cat: 'adv_map', x: 33.0, y: 48.0, w: 4.5, rot: 14, z: 94, flipX: true, bgAligned: true },
-            { id: 'l39_76', img: 'camp_backpack', label: '露营背包', cat: 'backpack', x: 64.0, y: 75.0, w: 5.8, rot: 0, z: 95, flipX: false, bgAligned: true },
-            { id: 'l39_77', img: 'adv_dagger', label: '探险匕首', cat: 'adv_weapon', x: 78.0, y: 55.0, w: 4.2, rot: -29, z: 96, flipX: false, bgAligned: true },
-            { id: 'l39_78', img: 'camp_backpack_red', label: '红色登山包', cat: 'backpack', x: 21.0, y: 65.0, w: 5.8, rot: -5, z: 97, flipX: true, bgAligned: true },
-            { id: 'l39_79', img: 'adv_gold_coin_pouch', label: '金币袋', cat: 'adv_gold', x: 68.0, y: 68.0, w: 4.2, rot: -4, z: 98, flipX: true, bgAligned: true },
-            { id: 'l39_80', img: 'camp_backpack_red', label: '红色登山包', cat: 'backpack', x: 59.0, y: 79.0, w: 5.8, rot: 3, z: 99, flipX: false, bgAligned: true },
-            { id: 'l39_81', img: 'adv_gem_emerald', label: '绿宝石', cat: 'adv_gem', x: 48.0, y: 87.0, w: 3.2, rot: -4, z: 100, flipX: false, bgAligned: true },
-            { id: 'l39_82', img: 'adv_gem_emerald', label: '绿宝石', cat: 'adv_gem', x: 52.0, y: 43.0, w: 3.2, rot: 2, z: 101, flipX: true, bgAligned: true },
-            { id: 'l39_83', img: 'adv_ancient_key', label: '古铜钥匙', cat: 'adv_key', x: 39.6, y: 65.6, w: 4.2, rot: 25, z: 102, flipX: true, bgAligned: true },
-            { id: 'l39_84', img: 'adv_rope_coil', label: '攀岩绳卷', cat: 'adv_tool', x: 37.0, y: 44.0, w: 4.6, rot: -8, z: 103, flipX: true, bgAligned: true },
-            { id: 'l39_85', img: 'adv_fossil_ammonite', label: '菊石化石', cat: 'adv_fossil', x: 29.0, y: 75.0, w: 4.4, rot: -27, z: 104, flipX: false, bgAligned: true },
-            { id: 'l39_86', img: 'adv_pith_helmet_sage', label: '橄榄探险帽', cat: 'hat', x: 53.0, y: 90.0, w: 4.8, rot: -3, z: 105, flipX: true, bgAligned: true },
-            { id: 'l39_87', img: 'adv_fossil_ammonite', label: '菊石化石', cat: 'adv_fossil', x: 37.0, y: 70.0, w: 4.4, rot: 34, z: 106, flipX: true, bgAligned: true },
-            { id: 'l39_88', img: 'adv_gem_ruby', label: '红宝石', cat: 'adv_gem', x: 43.0, y: 87.0, w: 3.6, rot: 0, z: 107, flipX: true, bgAligned: true },
-            { id: 'l39_89', img: 'adv_dagger', label: '探险匕首', cat: 'adv_weapon', x: 27.6, y: 64.8, w: 4.2, rot: 14, z: 108, flipX: false, bgAligned: true },
-            { id: 'l39_90', img: 'adv_gold_coin_pouch', label: '金币袋', cat: 'adv_gold', x: 39.0, y: 61.0, w: 4.2, rot: 2, z: 109, flipX: false, bgAligned: true },
-            { id: 'l39_91', img: 'adv_field_journal', label: '探险手账', cat: 'adv_map', x: 57.0, y: 45.0, w: 4.5, rot: 28, z: 110, flipX: true, bgAligned: true },
-            { id: 'l39_92', img: 'adv_walkie_talkie_orange', label: '橙色对讲机', cat: 'adv_nav', x: 52.0, y: 32.0, w: 3.2, rot: 3, z: 111, flipX: false, bgAligned: true },
-            { id: 'l39_93', img: 'adv_pith_helmet_sage', label: '橄榄探险帽', cat: 'hat', x: 66.0, y: 62.0, w: 4.8, rot: 3, z: 112, flipX: false, bgAligned: true },
-            { id: 'l39_94', img: 'adv_walkie_talkie', label: '户外对讲机', cat: 'adv_nav', x: 72.0, y: 71.0, w: 3.2, rot: 3, z: 113, flipX: false, bgAligned: true },
-            { id: 'l39_95', img: 'adv_lantern', label: '复古手提灯', cat: 'adv_tool', x: 57.0, y: 84.0, w: 3.2, rot: 2, z: 114, flipX: true, bgAligned: true },
-            { id: 'l39_96', img: 'adv_ancient_key', label: '古铜钥匙', cat: 'adv_key', x: 42.0, y: 75.0, w: 4.2, rot: 46, z: 115, flipX: false, bgAligned: true },
-            { id: 'l39_97', img: 'adv_gem_emerald', label: '绿宝石', cat: 'adv_gem', x: 53.2, y: 77.6, w: 3.2, rot: 4, z: 116, flipX: false, bgAligned: true },
-            { id: 'l39_98', img: 'adv_gem_emerald', label: '绿宝石', cat: 'adv_gem', x: 81.0, y: 65.0, w: 3.2, rot: 4, z: 117, flipX: true, bgAligned: true },
-            { id: 'l39_99', img: 'adv_gem_ruby', label: '红宝石', cat: 'adv_gem', x: 31.0, y: 68.0, w: 3.6, rot: -4, z: 118, flipX: false, bgAligned: true },
-            { id: 'l39_100', img: 'adv_compass', label: '复古指南针', cat: 'adv_nav', x: 63.0, y: 50.0, w: 3.6, rot: 28, z: 119, flipX: false, bgAligned: true },
-            { id: 'l39_101', img: 'adv_lantern_teal', label: '海蓝手提灯', cat: 'adv_tool', x: 64.0, y: 54.0, w: 3.2, rot: 0, z: 120, flipX: false, bgAligned: true },
-            { id: 'l39_102', img: 'adv_message_bottle', label: '漂流瓶', cat: 'adv_map', x: 78.0, y: 60.0, w: 3.2, rot: 34, z: 121, flipX: false, bgAligned: true },
-            { id: 'l39_103', img: 'adv_map_scroll', label: '卷轴藏宝图', cat: 'adv_map', x: 41.0, y: 49.0, w: 4.8, rot: -50, z: 122, flipX: true, bgAligned: true },
-            { id: 'l39_104', img: 'adv_pith_helmet', label: '探险遮阳帽', cat: 'hat', x: 69.0, y: 76.0, w: 4.8, rot: 0, z: 123, flipX: false, bgAligned: true },
-            { id: 'l39_105', img: 'adv_gem_amethyst', label: '紫水晶', cat: 'adv_gem', x: 63.0, y: 69.0, w: 3.6, rot: 4, z: 124, flipX: false, bgAligned: true },
-            { id: 'l39_106', img: 'adv_shield_blue', label: '蓝纹圆盾', cat: 'adv_weapon', x: 71.0, y: 62.0, w: 4.8, rot: -32, z: 125, flipX: true, bgAligned: true },
-            { id: 'l39_107', img: 'adv_slingshot', label: '木弹弓', cat: 'adv_weapon', x: 42.0, y: 56.0, w: 3.8, rot: 22, z: 126, flipX: false, bgAligned: true },
-            { id: 'l39_108', img: 'adv_shield_blue', label: '蓝纹圆盾', cat: 'adv_weapon', x: 45.0, y: 52.0, w: 4.8, rot: -9, z: 127, flipX: true, bgAligned: true },
-            { id: 'l39_109', img: 'adv_walkie_talkie', label: '户外对讲机', cat: 'adv_nav', x: 51.0, y: 28.0, w: 3.2, rot: -3, z: 128, flipX: true, bgAligned: true },
-            { id: 'l39_110', img: 'adv_field_journal', label: '探险手账', cat: 'adv_map', x: 16.4, y: 65.6, w: 4.5, rot: 51, z: 129, flipX: false, bgAligned: true },
-            { id: 'l39_111', img: 'adv_lantern', label: '复古手提灯', cat: 'adv_tool', x: 50.0, y: 39.0, w: 3.2, rot: -4, z: 130, flipX: false, bgAligned: true },
-            { id: 'l39_112', img: 'adv_spear', label: '探险石矛', cat: 'adv_weapon', x: 63.6, y: 79.2, w: 4.8, rot: -33, z: 131, flipX: true, bgAligned: true },
-            { id: 'l39_113', img: 'adv_spear', label: '探险石矛', cat: 'adv_weapon', x: 26.8, y: 71.2, w: 4.8, rot: 23, z: 132, flipX: false, bgAligned: true },
-            { id: 'l39_114', img: 'adv_field_journal_teal', label: '蓝绿探险手账', cat: 'adv_map', x: 40.0, y: 44.0, w: 4.5, rot: 39, z: 133, flipX: true, bgAligned: true },
-            { id: 'l39_115', img: 'adv_gem_ruby', label: '红宝石', cat: 'adv_gem', x: 47.0, y: 91.0, w: 3.6, rot: -4, z: 134, flipX: true, bgAligned: true },
-            { id: 'l39_116', img: 'adv_fossil_ammonite', label: '菊石化石', cat: 'adv_fossil', x: 31.0, y: 62.0, w: 4.4, rot: -51, z: 135, flipX: false, bgAligned: true },
-            { id: 'l39_117', img: 'adv_compass', label: '复古指南针', cat: 'adv_nav', x: 20.0, y: 69.0, w: 3.6, rot: 40, z: 136, flipX: true, bgAligned: true },
-            { id: 'l39_118', img: 'adv_gem_amethyst', label: '紫水晶', cat: 'adv_gem', x: 31.0, y: 51.0, w: 3.6, rot: 4, z: 137, flipX: true, bgAligned: true },
-            { id: 'l39_119', img: 'adv_boomerang', label: '回旋镖', cat: 'adv_weapon', x: 33.0, y: 81.0, w: 4.8, rot: 23, z: 138, flipX: true, bgAligned: true },
-            { id: 'l39_120', img: 'adv_walkie_talkie_orange', label: '橙色对讲机', cat: 'adv_nav', x: 53.0, y: 87.0, w: 3.2, rot: 0, z: 139, flipX: true, bgAligned: true },
-            { id: 'l39_121', img: 'adv_shield', label: '橡木圆盾', cat: 'adv_weapon', x: 73.0, y: 66.0, w: 4.8, rot: -20, z: 140, flipX: true, bgAligned: true },
-            { id: 'l39_122', img: 'adv_aviator_goggles', label: '飞行护目帽', cat: 'hat', x: 41.0, y: 71.0, w: 4.6, rot: 0, z: 141, flipX: true, bgAligned: true },
-            { id: 'l39_123', img: 'adv_lantern_teal', label: '海蓝手提灯', cat: 'adv_tool', x: 75.0, y: 51.0, w: 3.2, rot: -2, z: 142, flipX: true, bgAligned: true },
-            { id: 'l39_124', img: 'adv_rope_coil', label: '攀岩绳卷', cat: 'adv_tool', x: 38.0, y: 49.0, w: 4.6, rot: -51, z: 143, flipX: false, bgAligned: true },
-            { id: 'l39_125', img: 'adv_lantern', label: '复古手提灯', cat: 'adv_tool', x: 68.0, y: 71.0, w: 3.2, rot: 4, z: 144, flipX: true, bgAligned: true },
-            { id: 'l39_126', img: 'adv_spyglass', label: '单筒望远镜', cat: 'adv_nav', x: 54.8, y: 32.8, w: 4.6, rot: 49, z: 145, flipX: true, bgAligned: true },
-            { id: 'l39_127', img: 'adv_brush', label: '考古刷', cat: 'adv_tool', x: 45.0, y: 84.0, w: 4.0, rot: -49, z: 146, flipX: false, bgAligned: true },
-            { id: 'l39_128', img: 'adv_hourglass', label: '复古沙漏', cat: 'adv_nav', x: 39.0, y: 82.0, w: 3.2, rot: 2, z: 147, flipX: true, bgAligned: true }
+            { id: 'l39_1', img: 'adv_binoculars', label: '双筒望远镜', cat: 'adv_nav', x: 84.4, y: 48.8, w: 4.6, rot: -37, z: 6, flipX: true, bgAligned: true },
+            { id: 'l39_2', img: 'adv_message_bottle', label: '漂流瓶', cat: 'adv_map', x: 26.8, y: 44.0, w: 3.2, rot: -19, z: 27, flipX: true, bgAligned: true },
+            { id: 'l39_3', img: 'adv_magnifying_glass', label: '放大镜', cat: 'adv_nav', x: 65.3, y: 49.16, w: 4.0, rot: -40, z: 28, flipX: true, bgAligned: true },
+            { id: 'l39_4', img: 'adv_ancient_key', label: '古铜钥匙', cat: 'adv_key', x: 64.4, y: 64.8, w: 4.2, rot: -51, z: 11, flipX: false, bgAligned: true },
+            { id: 'l39_5', img: 'adv_canteen', label: '皮套水壶', cat: 'adv_tool', x: 88.4, y: 52.0, w: 4.2, rot: -54, z: 12, flipX: false, bgAligned: true },
+            { id: 'l39_6', img: 'adv_boomerang', label: '回旋镖', cat: 'adv_weapon', x: 30.5, y: 53.26, w: 4.8, rot: -53, z: 22, flipX: true, bgAligned: true },
+            { id: 'l39_7', img: 'adv_gem_sapphire', label: '蓝宝石', cat: 'adv_gem', x: 50.88, y: 42.65, w: 3.6, rot: -2, z: 30, flipX: false, bgAligned: true },
+            { id: 'l39_8', img: 'adv_shield', label: '橡木圆盾', cat: 'adv_weapon', x: 33.72, y: 46.04, w: 4.8, rot: -18, z: 5, flipX: false, bgAligned: true },
+            { id: 'l39_9', img: 'adv_lantern_teal', label: '海蓝手提灯', cat: 'adv_tool', x: 38.0, y: 11.79, w: 3.2, rot: 2, z: 31, flipX: false, bgAligned: true },
+            { id: 'l39_10', img: 'adv_gem_ruby', label: '红宝石', cat: 'adv_gem', x: 16.11, y: 33.58, w: 3.6, rot: 4, z: 32, flipX: false, bgAligned: true },
+            { id: 'l39_11', img: 'adv_pith_helmet_sage', label: '橄榄探险帽', cat: 'hat', x: 77.2, y: 40.8, w: 4.8, rot: -3, z: 19, flipX: false, bgAligned: true },
+            { id: 'l39_12', img: 'adv_boomerang_teal', label: '青纹回旋镖', cat: 'adv_weapon', x: 38.0, y: 82.4, w: 4.8, rot: -43, z: 7, flipX: false, bgAligned: true },
+            { id: 'l39_13', img: 'adv_gem_amethyst', label: '紫水晶', cat: 'adv_gem', x: 24.04, y: 43.08, w: 3.6, rot: 2, z: 33, flipX: false, bgAligned: true },
+            { id: 'l39_14', img: 'camp_backpack', label: '露营背包', cat: 'backpack', x: 81.14, y: 38.89, w: 5.8, rot: -3, z: 7, flipX: false, bgAligned: true },
+            { id: 'l39_15', img: 'adv_gem_sapphire', label: '蓝宝石', cat: 'adv_gem', x: 24.69, y: 26.83, w: 3.6, rot: -2, z: 34, flipX: true, bgAligned: true },
+            { id: 'l39_16', img: 'adv_gem_emerald', label: '绿宝石', cat: 'adv_gem', x: 65.38, y: 67.63, w: 3.2, rot: 4, z: 24, flipX: false, bgAligned: true },
+            { id: 'l39_17', img: 'adv_axe', label: '丛林手斧', cat: 'adv_weapon', x: 47.07, y: 42.37, w: 4.6, rot: -45, z: 36, flipX: true, bgAligned: true },
+            { id: 'l39_18', img: 'adv_gem_amethyst', label: '紫水晶', cat: 'adv_gem', x: 63.1, y: 50.92, w: 3.6, rot: -2, z: 6, flipX: true, bgAligned: true },
+            { id: 'l39_19', img: 'adv_gold_coin_pouch', label: '金币袋', cat: 'adv_gold', x: 88.71, y: 47.89, w: 4.2, rot: 4, z: 25, flipX: false, bgAligned: true },
+            { id: 'l39_20', img: 'adv_field_journal_teal', label: '蓝绿探险手账', cat: 'adv_map', x: 66.0, y: 27.2, w: 4.5, rot: -42, z: 8, flipX: false, bgAligned: true },
+            { id: 'l39_21', img: 'adv_pith_helmet', label: '探险遮阳帽', cat: 'hat', x: 65.2, y: 80.0, w: 4.8, rot: 0, z: 15, flipX: false, bgAligned: true },
+            { id: 'l39_22', img: 'adv_aviator_goggles', label: '飞行护目帽', cat: 'hat', x: 70.0, y: 26.4, w: 4.6, rot: 3, z: 9, flipX: false, bgAligned: true },
+            { id: 'l39_23', img: 'adv_fossil_ammonite', label: '菊石化石', cat: 'adv_fossil', x: 37.25, y: 49.55, w: 4.4, rot: -44, z: 16, flipX: true, bgAligned: true },
+            { id: 'l39_24', img: 'adv_pirate_hat', label: '船长三角帽', cat: 'hat', x: 44.8, y: 54.16, w: 5.0, rot: -3, z: 5, flipX: false, bgAligned: true },
+            { id: 'l39_25', img: 'adv_gem_amethyst', label: '紫水晶', cat: 'adv_gem', x: 72.4, y: 49.6, w: 3.6, rot: -4, z: 38, flipX: false, bgAligned: true },
+            { id: 'l39_26', img: 'adv_fossil_ammonite', label: '菊石化石', cat: 'adv_fossil', x: 70.0, y: 30.4, w: 4.4, rot: 26, z: 26, flipX: true, bgAligned: true },
+            { id: 'l39_27', img: 'adv_quiver', label: '箭筒', cat: 'adv_weapon', x: 91.6, y: 48.8, w: 4.2, rot: -25, z: 21, flipX: false, bgAligned: true },
+            { id: 'l39_28', img: 'adv_pickaxe', label: '考古小镐', cat: 'adv_tool', x: 49.21, y: 78.46, w: 4.6, rot: -37, z: 3, flipX: false, bgAligned: true },
+            { id: 'l39_29', img: 'adv_hourglass', label: '复古沙漏', cat: 'adv_nav', x: 34.0, y: 79.2, w: 3.2, rot: 2, z: 39, flipX: false, bgAligned: true },
+            { id: 'l39_30', img: 'adv_fossil_ammonite', label: '菊石化石', cat: 'adv_fossil', x: 71.6, y: 73.6, w: 4.4, rot: -44, z: 11, flipX: true, bgAligned: true },
+            { id: 'l39_31', img: 'adv_bow', label: '猎人长弓', cat: 'adv_weapon', x: 47.73, y: 83.99, w: 5.0, rot: -33, z: 4, flipX: true, bgAligned: true },
+            { id: 'l39_32', img: 'adv_ancient_key', label: '古铜钥匙', cat: 'adv_key', x: 42.95, y: 45.97, w: 4.2, rot: 15, z: 16, flipX: false, bgAligned: true },
+            { id: 'l39_33', img: 'adv_gem_sapphire', label: '蓝宝石', cat: 'adv_gem', x: 75.6, y: 72.0, w: 3.6, rot: 0, z: 7, flipX: false, bgAligned: true },
+            { id: 'l39_34', img: 'adv_goblet', label: '黄金圣杯', cat: 'adv_gold', x: 25.65, y: 20.15, w: 3.4, rot: -4, z: 24, flipX: false, bgAligned: true },
+            { id: 'l39_35', img: 'adv_magnifying_glass', label: '放大镜', cat: 'adv_nav', x: 39.26, y: 78.67, w: 4.0, rot: 14, z: 10, flipX: false, bgAligned: true },
+            { id: 'l39_36', img: 'adv_goblet', label: '黄金圣杯', cat: 'adv_gold', x: 36.58, y: 57.69, w: 3.4, rot: -2, z: 24, flipX: true, bgAligned: true },
+            { id: 'l39_37', img: 'adv_spyglass', label: '单筒望远镜', cat: 'adv_nav', x: 31.81, y: 72.99, w: 4.6, rot: -34, z: 7, flipX: false, bgAligned: true },
+            { id: 'l39_38', img: 'adv_lantern', label: '复古手提灯', cat: 'adv_tool', x: 76.29, y: 65.61, w: 3.2, rot: 4, z: 18, flipX: false, bgAligned: true },
+            { id: 'l39_39', img: 'adv_sword', label: '骑士短剑', cat: 'adv_weapon', x: 81.36, y: 44.68, w: 4.8, rot: -30, z: 8, flipX: true, bgAligned: true },
+            { id: 'l39_40', img: 'adv_canteen', label: '皮套水壶', cat: 'adv_tool', x: 31.57, y: 66.47, w: 4.2, rot: 19, z: 10, flipX: false, bgAligned: true },
+            { id: 'l39_41', img: 'adv_ancient_key', label: '古铜钥匙', cat: 'adv_key', x: 38.0, y: 42.4, w: 4.2, rot: -44, z: 3, flipX: false, bgAligned: true },
+            { id: 'l39_42', img: 'adv_quiver', label: '箭筒', cat: 'adv_weapon', x: 82.0, y: 60.0, w: 4.2, rot: 10, z: 20, flipX: true, bgAligned: true },
+            { id: 'l39_43', img: 'adv_gem_ruby', label: '红宝石', cat: 'adv_gem', x: 54.39, y: 44.31, w: 3.6, rot: 2, z: 6, flipX: true, bgAligned: true },
+            { id: 'l39_44', img: 'adv_canteen', label: '皮套水壶', cat: 'adv_tool', x: 60.4, y: 38.4, w: 4.2, rot: 50, z: 16, flipX: false, bgAligned: true },
+            { id: 'l39_45', img: 'adv_compass', label: '复古指南针', cat: 'adv_nav', x: 27.83, y: 38.48, w: 3.6, rot: -48, z: 13, flipX: false, bgAligned: true },
+            { id: 'l39_46', img: 'adv_bow', label: '猎人长弓', cat: 'adv_weapon', x: 61.2, y: 24.0, w: 5.0, rot: 24, z: 3, flipX: true, bgAligned: true },
+            { id: 'l39_47', img: 'adv_rope_coil', label: '攀岩绳卷', cat: 'adv_tool', x: 45.24, y: 74.42, w: 4.6, rot: -35, z: 4, flipX: false, bgAligned: true },
+            { id: 'l39_48', img: 'adv_slingshot', label: '木弹弓', cat: 'adv_weapon', x: 70.69, y: 61.19, w: 3.8, rot: -23, z: 24, flipX: false, bgAligned: true },
+            { id: 'l39_49', img: 'adv_goblet', label: '黄金圣杯', cat: 'adv_gold', x: 40.39, y: 48.73, w: 3.4, rot: 4, z: 16, flipX: false, bgAligned: true },
+            { id: 'l39_50', img: 'adv_pickaxe', label: '考古小镐', cat: 'adv_tool', x: 83.6, y: 64.8, w: 4.6, rot: 20, z: 5, flipX: false, bgAligned: true },
+            { id: 'l39_51', img: 'adv_boomerang_teal', label: '青纹回旋镖', cat: 'adv_weapon', x: 67.6, y: 45.6, w: 4.8, rot: 23, z: 9, flipX: true, bgAligned: true },
+            { id: 'l39_52', img: 'adv_axe', label: '丛林手斧', cat: 'adv_weapon', x: 29.2, y: 63.2, w: 4.6, rot: 18, z: 18, flipX: false, bgAligned: true },
+            { id: 'l39_53', img: 'adv_gem_ruby', label: '红宝石', cat: 'adv_gem', x: 31.53, y: 38.86, w: 3.6, rot: 2, z: 4, flipX: false, bgAligned: true },
+            { id: 'l39_54', img: 'adv_pickaxe', label: '考古小镐', cat: 'adv_tool', x: 47.97, y: 48.84, w: 4.6, rot: -54, z: 23, flipX: false, bgAligned: true },
+            { id: 'l39_55', img: 'adv_gem_amethyst', label: '紫水晶', cat: 'adv_gem', x: 64.09, y: 72.99, w: 3.6, rot: 0, z: 3, flipX: true, bgAligned: true },
+            { id: 'l39_56', img: 'adv_brush', label: '考古刷', cat: 'adv_tool', x: 56.28, y: 51.41, w: 4.0, rot: -25, z: 5, flipX: false, bgAligned: true },
+            { id: 'l39_57', img: 'adv_binoculars', label: '双筒望远镜', cat: 'adv_nav', x: 53.2, y: 62.4, w: 4.6, rot: 22, z: 21, flipX: true, bgAligned: true },
+            { id: 'l39_58', img: 'adv_brush', label: '考古刷', cat: 'adv_tool', x: 50.8, y: 64.0, w: 4.0, rot: -10, z: 19, flipX: false, bgAligned: true },
+            { id: 'l39_59', img: 'adv_gem_emerald', label: '绿宝石', cat: 'adv_gem', x: 38.67, y: 61.53, w: 3.2, rot: 2, z: 23, flipX: true, bgAligned: true },
+            { id: 'l39_60', img: 'adv_map_scroll', label: '卷轴藏宝图', cat: 'adv_map', x: 26.8, y: 74.4, w: 4.8, rot: -16, z: 3, flipX: true, bgAligned: true },
+            { id: 'l39_61', img: 'adv_ancient_key', label: '古铜钥匙', cat: 'adv_key', x: 63.97, y: 56.91, w: 4.2, rot: -37, z: 7, flipX: true, bgAligned: true },
+            { id: 'l39_62', img: 'adv_gem_sapphire', label: '蓝宝石', cat: 'adv_gem', x: 58.42, y: 79.76, w: 3.6, rot: 0, z: 10, flipX: true, bgAligned: true },
+            { id: 'l39_63', img: 'camp_backpack_red', label: '红色登山包', cat: 'backpack', x: 49.61, y: 58.36, w: 5.8, rot: 5, z: 16, flipX: false, bgAligned: true },
+            { id: 'l39_64', img: 'adv_map_scroll', label: '卷轴藏宝图', cat: 'adv_map', x: 55.51, y: 85.45, w: 4.8, rot: -11, z: 7, flipX: true, bgAligned: true },
+            { id: 'l39_65', img: 'adv_lantern_teal', label: '海蓝手提灯', cat: 'adv_tool', x: 27.6, y: 22.4, w: 3.2, rot: -4, z: 16, flipX: true, bgAligned: true },
+            { id: 'l39_66', img: 'adv_field_journal', label: '探险手账', cat: 'adv_map', x: 73.34, y: 67.13, w: 4.5, rot: -44, z: 16, flipX: false, bgAligned: true },
+            { id: 'l39_67', img: 'adv_pirate_hat', label: '船长三角帽', cat: 'hat', x: 53.2, y: 32.0, w: 5.0, rot: 5, z: 3, flipX: true, bgAligned: true },
+            { id: 'l39_68', img: 'camp_backpack', label: '露营背包', cat: 'backpack', x: 65.25, y: 21.25, w: 5.8, rot: 3, z: 3, flipX: true, bgAligned: true },
+            { id: 'l39_69', img: 'adv_sword', label: '骑士短剑', cat: 'adv_weapon', x: 59.69, y: 71.18, w: 4.8, rot: -20, z: 18, flipX: true, bgAligned: true },
+            { id: 'l39_70', img: 'adv_gem_sapphire', label: '蓝宝石', cat: 'adv_gem', x: 42.0, y: 87.2, w: 3.6, rot: -2, z: 3, flipX: false, bgAligned: true },
+            { id: 'l39_71', img: 'adv_message_bottle', label: '漂流瓶', cat: 'adv_map', x: 29.9, y: 16.65, w: 3.2, rot: 20, z: 14, flipX: true, bgAligned: true },
+            { id: 'l39_72', img: 'adv_spyglass', label: '单筒望远镜', cat: 'adv_nav', x: 67.6, y: 31.2, w: 4.6, rot: 24, z: 16, flipX: true, bgAligned: true },
+            { id: 'l39_73', img: 'adv_pith_helmet', label: '探险遮阳帽', cat: 'hat', x: 40.4, y: 55.45, w: 4.8, rot: -3, z: 8, flipX: true, bgAligned: true },
+            { id: 'l39_74', img: 'adv_gem_sapphire', label: '蓝宝石', cat: 'adv_gem', x: 33.87, y: 52.73, w: 3.6, rot: 0, z: 17, flipX: true, bgAligned: true },
+            { id: 'l39_75', img: 'adv_field_journal_teal', label: '蓝绿探险手账', cat: 'adv_map', x: 58.8, y: 55.2, w: 4.5, rot: 14, z: 14, flipX: true, bgAligned: true },
+            { id: 'l39_76', img: 'camp_backpack', label: '露营背包', cat: 'backpack', x: 78.0, y: 51.2, w: 5.8, rot: 0, z: 11, flipX: false, bgAligned: true },
+            { id: 'l39_77', img: 'adv_dagger', label: '探险匕首', cat: 'adv_weapon', x: 54.55, y: 56.62, w: 4.2, rot: -29, z: 7, flipX: false, bgAligned: true },
+            { id: 'l39_78', img: 'camp_backpack_red', label: '红色登山包', cat: 'backpack', x: 35.62, y: 66.69, w: 5.8, rot: -5, z: 9, flipX: true, bgAligned: true },
+            { id: 'l39_79', img: 'adv_gold_coin_pouch', label: '金币袋', cat: 'adv_gold', x: 59.6, y: 82.4, w: 4.2, rot: -4, z: 24, flipX: true, bgAligned: true },
+            { id: 'l39_80', img: 'camp_backpack_red', label: '红色登山包', cat: 'backpack', x: 23.91, y: 67.02, w: 5.8, rot: 3, z: 24, flipX: false, bgAligned: true },
+            { id: 'l39_81', img: 'adv_gem_emerald', label: '绿宝石', cat: 'adv_gem', x: 33.2, y: 17.6, w: 3.2, rot: -4, z: 17, flipX: false, bgAligned: true },
+            { id: 'l39_82', img: 'adv_gem_emerald', label: '绿宝石', cat: 'adv_gem', x: 34.76, y: 12.99, w: 3.2, rot: 2, z: 22, flipX: true, bgAligned: true },
+            { id: 'l39_83', img: 'adv_ancient_key', label: '古铜钥匙', cat: 'adv_key', x: 57.2, y: 34.4, w: 4.2, rot: 25, z: 7, flipX: true, bgAligned: true },
+            { id: 'l39_84', img: 'adv_rope_coil', label: '攀岩绳卷', cat: 'adv_tool', x: 49.2, y: 91.2, w: 4.6, rot: -8, z: 7, flipX: true, bgAligned: true },
+            { id: 'l39_85', img: 'adv_fossil_ammonite', label: '菊石化石', cat: 'adv_fossil', x: 32.9, y: 59.89, w: 4.4, rot: -27, z: 7, flipX: false, bgAligned: true },
+            { id: 'l39_86', img: 'adv_pith_helmet_sage', label: '橄榄探险帽', cat: 'hat', x: 62.0, y: 20.0, w: 4.8, rot: -3, z: 10, flipX: true, bgAligned: true },
+            { id: 'l39_87', img: 'adv_fossil_ammonite', label: '菊石化石', cat: 'adv_fossil', x: 59.25, y: 48.63, w: 4.4, rot: 34, z: 20, flipX: true, bgAligned: true },
+            { id: 'l39_88', img: 'adv_gem_ruby', label: '红宝石', cat: 'adv_gem', x: 51.25, y: 86.04, w: 3.6, rot: 0, z: 14, flipX: true, bgAligned: true },
+            { id: 'l39_89', img: 'adv_dagger', label: '探险匕首', cat: 'adv_weapon', x: 28.21, y: 69.35, w: 4.2, rot: 14, z: 19, flipX: false, bgAligned: true },
+            { id: 'l39_90', img: 'adv_gold_coin_pouch', label: '金币袋', cat: 'adv_gold', x: 66.8, y: 56.0, w: 4.2, rot: 2, z: 7, flipX: false, bgAligned: true },
+            { id: 'l39_91', img: 'adv_field_journal', label: '探险手账', cat: 'adv_map', x: 78.81, y: 37.2, w: 4.5, rot: 28, z: 22, flipX: true, bgAligned: true },
+            { id: 'l39_92', img: 'adv_walkie_talkie_orange', label: '橙色对讲机', cat: 'adv_nav', x: 33.36, y: 33.11, w: 3.2, rot: 3, z: 13, flipX: false, bgAligned: true },
+            { id: 'l39_93', img: 'adv_pith_helmet_sage', label: '橄榄探险帽', cat: 'hat', x: 58.0, y: 19.2, w: 4.8, rot: 3, z: 17, flipX: false, bgAligned: true },
+            { id: 'l39_94', img: 'adv_walkie_talkie', label: '户外对讲机', cat: 'adv_nav', x: 36.55, y: 34.66, w: 3.2, rot: 3, z: 24, flipX: false, bgAligned: true },
+            { id: 'l39_95', img: 'adv_lantern', label: '复古手提灯', cat: 'adv_tool', x: 42.19, y: 76.57, w: 3.2, rot: 2, z: 3, flipX: true, bgAligned: true },
+            { id: 'l39_96', img: 'adv_ancient_key', label: '古铜钥匙', cat: 'adv_key', x: 51.6, y: 28.0, w: 4.2, rot: 46, z: 5, flipX: false, bgAligned: true },
+            { id: 'l39_97', img: 'adv_gem_emerald', label: '绿宝石', cat: 'adv_gem', x: 39.21, y: 30.91, w: 3.2, rot: 4, z: 24, flipX: false, bgAligned: true },
+            { id: 'l39_98', img: 'adv_gem_emerald', label: '绿宝石', cat: 'adv_gem', x: 30.8, y: 77.6, w: 3.2, rot: 4, z: 14, flipX: true, bgAligned: true },
+            { id: 'l39_99', img: 'adv_gem_ruby', label: '红宝石', cat: 'adv_gem', x: 53.64, y: 38.02, w: 3.6, rot: -4, z: 8, flipX: false, bgAligned: true },
+            { id: 'l39_100', img: 'adv_compass', label: '复古指南针', cat: 'adv_nav', x: 62.35, y: 44.84, w: 3.6, rot: 28, z: 14, flipX: false, bgAligned: true },
+            { id: 'l39_101', img: 'adv_lantern_teal', label: '海蓝手提灯', cat: 'adv_tool', x: 18.48, y: 51.85, w: 3.2, rot: 0, z: 17, flipX: false, bgAligned: true },
+            { id: 'l39_102', img: 'adv_message_bottle', label: '漂流瓶', cat: 'adv_map', x: 40.91, y: 82.12, w: 3.2, rot: 34, z: 24, flipX: false, bgAligned: true },
+            { id: 'l39_103', img: 'adv_map_scroll', label: '卷轴藏宝图', cat: 'adv_map', x: 57.37, y: 41.03, w: 4.8, rot: -50, z: 5, flipX: true, bgAligned: true },
+            { id: 'l39_104', img: 'adv_pith_helmet', label: '探险遮阳帽', cat: 'hat', x: 46.8, y: 60.8, w: 4.8, rot: 0, z: 12, flipX: false, bgAligned: true },
+            { id: 'l39_105', img: 'adv_gem_amethyst', label: '紫水晶', cat: 'adv_gem', x: 40.4, y: 65.6, w: 3.6, rot: 4, z: 12, flipX: false, bgAligned: true },
+            { id: 'l39_106', img: 'adv_shield_blue', label: '蓝纹圆盾', cat: 'adv_weapon', x: 68.9, y: 53.9, w: 4.8, rot: -32, z: 14, flipX: true, bgAligned: true },
+            { id: 'l39_107', img: 'adv_slingshot', label: '木弹弓', cat: 'adv_weapon', x: 67.9, y: 76.28, w: 3.8, rot: 22, z: 23, flipX: false, bgAligned: true },
+            { id: 'l39_108', img: 'adv_shield_blue', label: '蓝纹圆盾', cat: 'adv_weapon', x: 51.96, y: 51.19, w: 4.8, rot: -9, z: 16, flipX: true, bgAligned: true },
+            { id: 'l39_109', img: 'adv_walkie_talkie', label: '户外对讲机', cat: 'adv_nav', x: 17.95, y: 27.85, w: 3.2, rot: -3, z: 8, flipX: true, bgAligned: true },
+            { id: 'l39_110', img: 'adv_field_journal', label: '探险手账', cat: 'adv_map', x: 55.6, y: 75.2, w: 4.5, rot: 51, z: 4, flipX: false, bgAligned: true },
+            { id: 'l39_111', img: 'adv_lantern', label: '复古手提灯', cat: 'adv_tool', x: 64.73, y: 41.22, w: 3.2, rot: -4, z: 24, flipX: false, bgAligned: true },
+            { id: 'l39_112', img: 'adv_spear', label: '探险石矛', cat: 'adv_weapon', x: 69.04, y: 68.81, w: 4.8, rot: -33, z: 10, flipX: true, bgAligned: true },
+            { id: 'l39_113', img: 'adv_spear', label: '探险石矛', cat: 'adv_weapon', x: 52.4, y: 35.2, w: 4.8, rot: 23, z: 5, flipX: false, bgAligned: true },
+            { id: 'l39_114', img: 'adv_field_journal_teal', label: '蓝绿探险手账', cat: 'adv_map', x: 40.4, y: 71.2, w: 4.5, rot: 39, z: 13, flipX: true, bgAligned: true },
+            { id: 'l39_115', img: 'adv_gem_ruby', label: '红宝石', cat: 'adv_gem', x: 21.37, y: 48.04, w: 3.6, rot: -4, z: 12, flipX: true, bgAligned: true },
+            { id: 'l39_116', img: 'adv_fossil_ammonite', label: '菊石化石', cat: 'adv_fossil', x: 36.4, y: 44.8, w: 4.4, rot: -51, z: 24, flipX: false, bgAligned: true },
+            { id: 'l39_117', img: 'adv_compass', label: '复古指南针', cat: 'adv_nav', x: 35.41, y: 76.81, w: 3.6, rot: 40, z: 16, flipX: true, bgAligned: true },
+            { id: 'l39_118', img: 'adv_gem_amethyst', label: '紫水晶', cat: 'adv_gem', x: 77.91, y: 60.21, w: 3.6, rot: 4, z: 16, flipX: true, bgAligned: true },
+            { id: 'l39_119', img: 'adv_boomerang', label: '回旋镖', cat: 'adv_weapon', x: 78.8, y: 67.2, w: 4.8, rot: 23, z: 15, flipX: true, bgAligned: true },
+            { id: 'l39_120', img: 'adv_walkie_talkie_orange', label: '橙色对讲机', cat: 'adv_nav', x: 38.33, y: 73.32, w: 3.2, rot: 0, z: 23, flipX: true, bgAligned: true },
+            { id: 'l39_121', img: 'adv_shield', label: '橡木圆盾', cat: 'adv_weapon', x: 60.08, y: 16.09, w: 4.8, rot: -20, z: 6, flipX: true, bgAligned: true },
+            { id: 'l39_122', img: 'adv_aviator_goggles', label: '飞行护目帽', cat: 'hat', x: 46.0, y: 88.0, w: 4.6, rot: 0, z: 24, flipX: true, bgAligned: true },
+            { id: 'l39_123', img: 'adv_lantern_teal', label: '海蓝手提灯', cat: 'adv_tool', x: 61.81, y: 77.46, w: 3.2, rot: -2, z: 23, flipX: true, bgAligned: true },
+            { id: 'l39_124', img: 'adv_rope_coil', label: '攀岩绳卷', cat: 'adv_tool', x: 86.0, y: 43.2, w: 4.6, rot: -51, z: 6, flipX: false, bgAligned: true },
+            { id: 'l39_125', img: 'adv_lantern', label: '复古手提灯', cat: 'adv_tool', x: 21.25, y: 28.09, w: 3.2, rot: 4, z: 22, flipX: true, bgAligned: true },
+            { id: 'l39_126', img: 'adv_spyglass', label: '单筒望远镜', cat: 'adv_nav', x: 73.98, y: 57.33, w: 4.6, rot: 49, z: 9, flipX: true, bgAligned: true },
+            { id: 'l39_127', img: 'adv_brush', label: '考古刷', cat: 'adv_tool', x: 66.95, y: 61.34, w: 4.0, rot: -49, z: 14, flipX: false, bgAligned: true },
+            { id: 'l39_128', img: 'adv_hourglass', label: '复古沙漏', cat: 'adv_nav', x: 44.09, y: 82.06, w: 3.2, rot: 2, z: 18, flipX: true, bgAligned: true }
           ]
         },
         40: {
@@ -6992,7 +6992,7 @@
           bg: 'adv_aurora_wide',
           worldWidthRatio: 2,
           allowPan: true,
-          allowPinchZoom: true,
+          allowZoom: true,
           categories: [
             { id: 'adv_weapon', name: '冒险武器', icon: 'adv_sword', total: 6 },
             { id: 'hat', name: '帽子', icon: 'adv_pirate_hat', total: 6 },
@@ -7134,7 +7134,7 @@
           bg: 'adv_airship_wide',
           worldWidthRatio: 2,
           allowPan: true,
-          allowPinchZoom: true,
+          allowZoom: true,
           categories: [
             { id: 'adv_tool', name: '探险工具', icon: 'adv_lantern', total: 6 },
             { id: 'adv_weapon', name: '冒险武器', icon: 'adv_sword', total: 4 },
@@ -7283,7 +7283,7 @@
           bg: 'adv_grotto_wide',
           worldWidthRatio: 2,
           allowPan: true,
-          allowPinchZoom: true,
+          allowZoom: true,
           categories: [
             { id: 'adv_map', name: '藏宝图册', icon: 'adv_map_scroll', total: 5 },
             { id: 'adv_gem', name: '秘境宝石', icon: 'adv_gem_ruby', total: 6 },
@@ -10869,7 +10869,7 @@
         activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         const lvl = LEVELS[state.currentLevelId];
 
-        if (activePointers.size === 2 && lvl.allowZoom) {
+        if (activePointers.size === 2 && lvl.allowZoom !== false) {
           const pts = [...activePointers.values()];
           const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
           if (lastPinchDist) {
@@ -10982,7 +10982,7 @@
         hdrLvlTitle.textContent = lvl.title;
         tutHint.classList.toggle('hidden', !lvl.tutorial);
         const isTouch = window.matchMedia('(pointer: coarse)').matches;
-        camControls.classList.toggle('hidden', isTouch || (!lvl.allowZoom && !lvl.allowPan));
+        camControls.classList.toggle('hidden', isTouch || (lvl.allowZoom === false && !lvl.allowPan));
         zoomLabel.textContent = '1.0x';
         timerEl.textContent = '00:00';
         resultModal.classList.add('hidden');
