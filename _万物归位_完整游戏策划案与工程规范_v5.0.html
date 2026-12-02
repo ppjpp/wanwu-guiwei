@@ -40,9 +40,9 @@
     <h1>《万物归位》完整游戏策划案与工程规范 v5.0</h1>
     <p style="margin:0;color:var(--muted);">唯一现行事实源（Single Source of Truth）· 直接对齐 <code>index.html</code> 与 <code>scripts/validate_levels.py</code>（Gate 1–8 全 36 关生效）。</p>
     <div class="meta-row">
-      <span class="pill accent">v5.2 权威基线（36 关完结版）</span>
+      <span class="pill accent">v5.3 权威基线（36 关 · 通关仪式 & 阶梯难度版）</span>
       <span class="pill mint">36 关 · 6 大主题（各满 6 关 / 方案 A）</span>
-      <span class="pill">336 注册资源 · 299 离线掩码</span>
+      <span class="pill">379 注册资源 · 342 离线掩码</span>
       <span class="pill">224 美式英语词条（General American IPA）</span>
       <span class="pill">Gate 1–8 全量门禁 · 小红书单文件 ≤ 10MB</span>
     </div>
@@ -82,10 +82,11 @@
         <tr><td class="num">L7–L12</td><td>阳光幼儿园 / 美工 / 食堂 / 音乐 / 操场 / 午睡室</td><td>🎒 校园</td><td class="num">115</td><td>1376×668（2.06 裁切）</td><td class="num">2.6%–7.0%</td><td class="num">46.2–57.4px</td><td class="num">2★–4★</td></tr>
         <tr><td class="num">L13–L18</td><td>海边 / 雪山 / 湖畔 / 秋日枫林 / 房车 / 森林露营</td><td>🏕️ 户外</td><td class="num">115</td><td>1376×768 / 1376×688</td><td class="num">2.5%–7.8%</td><td class="num">43.6–50.8px</td><td class="num">2★–4★</td></tr>
         <tr><td class="num">L19–L24</td><td>入口广场 / 小吃街 / 木马 / 嘉年华 / 纪念品 / 摩天轮</td><td>🎡 游乐园</td><td class="num">115</td><td>1376×688（2.00 裁切）</td><td class="num">2.6%–6.4%</td><td class="num">44.8–54.9px</td><td class="num">2★–3★</td></tr>
-        <tr><td class="num">L25–L30</td><td>造浪池 / 彩虹滑道 / 漂流河 / 果汁冰吧 / 亲子戏水 / 竹林温泉</td><td>🌊 水上</td><td class="num">115</td><td>1376×688（2.00 先裁后布）</td><td class="num">2.6%–6.4%</td><td class="num">47.8–50.7px</td><td class="num">2★–3★（峰值 2.0–3.0/5）</td></tr>
+        <tr><td class="num">L25–L30</td><td>造浪池 / 彩虹滑道 / 漂流河 / 果汁冰吧 / 亲子戏水 / 竹林温泉</td><td>🌊 水上</td><td class="num">92–128</td><td>1376×688（2.00 先裁后布）</td><td class="num">2.6%–6.4%</td><td class="num">48.7–52.4px</td><td class="num">2★→3★→4★（双轮阶梯）</td></tr>
+        <tr><td class="num">L31–L36</td><td>汽车修理间 / 轮胎工位 / 摩托工坊 / 泡泡洗车 / 彩绘间 / 配件库</td><td>🔧 修理厂</td><td class="num">89–128</td><td>1376×688（2.00 先裁后布）</td><td class="num">2.6%–6.2%</td><td class="num">42.8–45.8px</td><td class="num">2★→3★→4★（双轮阶梯）</td></tr>
       </tbody>
     </table>
-    <div class="callout"><strong>新宽幅关数值铁律（L4+ 统一标准）</strong>：每关固定 <code>115</code> 件、零纯干扰物（箱物账目核平）、初始 <code>5</code> 个临时槽（第 6/7 槽答题解锁）、策略临时槽位峰值 <code>≤ 4.1 / 5</code>、综合难度 <code>≤ 4★</code>、400×540 均宽 <code>≥ 42.0px</code>。</div>
+    <div class="callout"><strong>宽幅关数值与阶梯铁律（v5.3 标准）</strong>：零纯干扰物（箱物账目核平）、<strong>全 36 关单箱上限 ≤ 6 件</strong> + 运行时同屏箱子去重保护（<code>popNextDistinctCat</code>）；每主题 6 关拆为 2 组 × 3 档（🌿 轻松 <code>2★</code> → ⭐ 标准 <code>3★</code> → 🔥 挑战 <code>4★</code>，前三关减重复不减种类 ~90/115/128 件，后三关满屏结构阶梯 ~110/115/128 件）；策略临时槽位峰值 <code>≤ 4.1 / 5</code>、400×540 均宽 <code>≥ 42.0px</code>；<strong>星级判定统一为 3★ ≤ 件数×3s、2★ ≤ 件数×5s</strong>。</div>
   </section>
 
   <section id="s2" class="card">
@@ -98,6 +99,7 @@
       <li><strong>三层镂空点击容错（<code>hitTestItem</code>）</strong>：① 离线预烘焙 <code>32×32</code> 像素位图精确命中（<code>assets/sprite_masks.js</code>）→ ② <code>filledMask</code> 闭合镂空命中（衣架/泳圈/护目镜/剪刀/套圈等）→ ③ 5px/11px 八方向触控容错。</li>
       <li><strong>60 秒轮廓呼吸提示 &amp; 默认背景对齐</strong>：空闲 60s（3 分钟冷却）沿透明 PNG 轮廓绘双层暖金呼吸辉光并自动平移居中；<code>getItemMetrics</code> 默认 <code>bgAligned !== false</code> 彻底防漂浮。</li>
       <li><strong>英文答题解锁与语音防冲突</strong>：第 3 箱答对 2 题、第 6/7 槽与复活答对 1 题（<code>#quiz-modal z-[70]</code>）；选项按钮禁用 <code>hover:</code> 改用 <code>active:</code> 防 iOS 粘滞；<code>scheduleQuizAdvance</code> 等待 <code>voice.isSpeaking</code> 结束 + <code>160ms</code> 间隔再播下一题。</li>
+      <li><strong>三拍手账风通关仪式（3.0s · 轻点跳过）</strong>：纯 Canvas + CSS + Web Audio 零外链实现——<strong>Beat 1（0–1.1s）</strong>收起 HUD 全屏亮相整洁房间 + 镜头平滑复位 + 暖金斜向扫光/15 颗星芒/风铃琶音；<strong>Beat 2（1.1–2.4s）</strong>双角彩带礼花 + 复古印章「✓ 整理完毕 · ALL TIDY!」弹性砸下 + 盖章音效/震动 + 美式英文表扬；<strong>Beat 3（2.4–3.0s+）</strong>手账结算卡入场 + 耗时滚动 + 金色 <code>🏆 新纪录!</code> + 逐星弹跳音效 + 拍立得整理前后自动轮播（含纯 DOM 离线兜底，兼容 <code>file://</code> 与点击手动切换）+ <code>👁 欣赏场景</code> 无遮挡截屏模式。</li>
     </ul>
   </section>
 
@@ -173,7 +175,7 @@
     <h2>六、技术架构、小红书合图与按需发布铁律</h2>
     <ul>
       <li><strong>单源码架构</strong>：<code>index.html</code> + <code>assets/bg/</code> + <code>assets/sprites/</code> + <code>assets/sprite_masks.js</code> 为唯一开发真源，禁止把图片 Base64 塞进主 HTML；按关懒加载 + 后台预载下一关。</li>
-      <li><strong>预烘焙变体与离线像素掩码</strong>：13 个颜色变体已预烘焙为独立透明 PNG（<code>COLOR_VARIANTS = {}</code>），299 个精灵统一生成离线 <code>32×32</code> Alpha 命中/遮挡位图 <code>assets/sprite_masks.js</code>（58.3 KB），兼顾移动端首帧性能与精准点击。</li>
+      <li><strong>预烘焙变体与离线像素掩码</strong>：13 个颜色变体已预烘焙为独立透明 PNG（<code>COLOR_VARIANTS = {}</code>），342 个精灵统一生成离线 <code>32×32</code> Alpha 命中/遮挡位图 <code>assets/sprite_masks.js</code>（66.8 KB），兼顾移动端首帧性能与精准点击。</li>
       <li><strong>小红书迷你工具规范方案（单文件 ≤ 10 MB 且总文件数 &lt; 200）</strong>：打包时直接保留 30 张原始高清底图（<code>1376×688</code> / <code>1376×668</code>，单张 ~0.2–0.4 MB），并将 254 个精灵按 <code>180–220px</code> 高清规格拼合为 <strong>7 张</strong> <code>1024×1024</code> 透明图集（单张 ~1.2–1.4 MB，远低于单文件 10 MB 上限），同步打入 <code>assets/sprite_masks.js</code>、离线 Tailwind CSS 与 <code>xhs.miniTool</code> 兼容层，整包约 <strong>16.99 MB / 40 文件</strong>，兼顾高画质与极简文件数。</li>
     </ul>
     <div class="callout">
@@ -186,7 +188,8 @@
   <section id="s7" class="card">
     <h2>七、版本变更摘要与历史归档</h2>
     <ul>
-      <li><strong>v5.2（2026-12-02）</strong>：扩至 <strong>36 关 6 大主题</strong>（新增 🔧 修理厂主题 L31–L36，含 6 张 1376×688 宽幅底图、45 件专属汽修与金属五金精灵、299 个离线掩码、224 个纯美式英语/GA IPA 词条与 6 个汽修分类）；全 36 关通过 Gate 1–8 校验及 115 件全图视觉复查。</li>
+      <li><strong>v5.3（2026-12-02）</strong>：① 新增 <strong>3.0s 三拍手账风通关仪式</strong>（全屏洁净房间扫光/星芒/风铃、双角彩带 + 复古盖章 + 美式英文表扬、升级拍立得前后对比自动轮播含离线 DOM 兜底、<code>🏆 新纪录!</code> 徽章与 <code>👁 欣赏场景</code>）；② 全 36 关上线<strong>难度角标</strong>（🌿 轻松 / ⭐ 标准 / 🔥 挑战）、统一<strong>极简星级公式</strong>（3★ ≤ 件数×3s、2★ ≤ 件数×5s）、<strong>单箱上限 ≤ 6 件</strong>与运行时同屏箱子去重保护（<code>popNextDistinctCat</code>）；③ 完成<strong>修理厂（L31–L36）与水上乐园（L25–L30）</strong>双轮阶梯化改造（前三关方案一减重复不减种类、后三关方案二满屏结构阶梯，零素材浪费）；④ 新增 <strong>43 个预烘焙多色变体 PNG</strong>（11 修理厂 + 32 全关通用）、重构修理厂分类（<code>auto_part / mech_part / lock_chain</code>）、L32 液压工位留白 + 10 格货架防漂浮落地，并对全 36 关全部 <strong>50 处 90° 边缘搭放件</strong>（19 裤子 + 31 毛毯）完成实景放大巡检与修正；全 36 关 Gate 1–8 全绿通过。</li>
+      <li><strong>v5.2（2026-12-02）</strong>：扩至 <strong>36 关 6 大主题</strong>（新增 🔧 修理厂主题 L31–L36，含 6 张 1376×688 宽幅底图、45 件专属汽修与金属五金精灵、342 个离线掩码、224 个纯美式英语/GA IPA 词条与 6 个汽修分类）；全 36 关通过 Gate 1–8 校验及 115 件全图视觉复查。</li>
       <li><strong>v5.1（2026-12-02）</strong>：扩至 <strong>30 关 5 大主题</strong>（新增水上乐园 L25–L30 与 27 个专属水上素材），按方案 A 重排为「每主题 6 关 = 手账 1 满页」；实装每批 3 关递进解锁（手账彩图无遮挡、仅保留底部 <code>🔒 未解锁</code>）、全局 <code>#toast (z-[90])</code>、低调微光 3 秒长按开发者模式；补齐水上开发 8 条踩坑工程红线与小红书高清合图规范（单文件 ≤ 10 MB，整包 16.99 MB / 40 文件）。</li>
       <li><strong>v5.0（2026-12-01）</strong>：全文去冗余重写为单一事实源；全局统一 <code>pic_book → 绘本图书</code>、<code>backpack → 背包</code>；Gate 8（四边零出框 + 细长竖图比例红线 + 复合分类检查）升级为全量统一门禁。</li>
       <li><strong>v4.7（2026-12-01）</strong>：新增游乐园系列 L16–L20（5 关 <code>1376×688</code> + 18 个专属素材）、挂/搭 4 层景深规范、食物严禁落地与关卡手账 2×3 每页 6 关双序号。</li>
