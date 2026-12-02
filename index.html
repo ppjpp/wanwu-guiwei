@@ -1008,10 +1008,10 @@
   <script src="assets/sprite_masks.js"></script>
   <script>
     (() => {
-      const APP_VERSION = 'v5.4.6';
+      const APP_VERSION = 'v5.4.8';
       const ASSETS_SRC = {
         balcony_wide: 'assets/bg/balcony_wide.jpg',
-        kindergarten_bg: 'assets/bg/kindergarten_bg.jpg?v=5.4.4',
+        kindergarten_bg: 'assets/bg/kindergarten_bg.jpg?v=5.4.8',
         kg_apple: 'assets/sprites/kg_apple.png',
         kg_apron: 'assets/sprites/kg_apron.png',
         kg_apron_hung: 'assets/sprites/kg_apron_hung.png',
@@ -7623,6 +7623,8 @@
       const HIT_BUFFERS = {};
       const DARKENED = {};
       const OUTLINED = {};
+      const SPHERICAL_SPRITE_RE = /(?:soccer|basketball|beachball|volleyball|tennis_ball|baseball|bowling|yarn_ball|globe|marble|balloon|apple|orange|peach|tomato|pumpkin|ball\b)/i;
+      function getEffectiveSy(item) { return (item && SPHERICAL_SPRITE_RE.test(item.img || '')) ? 1 : (item && item.sy ? item.sy : 1); }
       function _finalizeHitBuffer(key, bw, bh, rawData) {
         // Build interior-filled hit mask so hollow objects (hangers, triangles, rings, glasses) can be tapped inside their holes
         const totalPx = bw * bh;
@@ -7682,9 +7684,9 @@
             _finalizeHitBuffer(key, N, N, rawData);
           }
         }
-        // Build uniform crisp dark-ink outer contour + clean cel-pop vibrancy for all pickable foreground sprites
+        // Build pure, solid, mottling-free dark-ink outer contour (#140d09) + clean cel-pop vibrancy
         const maxDim = Math.max(c.width, c.height);
-        const outlineR = Math.max(2.0, Math.min(8.5, maxDim * 0.020));
+        const outlineR = Math.max(2.0, Math.min(8.0, maxDim * 0.019));
         const pad = Math.ceil(outlineR) + 2;
         const ow = c.width + pad * 2;
         const oh = c.height + pad * 2;
@@ -7693,22 +7695,42 @@
         sil.width = ow;
         sil.height = oh;
         const scx = sil.getContext('2d');
-        scx.drawImage(img, pad, pad);
-        scx.globalCompositeOperation = 'source-in';
-        scx.fillStyle = '#22130a';
-        scx.fillRect(0, 0, ow, oh);
+        let thresholded = false;
+        try {
+          // Hard-threshold alpha (>= 145 -> 255, else 0) so semi-transparent PNG edges & baked shadows
+          // never cause mottled/uneven outline patches; every outline pixel is 100% pure solid #140d09
+          const srcData = cx.getImageData(0, 0, c.width, c.height);
+          const sd = srcData.data;
+          const outImg = scx.createImageData(c.width, c.height);
+          const od = outImg.data;
+          for (let i = 0; i < sd.length; i += 4) {
+            if (sd[i + 3] >= 145) {
+              od[i] = 20; od[i + 1] = 13; od[i + 2] = 9; od[i + 3] = 255;
+            }
+          }
+          scx.putImageData(outImg, pad, pad);
+          thresholded = true;
+        } catch (_) {}
+        if (!thresholded) {
+          // file:// fallback: double-stamp to solidify edge alpha into pure #140d09
+          scx.drawImage(img, pad, pad);
+          scx.drawImage(img, pad, pad);
+          scx.globalCompositeOperation = 'source-in';
+          scx.fillStyle = '#140d09';
+          scx.fillRect(0, 0, ow, oh);
+        }
 
         const oc = document.createElement('canvas');
         oc.width = ow;
         oc.height = oh;
         const ocx = oc.getContext('2d');
-        for (let a = 0; a < 12; a++) {
-          const ang = (a * Math.PI * 2) / 12;
+        for (let a = 0; a < 16; a++) {
+          const ang = (a * Math.PI * 2) / 16;
           ocx.drawImage(sil, Math.cos(ang) * outlineR, Math.sin(ang) * outlineR);
         }
-        const midR = outlineR * 0.52;
-        for (let a = 0; a < 6; a++) {
-          const ang = (a * Math.PI * 2) / 6;
+        const midR = outlineR * 0.50;
+        for (let a = 0; a < 8; a++) {
+          const ang = (a * Math.PI * 2) / 8;
           ocx.drawImage(sil, Math.cos(ang) * midR, Math.sin(ang) * midR);
         }
         ocx.save();
@@ -9717,7 +9739,7 @@
 
           // Grounded elliptical contact shadow right beneath non-draped items
           if (!isDraped) {
-            const syVal = item.sy || 1;
+            const syVal = getEffectiveSy(item);
             const shRx = Math.max(6, w * 0.42);
             const shRy = Math.max(3, Math.min(h * syVal * 0.14, 11));
             const shY = cy + h * syVal * 0.42;
@@ -9741,7 +9763,7 @@
           ctx.save();
           ctx.translate(cx + shakeDx, cy);
           ctx.rotate((item.rot * Math.PI) / 180);
-          ctx.scale(item.flipX ? -1 : 1, item.sy || 1);
+          ctx.scale(item.flipX ? -1 : 1, getEffectiveSy(item));
           const outInfo = OUTLINED[item.img];
           const drawSrc = (occluded && DARKENED[item.img]) ? DARKENED[item.img] : (outInfo ? outInfo.canvas : im);
           const padDx = outInfo ? (w * outInfo.padX) : 0;
