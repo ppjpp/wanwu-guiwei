@@ -38,13 +38,13 @@
 <main>
   <header class="hero">
     <h1>《万物归位》完整游戏策划案与工程规范 v5.0</h1>
-    <p style="margin:0;color:var(--muted);">唯一现行事实源（Single Source of Truth）· 直接对齐 <code>index.html</code> 与 <code>scripts/validate_levels.py</code>（Gate 1–8 全 36 关生效）。</p>
+    <p style="margin:0;color:var(--muted);">唯一现行事实源（Single Source of Truth）· 直接对齐 <code>index.html</code>、<code>scripts/validate_levels.py</code> 与 <code>scripts/surface_grounding.py</code>（全 42 关生效）。</p>
     <div class="meta-row">
-      <span class="pill accent">v5.3 权威基线（36 关 · 通关仪式 & 阶梯难度版）</span>
-      <span class="pill mint">36 关 · 6 大主题（各满 6 关 / 方案 A）</span>
-      <span class="pill">379 注册资源 · 342 离线掩码</span>
-      <span class="pill">224 美式英语词条（General American IPA）</span>
-      <span class="pill">Gate 1–8 全量门禁 · 小红书单文件 ≤ 10MB</span>
+      <span class="pill accent">v5.4.3 权威基线（42 关 · 7 大主题 · 承重面精准落位体系）</span>
+      <span class="pill mint">42 关 · 7 大主题（各满 6 关 / 方案 A）</span>
+      <span class="pill">427 注册资源 · 384 离线掩码</span>
+      <span class="pill">257+ 美式英语词条（General American IPA）</span>
+      <span class="pill">Gate 1–8 + 承重面脚印门禁 · 小红书单文件 ≤ 10MB</span>
     </div>
   </header>
 
@@ -59,8 +59,8 @@
   </nav>
 
   <section id="s1" class="card">
-    <h2>一、全局总览与 36 关量化总表</h2>
-    <p><strong>《万物归位》</strong>是一款融合<strong>高俯视 3/4 轴测手绘整理收纳</strong>与<strong>轻量化美式英语听读记忆</strong>的竖屏 H5 小游戏（单源码 <code>index.html</code>，支持 GitHub Pages 试玩与小红书迷你工具离线包）。当前实装 <strong>36 关</strong>，按<strong>方案 A 主题分章（1 主题 = 6 关 = 手账 1 满页，共 6 满页）</strong>排布：</p>
+    <h2>一、全局总览与 42 关量化总表</h2>
+    <p><strong>《万物归位》</strong>是一款融合<strong>高俯视 45° 等轴测手绘整理收纳</strong>与<strong>轻量化美式英语听读记忆</strong>的竖屏 H5 小游戏（单源码 <code>index.html</code>，支持 GitHub Pages 试玩与小红书迷你工具离线包）。当前实装 <strong>42 关</strong>，按<strong>方案 A 主题分章（1 主题 = 6 关 = 手账 1 满页，共 7 满页）</strong>排布：</p>
     <ul>
       <li><strong>🏠 居家系列（L1–L6）</strong>：L1《童趣小书房》、L2《周末次卧》、L3《阳光大客厅》、L4《天台小花园》、L5《暖心小厨房》、L6《阳光衣帽间》</li>
       <li><strong>🎒 校园系列（L7–L12）</strong>：L7《阳光幼儿园》、L8《创意美工室》、L9《阳光小食堂》、L10《快乐音乐角》、L11《户外大操场》、L12《温馨午睡室》</li>
@@ -68,6 +68,7 @@
       <li><strong>🎡 游乐园系列（L19–L24）</strong>：L19《欢乐入口广场》、L20《甜心小吃街》、L21《梦幻旋转木马》、L22《欢乐嘉年华摊位》、L23《奇趣纪念品屋》、L24《梦幻摩天轮广场》</li>
       <li><strong>🌊 水上乐园系列（L25–L30）</strong>：L25《造浪池太阳伞岸》、L26《彩虹大滑道水寨》、L27《漂流河码头小屋》、L28《热带果汁冰吧台》、L29《亲子浅水戏水区》、L30《竹林温泉泡池院》（新增 27 件专属水上精灵，大面积水面采用轻度边缘微搭 20%–30% 堆叠）</li>
       <li><strong>🔧 修理厂系列（L31–L36）</strong>：L31《阳光汽车修理间》、L32《轮胎与换机油工位》、L33《复古摩托与单车工坊》、L34《自助泡泡洗车场》、L35《车身彩绘与贴膜间》、L36《配件库与修理工休息角》（新增 45 件专属修理厂与金属精密五金精灵、6 个工业/洗车/涂装分类与 6 张 1376×688 宽幅场景）</li>
+      <li><strong>🧭 冒险之旅系列（L37–L42）</strong>：按「启航明快 → 考古深入 → 洞穴夜幕 → 宝库终局」的难度与叙事梯度排布——L37《热带海盗船甲板》（2★）、L38《古遗迹考古庭院》（3★）、L39《荧光水晶秘境洞》（4★）、L40《星空极光观测台》（2★）、L41《月夜云海飞艇舱》（3★）、L42《月影海蚀宝藏洞》（4★），新增 42 件专属冒险/宝藏/武器精灵（33 基础 + 9 多色变体）与全量白名单承重面零悬空落位。</li>
     </ul>
     <table>
       <thead>
@@ -84,6 +85,7 @@
         <tr><td class="num">L19–L24</td><td>入口广场 / 小吃街 / 木马 / 嘉年华 / 纪念品 / 摩天轮</td><td>🎡 游乐园</td><td class="num">115</td><td>1376×688（2.00 裁切）</td><td class="num">2.6%–6.4%</td><td class="num">44.8–54.9px</td><td class="num">2★–3★</td></tr>
         <tr><td class="num">L25–L30</td><td>造浪池 / 彩虹滑道 / 漂流河 / 果汁冰吧 / 亲子戏水 / 竹林温泉</td><td>🌊 水上</td><td class="num">92–128</td><td>1376×688（2.00 先裁后布）</td><td class="num">2.6%–6.4%</td><td class="num">48.7–52.4px</td><td class="num">2★→3★→4★（双轮阶梯）</td></tr>
         <tr><td class="num">L31–L36</td><td>汽车修理间 / 轮胎工位 / 摩托工坊 / 泡泡洗车 / 彩绘间 / 配件库</td><td>🔧 修理厂</td><td class="num">89–128</td><td>1376×688（2.00 先裁后布）</td><td class="num">2.6%–6.2%</td><td class="num">42.8–45.8px</td><td class="num">2★→3★→4★（双轮阶梯）</td></tr>
+        <tr><td class="num">L37–L42</td><td>海盗船甲板 / 古遗迹庭院 / 荧光水晶洞 / 极光观测台 / 云海飞艇舱 / 海蚀宝藏洞</td><td>🧭 冒险之旅</td><td class="num">90–128</td><td>1376×688（2.00 满铺石/铁/铜/木）</td><td class="num">2.8%–6.4%</td><td class="num">46.0–54.0px</td><td class="num">2★→3★→4★（双轮阶梯）</td></tr>
       </tbody>
     </table>
     <div class="callout"><strong>宽幅关数值与阶梯铁律（v5.3 标准）</strong>：零纯干扰物（箱物账目核平）、<strong>全 36 关单箱上限 ≤ 6 件</strong> + 运行时同屏箱子去重保护（<code>popNextDistinctCat</code>）；每主题 6 关拆为 2 组 × 3 档（🌿 轻松 <code>2★</code> → ⭐ 标准 <code>3★</code> → 🔥 挑战 <code>4★</code>，前三关减重复不减种类 ~90/115/128 件，后三关满屏结构阶梯 ~110/115/128 件）；策略临时槽位峰值 <code>≤ 4.1 / 5</code>、400×540 均宽 <code>≥ 42.0px</code>；<strong>星级判定统一为 3★ ≤ 件数×3s、2★ ≤ 件数×5s</strong>。</div>
@@ -105,10 +107,12 @@
 
   <section id="s3" class="card">
     <h2>三、空间美术、物理比例与挂/搭 4 层景深规范</h2>
-    <h3>1. 宽幅底图构图与「先裁 2.0 后布点」铁律</h3>
+    <h3>1. 宽幅底图透视视角红线与「先裁 2.0 后布点」铁律</h3>
     <ul>
-      <li><strong>空场景纯净生成</strong>：宽幅新关底图须为高俯视 3/4 轴测空场景，严禁包含任何人物、文字、LOGO 或可收集小杂物，且每关预置明确的<strong>可挂墙钉/挂架</strong>与<strong>无扶手直边长椅/木桌</strong>。</li>
-      <li><strong>先裁至 2.00–2.06 再布点</strong>：新生成 <code>1376×768</code>（1.79）底图须先垂直裁切去掉顶部/底部多余留白至 <code>1376×688</code>（2.00）或 <code>1376×668</code>（2.06），再读取 5% 网格坐标布点，杜绝后期补裁导致底部物品出框。</li>
+      <li><strong>严格高俯角 45° 平行斜轴等轴测（严禁正面一点透视）</strong>：所有新关底图必须采用 <strong>38°–45° 高俯角平行斜轴等轴测</strong>（墙体、地板纹理、货架、桌台、宝箱全部沿统一的两组平行斜轴延伸）。<strong>硬禁令</strong>：① 严禁正面舞台式一点透视与左右对称框景（如居中洞口、左右对称门柱）；② 严禁 0° 纯水平正面横摆的桌子或柜台；③ 顶部天空、洞顶、远景或后墙等不可放置死区须控制在画幅 <strong>≤ 25%</strong>（尽量收敛于右上/左上斜角），确保 <strong>≥ 72%–78%</strong> 为平整宽敞的水平承载面（地板/台面/层板），且全画幅满铺、零白边/米白留边。</li>
+      <li><strong>材质与家具随场景差异化</strong>：严禁不同主题千篇一律使用纯木质桌架；家具与承重面材质必须贴合地貌（如山洞/溶洞优先采用雕花岩石架、玄武岩台、锻铁矿箱；天文/飞艇采用石板、黄铜、锻铁；海蚀宝库采用大理石、青铜、珊瑚石台；仅船甲板、树屋、居家等场景以木质为主）。</li>
+      <li><strong>空场景纯净生成</strong>：底图严禁包含任何人物、文字、LOGO 或可收集小杂物，并预置清晰的平顶桌台、分层货架/格子柜及可选挂架与直边长椅。</li>
+      <li><strong>先裁至 2.00–2.06 + 白名单承重面建模再布点</strong>：新生成 <code>1376×768</code>（1.79）底图须先垂直裁切至 <code>1376×688</code>（2.00）或 <code>1376×668</code>（2.06），再通过 <code>scripts/surface_grounding.py grid</code> 读取坐标，在 <code>scripts/level_surfaces.json</code> 中登记<strong>白名单承重面（台面顶面/逐层板/地板）+ 家具立面隔离带（<code>floor_exclusions</code>）</strong>，最后用真实底边脚印（Bottom Footprint）校验零悬空、零压边、零贴侧板。</li>
     </ul>
     <h3>2. 四档物理比例与细长竖图红线</h3>
     <ul>
@@ -121,7 +125,7 @@
       <li><strong>严格 4 层景深顺序</strong>：<code>后墙/挂架挂件 (z=5)</code> ＜ <code>长椅/木凳前缘 90° 搭挂件 (z=16–18)</code> ＜ <code>同家具坐面/桌面静物 (z=20–24)</code> ＜ <code>前景地面散件</code>。</li>
       <li><strong>双锚点强绑定</strong>：挂钩件用 <code>HANG_ANCHORS + hookX/hookY</code>（单钩单件）；90° 搭挂件用 <code>EDGE_ANCHORS + edgeX/edgeY/edgeDir</code>（斜右下 `'/'`、斜左下 `'\'`，仅落无扶手直边前缘）。</li>
       <li><strong>无包装/裸露食物严禁落地</strong>：热狗棒、椒盐卷饼、甜筒、棉花糖、三明治、爆米花、棒棒糖、椰子饮、西瓜冰棍、彩虹刨冰等所有食物类强制仅采样于 <code>elevated_zones</code>（桌台、柜台、餐车、长椅、货架），物理隔离地面多边形。</li>
-      <li><strong>非搭挂/非挂钩件统一贴地柔影</strong>：渲染器自动绘制暖棕椭圆接触阴影；直立件角度严控 <code>±4°</code> 内，地面扁平散件（拖鞋/贝壳）宽角度散落 + 随机镜像。</li>
+      <li><strong>非搭挂/非挂钩件统一贴地柔影</strong>：渲染器自动绘制暖棕椭圆接触阴影；直立件（水杯/花瓶/手提灯/背包/帽子）角度严控 <code>±5°</code> 内；所有扁平/手持/躺放件（拖鞋/贝壳/钥匙/武器/工具/望远镜/卷轴/手账/绳卷等）<strong>必须宽角度自然散落（<code>±15°–55°</code>）+ 50% 镜像翻转</strong>，且同款复件须错开正负角度与朝向，严禁整齐划一显呆板。</li>
     </ol>
     <h3>4. 水上世界主题开发踩坑复盘与新增工程红线（v5.1 沉淀）</h3>
     <ol>
@@ -133,6 +137,14 @@
       <li><strong>全局 Toast 作用域错位与双版本号冲突</strong>：<code>#toast</code> 原先嵌套在 <code>#screen-game</code> 内部导致封面/选关页提示完全不可见，且封面曾并存旧 <code>v3.6.1</code> 与新 <code>v5.0</code>。<strong>红线</strong>：全局提示层必须挂载在 <code>.game-shell</code> 顶层（<code>z-[90]</code>）；封面版本号统一单一真源，开发者长按入口仅给低调暖光反馈。</li>
       <li><strong>批处理坐标正则误伤 <code>sy:</code> 字段</strong>：批量调坐标脚本使用 <code>y:\s*[\d.]+</code> 曾误替换纵向缩放字段 <code>sy:</code> 导致物品被压扁。<strong>红线</strong>：脚本修改坐标必须加词边界 <code>\by:</code> 或使用精确键名解析。</li>
       <li><strong>小红书离线包单文件上限与掩码文件必打</strong>：小红书小工具规范为<strong>单文件 ≤ 10 MB</strong> 且<strong>总文件数 &lt; 200</strong>，无需过度压损画质；打包管线直接复用 <code>1376px</code> 原画底图 + <code>180–220px</code> 高清自动精灵图集（单张约 1.2–1.4 MB），并<strong>必含 <code>assets/sprite_masks.js</code></strong> 离线像素掩码。</li>
+    </ol>
+    <h3>5. 2.5D 承重面精准落位与防漂浮工程体系（v5.4 核心沉淀）</h3>
+    <ol>
+      <li><strong>真实底边脚印（Bottom Footprint）替代中心点</strong>：人眼以物体底边接触面判断站稳与否，必须基于精灵 Alpha 通道底部 16% 非透明宽算出三点脚印 <code>(footLeft_inner, footCenter, footRight_inner) @ footY</code>，三点全部落在同一水平承重面内才算合格，彻底消灭「一小角搭在台面边」与「跨越格子柜竖隔板」。</li>
+      <li><strong>白名单承重面 + 家具立面隔离带（Exclusion Moat）</strong>：摒弃只画天空/墙面黑名单的旧做法，在 <code>scripts/level_surfaces.json</code> 中逐关声明水平顶面（桌台/逐层板/床垫/石墩）与室内地板；<strong>关键铁律</strong>：每个抬高家具必须在 <code>floor_exclusions</code> 中抠除其完整 2.5D 轮廓（顶面 + 垂直前立面/侧板/桌腿），防止贴在柜门或圆桌外缘的物品被误判为「踩在地板上」。</li>
+      <li><strong>货架层高留足余量 &amp; 禁全局大矩形随机克隆</strong>：生成带货架/岩架的新底图时优先采用大层高 2 层宽间距，避免高物品上方穿模；扩量补件严禁在全局矩形内随机撒点，只能在白名单承重面安全区内采样或围绕已落地锚点 <code>±2%</code> 微调。</li>
+      <li><strong>严格关卡作用域写回防跨关串改</strong>：历史扩关存在跨关同前缀物品 ID（如 L16 与 L23 共用 <code>l23_*</code>），批量脚本严禁全局替换，必须先定位 <code>LEVELS[id]</code> 精确代码块边界再写入。</li>
+      <li><strong>固化提速工具链与复用技能</strong>：已沉淀 <code>scripts/surface_grounding.py</code>（一键 <code>grid / audit / fix --rebalance-z / render --overlay</code>，内置贴图脚印增量缓存 <code>.footprint_cache.json</code>）与 <code>wanwu-surface-grounding</code> 技能，所有新关从首版起直接零漂浮出图。</li>
     </ol>
   </section>
 
@@ -177,6 +189,14 @@
       <li><strong>单源码架构</strong>：<code>index.html</code> + <code>assets/bg/</code> + <code>assets/sprites/</code> + <code>assets/sprite_masks.js</code> 为唯一开发真源，禁止把图片 Base64 塞进主 HTML；按关懒加载 + 后台预载下一关。</li>
       <li><strong>预烘焙变体与离线像素掩码</strong>：13 个颜色变体已预烘焙为独立透明 PNG（<code>COLOR_VARIANTS = {}</code>），342 个精灵统一生成离线 <code>32×32</code> Alpha 命中/遮挡位图 <code>assets/sprite_masks.js</code>（66.8 KB），兼顾移动端首帧性能与精准点击。</li>
       <li><strong>小红书迷你工具规范方案（单文件 ≤ 10 MB 且总文件数 &lt; 200）</strong>：打包时直接保留 30 张原始高清底图（<code>1376×688</code> / <code>1376×668</code>，单张 ~0.2–0.4 MB），并将 254 个精灵按 <code>180–220px</code> 高清规格拼合为 <strong>7 张</strong> <code>1024×1024</code> 透明图集（单张 ~1.2–1.4 MB，远低于单文件 10 MB 上限），同步打入 <code>assets/sprite_masks.js</code>、离线 Tailwind CSS 与 <code>xhs.miniTool</code> 兼容层，整包约 <strong>16.99 MB / 40 文件</strong>，兼顾高画质与极简文件数。</li>
+      <li><strong>三位版本号递增与资源破缓存铁律（<code>vMAJOR.MINOR.PATCH</code>）</strong>：
+        <ul>
+          <li><code>MAJOR</code>（大版本，如 <code>v5 → v6</code>）：核心玩法重构、UI/架构大改版或存档结构破坏性变更；</li>
+          <li><code>MINOR</code>（中版本，如 <code>v5.4 → v5.5</code>，递增时 <code>PATCH</code> 归零）：新增整章主题（6 关）、大型功能模块（如通关仪式/难度阶梯）或重大工程体系升级；</li>
+          <li><code>PATCH</code>（修订号，如 <code>v5.4.1 → v5.4.2</code>）：关卡微调、悬空修补、分类拆分、抠图/调色与 UI Bug 修复，<strong>每次改动交付验收前必 +1</strong>；</li>
+          <li><strong>双端同步</strong>：<code>index.html</code> 首页与开发者模式统一读取单一常量 <code>APP_VERSION</code>；凡修改过磁盘图片（底图/精灵），<code>ASSETS_SRC</code> 对应路径的 <code>?v=X.Y.Z</code> 必须同步升级至当前三位版本号，彻底杜绝浏览器缓存旧图。</li>
+        </ul>
+      </li>
     </ul>
     <div class="callout">
       <strong>协作与发布两条硬铁律</strong>：<br />
@@ -188,6 +208,7 @@
   <section id="s7" class="card">
     <h2>七、版本变更摘要与历史归档</h2>
     <ul>
+      <li><strong>v5.4（2026-12-02）</strong>：① 完成 <strong>L4–L24 全主题双轮阶梯化推广</strong>（全游戏统一「前三关方案一 + 后三关方案二」与单箱上限 ≤ 6）；② 专项清查 14 处非边缘 90° 搭放件并清理 L10 左侧墙面、L15/L18 天幕树冠悬空；③ 建立 <strong>2.5D 白名单承重面 + 家具立面隔离带 + 真实底边脚印</strong>工程体系，固化 <code>scripts/surface_grounding.py</code>、<code>scripts/level_surfaces.json</code> 与 <code>wanwu-surface-grounding</code> 技能，完成 L6/L9/L12/L23 标杆清零；④ 在策划案补齐 <strong>45° 平行斜轴等轴测视角红线、家具材质随场景差异化、大层高货架规范</strong>；⑤ 新增 <strong>第 7 主题《🧭 冒险之旅》（L37–L42）</strong>，全游戏扩至 <strong>42 关 7 大主题</strong>（按难度与叙事梯度排布海盗船/古遗迹/水晶洞/极光台/飞艇舱/海蚀宝藏洞，新增 42 件冒险/宝藏/武器精灵与 33+ 美式词条）。</li>
       <li><strong>v5.3（2026-12-02）</strong>：① 新增 <strong>3.0s 三拍手账风通关仪式</strong>（全屏洁净房间扫光/星芒/风铃、双角彩带 + 复古盖章 + 美式英文表扬、升级拍立得前后对比自动轮播含离线 DOM 兜底、<code>🏆 新纪录!</code> 徽章与 <code>👁 欣赏场景</code>）；② 全 36 关上线<strong>难度角标</strong>（🌿 轻松 / ⭐ 标准 / 🔥 挑战）、统一<strong>极简星级公式</strong>（3★ ≤ 件数×3s、2★ ≤ 件数×5s）、<strong>单箱上限 ≤ 6 件</strong>与运行时同屏箱子去重保护（<code>popNextDistinctCat</code>）；③ 完成<strong>修理厂（L31–L36）与水上乐园（L25–L30）</strong>双轮阶梯化改造（前三关方案一减重复不减种类、后三关方案二满屏结构阶梯，零素材浪费）；④ 新增 <strong>43 个预烘焙多色变体 PNG</strong>（11 修理厂 + 32 全关通用）、重构修理厂分类（<code>auto_part / mech_part / lock_chain</code>）、L32 液压工位留白 + 10 格货架防漂浮落地，并对全 36 关全部 <strong>50 处 90° 边缘搭放件</strong>（19 裤子 + 31 毛毯）完成实景放大巡检与修正；全 36 关 Gate 1–8 全绿通过。</li>
       <li><strong>v5.2（2026-12-02）</strong>：扩至 <strong>36 关 6 大主题</strong>（新增 🔧 修理厂主题 L31–L36，含 6 张 1376×688 宽幅底图、45 件专属汽修与金属五金精灵、342 个离线掩码、224 个纯美式英语/GA IPA 词条与 6 个汽修分类）；全 36 关通过 Gate 1–8 校验及 115 件全图视觉复查。</li>
       <li><strong>v5.1（2026-12-02）</strong>：扩至 <strong>30 关 5 大主题</strong>（新增水上乐园 L25–L30 与 27 个专属水上素材），按方案 A 重排为「每主题 6 关 = 手账 1 满页」；实装每批 3 关递进解锁（手账彩图无遮挡、仅保留底部 <code>🔒 未解锁</code>）、全局 <code>#toast (z-[90])</code>、低调微光 3 秒长按开发者模式；补齐水上开发 8 条踩坑工程红线与小红书高清合图规范（单文件 ≤ 10 MB，整包 16.99 MB / 40 文件）。</li>

@@ -1,0 +1,619 @@
+#!/usr/bin/env python3
+"""
+《万物归位》2.5D 承重面精准落位与视觉巡检工具 (surface_grounding.py)
+
+用法：
+  python3 scripts/surface_grounding.py grid --levels 12 23 --out /tmp/sg
+  python3 scripts/surface_grounding.py audit --levels 12 23
+  python3 scripts/surface_grounding.py audit --all-configured
+  python3 scripts/surface_grounding.py fix --levels 12 23 --rebalance-z
+  python3 scripts/surface_grounding.py render --levels 12 23 --overlay --out /tmp/sg
+"""
+
+import argparse
+import copy
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(SCRIPT_DIR)
+SURFACES_JSON = os.path.join(SCRIPT_DIR, "level_surfaces.json")
+FOOTPRINT_CACHE = os.path.join(SCRIPT_DIR, ".footprint_cache.json")
+
+sys.path.insert(0, SCRIPT_DIR)
+import validate_levels as vl
+
+
+def clean_asset_path(rel_path):
+    return os.path.join(ROOT_DIR, rel_path.split("?", 1)[0])
+
+
+def load_game_data():
+    with open(vl.INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+    ok, data, err = vl.run_jsc_syntax_and_extract(vl.find_jsc(), vl.extract_script_from_html(html))
+    if not ok:
+        raise RuntimeError(f"JSC parse failed: {err}")
+    return html, data["ASSETS_SRC"], data["LEVELS"]
+
+
+def load_surfaces():
+    if not os.path.exists(SURFACES_JSON):
+        return {}
+    with open(SURFACES_JSON, "r", encoding="utf-8") as f:
+        return json.load(f).get("levels", {})
+
+
+def ensure_footprints(assets, needed_sprites):
+    cache = {}
+    if os.path.exists(FOOTPRINT_CACHE):
+        try:
+            cache = json.load(open(FOOTPRINT_CACHE, "r", encoding="utf-8"))
+        except Exception:
+            cache = {}
+
+    missing = {}
+    for sp in needed_sprites:
+        p = clean_asset_path(assets[sp])
+        mtime = os.path.getmtime(p) if os.path.exists(p) else 0
+        if sp not in cache or cache[sp].get("mtime") != mtime:
+            missing[sp] = (p, mtime)
+
+    if missing:
+        swift_code = r"""
+import Foundation
+import CoreGraphics
+import ImageIO
+
+let inputPath = CommandLine.arguments[1]
+let outputPath = CommandLine.arguments[2]
+let req = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: inputPath))) as! [String: String]
+var out: [String: [String: Double]] = [:]
+
+for (name, path) in req {
+    guard let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),
+          let cg = CGImageSourceCreateImageAtIndex(src, 0, nil) else { continue }
+    let w = cg.width, h = cg.height
+    let cs = CGColorSpaceCreateDeviceRGB()
+    var buf = [UInt8](repeating: 0, count: w * h * 4)
+    let ctx = CGContext(data: &buf, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    ctx.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+
+    var minY = h, maxY = -1, minX = w, maxX = -1
+    for y in 0..<h {
+        for x in 0..<w {
+            if buf[(y * w + x) * 4 + 3] > 25 {
+                if y < minY { minY = y }
+                if y > maxY { maxY = y }
+                if x < minX { minX = x }
+                if x > maxX { maxX = x }
+            }
+        }
+    }
+    if maxY < minY { continue }
+    let visH = max(1, maxY - minY + 1)
+    let bandTop = max(minY, maxY - Int(Double(visH) * 0.16))
+    var fMinX = w, fMaxX = -1
+    for y in bandTop...maxY {
+        for x in 0..<w {
+            if buf[(y * w + x) * 4 + 3] > 25 {
+                if x < fMinX { fMinX = x }
+                if x > fMaxX { fMaxX = x }
+            }
+        }
+    }
+    if fMaxX < fMinX { fMinX = minX; fMaxX = maxX }
+    out[name] = [
+        "w_px": Double(w), "h_px": Double(h),
+        "top_frac": Double(minY) / Double(h),
+        "bot_frac": Double(maxY) / Double(h),
+        "left_frac": Double(minX) / Double(w),
+        "right_frac": Double(maxX) / Double(w),
+        "foot_left_frac": Double(fMinX) / Double(w),
+        "foot_right_frac": Double(fMaxX) / Double(w)
+    ]
+}
+try JSONSerialization.data(withJSONObject: out).write(to: URL(fileURLWithPath: outputPath))
+"""
+        with tempfile.TemporaryDirectory() as td:
+            in_p = os.path.join(td, "in.json")
+            out_p = os.path.join(td, "out.json")
+            sw_p = os.path.join(td, "scan.swift")
+            with open(in_p, "w", encoding="utf-8") as f:
+                json.dump({k: v[0] for k, v in missing.items()}, f)
+            with open(sw_p, "w", encoding="utf-8") as f:
+                f.write(swift_code)
+            subprocess.run(["swift", sw_p, in_p, out_p], check=True)
+            scanned = json.load(open(out_p, "r", encoding="utf-8"))
+            for k, metrics in scanned.items():
+                metrics["mtime"] = missing[k][1]
+                cache[k] = metrics
+        with open(FOOTPRINT_CACHE, "w", encoding="utf-8") as f:
+            json.dump(cache, f, indent=2)
+    return cache
+
+
+def point_in_poly(x, y, poly):
+    inside = False
+    n = len(poly)
+    j = n - 1
+    for i in range(n):
+        xi, yi = poly[i]
+        xj, yj = poly[j]
+        if ((yi > y) != (yj > y)) and (x < (xj - xi) * (y - yi) / (yj - yi + 1e-12) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
+def point_in_shape(x, y, shape):
+    if shape["type"] == "poly":
+        return point_in_poly(x, y, shape["pts"])
+    if shape["type"] == "ellipse":
+        return ((x - shape["cx"]) / shape["rx"]) ** 2 + ((y - shape["cy"]) / shape["ry"]) ** 2 <= 1.0
+    return False
+
+
+def is_exempt(it, cfg):
+    sp = it["img"]
+    if sp.startswith("draped_"):
+        return "draped"
+    if sp in cfg.get("hang_sprites", []):
+        return "hang_sprite"
+    for hz in cfg.get("hang_zones", []):
+        if hz["x_min"] <= it["x"] <= hz["x_max"] and hz["y_min"] <= it["y"] <= hz["y_max"]:
+            return "hang_zone"
+    return None
+
+
+def compute_footprint(it, fp_map, bg_w, bg_h, x=None, y=None):
+    x = it["x"] if x is None else x
+    y = it["y"] if y is None else y
+    m = fp_map[it["img"]]
+    w_pct = it["w"]
+    h_pct = w_pct * (m["h_px"] / m["w_px"]) * (bg_w / bg_h)
+    fl, fr = m["foot_left_frac"], m["foot_right_frac"]
+    if it.get("flipX"):
+        fl, fr = 1.0 - fr, 1.0 - fl
+    foot_y = y + h_pct * (m["bot_frac"] - 0.5)
+    foot_l = x + w_pct * (fl - 0.5)
+    foot_r = x + w_pct * (fr - 0.5)
+    foot_c = 0.5 * (foot_l + foot_r)
+    half_span = 0.36 * (foot_r - foot_l)
+    top_y = y - h_pct * (0.5 - m["top_frac"])
+    left_x = x - w_pct * (0.5 - m["left_frac"])
+    right_x = x + w_pct * (m["right_frac"] - 0.5)
+    return foot_c, foot_y, half_span, top_y, left_x, right_x
+
+
+def check_item_pos(it, cfg, fp_map, bg_w, bg_h, x=None, y=None):
+    ex = is_exempt(it, cfg)
+    if ex and x is None and y is None:
+        return True, f"exempt:{ex}", None
+    fc, fy, hs, top_y, lx, rx = compute_footprint(it, fp_map, bg_w, bg_h, x, y)
+    if top_y < 1.0 or fy > 98.8 or lx < 1.0 or rx > 99.0:
+        return False, "OUT_OF_BOUNDS", (fc, fy, hs)
+    pts = [(fc - hs, fy), (fc, fy), (fc + hs, fy)]
+
+    ceiling_breach = None
+    vis_h = fy - top_y
+    for s in cfg.get("elevated", []):
+        if all(point_in_shape(px, py, s) for px, py in pts):
+            max_h = s.get("max_h_pct")
+            if max_h is not None and vis_h > max_h:
+                ceiling_breach = f"SHELF_CEILING_BREACH({s['name']}:{vis_h:.1f}%>{max_h:.1f}%)"
+                continue
+            return True, s["name"], (fc, fy, hs)
+
+    exclusions = cfg.get("floor_exclusions", [])
+    for s in cfg.get("floor", []):
+        if all(point_in_shape(px, py, s) for px, py in pts):
+            if not any(point_in_shape(px, py, ex_s) for px, py in pts for ex_s in exclusions):
+                return True, s["name"], (fc, fy, hs)
+
+    if ceiling_breach:
+        return False, ceiling_breach, (fc, fy, hs)
+    for s in cfg.get("elevated", []):
+        if any(point_in_shape(px, py, s) for px, py in pts):
+            return False, f"EDGE_OVERHANG({s['name']})", (fc, fy, hs)
+    if any(point_in_shape(px, py, ex_s) for px, py in pts for ex_s in exclusions):
+        return False, "ON_SIDE_PANEL_OR_RIM", (fc, fy, hs)
+    return False, "ON_WALL_OR_OUTSIDE", (fc, fy, hs)
+
+
+def get_level_span(html, lid):
+    m1 = re.search(r"\n\s{4,8}" + str(lid) + r":\s*\{\s*\n\s*id:\s*" + str(lid) + r",", html)
+    m2 = re.search(r"\n\s{4,8}" + str(lid + 1) + r":\s*\{\s*\n\s*id:\s*" + str(lid + 1) + r",", html)
+    if not m1:
+        raise RuntimeError(f"Could not find LEVELS[{lid}] block in index.html")
+    end = m2.start() if m2 else html.find("\n};", m1.end())
+    return m1.start(), end
+
+
+def patch_item_in_block(block, iid, x=None, y=None, z=None):
+    pat = re.compile(r"(\{[^\{\}]*?\bid\s*:\s*['\"]" + re.escape(iid) + r"['\"][^\{\}]*?\})")
+    m = pat.search(block)
+    if not m:
+        raise RuntimeError(f"Item {iid} not found inside scoped level block")
+    s = m.group(1)
+    if x is not None:
+        s = re.sub(r"(\bx\s*:\s*)(-?\d+(?:\.\d+)?)", lambda mm: f"{mm.group(1)}{x}", s, count=1)
+    if y is not None:
+        s = re.sub(r"(\by\s*:\s*)(-?\d+(?:\.\d+)?)", lambda mm: f"{mm.group(1)}{y}", s, count=1)
+    if z is not None:
+        if re.search(r"\bz\s*:\s*-?\d+", s):
+            s = re.sub(r"(\bz\s*:\s*)(-?\d+)", lambda mm: f"{mm.group(1)}{z}", s, count=1)
+        else:
+            s = s[:-1] + f", z: {z} }}"
+    return block[:m.start(1)] + s + block[m.end(1):]
+
+
+def run_swift_renderer(mode, jobs):
+    swift_code = r"""
+import Foundation
+import AppKit
+import ImageIO
+
+let mode = CommandLine.arguments[1]
+let cfgPath = CommandLine.arguments[2]
+let jobs = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: cfgPath))) as! [[String: Any]]
+
+func loadCG(_ path: String) -> CGImage? {
+    let clean = path.components(separatedBy: "?").first!
+    guard let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: clean) as CFURL, nil) else { return nil }
+    return CGImageSourceCreateImageAtIndex(src, 0, nil)
+}
+
+func saveJPG(_ ctx: CGContext, to path: String) {
+    let rep = NSBitmapImageRep(cgImage: ctx.makeImage()!)
+    let data = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.90])!
+    try! data.write(to: URL(fileURLWithPath: path))
+}
+
+for job in jobs {
+    let bgPath = job["bg_path"] as! String
+    let outPath = job["out_path"] as! String
+    let w = job["bg_w"] as! Int
+    let h = job["bg_h"] as! Int
+    let cs = CGColorSpaceCreateDeviceRGB()
+    let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+    ctx.fill(CGRect(x: 0, y: 0, width: w, height: h))
+    if let bg = loadCG(bgPath) { ctx.draw(bg, in: CGRect(x: 0, y: 0, width: w, height: h)) }
+
+    if mode == "grid" {
+        for p in stride(from: 2, through: 98, by: 2) {
+            let isMajor = (p % 10 == 0), isMid = (p % 5 == 0)
+            let x = CGFloat(w) * CGFloat(p) / 100.0
+            ctx.setStrokeColor(isMajor ? CGColor(red: 0, green: 1, blue: 1, alpha: 0.85) : (isMid ? CGColor(red: 1, green: 1, blue: 0, alpha: 0.55) : CGColor(red: 1, green: 1, blue: 1, alpha: 0.22)))
+            ctx.setLineWidth(isMajor ? 1.5 : 0.7)
+            ctx.move(to: CGPoint(x: x, y: 0)); ctx.addLine(to: CGPoint(x: x, y: CGFloat(h))); ctx.strokePath()
+            let y = CGFloat(h) * (1.0 - CGFloat(p) / 100.0)
+            ctx.move(to: CGPoint(x: 0, y: y)); ctx.addLine(to: CGPoint(x: CGFloat(w), y: y)); ctx.strokePath()
+        }
+        let nsCtx = NSGraphicsContext(cgContext: ctx, flipped: false)
+        NSGraphicsContext.saveGraphicsState(); NSGraphicsContext.current = nsCtx
+        let attrs: [NSAttributedString.Key: Any] = [.font: NSFont.boldSystemFont(ofSize: 13), .foregroundColor: NSColor.white, .backgroundColor: NSColor.black.withAlphaComponent(0.75)]
+        for p in stride(from: 5, through: 95, by: 5) {
+            let x = CGFloat(w) * CGFloat(p) / 100.0
+            NSString(string: "\(p)").draw(at: NSPoint(x: x - 8, y: CGFloat(h) - 18), withAttributes: attrs)
+            NSString(string: "\(p)").draw(at: NSPoint(x: x - 8, y: 4), withAttributes: attrs)
+            let y = CGFloat(h) * (1.0 - CGFloat(p) / 100.0)
+            NSString(string: "\(p)").draw(at: NSPoint(x: 4, y: y - 7), withAttributes: attrs)
+            NSString(string: "\(p)").draw(at: NSPoint(x: CGFloat(w) - 24, y: y - 7), withAttributes: attrs)
+        }
+        NSGraphicsContext.restoreGraphicsState()
+    } else {
+        let items = job["items"] as! [[String: Any]]
+        let indexed = items.enumerated().sorted { a, b in
+            let za = (a.element["z"] as? Double) ?? Double((a.element["z"] as? Int) ?? 10)
+            let zb = (b.element["z"] as? Double) ?? Double((b.element["z"] as? Int) ?? 10)
+            return za != zb ? za < zb : a.offset < b.offset
+        }
+        var cache: [String: CGImage] = [:]
+        for (_, it) in indexed {
+            let p = it["path"] as! String
+            let sp: CGImage
+            if let c = cache[p] { sp = c }
+            else if let l = loadCG(p) { cache[p] = l; sp = l }
+            else { continue }
+            let xPct = (it["x"] as? Double) ?? Double(it["x"] as! Int)
+            let yPct = (it["y"] as? Double) ?? Double(it["y"] as! Int)
+            let wPct = (it["w"] as? Double) ?? Double(it["w"] as! Int)
+            let rot = (it["rot"] as? Double) ?? Double((it["rot"] as? Int) ?? 0)
+            let flipX = (it["flipX"] as? Bool) ?? false
+            let drawW = CGFloat(w) * CGFloat(wPct) / 100.0
+            let drawH = drawW * CGFloat(sp.height) / max(CGFloat(sp.width), 1.0)
+            let cx = CGFloat(w) * CGFloat(xPct) / 100.0
+            let cy = CGFloat(h) * (1.0 - CGFloat(yPct) / 100.0)
+            ctx.saveGState()
+            ctx.translateBy(x: cx, y: cy)
+            ctx.rotate(by: -CGFloat(rot) * .pi / 180.0)
+            if flipX { ctx.scaleBy(x: -1, y: 1) }
+            ctx.draw(sp, in: CGRect(x: -drawW/2, y: -drawH/2, width: drawW, height: drawH))
+            ctx.restoreGState()
+        }
+        if let overlay = job["overlay"] as? [String: Any] {
+            func drawShapes(_ list: [[String: Any]], stroke: CGColor, fill: CGColor) {
+                for s in list {
+                    ctx.setStrokeColor(stroke); ctx.setFillColor(fill); ctx.setLineWidth(2.0)
+                    if (s["type"] as! String) == "poly" {
+                        let pts = s["pts"] as! [[Double]]
+                        guard let first = pts.first else { continue }
+                        ctx.beginPath()
+                        ctx.move(to: CGPoint(x: CGFloat(w)*CGFloat(first[0])/100.0, y: CGFloat(h)*(1.0 - CGFloat(first[1])/100.0)))
+                        for pt in pts.dropFirst() {
+                            ctx.addLine(to: CGPoint(x: CGFloat(w)*CGFloat(pt[0])/100.0, y: CGFloat(h)*(1.0 - CGFloat(pt[1])/100.0)))
+                        }
+                        ctx.closePath(); ctx.drawPath(using: .fillStroke)
+                    } else if (s["type"] as! String) == "ellipse" {
+                        let cx = CGFloat(w) * CGFloat(s["cx"] as! Double) / 100.0
+                        let cy = CGFloat(h) * (1.0 - CGFloat(s["cy"] as! Double) / 100.0)
+                        let rx = CGFloat(w) * CGFloat(s["rx"] as! Double) / 100.0
+                        let ry = CGFloat(h) * CGFloat(s["ry"] as! Double) / 100.0
+                        ctx.addEllipse(in: CGRect(x: cx - rx, y: cy - ry, width: rx*2, height: ry*2))
+                        ctx.drawPath(using: .fillStroke)
+                    }
+                }
+            }
+            if let fl = overlay["floor"] as? [[String: Any]] {
+                drawShapes(fl, stroke: CGColor(red: 0, green: 0.9, blue: 0.3, alpha: 0.8), fill: CGColor(red: 0, green: 0.9, blue: 0.3, alpha: 0.10))
+            }
+            if let ex = overlay["floor_exclusions"] as? [[String: Any]] {
+                drawShapes(ex, stroke: CGColor(red: 1, green: 0.7, blue: 0, alpha: 0.85), fill: CGColor(red: 1, green: 0.7, blue: 0, alpha: 0.08))
+            }
+            if let el = overlay["elevated"] as? [[String: Any]] {
+                drawShapes(el, stroke: CGColor(red: 0, green: 0.8, blue: 1, alpha: 0.9), fill: CGColor(red: 0, green: 0.8, blue: 1, alpha: 0.14))
+            }
+            if let bad = overlay["failing_footprints"] as? [[Double]] {
+                ctx.setStrokeColor(CGColor(red: 1, green: 0.1, blue: 0.1, alpha: 1.0)); ctx.setLineWidth(3.5)
+                for fp in bad {
+                    let y = CGFloat(h) * (1.0 - CGFloat(fp[1]) / 100.0)
+                    let x1 = CGFloat(w) * CGFloat(fp[0] - fp[2]) / 100.0
+                    let x2 = CGFloat(w) * CGFloat(fp[0] + fp[2]) / 100.0
+                    ctx.move(to: CGPoint(x: x1, y: y)); ctx.addLine(to: CGPoint(x: x2, y: y)); ctx.strokePath()
+                }
+            }
+        }
+    }
+    saveJPG(ctx, to: outPath)
+}
+"""
+    with tempfile.TemporaryDirectory() as td:
+        sw_p = os.path.join(td, "render.swift")
+        cfg_p = os.path.join(td, "jobs.json")
+        with open(sw_p, "w", encoding="utf-8") as f:
+            f.write(swift_code)
+        with open(cfg_p, "w", encoding="utf-8") as f:
+            json.dump(jobs, f)
+        subprocess.run(["swift", sw_p, mode, cfg_p], check=True)
+
+
+def cmd_grid(args):
+    _, assets, levels = load_game_data()
+    os.makedirs(args.out, exist_ok=True)
+    jobs = []
+    for lid in args.levels:
+        lvl = levels[str(lid)]
+        bg_p = clean_asset_path(assets[lvl["bg"]])
+        bw, bh = vl.get_image_size(bg_p)
+        out_p = os.path.join(args.out, f"l{lid}_bg_grid.jpg")
+        jobs.append({"bg_path": bg_p, "bg_w": bw, "bg_h": bh, "out_path": out_p})
+    run_swift_renderer("grid", jobs)
+    for j in jobs:
+        print(f"[OK] Generated grid: {j['out_path']}")
+
+
+def cmd_audit(args):
+    _, assets, levels = load_game_data()
+    surfaces = load_surfaces()
+    lids = [int(k) for k in sorted(surfaces.keys(), key=int)] if args.all_configured else args.levels
+    needed = set()
+    for lid in lids:
+        for it in levels[str(lid)]["items"]:
+            needed.add(it["img"])
+    fp_map = ensure_footprints(assets, needed)
+
+    total_fails = 0
+    for lid in lids:
+        if str(lid) not in surfaces:
+            print(f"[SKIP] L{lid}: not configured in scripts/level_surfaces.json")
+            continue
+        cfg = surfaces[str(lid)]
+        lvl = levels[str(lid)]
+        bw, bh = vl.get_image_size(clean_asset_path(assets[lvl["bg"]]))
+        fails = []
+        for it in lvl["items"]:
+            ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh)
+            if not ok:
+                fails.append((it, reason, fp))
+        total_fails += len(fails)
+        c = Counter(r.split("(")[0] for _, r, _ in fails)
+        status = "PASS" if not fails else "FAIL"
+        print(f"[{status}] L{lid} {lvl.get('title','')}: {len(fails)}/{len(lvl['items'])} failing {dict(c) if fails else ''}")
+        if args.verbose:
+            for it, reason, fp in fails:
+                print(f"    {it['id']:8s} {it['img']:24s} xy=({it['x']:4.1f},{it['y']:4.1f}) foot=({fp[0]:4.1f},{fp[1]:4.1f}) -> {reason}")
+    sys.exit(1 if total_fails > 0 else 0)
+
+
+def cmd_fix(args):
+    html, assets, levels = load_game_data()
+    surfaces = load_surfaces()
+    needed = set()
+    for lid in args.levels:
+        for it in levels[str(lid)]["items"]:
+            needed.add(it["img"])
+    fp_map = ensure_footprints(assets, needed)
+    grid_pts = [(gx, gy) for gx in [round(2 + i * 0.8, 1) for i in range(120)]
+                         for gy in [round(4 + j * 0.8, 1) for j in range(118)]]
+
+    for lid in args.levels:
+        if str(lid) not in surfaces:
+            raise RuntimeError(f"L{lid} missing in scripts/level_surfaces.json")
+        cfg = surfaces[str(lid)]
+        lvl = copy.deepcopy(levels[str(lid)])
+        bw, bh = vl.get_image_size(clean_asset_path(assets[lvl["bg"]]))
+        placed, failing = [], []
+        for it in lvl["items"]:
+            ok, _, _ = check_item_pos(it, cfg, fp_map, bw, bh)
+            if ok:
+                placed.append((it["x"], it["y"]))
+            else:
+                failing.append(it)
+
+        sL, eL = get_level_span(html, lid)
+        blk = html[sL:eL]
+        for it in failing:
+            ox, oy = it["x"], it["y"]
+            best, best_score = None, 1e9
+            for gx, gy in grid_pts:
+                dist = math.hypot(gx - ox, gy - oy)
+                if dist > 26.0:
+                    continue
+                ok, _, _ = check_item_pos(it, cfg, fp_map, bw, bh, gx, gy)
+                if not ok:
+                    continue
+                crowd = 0.0
+                for px, py in placed:
+                    d2 = (gx - px) ** 2 + (gy - py) ** 2
+                    if d2 < 9.0:
+                        crowd += (9.0 - d2) * 1.8
+                    elif d2 < 20.0:
+                        crowd += (20.0 - d2) * 0.25
+                if dist + crowd < best_score:
+                    best_score = dist + crowd
+                    best = (gx, gy)
+            if best is None:
+                raise RuntimeError(f"No valid surface spot found for {it['id']} in L{lid}")
+            nx, ny = round(best[0], 1), round(best[1], 1)
+            it["x"], it["y"] = nx, ny
+            placed.append((nx, ny))
+            blk = patch_item_in_block(blk, it["id"], x=nx, y=ny)
+
+        print(f"[FIXED] L{lid} {lvl.get('title','')}: grounded {len(failing)} items strictly inside LEVELS[{lid}]")
+
+        if args.rebalance_z and "target_stars" in cfg:
+            t_stars = cfg["target_stars"]
+            bands = {2: (0.0, 2.15, 1.5), 3: (2.50, 3.18, 2.85), 4: (3.48, 3.92, 3.70)}
+            lo, hi, mid = bands[t_stars]
+            sp_sizes = {it["img"]: vl.get_image_size(clean_asset_path(assets[it["img"]])) for it in lvl["items"]}
+            cur_avg, _, _, cur_stars = vl.simulate_level_difficulty(lvl, (bw, bh), sp_sizes, runs=20)
+            cat_order = [c["id"] for c in lvl["categories"]]
+            early_cats = set(cat_order[:max(3, int(len(cat_order) * 0.55))])
+            late_cats = set(cat_order[max(3, int(len(cat_order) * 0.45)):])
+            z_done = {}
+            min_z = min(it.get("z", 10) for it in lvl["items"])
+            max_z = max(it.get("z", 10) for it in lvl["items"])
+            for step in range(15):
+                if lo <= cur_avg <= hi:
+                    break
+                cands = [it for it in lvl["items"] if it["id"] not in z_done]
+                if cur_avg < lo:
+                    pool = [(it, min_z - step - 1) for it in cands if it["cat"] in early_cats][:20] + \
+                           [(it, max_z + step + 1) for it in cands if it["cat"] in late_cats][:20]
+                else:
+                    pool = [(it, max_z + step + 1) for it in cands if it["cat"] in early_cats][:25]
+                best_c, best_d = None, 999
+                for it, nz in pool:
+                    oz = it.get("z", 10)
+                    it["z"] = nz
+                    r_avg, _, _, _ = vl.simulate_level_difficulty(lvl, (bw, bh), sp_sizes, runs=12)
+                    it["z"] = oz
+                    d = abs(r_avg - mid) + (5.0 if r_avg > 4.02 else 0.0)
+                    if d < best_d:
+                        best_d, best_c = d, (it, nz)
+                if not best_c:
+                    break
+                it, nz = best_c
+                it["z"] = nz
+                z_done[it["id"]] = nz
+                blk = patch_item_in_block(blk, it["id"], z=nz)
+                cur_avg, _, _, cur_stars = vl.simulate_level_difficulty(lvl, (bw, bh), sp_sizes, runs=20)
+            print(f"[Z-TUNE] L{lid}: avg_peak={cur_avg:.2f} ({cur_stars}★), adjusted {len(z_done)} z-values")
+
+        html = html[:sL] + blk + html[eL:]
+
+    with open(vl.INDEX_HTML, "w", encoding="utf-8") as f:
+        f.write(html)
+    print(f"[OK] Saved {vl.INDEX_HTML}")
+
+
+def cmd_render(args):
+    _, assets, levels = load_game_data()
+    surfaces = load_surfaces()
+    os.makedirs(args.out, exist_ok=True)
+    needed = {it["img"] for lid in args.levels for it in levels[str(lid)]["items"]}
+    fp_map = ensure_footprints(assets, needed) if args.overlay else {}
+    jobs = []
+    for lid in args.levels:
+        lvl = levels[str(lid)]
+        bg_p = clean_asset_path(assets[lvl["bg"]])
+        bw, bh = vl.get_image_size(bg_p)
+        job = {
+            "bg_path": bg_p, "bg_w": bw, "bg_h": bh,
+            "out_path": os.path.join(args.out, f"l{lid}_{'overlay' if args.overlay else 'scene'}.jpg"),
+            "items": [
+                {"id": it["id"], "path": clean_asset_path(assets[it["img"]]),
+                 "x": it["x"], "y": it["y"], "w": it["w"], "rot": it.get("rot", 0),
+                 "z": it.get("z", 10), "flipX": bool(it.get("flipX", False))}
+                for it in lvl["items"]
+            ]
+        }
+        if args.overlay and str(lid) in surfaces:
+            cfg = surfaces[str(lid)]
+            bad_fps = []
+            for it in lvl["items"]:
+                ok, _, fp = check_item_pos(it, cfg, fp_map, bw, bh)
+                if not ok and fp:
+                    bad_fps.append([fp[0], fp[1], fp[2]])
+            job["overlay"] = {
+                "elevated": cfg.get("elevated", []),
+                "floor_exclusions": cfg.get("floor_exclusions", []),
+                "floor": cfg.get("floor", []),
+                "failing_footprints": bad_fps
+            }
+        jobs.append(job)
+    run_swift_renderer("render", jobs)
+    for j in jobs:
+        print(f"[OK] Rendered: {j['out_path']}")
+
+
+def main():
+    p = argparse.ArgumentParser(description="《万物归位》2.5D 白名单承重面精准落位工具")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    p_grid = sub.add_parser("grid", help="生成带百分比坐标网格的纯净底图")
+    p_grid.add_argument("--levels", type=int, nargs="+", required=True)
+    p_grid.add_argument("--out", default="/tmp/sg")
+    p_grid.set_defaults(func=cmd_grid)
+
+    p_aud = sub.add_parser("audit", help="按真实底边脚印和白名单承重面审计关卡")
+    p_aud.add_argument("--levels", type=int, nargs="*", default=[])
+    p_aud.add_argument("--all-configured", action="store_true")
+    p_aud.add_argument("-v", "--verbose", action="store_true")
+    p_aud.set_defaults(func=cmd_audit)
+
+    p_fix = sub.add_parser("fix", help="精准落位悬空/探边物品（严格限定关卡作用域）")
+    p_fix.add_argument("--levels", type=int, nargs="+", required=True)
+    p_fix.add_argument("--rebalance-z", action="store_true")
+    p_fix.set_defaults(func=cmd_fix)
+
+    p_ren = sub.add_parser("render", help="渲染实景验收图（支持承重面与红线脚印叠加）")
+    p_ren.add_argument("--levels", type=int, nargs="+", required=True)
+    p_ren.add_argument("--overlay", action="store_true")
+    p_ren.add_argument("--out", default="/tmp/sg")
+    p_ren.set_defaults(func=cmd_render)
+
+    args = p.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
