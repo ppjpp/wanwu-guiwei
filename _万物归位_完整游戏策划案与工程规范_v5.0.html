@@ -40,7 +40,7 @@
     <h1>《万物归位》完整游戏策划案与工程规范 v5.0</h1>
     <p style="margin:0;color:var(--muted);">唯一现行事实源（Single Source of Truth）· 直接对齐 <code>index.html</code>、<code>scripts/validate_levels.py</code> 与 <code>scripts/surface_grounding.py</code>（全 48 关生效）。</p>
     <div class="meta-row">
-      <span class="pill accent">v5.6.6 权威基线（48 关 · 8 大主题 · 承重面精准落位与断点续玩体系）</span>
+      <span class="pill accent">v5.6.7 权威基线（48 关 · 8 大主题 · Gate 1–9 确定性门禁与零缺失离线包管线）</span>
       <span class="pill mint">48 关 · 8 大主题（各满 6 关 / 方案 A）</span>
       <span class="pill">495 注册资源 · 446 离线掩码</span>
       <span class="pill">324 美式英语词条（General American IPA）</span>
@@ -79,7 +79,7 @@
         <tr><td class="num">L1</td><td>童趣小书房（原创 3:4）</td><td>🏠 居家</td><td class="num">20</td><td>672×896（0.75 单屏）</td><td class="num">8.0%–15.5%</td><td class="num">47.7px</td><td class="num">2★ 新手引导</td></tr>
         <tr><td class="num">L2</td><td>周末次卧</td><td>🏠 居家</td><td class="num">42</td><td>672×896（0.75 单屏）</td><td class="num">4.1%–21.0%</td><td class="num">50.2px</td><td class="num">进阶单屏</td></tr>
         <tr><td class="num">L3</td><td>阳光大客厅</td><td>🏠 居家</td><td class="num">100</td><td>1280×720（1.78 宽屏）</td><td class="num">2.5%–8.6%</td><td class="num">44.6px</td><td class="num">首个宽幅</td></tr>
-        <tr><td class="num">L4</td><td>天台小花园</td><td>🏠 居家</td><td class="num">115</td><td>1376×768（1.79 宽屏）</td><td class="num">2.6%–6.8%</td><td class="num">48.1px</td><td class="num">2★</td></tr>
+        <tr><td class="num">L4</td><td>天台小花园</td><td>🏠 居家</td><td class="num">110</td><td>1376×768（1.79 宽屏）</td><td class="num">2.6%–6.8%</td><td class="num">48.1px</td><td class="num">2★</td></tr>
         <tr><td class="num">L5–L6</td><td>暖心小厨房 / 阳光衣帽间</td><td>🏠 居家</td><td class="num">115</td><td>1376×688（2.00 先裁后布）</td><td class="num">2.6%–6.4%</td><td class="num">45.6–56.6px</td><td class="num">3★</td></tr>
         <tr><td class="num">L7–L12</td><td>阳光幼儿园 / 美工 / 食堂 / 音乐 / 操场 / 午睡室</td><td>🎒 校园</td><td class="num">115</td><td>1376×668（2.06 裁切）</td><td class="num">2.6%–7.0%</td><td class="num">46.2–57.4px</td><td class="num">2★–4★</td></tr>
         <tr><td class="num">L13–L18</td><td>海边 / 雪山 / 湖畔 / 秋日枫林 / 房车 / 森林露营</td><td>🏕️ 户外</td><td class="num">115</td><td>1376×768 / 1376×688</td><td class="num">2.5%–7.8%</td><td class="num">43.6–50.8px</td><td class="num">2★–4★</td></tr>
@@ -160,7 +160,7 @@
       <li><strong>单品唯一归属原则（1 物品贴图 = 1 标准分类，Gate 2 自动阻断）</strong>：同一张物品贴图（<code>img</code>）在全游戏只能绑定唯一标准分类 ID，严禁跨关改换门庭（例如曲奇饼干/巧克力棒全游戏 100% 归「零食」，绝不得混入「甜点糖果」或「早餐」；沙滩彩球 100% 归「运动器材」，绝不得混入「游园玩具」；三明治不混入「游园小食」）。仅历史 L2 单屏卧室细分（上衣/短裤）及既有老关白名单豁免，任何新增串类由 Gate 2 直接红线拦截。</li>
       <li><strong>跨关命名全局统一</strong>：全 48 关同一分类 ID 同名同义——<code>pic_book</code> 统一为<strong>「绘本图书」</strong>，<code>backpack</code> 统一为<strong>「背包」</strong>，<code>blanket</code> 独立为<strong>「毛毯」</strong>（不混入「衣物」），<code>headband</code> 独立为<strong>「发箍」</strong>（不混入「帽子」），<code>can</code>「饮料」不含空杯。</li>
       <li><strong>同关「近亲分类互斥」铁律（Gate 2C）</strong>：语义或视觉外形高度相近的分类严禁同关并存——包括 <code>毛绒玩偶×恐龙玩偶</code>、<code>积木玩具×积木模型</code>、<code>饮料×热带特饮</code>、<code>冰棒冷饮×甜点糖果</code>、<code>汽车部件×机械零件</code>、<code>零食×游园小食</code>、<code>水杯×露营杯</code>、<code>书籍×绘本图书</code>、<code>早餐×餐具餐点</code>；同时严禁按材质归类（如“大型木玩”）或往大类塞入外形无关附庸品（如导航仪器里的沙漏/放大镜、藏宝图册里的漂流瓶、遥控赛车里的奖杯/格子旗）。</li>
-      <li><strong>品类数 × 三档难度阶梯与箱队列防连刷规范（Gate 2D）</strong>：宽幅关独立品类数与难度强绑定——🌿 轻松档（2★）控在 <strong>9–11 类</strong>、⭐ 标准档（3★）控在 <strong>11–13 类</strong>、🔥 挑战档（4★）控在 <strong>13–15 类</strong>（硬上限 <code>≤ 15 类</code>，杜绝 21 类过载）；单品独立成类须每关投放 ≥ 4 件凑满 1 整箱，不出现碎箱；同时硬约束<strong>单品类箱数占比 ≤ 30%</strong>（配重目标 ≤ 25% / ≤ 5 箱）且<strong>静态箱队列零相邻同品类</strong>，从数据层彻底杜绝同品类连刷。</li>
+      <li><strong>品类数上限与箱队列防连刷规范（Gate 2D）</strong>：宽幅关独立品类数硬上限为 <strong><code>≤ 15 类</code></strong>（推荐参考区间：🌿 轻松 9–11 / ⭐ 标准 11–13 / 🔥 挑战 13–15，实际以不认知过载与槽位峰值波浪为准，不强行拆改已调优老关）；单品独立成类须每关投放 ≥ 4 件凑满 1 整箱，不出现碎箱；同时硬约束<strong>单品类箱数占比 ≤ 30%</strong>（配重目标 ≤ 25% / ≤ 5 箱）且<strong>静态箱队列零相邻同品类</strong>，从数据层彻底杜绝同品类连刷。</li>
       <li><strong>禁止冷僻素材与抽象兜底类 · 单品直呼其名与同款换色变体（原则 6）</strong>：严禁为凑品类引入普通玩家难以一眼认出的冷僻物品素材，严禁在细分主题内设置“复古玩具 / 大件摆件 / 木质玩具”等与具体品类界限模糊的抽象兜底类；对于辨识度高但难以归入大类的既有单品（如陀螺、悠悠球、摇摇马、玩偶屋、套娃、小丑盒、发条鼠等），应直接采用<strong>单品直呼其名 + 同款换色变体（50/50 混排）</strong>，并按关卡子主题错峰轮换出场，做到零素材浪费、零理解门槛。</li>
       <li><strong>100% 纯美式英语与 General American IPA</strong>：全量 <code>ITEM_EN_MAP / ITEM_IPA_MAP / ITEM_PHRASE_MAP / CAT_EN_MAP</code> 与语音播报（有道 <code>type=2</code> + 本地 <code>en-US</code> 兜底）严禁英式用词与 RP 音标符号（<code>ɒ / əʊ / ɪə / eə</code>）。</li>
     </ul>
@@ -179,8 +179,9 @@
         <tr><td class="num">Gate 4</td><td>5/3/5% 遮挡模拟 + 策略临时槽位峰值 ≤ 4.1/5 + 综合难度 ≤ 4★</td><td>峰值 &gt; 4.1 或难度 5★ 阻断</td></tr>
         <tr><td class="num">Gate 5</td><td>纯美式英语、General American IPA 与短语 100% 覆盖（零 RP/英式词）</td><td>漏配或含英式词/RP 音标阻断</td></tr>
         <tr><td class="num">Gate 6</td><td>关键 UI 层级红线（<code>#quiz-modal z-[70]</code>、<code>#word-dock</code>）</td><td>缺失直接阻断</td></tr>
-        <tr><td class="num">Gate 7</td><td>全库精灵连通域零游离碎点 + <code>HANG_ANCHORS</code> / <code>EDGE_ANCHORS</code> 与 <code>flipX</code> 校验</td><td>存在孤岛碎点或斜边反向阻断</td></tr>
+        <tr><td class="num">Gate 7</td><td>全库精灵连通域零游离碎点 + <code>HANG_ANCHORS</code> / <code>EDGE_ANCHORS</code> 与 <code>flipX</code> 校验 + <code>sprite_masks.js</code> 1:1 覆盖校验</td><td>存在孤岛碎点、斜边反向或掩码缺失阻断</td></tr>
         <tr><td class="num">Gate 8</td><td><strong>全 48 关统一生效</strong>：四边外接框零出框 + 细长竖图小件 <code>w ≤ 3.2%</code> + 复合分类名告警</td><td>任何出框或竖图小件超宽阻断</td></tr>
+        <tr><td class="num">Gate 9</td><td>2.5D 白名单承重面精准落位审计（<code>scripts/level_surfaces.json</code>）</td><td>已配置关卡存在悬空/探边直接阻断；未配置老关输出待补齐提醒</td></tr>
       </tbody>
     </table>
     <h3>人工视觉验收三件套</h3>
@@ -195,8 +196,8 @@
     <h2>六、技术架构、小红书合图与按需发布铁律</h2>
     <ul>
       <li><strong>单源码架构</strong>：<code>index.html</code> + <code>assets/bg/</code> + <code>assets/sprites/</code> + <code>assets/sprite_masks.js</code> 为唯一开发真源，禁止把图片 Base64 塞进主 HTML；按关懒加载 + 后台预载下一关。</li>
-      <li><strong>预烘焙变体与离线像素掩码</strong>：所有颜色变体均预烘焙为独立透明 PNG（<code>COLOR_VARIANTS = {}</code>），全库 436 个精灵统一生成离线 <code>32×32</code> Alpha 命中/遮挡位图 <code>assets/sprite_masks.js</code>（83.3 KB，100% 覆盖），兼顾移动端首帧性能与精准点击。</li>
-      <li><strong>小红书迷你工具规范方案（整包 ZIP ≤ 10 MiB 且总文件数 &lt; 200）</strong>：通过 <code>scripts/build_minitool.py</code> 采用全量高清 WebP 管线——49 张底图（<code>1024px</code> WebP q=82，共 3.59 MB）、436 个精灵拼合为 <strong>10 张</strong> <code>1024×1024</code> 透明 RGBA WebP 图集（<code>160–200px</code> q=85，共 2.81 MB）、8 张首页实机预览图（WebP，0.43 MB），同步打入 <code>assets/sprite_masks.js</code>、离线 Tailwind CSS 与外置 <code>assets/app.js</code>，整包仅 <strong>7.06 MiB / 70 文件</strong>，通过小红书官方 <code>audit_artifact.py</code> 校验，单包可稳撑 80 关。</li>
+      <li><strong>预烘焙变体与离线像素掩码</strong>：所有颜色变体均预烘焙为独立透明 PNG（<code>COLOR_VARIANTS = {}</code>），由 <code>scripts/gen_sprite_masks.py</code> 为全库 446 个精灵统一生成离线 <code>32×32</code> Alpha 命中/遮挡位图 <code>assets/sprite_masks.js</code>（87.3 KB，100% 覆盖），兼顾移动端首帧性能与精准点击。</li>
+      <li><strong>小红书迷你工具规范方案（整包 ZIP ≤ 10 MiB 且总文件数 &lt; 200）</strong>：通过 <code>scripts/build_minitool.py</code> + <code>scripts/tw_compile.py</code> 采用全量高清 WebP 管线——49 张底图（<code>1024px</code> WebP q=82）、446 个精灵拼合为 <code>1024×1024</code> 透明 RGBA WebP 图集（<code>160–200px</code> q=85）、8 张首页实机预览图（WebP），同步打入 <code>assets/sprite_masks.js</code>、100% 覆盖零缺失断言的离线 Tailwind CSS（基于 <code>scripts/tailwind_base.css</code> 现编）与外置 <code>assets/app.js</code>，整包 ≤ 10 MiB 且通过小红书官方 <code>audit_artifact.py</code> 与版本号一致性校验。</li>
       <li><strong>三位版本号递增与资源破缓存铁律（<code>vMAJOR.MINOR.PATCH</code>）</strong>：
         <ul>
           <li><code>MAJOR</code>（大版本，如 <code>v5 → v6</code>）：核心玩法重构、UI/架构大改版或存档结构破坏性变更；</li>
@@ -216,6 +217,7 @@
   <section id="s7" class="card">
     <h2>七、版本变更摘要与历史归档</h2>
     <ul>
+      <li><strong>v5.6.7（2026-12-03）</strong>：① 彻底修复小红书离线包 36 处 CSS 缺口：提取独立基础样式 <code>scripts/tailwind_base.css</code>，新增零外部依赖编译器 <code>scripts/tw_compile.py</code>（100% 覆盖 <code>missing = 0</code> 断言）与版本号一致性断言接入 <code>build_minitool.py</code>，同时为 <code>#victory-ceremony-layer</code> / <code>#btn-back-to-result</code> 补充内联 <code>z-index: 45/46</code> 双保险；② <code>validate_levels.py</code> 消除 <code>set</code> 遍历随机抖动（跨随机种子极差归零），将 Gate 2C/2D 升级为阻断级 <code>errors</code>、清理废弃 <code>dining</code> 规则，并新增 Gate 7 掩码 1:1 覆盖校验与 Gate 9 承重面精准落位审计（17 关阻断 / 31 关提醒）；③ 新增 <code>scripts/gen_sprite_masks.py</code> 离线掩码生成器并接入 <code>release_prep.py</code>，补全 <code>.gitignore</code> 防止误提交大文件，同步策划案数值与 Gate 2D 品类参考区间口径。</li>
       <li><strong>v5.6.6（2026-12-03）</strong>：① 完成全 48 关分类纯度与零素材浪费体系改造：水上乐园（L25–L30）精简至 12–14 类、修理厂（L31–L36）合并 <code>mech_part → auto_part</code> 实现全 48 关 Gate 2C 零冲突、L9 拆分为「餐具 + 早餐」、玩具店（L43–L48）与冒险之旅（L37–L42）落地「原则 6」单品直呼其名 + 10 张同款换色变体（495 注册资源 / 446 离线掩码 / 324 美式词条）按子主题错峰轮换；② 升级 <code>findNextDistinctCatIdx</code> 封箱补位同槽防连刷，对 5 个重灾关（L10/L33/L34/L36/L45）单品类箱数压至 ≤ 25%（≤ 5 箱）并清零全部静态相邻同品类（L31/L32/L36），同步写入 Gate 2D 队列门禁与 8 主题预览图刷新；③ 落地单关断点续玩与防误存铁律（未收纳不保存、全局仅保留 1 个进行中关卡、修复大厅 <code>draft.itemIds</code> 续玩提示）；④ 统一 L45 <code>toy_brick_castle_xl</code> 中英文为「城堡积木盒 / <code>Castle Brick Box</code>」。</li>
       <li><strong>v5.6.5（2026-12-03）</strong>：① 参考 L25 清爽配方重处理 L43《奇趣玩具屋》底图并统一 <code>APP_VERSION = 'v5.6.5'</code>，修复 <code>ASSETS_SRC</code> 尾部追加 <code>?v=ASSET_VER</code> 导致自带 <code>?v=</code> 路径出现双重查询参数的隐患；② 精准调优 L44《复古街机厅》（3.33 → 3.00/5，回归 ⭐ 标准 3★）与 L24《梦幻摩天轮广场》（2.93 → 3.73/5，回归 🔥 挑战 4★），实现全 8 大主题完整双轮阶梯波浪；③ 全文同步 v5.0 策划案至 48 关 / 8 大主题 / 485 注册资源 / 436 离线掩码 / 324 美式词条及 5/3 题解锁规则。</li>
       <li><strong>v5.6.2（2026-12-03）</strong>：升级大厅整理前后金色斜向扫光与可拖拽对比卡片、可扩展 8 主题轮播条、紧凑版结算弹窗、5/3 题解锁测验（开发者模式 1 题）与温和收藏提醒；上线路线 A 高清 WebP 小红书打包管线（<code>scripts/build_minitool.py</code>，48 关整包 7.06 MiB / 70 文件 ≤ 10 MiB 硬上限）。</li>

@@ -303,7 +303,7 @@ def simulate_level_difficulty(lvl, bg_size, sprite_sizes, runs=15):
                                 break
 
         while remaining:
-            avail = [iid for iid in remaining if not (blockers[iid] & remaining)]
+            avail = sorted(iid for iid in remaining if not (blockers[iid] & remaining))
             if not avail:
                 return 99  # deadlock
             active_cats = {b["cat"] for b in boxes if b is not None}
@@ -521,9 +521,8 @@ def main():
         ("snack", "park_snack", "零食×游园小食"),
         ("cups", "mug", "水杯×露营杯"),
         ("book", "pic_book", "书籍×绘本图书"),
-        ("breakfast", "dining", "早餐×餐具餐点"),
     ]
-    IMPLICIT_COMPOUND_OR_MATERIAL_CATS = {"toy_doll", "toy_spin", "toy_wood", "dining"}
+    IMPLICIT_COMPOUND_OR_MATERIAL_CATS = {"toy_doll", "toy_spin", "toy_wood"}
     g2c_hits = []
     g2d_over = []
     g2d_compound = []
@@ -548,21 +547,21 @@ def main():
             if adj_cnt > 0:
                 g2d_adj.append(f"L{lid}({adj_cnt}处)")
     if g2c_hits:
-        warnings.append(f"Gate 2C · 同关近亲分类冲突 ({len(g2c_hits)}处): {', '.join(g2c_hits[:12])}" + ("..." if len(g2c_hits) > 12 else ""))
+        errors.append(f"Gate 2C · 同关近亲分类冲突 ({len(g2c_hits)}处): {', '.join(g2c_hits[:12])}" + ("..." if len(g2c_hits) > 12 else ""))
     else:
         print("[PASS] Gate 2C · 同关近亲分类零冲突校验通过")
     if g2d_over:
-        warnings.append(f"Gate 2D · 宽幅关品类数超 15 类上限 ({len(g2d_over)}关): {', '.join(g2d_over)}")
+        errors.append(f"Gate 2D · 宽幅关品类数超 15 类上限 ({len(g2d_over)}关): {', '.join(g2d_over)}")
     else:
         print("[PASS] Gate 2D · 全部宽幅关独立品类数 <= 15 校验通过")
     if g2d_compound:
-        warnings.append(f"Gate 2D · 隐形复合/按材质分类待清理 ({len(g2d_compound)}处): {', '.join(g2d_compound[:10])}" + ("..." if len(g2d_compound) > 10 else ""))
+        errors.append(f"Gate 2D · 隐形复合/按材质分类违规 ({len(g2d_compound)}处): {', '.join(g2d_compound[:10])}" + ("..." if len(g2d_compound) > 10 else ""))
     if g2d_share:
-        warnings.append(f"Gate 2D · 单品类箱数占比 > 30% ({len(g2d_share)}关): {', '.join(g2d_share)}")
+        errors.append(f"Gate 2D · 单品类箱数占比 > 30% ({len(g2d_share)}关): {', '.join(g2d_share)}")
     else:
         print("[PASS] Gate 2D · 全部宽幅关单品类箱数占比 <= 30% 校验通过")
     if g2d_adj:
-        warnings.append(f"Gate 2D · 箱队列存在静态相邻同品类 ({len(g2d_adj)}关): {', '.join(g2d_adj)}")
+        errors.append(f"Gate 2D · 箱队列存在静态相邻同品类 ({len(g2d_adj)}关): {', '.join(g2d_adj)}")
     else:
         print("[PASS] Gate 2D · 全部宽幅关箱队列零静态相邻同品类校验通过")
 
@@ -701,6 +700,10 @@ def main():
         errors.append("Gate 6 · #quiz-modal 缺失或未设置 z-[70] 层级（可能被结算弹窗遮挡）")
     if 'id="word-dock"' not in html_text:
         errors.append("Gate 6 · 缺失 #word-dock 双行常驻词条栏")
+    if 'id="victory-ceremony-layer"' not in html_text or 'z-index: 45' not in html_text:
+        errors.append("Gate 6 · #victory-ceremony-layer 缺失内联 z-index: 45 兜底")
+    if 'id="btn-back-to-result"' not in html_text or 'z-index: 46' not in html_text:
+        errors.append("Gate 6 · #btn-back-to-result 缺失内联 z-index: 46 兜底")
 
     # Gate 7: Sprite Hygiene (floating debris speckle scan via macOS Swift CoreGraphics) & Hook-Anchor check
     swift_gate7 = r'''
@@ -807,6 +810,24 @@ print(issues.joined(separator: ", "))
     else:
         print("[PASS] Gate 7 · 全部 90° 边缘搭放件折痕锚点与 flipX 朝向校验通过")
 
+    # Gate 7C: Offline sprite_masks.js 1:1 coverage check
+    masks_js_path = os.path.join(ROOT_DIR, "assets", "sprite_masks.js")
+    if not os.path.exists(masks_js_path):
+        errors.append("Gate 7 · 缺失离线像素掩码文件 assets/sprite_masks.js")
+    else:
+        m_masks = re.search(r"window\.SPRITE_MASKS\s*=\s*(\{.*\})\s*;", open(masks_js_path, encoding="utf-8").read(), re.S)
+        if not m_masks:
+            errors.append("Gate 7 · assets/sprite_masks.js 格式异常，无法解析 SPRITE_MASKS")
+        else:
+            mask_keys = set(json.loads(m_masks.group(1)).keys())
+            sprite_keys = {k for k, rel in assets_src.items() if not rel.split("?")[0].startswith("assets/bg/")}
+            missing_masks = sorted(sprite_keys - mask_keys)
+            orphan_masks = sorted(mask_keys - sprite_keys)
+            if missing_masks or orphan_masks:
+                errors.append(f"Gate 7 · sprite_masks.js 未与 ASSETS_SRC 一一对应 (缺 {len(missing_masks)}: {missing_masks[:5]}, 冗余 {len(orphan_masks)}: {orphan_masks[:5]})")
+            else:
+                print(f"[PASS] Gate 7 · 离线像素掩码 1:1 全覆盖校验通过 ({len(sprite_keys)} 精灵)")
+
 
     # Gate 8: Frame Bounding-Box Safety + Tall-Sprite Proportion Guard + Compound Category Check
     SMALL_TALL_PREFIXES = ("soda_", "drink_", "park_soda_cup", "park_ice_cream")
@@ -877,6 +898,35 @@ print(issues.joined(separator: ", "))
     if compound_cat_warns:
         warnings.append(f"Gate 8 · 发现复合分类名（建议拆分纯类）: {sorted(set(compound_cat_warns))}")
 
+    # Gate 9: 2.5D Surface Grounding Audit (blocking for configured levels, warn for unconfigured)
+    surfaces_path = os.path.join(ROOT_DIR, "scripts", "level_surfaces.json")
+    if os.path.exists(surfaces_path):
+        import surface_grounding as sg
+        surfaces = sg.load_surfaces()
+        configured_in_scope = [lid for lid in check_ids if str(lid) in surfaces]
+        unconfigured_in_scope = [lid for lid in check_ids if str(lid) not in surfaces]
+        if configured_in_scope:
+            needed_sp = {it["img"] for lid in configured_in_scope for it in levels[str(lid)]["items"]}
+            fp_map = sg.ensure_footprints(assets_src, needed_sp)
+            g9_fails = []
+            for lid in configured_in_scope:
+                lvl = levels[str(lid)]
+                bw, bh = asset_sizes.get(lvl["bg"], (1376, 688))
+                cfg = surfaces[str(lid)]
+                bad_cnt = 0
+                for it in lvl["items"]:
+                    ok_pos, _, _ = sg.check_item_pos(it, cfg, fp_map, bw, bh)
+                    if not ok_pos:
+                        bad_cnt += 1
+                if bad_cnt > 0:
+                    g9_fails.append(f"L{lid}({bad_cnt}件)")
+            if g9_fails:
+                errors.append(f"Gate 9 · 承重面精准落位违规 ({len(g9_fails)}关): {', '.join(g9_fails)}")
+            else:
+                print(f"[PASS] Gate 9 · 已配置 {len(configured_in_scope)} 关承重面精准落位零违规")
+        if unconfigured_in_scope:
+            warnings.append(f"Gate 9 · 尚有 {len(unconfigured_in_scope)}/{len(check_ids)} 关未配置承重面多边形 (待后续分批补齐)")
+
     # Summary
     print("\n" + "=" * 68)
     if warnings:
@@ -890,7 +940,7 @@ print(issues.joined(separator: ", "))
         print("=" * 68)
         sys.exit(1)
     else:
-        print(f"[PASS] 全部 8 项工程门禁全绿通过！（共校验 {len(check_ids)} 关，{len(set(item_en.values()))} 个美式词条）")
+        print(f"[PASS] 全部 9 项工程门禁全绿通过！（共校验 {len(check_ids)} 关，{len(set(item_en.values()))} 个美式词条）")
         print("=" * 68)
         sys.exit(0)
 

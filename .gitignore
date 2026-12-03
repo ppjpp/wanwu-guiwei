@@ -1,3 +1,13 @@
 .DS_Store
 *.tmp
 assets/raw_l8_10/
+xhs_voice/
+raw_*/
+minitool_dist/
+minitool_dist_atlas/
+*.zip
+scripts/.footprint_cache.json
+hammock_crop_empty.png
+image01.jpeg
+image02.jpeg
+outline_before_after.png
