@@ -511,6 +511,61 @@ def main():
                 detail = ", ".join(f"{c}({','.join(sorted(set(ls))[:3])})" for c, ls in sorted(_cmap.items()))
                 errors.append(f"Gate 2 · 单品跨关串类违规: 贴图 '{_img}' 出现在多个分类 [{detail}]")
 
+    # Gate 2C & 2D: Same-level near-duplicate category conflict & wide-level category count cap (<= 15)
+    CONFLICTING_CAT_PAIRS = [
+        ("plush", "toy_dino", "毛绒玩偶×恐龙玩偶"),
+        ("blocks", "toy_brick_kit", "积木玩具×积木模型"),
+        ("can", "tropical_drink", "饮料×热带特饮"),
+        ("ice_treat", "sweet", "冰棒冷饮×甜点糖果"),
+        ("auto_part", "mech_part", "汽车部件×机械零件"),
+        ("snack", "park_snack", "零食×游园小食"),
+        ("cups", "mug", "水杯×露营杯"),
+        ("book", "pic_book", "书籍×绘本图书"),
+        ("breakfast", "dining", "早餐×餐具餐点"),
+    ]
+    IMPLICIT_COMPOUND_OR_MATERIAL_CATS = {"toy_doll", "toy_spin", "toy_wood", "dining"}
+    g2c_hits = []
+    g2d_over = []
+    g2d_compound = []
+    g2d_share = []
+    g2d_adj = []
+    for lid in check_ids:
+        lvl = levels[str(lid)]
+        cats_seq = [c["id"] for c in lvl["categories"]]
+        ucats = set(cats_seq)
+        for a, b, label in CONFLICTING_CAT_PAIRS:
+            if a in ucats and b in ucats:
+                g2c_hits.append(f"L{lid}({label})")
+        if lvl.get("allowPan") and len(ucats) > 15:
+            g2d_over.append(f"L{lid}({len(ucats)}类>15)")
+        for c_id in sorted(ucats & IMPLICIT_COMPOUND_OR_MATERIAL_CATS):
+            g2d_compound.append(f"L{lid}:{c_id}")
+        if lvl.get("allowPan") and cats_seq:
+            top_cid, top_cnt = Counter(cats_seq).most_common(1)[0]
+            if top_cnt / len(cats_seq) > 0.30:
+                g2d_share.append(f"L{lid}:{top_cid}({top_cnt}/{len(cats_seq)})")
+            adj_cnt = sum(1 for i in range(1, len(cats_seq)) if cats_seq[i] == cats_seq[i - 1])
+            if adj_cnt > 0:
+                g2d_adj.append(f"L{lid}({adj_cnt}处)")
+    if g2c_hits:
+        warnings.append(f"Gate 2C · 同关近亲分类冲突 ({len(g2c_hits)}处): {', '.join(g2c_hits[:12])}" + ("..." if len(g2c_hits) > 12 else ""))
+    else:
+        print("[PASS] Gate 2C · 同关近亲分类零冲突校验通过")
+    if g2d_over:
+        warnings.append(f"Gate 2D · 宽幅关品类数超 15 类上限 ({len(g2d_over)}关): {', '.join(g2d_over)}")
+    else:
+        print("[PASS] Gate 2D · 全部宽幅关独立品类数 <= 15 校验通过")
+    if g2d_compound:
+        warnings.append(f"Gate 2D · 隐形复合/按材质分类待清理 ({len(g2d_compound)}处): {', '.join(g2d_compound[:10])}" + ("..." if len(g2d_compound) > 10 else ""))
+    if g2d_share:
+        warnings.append(f"Gate 2D · 单品类箱数占比 > 30% ({len(g2d_share)}关): {', '.join(g2d_share)}")
+    else:
+        print("[PASS] Gate 2D · 全部宽幅关单品类箱数占比 <= 30% 校验通过")
+    if g2d_adj:
+        warnings.append(f"Gate 2D · 箱队列存在静态相邻同品类 ({len(g2d_adj)}关): {', '.join(g2d_adj)}")
+    else:
+        print("[PASS] Gate 2D · 全部宽幅关箱队列零静态相邻同品类校验通过")
+
     # Gate 3 & 4: 4-tier physical scale + 400x540 rendered px width + strategy difficulty
     print("\n--- 关卡尺寸、像素宽度与策略难度总表 ---")
     print(f"{'关卡':<14} {'件数':>4} {'底图尺寸':<11} {'宽高比':>6} {'w范围(%)':<13} {'比值':>5} {'均宽px':>7} {'槽位峰值':>8} {'难度':>4}")

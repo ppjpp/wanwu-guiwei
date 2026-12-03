@@ -119,9 +119,8 @@ func loadCGImage(_ path: String) -> CGImage? {
 func getOutlined(_ path: String, _ im: CGImage) -> (CGImage, Double, Double) {
     if let cached = outlinedCache[path] { return cached }
     let w = im.width, h = im.height
-    let maxDim = Double(max(w, h))
-    let r = max(1.1, min(3.8, maxDim * 0.0092))
-    let pad = Int(ceil(r)) + 2
+    let r = 0.5
+    let pad = 2
     let cw = w + pad * 2, ch = h + pad * 2
     let cs = CGColorSpaceCreateDeviceRGB()
     let bi = CGImageAlphaInfo.premultipliedLast.rawValue
@@ -133,7 +132,7 @@ func getOutlined(_ path: String, _ im: CGImage) -> (CGImage, Double, Double) {
     silCtx.draw(im, in: CGRect(x: 0, y: 0, width: w, height: h))
     if let ptr = silCtx.data?.bindMemory(to: UInt8.self, capacity: w * h * 4) {
         for i in stride(from: 0, to: w * h * 4, by: 4) {
-            if ptr[i + 3] >= 95 {
+            if ptr[i + 3] >= 120 {
                 ptr[i] = 20; ptr[i+1] = 13; ptr[i+2] = 9; ptr[i+3] = 255
             } else {
                 ptr[i] = 0; ptr[i+1] = 0; ptr[i+2] = 0; ptr[i+3] = 0
@@ -144,22 +143,22 @@ func getOutlined(_ path: String, _ im: CGImage) -> (CGImage, Double, Double) {
           let outCtx = CGContext(data: nil, width: cw, height: ch, bitsPerComponent: 8, bytesPerRow: cw * 4, space: cs, bitmapInfo: bi) else {
         return (im, 0, 0)
     }
-    let steps = 16
-    for i in 0..<steps {
-        let a = (Double(i) / Double(steps)) * Double.pi * 2.0
-        outCtx.draw(silImg, in: CGRect(x: Double(pad) + cos(a) * r, y: Double(pad) + sin(a) * r, width: Double(w), height: Double(h)))
-    }
     for i in 0..<8 {
         let a = (Double(i) / 8.0) * Double.pi * 2.0
-        outCtx.draw(silImg, in: CGRect(x: Double(pad) + cos(a) * r * 0.5, y: Double(pad) + sin(a) * r * 0.5, width: Double(w), height: Double(h)))
+        outCtx.draw(silImg, in: CGRect(x: Double(pad) + cos(a) * r, y: Double(pad) + sin(a) * r, width: Double(w), height: Double(h)))
     }
     outCtx.draw(silImg, in: CGRect(x: Double(pad), y: Double(pad), width: Double(w), height: Double(h)))
 
-    // Solid-clamp dilated outline to eliminate mottling
+    // Preserve delicate 0.5px anti-aliased weight
     if let ptr = outCtx.data?.bindMemory(to: UInt8.self, capacity: cw * ch * 4) {
         for i in stride(from: 0, to: cw * ch * 4, by: 4) {
-            if ptr[i + 3] >= 55 {
-                ptr[i] = 20; ptr[i+1] = 13; ptr[i+2] = 9; ptr[i+3] = 255
+            let a = ptr[i + 3]
+            if a >= 30 {
+                let na = UInt8(min(255, Int(round(Double(a) * 0.82))))
+                ptr[i] = UInt8((20 * Int(na)) / 255)
+                ptr[i+1] = UInt8((13 * Int(na)) / 255)
+                ptr[i+2] = UInt8((9 * Int(na)) / 255)
+                ptr[i+3] = na
             } else {
                 ptr[i] = 0; ptr[i+1] = 0; ptr[i+2] = 0; ptr[i+3] = 0
             }
