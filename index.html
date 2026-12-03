@@ -487,6 +487,67 @@
       transform: rotate(0deg) scale(1.02);
       box-shadow: 0 8px 18px rgba(74, 53, 37, 0.28);
     }
+
+    /* ==================== LOBBY SHOWCASE & CTA POLISH ==================== */
+    @keyframes lobbyCtaPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 0 #4a3525, 0 0 0 0 rgba(78, 184, 156, 0.42); }
+      50%      { transform: scale(1.018); box-shadow: 0 4px 0 #4a3525, 0 0 0 7px rgba(78, 184, 156, 0); }
+    }
+    @keyframes lobbySparklePop {
+      0%   { transform: translate(-50%, -50%) scale(0.2) rotate(0deg); opacity: 0; }
+      32%  { transform: translate(-50%, -50%) scale(1.25) rotate(22deg); opacity: 1; }
+      100% { transform: translate(-50%, -85%) scale(0.15) rotate(68deg); opacity: 0; }
+    }
+    .lobby-beam-wrap {
+      position: absolute;
+      top: -6%;
+      bottom: -6%;
+      width: 44px;
+      transform: translateX(-50%) skewX(-12deg);
+      background: linear-gradient(90deg, rgba(255,244,200,0) 0%, rgba(255,236,168,0.52) 40%, rgba(255,253,242,0.96) 50%, rgba(255,232,148,0.45) 60%, rgba(255,244,200,0) 100%);
+      pointer-events: none;
+      z-index: 12;
+      will-change: left, opacity;
+      transition: opacity 0.25s ease;
+    }
+    .lobby-beam-core {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2.5px;
+      transform: translateX(-50%);
+      background: #fffdf5;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.95), 0 0 4px #ffffff;
+    }
+    .lobby-sparkle-dot {
+      position: absolute;
+      pointer-events: none;
+      z-index: 16;
+      color: #fef08a;
+      text-shadow: 0 0 8px rgba(245, 158, 11, 0.95), 0 0 2px #7c2d12;
+      animation: lobbySparklePop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .lobby-cta-pulse {
+      animation: lobbyCtaPulse 2.4s ease-in-out infinite;
+    }
+    .lobby-cta-pulse:active {
+      animation: none;
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #4a3525;
+    }
+    .washi-tape {
+      position: absolute;
+      width: 42px;
+      height: 12px;
+      background: rgba(245, 199, 107, 0.78);
+      border: 1px solid rgba(146, 64, 14, 0.25);
+      box-shadow: 0 1px 2px rgba(74, 53, 37, 0.14);
+      pointer-events: none;
+      z-index: 15;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 
 
@@ -496,63 +557,101 @@
   <div class="game-shell relative flex flex-col overflow-hidden sm:rounded-3xl border-0 sm:border-4 border-[#4a3525]">
 
     <!-- ==================== SCREEN 1: LOBBY ==================== -->
-    <div id="screen-lobby" class="lobby-bg flex-1 flex flex-col justify-between p-5">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2 bg-[#4a3525]/75 text-white px-3 py-1 rounded-full text-xs font-extrabold">
-          <span class="text-rose-400 text-sm">❤️</span>
-          <span>5 体力已满</span>
+    <div id="screen-lobby" class="lobby-bg flex-1 flex flex-col justify-between px-4 pt-3.5 pb-3 overflow-hidden">
+      <!-- Top Bar: Positive Progress Pill + Compact Utility Icons -->
+      <div class="flex items-center justify-between gap-2 shrink-0">
+        <div id="lobby-stat-pill" class="flex items-center gap-1.5 bg-[#4a3525]/82 text-[#fdf6e9] px-3 py-1.5 rounded-full text-[11px] font-extrabold shadow-sm truncate">
+          <span>✨</span>
+          <span>48 手绘场景 · 320+ 美式词</span>
         </div>
-        <button id="btn-lobby-sound" type="button" class="w-9 h-9 rounded-full bg-white/90 border-2 border-[#4a3525] flex items-center justify-center text-base shadow" title="设置">⚙️</button>
-      </div>
-
-      <div class="flex flex-col items-center text-center my-auto">
-        <div class="px-7 py-5 rounded-3xl bg-white border-4 border-[#4a3525] shadow-[0_6px_0_#4a3525] -rotate-2">
-          <div class="text-4xl font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
-          <div class="text-xs font-extrabold text-[#8c6d4f] mt-1">轻点归位 · 治愈解压 · <span id="lobby-title-version" class="inline-block px-1.5 py-0.5 rounded-full cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.4.3</span></div>
-        </div>
-        <div class="mt-4 flex items-center justify-center gap-1.5">
-          <button id="btn-lobby-rank" type="button" class="px-3 py-1.5 rounded-full bg-[#fffaf0] active:bg-[#fef6e4] border-2 border-[#4a3525] shadow-[0_2px_0_#4a3525] text-xs font-black text-[#4a3525] flex items-center gap-1 transition">
-            <span>🏆</span>
-            <span>排行榜</span>
-          </button>
-          <button id="btn-lobby-follow" type="button" class="px-3 py-1.5 rounded-full bg-[#fffaf0] active:bg-[#fef6e4] border-2 border-[#4a3525] shadow-[0_2px_0_#4a3525] text-xs font-black text-[#4a3525] flex items-center gap-1 transition">
-            <span>📕</span>
-            <span>关注作者</span>
-          </button>
-          <button id="btn-lobby-share" type="button" class="px-3 py-1.5 rounded-full bg-[#fffaf0] active:bg-[#fef6e4] border-2 border-[#4a3525] shadow-[0_2px_0_#4a3525] text-xs font-black text-[#4a3525] flex items-center gap-1 transition">
-            <span>📤</span>
-            <span>分享</span>
-          </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-lobby-rank" type="button" class="w-8 h-8 rounded-full bg-[#fffaf0] active:scale-95 border-2 border-[#4a3525] shadow-[0_2px_0_#4a3525] flex items-center justify-center text-sm transition" title="排行榜">🏆</button>
+          <button id="btn-lobby-follow" type="button" class="w-8 h-8 rounded-full bg-[#fffaf0] active:scale-95 border-2 border-[#4a3525] shadow-[0_2px_0_#4a3525] flex items-center justify-center text-sm transition" title="关注作者">📕</button>
+          <button id="btn-lobby-share" type="button" class="w-8 h-8 rounded-full bg-[#fffaf0] active:scale-95 border-2 border-[#4a3525] shadow-[0_2px_0_#4a3525] flex items-center justify-center text-sm transition" title="分享">📤</button>
+          <button id="btn-lobby-sound" type="button" class="w-8 h-8 rounded-full bg-[#fffaf0] active:scale-95 border-2 border-[#4a3525] shadow-[0_2px_0_#4a3525] flex items-center justify-center text-sm transition" title="设置">⚙️</button>
         </div>
       </div>
 
-      <div class="flex items-end justify-between gap-2.5 pb-3">
-        <div class="relative shrink-0">
-          <span class="absolute -top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-white border-2 border-[#4a3525] text-[10px] font-black text-[#e07a5f] whitespace-nowrap shadow">新关!</span>
-          <button id="btn-open-levels" type="button" class="btn-3d w-[76px] h-16 rounded-2xl bg-[#f29f4b] flex flex-col items-center justify-center">
-            <span class="text-xl leading-none">📋</span>
-            <span class="text-[11px] font-black text-[#3d291a] mt-1">关卡列表</span>
-          </button>
+      <!-- Center Hero: Title Plaque + Interactive Before/After Showcase + 8-Theme Strip -->
+      <div class="flex flex-col items-center text-center my-auto py-1.5 w-full">
+        <div class="px-6 py-3 rounded-3xl bg-[#fffdf7] border-[3.5px] border-[#4a3525] shadow-[0_5px_0_#4a3525] -rotate-1">
+          <div class="text-[32px] leading-tight font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
+          <div class="text-[11px] font-extrabold text-[#7a5a3a] mt-0.5 flex items-center justify-center gap-1">
+            <span>手绘收纳解压 · 顺便记 320+ 美式词</span>
+            <span id="lobby-title-version" class="inline-block px-1.5 py-0.2 rounded-full text-[10px] text-[#8c6d4f]/80 cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.6.1</span>
+          </div>
         </div>
 
-        <div class="flex-1 flex flex-col items-center min-w-0">
-          <button id="btn-quick-play" type="button" class="btn-3d w-full h-16 rounded-2xl bg-[#4eb89c] hover:bg-[#43a78c] text-white font-black text-lg flex items-center justify-center gap-1.5">
-            <span>开始游戏</span>
-            <span class="text-rose-400">❤️</span>
-          </button>
-          <span id="lobby-cur-lvl" class="text-xs font-black text-white drop-shadow-[0_1.5px_0_#4a3525] mt-1.5">第1关</span>
-        </div>
+        <!-- Scrapbook Before/After Live Preview Card -->
+        <div id="lobby-showcase" class="relative w-full mt-3 rounded-2xl bg-[#fffaf0] border-[3px] border-[#4a3525] shadow-[0_5px_0_#4a3525] p-1.5 pb-2 select-none">
+          <div class="washi-tape -top-1.5 left-5 -rotate-6"></div>
+          <div class="washi-tape -top-1.5 right-5 rotate-6"></div>
+          <div id="lobby-preview-viewport" class="relative w-full aspect-[2/1] rounded-xl overflow-hidden border-2 border-[#c9b393] bg-[#2b2017] cursor-ew-resize touch-none transition-opacity duration-300">
+            <!-- Clean After Layer -->
+            <img id="lobby-preview-bg" src="" alt="手绘场景整理后" class="w-full h-full object-cover block pointer-events-none" />
+            <!-- Messy Before Layer (clipped diagonally left-to-right during golden sweep or user drag) -->
+            <div id="lobby-preview-before" class="absolute inset-0 pointer-events-none overflow-hidden">
+              <img id="lobby-preview-before-img" src="" alt="手绘场景整理前" class="w-full h-full object-cover block" />
+            </div>
+            <!-- Diagonal Golden Sweep Beam + Interactive Handle -->
+            <div id="lobby-preview-beam" class="lobby-beam-wrap" style="left:-10%;opacity:0;">
+              <div class="lobby-beam-core"></div>
+              <span class="absolute top-[22%] left-1/2 -translate-x-1/2 text-[11px] text-[#fef08a] drop-shadow-[0_0_4px_#b45309]">✦</span>
+              <span class="absolute top-[74%] left-1/2 -translate-x-1/2 text-[9px] text-[#fffbeb] drop-shadow-[0_0_4px_#b45309]">✦</span>
+              <div id="lobby-preview-handle" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#fffaf0]/95 border-2 border-[#4a3525] shadow-[0_2px_8px_rgba(61,41,26,0.35)] flex items-center justify-center text-[10px] font-black text-[#4a3525]" style="transform:translate(-50%,-50%) skewX(12deg);">↔</div>
+            </div>
+            <!-- Sparkle Burst Layer -->
+            <div id="lobby-preview-sparkles" class="absolute inset-0 pointer-events-none z-15 overflow-hidden"></div>
+            <!-- Dynamic Corner Labels -->
+            <span id="lobby-tag-before" class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-[#3d291a]/78 text-[#fdf6e9] text-[10px] font-black backdrop-blur-[1px] pointer-events-none transition-opacity duration-300">🧺 整理前</span>
+            <span id="lobby-tag-after" class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-[#047857]/85 text-white text-[10px] font-black backdrop-blur-[1px] pointer-events-none transition-opacity duration-300" style="opacity:0;">✨ 整理后</span>
+            <span id="lobby-drag-hint" class="absolute bottom-1.5 right-2 z-10 px-2 py-0.5 rounded-full bg-[#3d291a]/62 text-[#fffaf0]/90 text-[9.5px] font-bold pointer-events-none transition-opacity duration-300">👆 左右滑动擦净</span>
+          </div>
 
-        <div class="relative shrink-0">
-          <span id="lobby-vocab-badge" class="absolute -top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-white border-2 border-[#4a3525] text-[10px] font-black text-[#047857] whitespace-nowrap shadow">复习</span>
-          <button id="btn-open-vocab" type="button" class="btn-3d w-[76px] h-16 rounded-2xl bg-[#f5c76b] flex flex-col items-center justify-center">
-            <span class="text-xl leading-none">📖</span>
-            <span class="text-[11px] font-black text-[#3d291a] mt-1">单词本</span>
-          </button>
+          <!-- Scalable Theme Carousel Bar (arrows + official theme name + counter + clickable dots) -->
+          <div id="lobby-theme-strip" class="mt-1.5 flex items-center justify-between gap-2 px-0.5">
+            <button type="button" data-showcase-step="-1" class="w-6 h-6 rounded-full bg-[#f7eedc] active:scale-90 border border-[#c9b393] text-[#4a3525] font-black text-xs flex items-center justify-center shrink-0 transition" title="上一个主题">‹</button>
+            <div class="flex-1 min-w-0 flex flex-col items-center gap-1">
+              <div class="flex items-center justify-center gap-1.5">
+                <span id="lobby-theme-name" class="text-[11.5px] font-black text-[#3d291a] leading-none">🧸 玩具店</span>
+                <span id="lobby-theme-counter" class="px-1.5 py-0.5 rounded-full bg-[#efe3cc] text-[#7a5a3a] text-[9.5px] font-extrabold tabular-nums leading-none">1 / 8</span>
+              </div>
+              <div id="lobby-theme-dots" class="flex items-center justify-center gap-1 flex-wrap"></div>
+            </div>
+            <button type="button" data-showcase-step="1" class="w-6 h-6 rounded-full bg-[#f7eedc] active:scale-90 border border-[#c9b393] text-[#4a3525] font-black text-xs flex items-center justify-center shrink-0 transition" title="下一个主题">›</button>
+          </div>
         </div>
       </div>
-      <div class="mt-1.5 text-center shrink-0">
-        <span id="lobby-version-tag" class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold text-[#4a3525]/70 bg-white/40 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.4.3</span>
+
+      <!-- Bottom Primary CTA Row -->
+      <div class="shrink-0">
+        <div class="flex items-end justify-between gap-2 pb-1.5">
+          <div class="relative shrink-0">
+            <span class="absolute -top-5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-white border-2 border-[#4a3525] text-[10px] font-black text-[#e07a5f] whitespace-nowrap shadow">48关</span>
+            <button id="btn-open-levels" type="button" class="btn-3d w-[74px] h-[62px] rounded-2xl bg-[#f29f4b] flex flex-col items-center justify-center">
+              <span class="text-xl leading-none">📋</span>
+              <span class="text-[11px] font-black text-[#3d291a] mt-1">关卡列表</span>
+            </button>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center min-w-0">
+            <button id="btn-quick-play" type="button" class="btn-3d lobby-cta-pulse w-full h-[62px] rounded-2xl bg-[#4eb89c] hover:bg-[#43a78c] text-white font-black flex flex-col items-center justify-center px-2 leading-tight">
+              <span id="lobby-cta-main" class="text-[17px] tracking-wide flex items-center gap-1">▶ 开始整理</span>
+              <span id="lobby-cur-lvl" class="text-[10.5px] font-extrabold text-[#ecfdf5]/95 mt-0.5 truncate max-w-full">第 1 关 · 童趣小书房</span>
+            </button>
+          </div>
+
+          <div class="relative shrink-0">
+            <span id="lobby-vocab-badge" class="absolute -top-5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-white border-2 border-[#4a3525] text-[10px] font-black text-[#047857] whitespace-nowrap shadow">复习</span>
+            <button id="btn-open-vocab" type="button" class="btn-3d w-[74px] h-[62px] rounded-2xl bg-[#f5c76b] flex flex-col items-center justify-center">
+              <span class="text-xl leading-none">📖</span>
+              <span class="text-[11px] font-black text-[#3d291a] mt-1">单词本</span>
+            </button>
+          </div>
+        </div>
+        <div class="mt-0.5 text-center">
+          <span id="lobby-version-tag" class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-extrabold text-[#4a3525]/65 bg-white/35 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.6.1</span>
+        </div>
       </div>
     </div>
 
@@ -724,6 +823,9 @@
         <!-- ==================== ENGLISH QUIZ UNLOCK MODAL ==================== -->
     <div id="quiz-modal" class="hidden fixed inset-0 z-[70] bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4" style="z-index: 70;">
       <div class="w-full max-w-[336px] rounded-2xl bg-[#fffaf0] border-3 border-[#4a3525] p-4 shadow-2xl relative">
+        <div id="quiz-collect-tip" class="hidden mb-2 px-2.5 py-1 rounded-xl bg-[#fef3c7]/80 border border-[#f0c97a] text-[10.5px] font-bold text-[#8a5314] text-center leading-snug">
+          💛 喜欢这款小工具？退出时顺手点赞收藏，下次秒找
+        </div>
         <div class="flex items-center justify-between mb-2.5">
           <div class="flex items-center gap-1.5">
             <span id="quiz-title" class="px-2.5 py-0.5 rounded-full bg-[#4eb89c] text-white text-xs font-black border border-[#4a3525]">🎓 答题解锁</span>
@@ -881,68 +983,80 @@
       <span>✨</span><span>返回结算</span>
     </button>
 
-    <div id="result-modal" class="hidden absolute inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-5">
-      <div id="result-modal-card" class="w-full max-w-[336px] max-h-[88vh] overflow-y-auto rounded-2xl bg-[#fffaf0] border-3 border-[#4a3525] p-4 text-center shadow-2xl">
-        <div id="modal-badge" class="inline-block px-4 py-1 rounded-full bg-amber-400 text-[#3d291a] text-sm font-black mb-3 border-2 border-[#4a3525]">
-          整理完毕！
-        </div>
-        <div id="modal-polaroid-frame" class="polaroid-frame relative w-40 mx-auto mb-2.5 cursor-pointer select-none" title="点击切换整理前后对比">
-          <div class="relative w-full h-32 rounded-sm overflow-hidden border border-[#d4be98] bg-[#2b2017]">
-            <img id="modal-bg-preview" src="" alt="整洁房间" class="w-full h-full object-cover block" />
-            <div id="modal-before-layer" class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-500 overflow-hidden"></div>
+    <div id="result-modal" class="hidden absolute inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-3.5">
+      <div id="result-modal-card" class="w-full max-w-[342px] max-h-[90vh] flex flex-col rounded-2xl bg-[#fffaf0] border-3 border-[#4a3525] p-3.5 text-center shadow-2xl overflow-hidden">
+        <!-- Scrollable Body -->
+        <div class="flex-1 min-h-0 overflow-y-auto pr-0.5">
+          <div id="modal-collect-tip" class="hidden mb-2 px-2.5 py-1 rounded-xl bg-[#fef3c7]/80 border border-[#f0c97a] text-[10.5px] font-bold text-[#8a5314] text-center leading-snug">
+            ⭐ 整理超解压！退出时点个收藏，下次秒找不迷路
           </div>
-          <div id="modal-polaroid-caption" class="absolute bottom-1 left-0 right-0 text-[10px] font-extrabold text-[#6b4f35] tracking-wide">
-            ✨ 整理后 · 点图对比
+          <div id="modal-badge" class="hidden inline-block px-4 py-0.5 rounded-full bg-rose-500 text-white text-xs font-black mb-2 border-2 border-[#4a3525]">
+            失败
           </div>
-        </div>
-        <p id="modal-sub" class="text-xs font-bold text-[#6b4f35] mb-0.5">本次整理耗时</p>
-        <div class="flex items-center justify-center gap-2 mb-1.5">
-          <div id="modal-time" class="text-2xl font-black text-[#3d291a] tabular-nums">00:32</div>
-          <span id="modal-record-badge" class="hidden px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-yellow-200 border border-[#b45309] text-[#92400e] text-[10px] font-black shadow-2xs">🏆 新纪录!</span>
-        </div>
-        <div id="modal-stars" class="text-2xl mb-3 min-h-[32px]">⭐⭐⭐</div>
-        <div id="modal-unlock-card" class="hidden mb-3 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 border-2 border-[#d97706] text-[#92400e] text-xs font-black shadow-xs">
-          🎉 本组 3 关全部完成！已解锁新关卡！
-        </div>
-        <div id="modal-vocab-section" class="hidden text-left mb-3.5 bg-[#f7eedc] rounded-xl border-2 border-[#d4be98] p-2.5">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-black text-[#4a3525]">📖 本关词汇小结</span>
-            <span id="modal-vocab-count" class="text-[10px] font-bold text-[#8c6d4f]">点击词卡听发音</span>
+          <div id="modal-polaroid-frame" class="polaroid-frame relative w-44 mx-auto mb-2.5 cursor-pointer select-none" title="点击切换整理前后对比">
+            <div class="relative w-full h-24 rounded-sm overflow-hidden border border-[#d4be98] bg-[#2b2017]">
+              <img id="modal-bg-preview" src="" alt="整洁房间" class="w-full h-full object-cover block" />
+              <div id="modal-before-layer" class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-500 overflow-hidden"></div>
+            </div>
+            <div id="modal-polaroid-caption" class="absolute bottom-1 left-0 right-0 text-[10px] font-extrabold text-[#6b4f35] tracking-wide">
+              ✨ 整理后 · 点图对比
+            </div>
           </div>
-          <div id="modal-vocab-grid" class="grid grid-cols-2 gap-1.5 max-h-[156px] overflow-y-auto pr-0.5"></div>
-          <div id="modal-vocab-guide" class="mt-2.5 pt-2 border-t border-[#d4be98]">
-            <div id="modal-vocab-progress" class="text-[11px] font-extrabold text-[#6b4f35] mb-1.5 text-center">✨ 趁热打铁，巩固本关美式单词</div>
-            <div class="flex gap-1.5">
-              <button id="btn-modal-learn-quiz" type="button" class="flex-1 py-1.5 rounded-xl bg-[#4eb89c] active:bg-[#43a78c] border-2 border-[#4a3525] text-white font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_2px_0_#4a3525] transition">
-                <span>🎓</span><span>巩固本关测验</span>
-              </button>
-              <button id="btn-modal-learn-vocab" type="button" class="flex-1 py-1.5 rounded-xl bg-[#fffaf0] active:bg-[#fef6e4] border-2 border-[#4a3525] text-[#4a3525] font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_2px_0_#c9b393] transition">
-                <span>📖</span><span>精学本关单词</span>
-              </button>
+          <!-- Compact Single-Row Stats: Elapsed Time + New Record + 3 Stars (auto-wraps cleanly on fail tip) -->
+          <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-1.5 mb-2 rounded-xl bg-[#f7eedc] border border-[#dfc79f]">
+            <div class="flex items-baseline gap-1.5 min-w-0">
+              <span id="modal-sub" class="text-[11px] font-bold text-[#6b4f35] shrink-0">耗时</span>
+              <span id="modal-time" class="text-xl font-black text-[#3d291a] tabular-nums leading-none">00:32</span>
+              <span id="modal-record-badge" class="hidden px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-yellow-200 border border-[#b45309] text-[#92400e] text-[9.5px] font-black shadow-2xs shrink-0">🏆 新纪录</span>
+            </div>
+            <div id="modal-stars" class="text-xl leading-none shrink-0">⭐⭐⭐</div>
+          </div>
+          <div id="modal-unlock-card" class="hidden mb-2 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 border-2 border-[#d97706] text-[#92400e] text-[11px] font-black shadow-xs">
+            🎉 本组 3 关全部完成！已解锁新关卡！
+          </div>
+          <div id="modal-vocab-section" class="hidden text-left mb-2 bg-[#f7eedc] rounded-xl border-2 border-[#d4be98] p-2">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11.5px] font-black text-[#4a3525]">📖 本关词汇小结</span>
+              <span id="modal-vocab-count" class="text-[10px] font-bold text-[#8c6d4f]">点击词卡听发音</span>
+            </div>
+            <div id="modal-vocab-grid" class="grid grid-cols-2 gap-1.5 max-h-[118px] overflow-y-auto pr-0.5"></div>
+            <div id="modal-vocab-guide" class="mt-2 pt-1.5 border-t border-[#d4be98]">
+              <div id="modal-vocab-progress" class="text-[10.5px] font-extrabold text-[#6b4f35] mb-1 text-center">✨ 趁热打铁，巩固本关美式单词</div>
+              <div class="flex gap-1.5">
+                <button id="btn-modal-learn-quiz" type="button" class="flex-1 py-1.5 rounded-xl bg-[#4eb89c] active:bg-[#43a78c] border-2 border-[#4a3525] text-white font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_2px_0_#4a3525] transition">
+                  <span>🎓</span><span>巩固本关测验</span>
+                </button>
+                <button id="btn-modal-learn-vocab" type="button" class="flex-1 py-1.5 rounded-xl bg-[#fffaf0] active:bg-[#fef6e4] border-2 border-[#4a3525] text-[#4a3525] font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_2px_0_#c9b393] transition">
+                  <span>📖</span><span>精学本关单词</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
-        <div id="modal-social-row" class="hidden flex gap-1.5 mb-2.5">
-          <button id="btn-modal-admire" type="button" class="flex-1 py-2 rounded-xl bg-[#fffcf5] active:bg-[#fef6e4] border-2 border-[#4a3525] text-[#4a3525] font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_2px_0_#c9b393] transition">
-            <span>👁</span><span>欣赏场景</span>
-          </button>
-          <button id="btn-modal-share" type="button" class="flex-1 py-2 rounded-xl bg-[#fffcf5] active:bg-[#fef6e4] border-2 border-[#4a3525] text-[#4a3525] font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_2px_0_#c9b393] transition">
-            <span>📤</span><span>分享战绩</span>
-          </button>
-          <button id="btn-modal-comment" type="button" class="flex-1 py-2 rounded-xl bg-[#fffcf5] active:bg-[#fef6e4] border-2 border-[#4a3525] text-[#4a3525] font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_2px_0_#c9b393] transition">
-            <span>💬</span><span>发评论</span>
-          </button>
-        </div>
-        <div class="flex gap-2">
-          <button id="btn-modal-unlock" type="button" class="hidden flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 border-2 border-[#4a3525] text-[#3d291a] font-extrabold text-sm transition">
-            🎓 答题复活 (+1 槽位)
-          </button>
-          <button id="btn-modal-next" type="button" class="hidden flex-1 py-2.5 rounded-xl bg-[#3b9c84] hover:bg-[#2d7a67] border-2 border-[#4a3525] text-white font-extrabold text-sm transition">
-            下一关 ❤️
-          </button>
-          <button id="btn-modal-restart" type="button" class="flex-1 py-2.5 rounded-xl bg-[#f5b041] hover:bg-[#e5a030] border-2 border-[#4a3525] text-[#3d291a] font-extrabold text-sm transition">
-            再来一局
-          </button>
+        <!-- Always-Visible Pinned Footer Actions -->
+        <div class="shrink-0 pt-1.5 border-t border-[#e8d9be]/80">
+          <div id="modal-social-row" class="hidden flex gap-1.5 mb-2">
+            <button id="btn-modal-admire" type="button" class="flex-1 py-1.5 rounded-xl bg-[#fffcf5] active:bg-[#fef6e4] border-2 border-[#4a3525] text-[#4a3525] font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_2px_0_#c9b393] transition">
+              <span>👁</span><span>欣赏场景</span>
+            </button>
+            <button id="btn-modal-share" type="button" class="flex-1 py-1.5 rounded-xl bg-[#fffcf5] active:bg-[#fef6e4] border-2 border-[#4a3525] text-[#4a3525] font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_2px_0_#c9b393] transition">
+              <span>📤</span><span>分享战绩</span>
+            </button>
+            <button id="btn-modal-comment" type="button" class="flex-1 py-1.5 rounded-xl bg-[#fffcf5] active:bg-[#fef6e4] border-2 border-[#4a3525] text-[#4a3525] font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_2px_0_#c9b393] transition">
+              <span>💬</span><span>发评论</span>
+            </button>
+          </div>
+          <div class="flex gap-2">
+            <button id="btn-modal-unlock" type="button" class="hidden flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 border-2 border-[#4a3525] text-[#3d291a] font-extrabold text-sm transition">
+              🎓 答题复活 (+1 槽位)
+            </button>
+            <button id="btn-modal-next" type="button" class="hidden flex-1 py-2.5 rounded-xl bg-[#3b9c84] hover:bg-[#2d7a67] border-2 border-[#4a3525] text-white font-extrabold text-sm shadow-[0_2px_0_#4a3525] transition">
+              下一关 ❤️
+            </button>
+            <button id="btn-modal-restart" type="button" class="flex-1 py-2.5 rounded-xl bg-[#f5b041] hover:bg-[#e5a030] border-2 border-[#4a3525] text-[#3d291a] font-extrabold text-sm shadow-[0_2px_0_#4a3525] transition">
+              再来一局
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1009,7 +1123,7 @@
   <script src="assets/sprite_masks.js"></script>
   <script>
     (() => {
-      const APP_VERSION = 'v5.6.1';
+      const APP_VERSION = 'v5.6.2';
       const ASSETS_SRC = {
         balcony_wide: 'assets/bg/balcony_wide.jpg',
         kindergarten_bg: 'assets/bg/kindergarten_bg.jpg?v=5.4.8',
@@ -10556,6 +10670,257 @@
       let stageH = 520;
       let toastTimer = null;
 
+      // ---- Lobby Live Before/After Showcase & Hero Status ----
+      const LOBBY_SHOWCASE_PRESETS = [
+        { id: 43, theme: '🧸 玩具店' },
+        { id: 37, theme: '🧭 冒险之旅' },
+        { id: 5,  theme: '🏠 居家' },
+        { id: 7,  theme: '🎒 校园' },
+        { id: 16, theme: '🏕️ 户外' },
+        { id: 21, theme: '🎡 游乐园' },
+        { id: 25, theme: '🌊 水上乐园' },
+        { id: 31, theme: '🔧 修理厂' }
+      ];
+      let _lobbyShowcaseIdx = 0;
+      let _lobbyShowcaseRaf = null;
+      let _lobbyShowcaseInited = false;
+      let _lobbyCycleStart = 0;
+      let _lobbyDragging = false;
+      let _lobbyManualHoldUntil = 0;
+      let _lobbySweepProgress = 0;
+      let _lobbySparkledForCycle = false;
+      let _lobbyUserCelebrated = false;
+
+      function spawnLobbySparkles(isUserAction) {
+        const wrap = document.getElementById('lobby-preview-sparkles');
+        if (!wrap) return;
+        const spots = [
+          { x: 24, y: 32, sz: 15, d: 0 },
+          { x: 48, y: 24, sz: 18, d: 80 },
+          { x: 72, y: 38, sz: 16, d: 140 },
+          { x: 36, y: 66, sz: 14, d: 190 },
+          { x: 64, y: 68, sz: 17, d: 240 }
+        ];
+        spots.forEach(sp => {
+          setTimeout(() => {
+            const el = document.createElement('span');
+            el.className = 'lobby-sparkle-dot';
+            el.textContent = '✦';
+            el.style.left = sp.x + '%';
+            el.style.top = sp.y + '%';
+            el.style.fontSize = sp.sz + 'px';
+            wrap.appendChild(el);
+            setTimeout(() => el.remove(), 900);
+          }, sp.d);
+        });
+        if (isUserAction && typeof sfx !== 'undefined' && sfx && typeof sfx.playCollect === 'function') {
+          try { sfx.init(); sfx.playCollect(); } catch (_) {}
+        }
+      }
+
+      function applyLobbySweepProgress(p, showHandle) {
+        const clamped = Math.max(0, Math.min(1, p));
+        _lobbySweepProgress = clamped;
+        const beforeEl = document.getElementById('lobby-preview-before');
+        const beamEl = document.getElementById('lobby-preview-beam');
+        const handleEl = document.getElementById('lobby-preview-handle');
+        const tagBefore = document.getElementById('lobby-tag-before');
+        const tagAfter = document.getElementById('lobby-tag-after');
+
+        const skew = 6.5;
+        const cx = clamped * (100 + skew * 2) - skew;
+        const topX = cx + skew;
+        const botX = cx - skew;
+        if (beforeEl) {
+          if (clamped <= 0.002) {
+            beforeEl.style.clipPath = 'none';
+          } else if (clamped >= 0.998) {
+            beforeEl.style.clipPath = 'polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)';
+          } else {
+            beforeEl.style.clipPath = `polygon(${topX.toFixed(2)}% 0%, 100% 0%, 100% 100%, ${botX.toFixed(2)}% 100%)`;
+          }
+        }
+        if (beamEl) {
+          beamEl.style.left = cx.toFixed(2) + '%';
+          const beamVisible = showHandle || (clamped > 0.015 && clamped < 0.985);
+          beamEl.style.opacity = beamVisible ? '1' : '0';
+        }
+        if (handleEl) {
+          handleEl.style.opacity = showHandle ? '1' : '0.88';
+        }
+        if (tagBefore) tagBefore.style.opacity = clamped < 0.82 ? '1' : '0';
+        if (tagAfter) tagAfter.style.opacity = clamped > 0.22 ? '1' : '0';
+      }
+
+      function renderLobbyShowcase(idx, withFade) {
+        const preset = LOBBY_SHOWCASE_PRESETS[idx] || LOBBY_SHOWCASE_PRESETS[0];
+        _lobbyShowcaseIdx = idx;
+        const lvl = LEVELS[preset.id];
+        if (!lvl) return;
+        const vp = document.getElementById('lobby-preview-viewport');
+        const bgEl = document.getElementById('lobby-preview-bg');
+        const beforeImgEl = document.getElementById('lobby-preview-before-img');
+        const stripEl = document.getElementById('lobby-theme-strip');
+
+        const applyImgs = () => {
+          if (bgEl && ASSETS_SRC[lvl.bg]) bgEl.src = ASSETS_SRC[lvl.bg];
+          if (beforeImgEl) beforeImgEl.src = `assets/preview/before_l${lvl.id}.jpg?v=${APP_VERSION}`;
+          _lobbyCycleStart = performance.now();
+          _lobbySparkledForCycle = false;
+          _lobbyUserCelebrated = false;
+          applyLobbySweepProgress(0, false);
+        };
+
+        if (withFade && vp) {
+          vp.style.opacity = '0.35';
+          setTimeout(() => {
+            applyImgs();
+            vp.style.opacity = '1';
+          }, 180);
+        } else {
+          applyImgs();
+        }
+
+        const nameEl = document.getElementById('lobby-theme-name');
+        const counterEl = document.getElementById('lobby-theme-counter');
+        const dotsEl = document.getElementById('lobby-theme-dots');
+        if (nameEl) nameEl.textContent = preset.theme;
+        if (counterEl) counterEl.textContent = `${idx + 1} / ${LOBBY_SHOWCASE_PRESETS.length}`;
+        if (dotsEl) {
+          dotsEl.innerHTML = LOBBY_SHOWCASE_PRESETS.map((p, i) => {
+            const active = i === idx;
+            const cls = active
+              ? 'w-4 bg-[#4a3525]'
+              : 'w-1.5 bg-[#d4be98] hover:bg-[#b89b72]';
+            return `<button type="button" data-showcase-idx="${i}" aria-label="${p.theme}" title="${p.theme}" class="h-1.5 rounded-full transition-all duration-200 ${cls}"></button>`;
+          }).join('');
+        }
+      }
+
+      function stopLobbyShowcaseLoop() {
+        if (_lobbyShowcaseRaf) {
+          cancelAnimationFrame(_lobbyShowcaseRaf);
+          _lobbyShowcaseRaf = null;
+        }
+      }
+
+      function startLobbyShowcaseAuto() {
+        stopLobbyShowcaseLoop();
+        _lobbyCycleStart = performance.now();
+        _lobbySparkledForCycle = false;
+        const tick = (now) => {
+          if (state.screen !== 'lobby') {
+            _lobbyShowcaseRaf = null;
+            return;
+          }
+          if (!_lobbyDragging && now >= _lobbyManualHoldUntil) {
+            const elapsed = now - _lobbyCycleStart;
+            // 0..1150ms: full messy before | 1150..2950ms: golden diagonal sweep 0->1 | 2950..5000ms: full spotless after -> next scene
+            if (elapsed < 1150) {
+              applyLobbySweepProgress(0, false);
+            } else if (elapsed < 2950) {
+              const t = (elapsed - 1150) / 1800;
+              const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+              applyLobbySweepProgress(eased, false);
+            } else if (elapsed < 5050) {
+              applyLobbySweepProgress(1, false);
+              if (!_lobbySparkledForCycle) {
+                _lobbySparkledForCycle = true;
+                spawnLobbySparkles(false);
+              }
+            } else {
+              renderLobbyShowcase((_lobbyShowcaseIdx + 1) % LOBBY_SHOWCASE_PRESETS.length, true);
+            }
+          }
+          _lobbyShowcaseRaf = requestAnimationFrame(tick);
+        };
+        _lobbyShowcaseRaf = requestAnimationFrame(tick);
+      }
+
+      function initLobbyShowcaseOnce() {
+        if (_lobbyShowcaseInited) return;
+        _lobbyShowcaseInited = true;
+        const stripEl = document.getElementById('lobby-theme-strip');
+        if (stripEl) {
+          stripEl.addEventListener('click', (e) => {
+            const stepBtn = e.target.closest('[data-showcase-step]');
+            if (stepBtn) {
+              const step = Number(stepBtn.getAttribute('data-showcase-step'));
+              const total = LOBBY_SHOWCASE_PRESETS.length;
+              _lobbyManualHoldUntil = 0;
+              renderLobbyShowcase((_lobbyShowcaseIdx + step + total) % total, false);
+              return;
+            }
+            const dotBtn = e.target.closest('[data-showcase-idx]');
+            if (!dotBtn) return;
+            const idx = Number(dotBtn.getAttribute('data-showcase-idx'));
+            _lobbyManualHoldUntil = 0;
+            renderLobbyShowcase(idx, false);
+          });
+        }
+        const vp = document.getElementById('lobby-preview-viewport');
+        if (vp) {
+          const updateFromClientX = (clientX) => {
+            const rect = vp.getBoundingClientRect();
+            if (!rect.width) return;
+            const p = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+            applyLobbySweepProgress(p, true);
+            const hint = document.getElementById('lobby-drag-hint');
+            if (hint) hint.style.opacity = '0';
+            if (p >= 0.92 && !_lobbyUserCelebrated) {
+              _lobbyUserCelebrated = true;
+              spawnLobbySparkles(true);
+            } else if (p < 0.5) {
+              _lobbyUserCelebrated = false;
+            }
+          };
+          vp.addEventListener('pointerdown', (e) => {
+            _lobbyDragging = true;
+            try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+            updateFromClientX(e.clientX);
+          });
+          vp.addEventListener('pointermove', (e) => {
+            if (!_lobbyDragging) return;
+            updateFromClientX(e.clientX);
+          });
+          const endDrag = () => {
+            if (!_lobbyDragging) return;
+            _lobbyDragging = false;
+            _lobbyManualHoldUntil = performance.now() + 2600;
+            _lobbyCycleStart = performance.now() + 2600;
+          };
+          vp.addEventListener('pointerup', endDrag);
+          vp.addEventListener('pointercancel', endDrag);
+        }
+      }
+
+      function updateLobbyHeroUI() {
+        const totalLvls = Object.keys(LEVELS).length;
+        let clearedCnt = 0;
+        Object.keys(state.progress || {}).forEach(k => {
+          if (state.progress[k] && state.progress[k].stars > 0) clearedCnt += 1;
+        });
+        const masteredCnt = (typeof vocabState !== 'undefined' && vocabState && vocabState.mastered) ? vocabState.mastered.size : 0;
+        const statPill = document.getElementById('lobby-stat-pill');
+        if (statPill) {
+          if (clearedCnt > 0 || masteredCnt > 0) {
+            statPill.innerHTML = `<span>✨</span><span>已整理 ${clearedCnt}/${totalLvls} 场景 · 已学 ${masteredCnt} 词</span>`;
+          } else {
+            statPill.innerHTML = `<span>✨</span><span>${totalLvls} 手绘场景 · 320+ 美式词</span>`;
+          }
+        }
+        const curLvl = LEVELS[state.currentLevelId] || LEVELS[1];
+        const draft = (typeof getLevelDraft === 'function') ? getLevelDraft(curLvl.id) : null;
+        const ctaMain = document.getElementById('lobby-cta-main');
+        if (draft && Array.isArray(draft.remainingIds) && draft.remainingIds.length > 0) {
+          if (ctaMain) ctaMain.textContent = '▶ 继续整理';
+          lobbyCurLvl.textContent = `第 ${curLvl.id} 关 · 剩 ${draft.remainingIds.length} 件`;
+        } else {
+          if (ctaMain) ctaMain.textContent = '▶ 开始整理';
+          lobbyCurLvl.textContent = `第 ${curLvl.id} 关 · ${curLvl.title}`;
+        }
+      }
+
       function switchScreen(name) {
         state.screen = name;
         screenLobby.classList.toggle('hidden', name !== 'lobby');
@@ -10565,8 +10930,13 @@
         if (name === 'levels') renderLevelSelect();
         if (name === 'vocab' && typeof renderVocabScreen === 'function') renderVocabScreen();
         if (name === 'lobby') {
-          lobbyCurLvl.textContent = `第${state.currentLevelId}关`;
+          initLobbyShowcaseOnce();
+          updateLobbyHeroUI();
+          renderLobbyShowcase(_lobbyShowcaseIdx, false);
+          startLobbyShowcaseAuto();
           if (typeof updateLobbyVocabBadge === 'function') updateLobbyVocabBadge();
+        } else {
+          stopLobbyShowcaseLoop();
         }
         if (name === 'game') requestAnimationFrame(resizeCanvas);
       }
@@ -11079,7 +11449,7 @@
               sfx.init();
               openEnglishQuiz({
                 title: '🎓 解锁第 3 分类箱',
-                required: 2,
+                required: isDevMode() ? 1 : 5,
                 allowFollowUnlock: true,
                 onSuccess: () => {
                   const nextCat = popNextDistinctCat(idx);
@@ -11146,7 +11516,7 @@
               sfx.init();
               openEnglishQuiz({
                 title: '🎓 解锁临时槽位',
-                required: 1,
+                required: isDevMode() ? 1 : 3,
                 allowFollowUnlock: true,
                 onSuccess: () => {
                   state.unlockedSlots = Math.min(7, state.unlockedSlots + 1);
@@ -11550,7 +11920,7 @@
             ? '✨ 整理完成 · 整洁如新'
             : (showAfter ? '✨ 整理后 · 点图对比' : '📷 整理前 · 点图对比');
         }
-        modalBadge.textContent = (!hasBefore || showAfter) ? '整理完毕！' : '整理对比（整理前）';
+        // Win modal hides top badge capsule to keep action buttons visible above the fold
       }
 
       if (modalPolaroidFrame) {
@@ -11741,6 +12111,7 @@
         };
         winCeremony.rafCount = requestAnimationFrame(tickCount);
 
+        modalStars.className = 'text-xl leading-none shrink-0';
         modalStars.innerHTML = Array.from({ length: stars }, (_, idx) =>
           `<span class="star-slot" data-star-idx="${idx}">⭐</span>`
         ).join('');
@@ -11823,8 +12194,10 @@
           if (state.compareTimerId) clearInterval(state.compareTimerId);
           updatePolaroidPreview(true);
 
-          modalBadge.className = 'inline-block px-4 py-1 rounded-full bg-amber-400 text-[#3d291a] text-sm font-black mb-3 border-2 border-[#4a3525]';
-          modalSub.textContent = '本次整理耗时';
+          modalBadge.className = 'hidden';
+          const _winCollectTip = document.getElementById('modal-collect-tip');
+          if (_winCollectTip) _winCollectTip.classList.remove('hidden');
+          modalSub.textContent = '耗时';
           renderWinVocab(state.currentLevelId);
           if (typeof submitRankScoreIfSupported === 'function') submitRankScoreIfSupported();
           btnModalUnlock.classList.add('hidden');
@@ -11979,10 +12352,13 @@
         if (modalUnlockCard) modalUnlockCard.classList.add('hidden');
         if (btnModalAdmire) btnModalAdmire.classList.add('hidden');
         modalBgPreview.src = ASSETS_SRC[lvl.bg];
-        modalBadge.textContent = '失败';
-        modalBadge.className = 'inline-block px-4 py-1 rounded-full bg-rose-500 text-white text-sm font-black mb-3 border-2 border-[#4a3525]';
-        modalSub.textContent = '临时槽位已满 · 已坚持';
+        modalBadge.textContent = '槽位已满';
+        modalBadge.className = 'inline-block px-4 py-0.5 rounded-full bg-rose-500 text-white text-xs font-black mb-2 border-2 border-[#4a3525]';
+        const _failCollectTip = document.getElementById('modal-collect-tip');
+        if (_failCollectTip) _failCollectTip.classList.add('hidden');
+        modalSub.textContent = '已坚持';
         modalTime.textContent = fmtTime(state.seconds);
+        modalStars.className = 'w-full text-[11.5px] font-bold text-[#7a5a3a] text-center pt-1 mt-0.5 border-t border-[#e5d5b7]';
         modalStars.textContent = '💡 优先收集顶部箱子物品';
         const vocabSec = document.getElementById('modal-vocab-section');
         if (vocabSec) vocabSec.classList.add('hidden');
@@ -13114,6 +13490,8 @@
         const canFollowUnlock = !!allowFollowUnlock && !isAuthorFollowed();
         quizSession = { title, required, solved: 0, onSuccess, customPool: customPool || null, quizType: quizType || null, allowShareUnlock: canShareUnlock, allowFollowUnlock: canFollowUnlock, usedInSession: new Set(), locked: false, timer: null };
         quizTitleEl.textContent = title;
+        const quizCollectTip = document.getElementById('quiz-collect-tip');
+        if (quizCollectTip) quizCollectTip.classList.toggle('hidden', !allowFollowUnlock);
         if (quizFollowBar) {
           quizFollowBar.classList.toggle('hidden', !(canShareUnlock || canFollowUnlock));
           if (btnQuizShareUnlock) btnQuizShareUnlock.classList.toggle('hidden', !canShareUnlock);
@@ -13338,7 +13716,7 @@
           sfx.init();
           openEnglishQuiz({
             title: '🎓 答题复活 (+1 槽位)',
-            required: 1,
+            required: isDevMode() ? 1 : 3,
             allowFollowUnlock: true,
             onSuccess: () => {
               state.unlockedSlots += 1;
