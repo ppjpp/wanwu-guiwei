@@ -40,10 +40,10 @@
     <h1>《万物归位》完整游戏策划案与工程规范 v5.0</h1>
     <p style="margin:0;color:var(--muted);">唯一现行事实源（Single Source of Truth）· 直接对齐 <code>index.html</code>、<code>scripts/validate_levels.py</code> 与 <code>scripts/surface_grounding.py</code>（全 48 关生效）。</p>
     <div class="meta-row">
-      <span class="pill accent">v5.6.7 权威基线（48 关 · 8 大主题 · Gate 1–9 确定性门禁与零缺失离线包管线）</span>
+      <span class="pill accent">v5.6.8 权威基线（48 关 · 8 大主题 · 317 标准美式词库与语音/音效升级）</span>
       <span class="pill mint">48 关 · 8 大主题（各满 6 关 / 方案 A）</span>
       <span class="pill">495 注册资源 · 446 离线掩码</span>
-      <span class="pill">324 美式英语词条（General American IPA）</span>
+      <span class="pill">317 美式英语词条（Title Case · General American IPA）</span>
       <span class="pill">Gate 1–8 + 承重面脚印门禁 · 小红书整包 ZIP ≤ 10 MiB</span>
     </div>
   </header>
@@ -217,6 +217,7 @@
   <section id="s7" class="card">
     <h2>七、版本变更摘要与历史归档</h2>
     <ul>
+      <li><strong>v5.6.8（2026-12-03）</strong>：① 中英词表全面精校：修复 3 处图词不符（<code>躺倒红机器 → 躺倒红机器人</code>、<code>beach_sunglasses_coral</code> <code>黑墨镜 → 粉墨镜</code>、<code>kg_bag_hung</code> 统一为 <code>粉色书包</code>），清理 13 个僵尸词条与重复 <code>lollipop</code>，全词库 349 个在用标签统一为 <strong>317 个首字母大写（Title Case）美式英语词条</strong>；在 <code>buildVocabIndex()</code> 中新增 <code>WORD_ZH_OVERRIDE</code>（22 个多标签复用词强制展示泛指中文），并强化 Gate 5B 校验（零僵尸键、100% Title Case、图词唯一性守护）；② 语音引擎 <code>VoiceEngine</code> 加固：统一转小写请求有道接口、改为每次新建独立 <code>new Audio(url)</code> 解决不支持 <code>Accept-Ranges</code> 流的连点静默问题，改用 <code>ontimeupdate</code> 真实进度（<code>&gt; 0.04s</code>）校验起播并保留 1.2 秒自动兜底，本地兜底严格优先系统离线美音（<code>localService</code>）；③ 交互与音效升级：点击被遮挡物品移除「被挡住了」文字气泡、改配 4 组不规则多频段预烘焙 PCM 自然揉纸团音效（附 HTML5 WAV 兜底），并新增全局首次交互自动唤醒 Safari <code>AudioContext</code> 防止刷新后 BGM/音效静默。</li>
       <li><strong>v5.6.7（2026-12-03）</strong>：① 彻底修复小红书离线包 36 处 CSS 缺口：提取独立基础样式 <code>scripts/tailwind_base.css</code>，新增零外部依赖编译器 <code>scripts/tw_compile.py</code>（100% 覆盖 <code>missing = 0</code> 断言）与版本号一致性断言接入 <code>build_minitool.py</code>，同时为 <code>#victory-ceremony-layer</code> / <code>#btn-back-to-result</code> 补充内联 <code>z-index: 45/46</code> 双保险；② <code>validate_levels.py</code> 消除 <code>set</code> 遍历随机抖动（跨随机种子极差归零），将 Gate 2C/2D 升级为阻断级 <code>errors</code>、清理废弃 <code>dining</code> 规则，并新增 Gate 7 掩码 1:1 覆盖校验与 Gate 9 承重面精准落位审计（17 关阻断 / 31 关提醒）；③ 新增 <code>scripts/gen_sprite_masks.py</code> 离线掩码生成器并接入 <code>release_prep.py</code>，补全 <code>.gitignore</code> 防止误提交大文件，同步策划案数值与 Gate 2D 品类参考区间口径。</li>
       <li><strong>v5.6.6（2026-12-03）</strong>：① 完成全 48 关分类纯度与零素材浪费体系改造：水上乐园（L25–L30）精简至 12–14 类、修理厂（L31–L36）合并 <code>mech_part → auto_part</code> 实现全 48 关 Gate 2C 零冲突、L9 拆分为「餐具 + 早餐」、玩具店（L43–L48）与冒险之旅（L37–L42）落地「原则 6」单品直呼其名 + 10 张同款换色变体（495 注册资源 / 446 离线掩码 / 324 美式词条）按子主题错峰轮换；② 升级 <code>findNextDistinctCatIdx</code> 封箱补位同槽防连刷，对 5 个重灾关（L10/L33/L34/L36/L45）单品类箱数压至 ≤ 25%（≤ 5 箱）并清零全部静态相邻同品类（L31/L32/L36），同步写入 Gate 2D 队列门禁与 8 主题预览图刷新；③ 落地单关断点续玩与防误存铁律（未收纳不保存、全局仅保留 1 个进行中关卡、修复大厅 <code>draft.itemIds</code> 续玩提示）；④ 统一 L45 <code>toy_brick_castle_xl</code> 中英文为「城堡积木盒 / <code>Castle Brick Box</code>」。</li>
       <li><strong>v5.6.5（2026-12-03）</strong>：① 参考 L25 清爽配方重处理 L43《奇趣玩具屋》底图并统一 <code>APP_VERSION = 'v5.6.5'</code>，修复 <code>ASSETS_SRC</code> 尾部追加 <code>?v=ASSET_VER</code> 导致自带 <code>?v=</code> 路径出现双重查询参数的隐患；② 精准调优 L44《复古街机厅》（3.33 → 3.00/5，回归 ⭐ 标准 3★）与 L24《梦幻摩天轮广场》（2.93 → 3.73/5，回归 🔥 挑战 4★），实现全 8 大主题完整双轮阶梯波浪；③ 全文同步 v5.0 策划案至 48 关 / 8 大主题 / 485 注册资源 / 436 离线掩码 / 324 美式词条及 5/3 题解锁规则。</li>

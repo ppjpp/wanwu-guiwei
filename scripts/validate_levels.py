@@ -695,6 +695,27 @@ def main():
     if uk_hits:
         errors.append(f"Gate 5 · 检测到英式词汇/拼写: {uk_hits[:6]}")
 
+    # Gate 5B: Dead ITEM_EN_MAP keys + Title Case consistency + conflicting sprite-label check
+    live_labels = {it["label"] for lid in target_ids for it in levels[str(lid)]["items"]}
+    dead_en_keys = sorted(set(item_en.keys()) - live_labels)
+    if dead_en_keys:
+        errors.append(f"Gate 5 · ITEM_EN_MAP 存在未被引用的死条目 ({len(dead_en_keys)}): {dead_en_keys[:8]}")
+    non_title_ens = sorted({en for en in item_en.values() if en and en[0].islower()})
+    if non_title_ens:
+        errors.append(f"Gate 5 · ITEM_EN_MAP 存在未按首字母大写(Title Case)规范的词条 ({len(non_title_ens)}): {non_title_ens[:8]}")
+    else:
+        print(f"[PASS] Gate 5 · 词表纯净度校验通过（0 死条目、{len(set(item_en.values()))} 条纯美式 Title Case 全覆盖）")
+
+    # Guard against color/shape-mismatched sprite labels (e.g., coral sunglasses labeled black, plain pink bag labeled dino)
+    STRICT_UNIQUE_LABEL_SPRITES = {"beach_sunglasses_coral", "kg_bag_hung"}
+    sprite_labels = defaultdict(set)
+    for lid in target_ids:
+        for it in levels[str(lid)]["items"]:
+            sprite_labels[it["img"]].add(it["label"])
+    bad_sp_lbl = [f"{k}:{sorted(sprite_labels[k])}" for k in sorted(STRICT_UNIQUE_LABEL_SPRITES) if len(sprite_labels[k]) > 1]
+    if bad_sp_lbl:
+        errors.append(f"Gate 5 · 贴图与中文标签冲突: {', '.join(bad_sp_lbl)}")
+
     # Gate 6: Critical UI / Modal z-index checks
     if 'id="quiz-modal"' not in html_text or "z-[70]" not in html_text:
         errors.append("Gate 6 · #quiz-modal 缺失或未设置 z-[70] 层级（可能被结算弹窗遮挡）")

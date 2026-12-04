@@ -696,7 +696,7 @@
           <div class="text-[32px] leading-tight font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
           <div class="text-[11px] font-extrabold text-[#7a5a3a] mt-0.5 flex items-center justify-center gap-1">
             <span>手绘收纳解压 · 顺便记 320+ 美式词</span>
-            <span id="lobby-title-version" class="inline-block px-1.5 py-0.2 rounded-full text-[10px] text-[#8c6d4f]/80 cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.6.7</span>
+            <span id="lobby-title-version" class="inline-block px-1.5 py-0.2 rounded-full text-[10px] text-[#8c6d4f]/80 cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.6.8</span>
           </div>
         </div>
 
@@ -772,7 +772,7 @@
           </div>
         </div>
         <div class="mt-0.5 text-center">
-          <span id="lobby-version-tag" class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-extrabold text-[#4a3525]/65 bg-white/35 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.6.7</span>
+          <span id="lobby-version-tag" class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-extrabold text-[#4a3525]/65 bg-white/35 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.6.8</span>
         </div>
       </div>
     </div>
@@ -1245,7 +1245,7 @@
   <script src="assets/sprite_masks.js"></script>
   <script>
     (() => {
-      const APP_VERSION = 'v5.6.7';
+      const APP_VERSION = 'v5.6.8';
       // iOS Safari viewport lock: block browser-level pinch-zoom & page drag outside #scene-canvas
       if (typeof document !== 'undefined') {
         ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => {
@@ -1758,7 +1758,7 @@
         beach_seashell: 'assets/sprites/beach_seashell.png',
         beach_conch: 'assets/sprites/beach_conch.png',
       };
-      const ASSET_VER = '5.6.7';
+      const ASSET_VER = '5.6.8';
       Object.keys(ASSETS_SRC).forEach(k => { if (!ASSETS_SRC[k].includes('?')) ASSETS_SRC[k] += `?v=${ASSET_VER}`; });
 
       const LEVELS = {
@@ -2366,7 +2366,7 @@
             { id: 'l6_30', img: 'hanger_wood', label: '木衣架', cat: 'hanger', x: 88.8, y: 74.4, w: 5, rot: 4, z: 30, bgAligned: true, sy: 0.9 },
             { id: 'l6_31', img: 'hanger_wood', label: '木衣架', cat: 'hanger', x: 22.0, y: 50.4, w: 5, rot: -12, z: 31, bgAligned: true, sy: 0.9 },
             { id: 'l6_32', img: 'hanger_dark', label: '深衣架', cat: 'hanger', x: 33.2, y: 42.4, w: 5, rot: -4, z: 32, bgAligned: true, sy: 0.9 },
-            { id: 'l6_33', img: 'kg_bag_hung', label: '恐龙书包', cat: 'backpack', x: 88.4, y: 24.5, w: 5.5, rot: 0, z: 33, bgAligned: true, hookX: 88.4, hookY: 21.5 },
+            { id: 'l6_33', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 88.4, y: 24.5, w: 5.5, rot: 0, z: 33, bgAligned: true, hookX: 88.4, hookY: 21.5 },
             { id: 'l6_34', img: 'kg_bag_bear', label: '小熊书包', cat: 'backpack', x: 17.2, y: 85.5, w: 5.8, rot: 0, z: 120, bgAligned: true, sy: 0.95 },
             { id: 'l6_35', img: 'kg_bag_bear', label: '小熊书包', cat: 'backpack', x: 34.0, y: 32.8, w: 5.8, rot: 0, z: 35, bgAligned: true, sy: 0.95 },
             { id: 'l6_36', img: 'camp_backpack', label: '登山包', cat: 'backpack', x: 80.56, y: 82.1, w: 5.8, rot: -4, z: 36, bgAligned: true, sy: 0.95 },
@@ -2642,7 +2642,7 @@
             { id: 'l8_26', img: 'hat_cap_red', label: '鸭舌帽', cat: 'hat', x: 73.4, y: 33.5, w: 4.7, rot: -3, z: 26, bgAligned: true, sy: 0.82 },
             { id: 'l8_27', img: 'hat_straw', label: '草帽', cat: 'hat', x: 33.8, y: 64.0, w: 5.3, rot: -7, z: 27, bgAligned: true, sy: 0.82 },
             { id: 'l8_28', img: 'hat_bucket_blue', label: '渔夫帽', cat: 'hat', x: 56.1, y: 85.6, w: 5.2, rot: 3, z: 28, bgAligned: true, sy: 0.82 },
-            { id: 'l8_29', img: 'kg_bag_hung', label: '恐龙书包', cat: 'backpack', x: 9.2, y: 24.5, w: 5.3, rot: 0, z: 29, bgAligned: true, hookX: 9, hookY: 16.5 },
+            { id: 'l8_29', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 9.2, y: 24.5, w: 5.3, rot: 0, z: 29, bgAligned: true, hookX: 9, hookY: 16.5 },
             { id: 'l8_30', img: 'kg_bag_dino', label: '恐龙书包', cat: 'backpack', x: 22.5, y: 73.2, w: 5.5, rot: -4, z: 30, bgAligned: true, sy: 0.94 },
             { id: 'l8_31', img: 'kg_bag_bear', label: '小熊书包', cat: 'backpack', x: 92.0, y: 43.2, w: 5.5, rot: 7, z: 31, bgAligned: true, sy: 0.94 },
             { id: 'l8_32', img: 'kg_bag_dino', label: '恐龙书包', cat: 'backpack', x: 20.91, y: 34.46, w: 5.5, rot: 4, z: 32, bgAligned: true, sy: 0.94 },
@@ -2783,7 +2783,7 @@
             { id: 'l9_18', img: 'kg_apron_yellow', label: '画画围裙', cat: 'apron', x: 80.4, y: 72.8, w: 5.6, rot: 2, z: 22, bgAligned: true, sy: 0.86 },
             { id: 'l9_19', img: 'kg_apron', label: '画画围裙', cat: 'apron', x: 28.4, y: 76.0, w: 5.6, rot: 3, z: 22, bgAligned: true, sy: 0.86 },
             { id: 'l9_20', img: 'kg_apron_pink', label: '画画围裙', cat: 'apron', x: 16.4, y: 63.2, w: 5.6, rot: 0, z: 8, bgAligned: true, sy: 0.86 },
-            { id: 'l9_21', img: 'kg_bag_hung', label: '恐龙书包', cat: 'backpack', x: 16, y: 22, w: 5.3, rot: 0, z: 21, bgAligned: true, hookX: 16.3, hookY: 14.5 },
+            { id: 'l9_21', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 16, y: 22, w: 5.3, rot: 0, z: 21, bgAligned: true, hookX: 16.3, hookY: 14.5 },
             { id: 'l9_22', img: 'kg_bag_dino', label: '恐龙书包', cat: 'backpack', x: 11.6, y: 56.8, w: 5.5, rot: 3, z: 29, bgAligned: true, sy: 0.94 },
             { id: 'l9_23', img: 'kg_bag_bear', label: '小熊书包', cat: 'backpack', x: 24.33, y: 55.61, w: 5.5, rot: 4, z: 29, bgAligned: true, sy: 0.94 },
             { id: 'l9_24', img: 'kg_bag_dino', label: '恐龙书包', cat: 'backpack', x: 18.0, y: 65.6, w: 5.5, rot: 1, z: 29, bgAligned: true, sy: 0.94 },
@@ -2919,7 +2919,7 @@
             { id: 'cups', name: '水杯', icon: 'kg_cup_straw', total: 5 },
           ],
           items: [
-            { id: 'l14_h1', img: 'kg_bag_hung', label: '小熊书包', cat: 'backpack', x: 6.4, y: 23, w: 5.3, rot: 0, z: 22, bgAligned: true, hookX: 6.4, hookY: 17.5 },
+            { id: 'l14_h1', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 6.4, y: 23, w: 5.3, rot: 0, z: 22, bgAligned: true, hookX: 6.4, hookY: 17.5 },
             { id: 'l14_h2', img: 'l6_rack_hat', label: '绿渔夫帽', cat: 'hat', x: 10.4, y: 18.5, w: 4.7, rot: 0, z: 22, bgAligned: true, hookX: 10.4, hookY: 13.2 },
             { id: 'l14_h3', img: 'l6_rack_mug', label: '露营杯', cat: 'cups', x: 18.4, y: 12.2, w: 3.4, rot: 0, z: 22, bgAligned: true, hookX: 18.4, hookY: 4.5 },
             { id: 'l14_d1', img: 'draped_scarf_mustard', label: '条纹围巾', cat: 'cloth', x: 71.2, y: 69.5, w: 4.6, rot: -10, z: 22, bgAligned: true },
@@ -3078,7 +3078,7 @@
             { id: 'l11_18', img: 'hat_bucket_pink', label: '渔夫帽', cat: 'hat', x: 49.66, y: 82.84, w: 5.2, rot: -2, z: 18, bgAligned: true, sy: 0.82 },
             { id: 'l11_19', img: 'hat_cap_red', label: '鸭舌帽', cat: 'hat', x: 9.8, y: 20.5, w: 4.7, rot: -8, z: 19, bgAligned: true, sy: 0.82 },
             { id: 'l11_20', img: 'hat_straw', label: '草帽', cat: 'hat', x: 41.01, y: 37.69, w: 5.3, rot: 5, z: 20, bgAligned: true, sy: 0.82 },
-            { id: 'l11_21', img: 'kg_bag_hung', label: '恐龙书包', cat: 'backpack', x: 89.4, y: 48.2, w: 5.5, rot: 0, z: 21, bgAligned: true, hookX: 89.2, hookY: 44.5 },
+            { id: 'l11_21', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 89.4, y: 48.2, w: 5.5, rot: 0, z: 21, bgAligned: true, hookX: 89.2, hookY: 44.5 },
             { id: 'l11_22', img: 'kg_bag_dino', label: '恐龙书包', cat: 'backpack', x: 15.2, y: 85.34, w: 5.5, rot: 3, z: 22, bgAligned: true, sy: 0.94 },
             { id: 'l11_23', img: 'kg_bag_bear', label: '小熊书包', cat: 'backpack', x: 9.9, y: 18.7, w: 5.5, rot: -1, z: 23, bgAligned: true, sy: 0.94 },
             { id: 'l11_24', img: 'kg_bag_dino', label: '恐龙书包', cat: 'backpack', x: 53.63, y: 56.24, w: 5.5, rot: 7, z: 24, bgAligned: true, sy: 0.94 },
@@ -3236,7 +3236,7 @@
             { id: 'l12_28', img: 'kg_sticker_book', label: '贴纸本', cat: 'pic_book', x: 82.8, y: 55.2, w: 5.2, rot: 0, z: 28, bgAligned: true, sy: 0.84 },
             { id: 'l12_29', img: 'kg_book_star', label: '星空绘本', cat: 'pic_book', x: 76.4, y: 48.8, w: 4.9, rot: 2, z: 29, bgAligned: true, sy: 0.82 },
             { id: 'l12_30', img: 'kg_book_dino', label: '恐龙绘本', cat: 'pic_book', x: 62.8, y: 64.8, w: 4.9, rot: 3, z: 30, bgAligned: true, sy: 0.82 },
-            { id: 'l12_31', img: 'kg_bag_hung', label: '小熊书包', cat: 'backpack', x: 84.2, y: 17.5, w: 5.3, rot: 0, z: 31, bgAligned: true, hookX: 83.8, hookY: 8.5 },
+            { id: 'l12_31', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 84.2, y: 17.5, w: 5.3, rot: 0, z: 31, bgAligned: true, hookX: 83.8, hookY: 8.5 },
             { id: 'l12_32', img: 'kg_bag_dino', label: '恐龙书包', cat: 'backpack', x: 59.6, y: 88.8, w: 5.5, rot: 8, z: 32, bgAligned: true, sy: 0.94 },
             { id: 'l12_33', img: 'kg_bag_bear', label: '小熊书包', cat: 'backpack', x: 51.6, y: 79.2, w: 5.5, rot: 5, z: 33, bgAligned: true, sy: 0.94 },
             { id: 'l12_34', img: 'kg_bag_dino', label: '恐龙书包', cat: 'backpack', x: 81.0, y: 48.1, w: 5.5, rot: -2, z: 34, bgAligned: true, sy: 0.94 },
@@ -4254,7 +4254,7 @@
           items: [
             { id: 'l16_h1', img: 'l6_rope_hat', label: '草帽', cat: 'hat', x: 4.8, y: 37.36, w: 4.7, rot: 0, z: 5, bgAligned: true, hookX: 4.8, hookY: 34.36 },
             { id: 'l16_h2', img: 'l6_rack_hat', label: '绿渔夫帽', cat: 'hat', x: 9.5, y: 35.8, w: 4.7, rot: 0, z: 5, bgAligned: true, hookX: 9.5, hookY: 32.8 },
-            { id: 'l16_h3', img: 'kg_bag_hung', label: '恐龙书包', cat: 'backpack', x: 14.2, y: 34.13, w: 5.5, rot: 0, z: 5, bgAligned: true, hookX: 14.2, hookY: 31.13 },
+            { id: 'l16_h3', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 14.2, y: 34.13, w: 5.5, rot: 0, z: 5, bgAligned: true, hookX: 14.2, hookY: 31.13 },
             { id: 'l16_d4', img: 'draped_edge_pants_clean', label: '牛仔长裤', cat: 'cloth', x: 54.5, y: 84.7, w: 5.8, rot: 0, z: 18, bgAligned: true, edgeX: 54.5, edgeY: 82.7, edgeDir: '/' },
             { id: 'l16_d5', img: 'draped_edge_blanket_pink', label: '小毛毯', cat: 'blanket', x: 60.5, y: 76.33, w: 6, rot: 0, z: 18, bgAligned: true, edgeX: 60.5, edgeY: 74.33, edgeDir: '/' },
             { id: 'l16_d6', img: 'draped_edge_blanket_blue', label: '小毛毯', cat: 'blanket', x: 93.2, y: 76.1, w: 6, rot: 0, z: 18, bgAligned: true, flipX: true, edgeX: 93.2, edgeY: 74.1, edgeDir: '\\' },
@@ -4280,7 +4280,7 @@
             { id: 'l16_30', img: 'park_bubble_bottle', label: '星星泡泡瓶', cat: 'park_toy', x: 64.2, y: 86.4, w: 3, rot: -2, z: 25, bgAligned: true, sy: 0.96 },
             { id: 'l16_31', img: 'hat_bucket_blue', label: '渔夫帽', cat: 'hat', x: 64.05, y: 91.47, w: 5.4, rot: 12, z: 24, bgAligned: true, sy: 0.92 },
             { id: 'l16_33', img: 'park_popcorn', label: '爆米花', cat: 'park_snack', x: 37.66, y: 43.3, w: 3.6, rot: 2, z: 16, bgAligned: true, sy: 0.96 },
-            { id: 'l16_39', img: 'beach_sunglasses_coral', label: '黑墨镜', cat: 'sunglasses', x: 53.11, y: 50.26, w: 4.3, rot: 8, z: 14, bgAligned: true, sy: 0.9 },
+            { id: 'l16_39', img: 'beach_sunglasses_coral', label: '粉墨镜', cat: 'sunglasses', x: 53.11, y: 50.26, w: 4.3, rot: 8, z: 14, bgAligned: true, sy: 0.9 },
             { id: 'l16_48', img: 'hat_cap_red', label: '鸭舌帽', cat: 'hat', x: 16.04, y: 79.07, w: 4.8, rot: 8, z: 21, bgAligned: true, sy: 0.92 },
             { id: 'l16_55', img: 'hat_blue', label: '蓝遮阳帽', cat: 'hat', x: 78.65, y: 75.67, w: 5.4, rot: 0, z: 23, bgAligned: true, sy: 0.92 },
             { id: 'l16_58', img: 'hat_cap_yellow', label: '鸭舌帽', cat: 'hat', x: 58.85, y: 46.1, w: 4.8, rot: 0, z: 13, bgAligned: true, sy: 0.92 },
@@ -4310,7 +4310,7 @@
             { id: 'l16_36', img: 'park_balloon', label: '爱心气球', cat: 'park_toy', x: 65.3, y: 68.98, w: 4.8, rot: 0, z: 21, bgAligned: true, sy: 0.98 },
             { id: 'l16_37', img: 'park_corndog', label: '玉米热狗棒', cat: 'park_snack', x: 33.43, y: 45.03, w: 3.4, rot: 0, z: 14, bgAligned: true, sy: 0.94 },
             { id: 'l16_38', img: 'soda_blue', label: '蓝易拉罐', cat: 'can', x: 14.86, y: 74.53, w: 2.6, rot: 4, z: 26, bgAligned: true, sy: 0.96 },
-            { id: 'l16_40', img: 'beach_sunglasses_coral', label: '黑墨镜', cat: 'sunglasses', x: 19.8, y: 91.69, w: 4.3, rot: -8, z: 26, bgAligned: true, sy: 0.9 },
+            { id: 'l16_40', img: 'beach_sunglasses_coral', label: '粉墨镜', cat: 'sunglasses', x: 19.8, y: 91.69, w: 4.3, rot: -8, z: 26, bgAligned: true, sy: 0.9 },
             { id: 'l16_41', img: 'park_balloon', label: '爱心气球', cat: 'park_toy', x: 68.78, y: 89.87, w: 4.8, rot: 0, z: 22, bgAligned: true, sy: 0.98 },
             { id: 'l16_42', img: 'soda_can', label: '红易拉罐', cat: 'can', x: 35.88, y: 89.67, w: 2.6, rot: 4, z: 25, bgAligned: true, sy: 0.96 },
             { id: 'l16_43', img: 'park_ticket', label: '游园门票', cat: 'ticket', x: 88.52, y: 47.38, w: 3.3, rot: -5, z: 17, bgAligned: true, sy: 0.92 },
@@ -4328,7 +4328,7 @@
             { id: 'l16_57', img: 'beach_sunglasses_black', label: '黑墨镜', cat: 'sunglasses', x: 22.89, y: 74.96, w: 4.3, rot: 0, z: 23, bgAligned: true, sy: 0.9 },
             { id: 'l16_59', img: 'drink_water', label: '矿泉水瓶', cat: 'can', x: 19.52, y: 74.65, w: 2.7, rot: 0, z: 20, bgAligned: true, sy: 0.96 },
             { id: 'l16_60', img: 'hat_blue', label: '蓝遮阳帽', cat: 'hat', x: 12.12, y: 89.28, w: 5.4, rot: -8, z: 22, bgAligned: true, sy: 0.92 },
-            { id: 'l16_62', img: 'beach_sunglasses_coral', label: '黑墨镜', cat: 'sunglasses', x: 79.12, y: 82.08, w: 4.3, rot: -8, z: 21, bgAligned: true, sy: 0.9 },
+            { id: 'l16_62', img: 'beach_sunglasses_coral', label: '粉墨镜', cat: 'sunglasses', x: 79.12, y: 82.08, w: 4.3, rot: -8, z: 21, bgAligned: true, sy: 0.9 },
             { id: 'l16_63', img: 'park_corndog', label: '玉米热狗棒', cat: 'park_snack', x: 38.65, y: 79.1, w: 3.4, rot: 0, z: 14, bgAligned: true, sy: 0.94 },
             { id: 'l16_64', img: 'park_popcorn', label: '爆米花', cat: 'park_snack', x: 60.31, y: 68.26, w: 3.6, rot: 4, z: 24, bgAligned: true, sy: 0.96 },
             { id: 'l16_65', img: 'drink_water', label: '矿泉水瓶', cat: 'can', x: 77.29, y: 68.55, w: 2.7, rot: 4, z: 22, bgAligned: true, sy: 0.96 },
@@ -4391,7 +4391,7 @@
             { id: 'l20_14', img: 'park_camera_pink', label: '拍立得相机', cat: 'camera', x: 16.5, y: 70.6, w: 3.8, rot: 5, z: 6, bgAligned: true, sy: 0.94 },
             { id: 'l20_15', img: 'park_camera_yellow', label: '拍立得相机', cat: 'camera', x: 42.0, y: 81.9, w: 3.8, rot: 0, z: 7, bgAligned: true, sy: 0.94 },
             { id: 'l20_16', img: 'park_camera', label: '拍立得相机', cat: 'camera', x: 17.2, y: 63.5, w: 3.8, rot: 0, z: 16, bgAligned: true, sy: 0.94 },
-            { id: 'l20_17', img: 'kg_bag_hung', label: '恐龙书包', cat: 'backpack', x: 92.2, y: 29.88, w: 5.5, rot: 0, z: 17, bgAligned: true, hookX: 92.2, hookY: 26.88 },
+            { id: 'l20_17', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 92.2, y: 29.88, w: 5.5, rot: 0, z: 17, bgAligned: true, hookX: 92.2, hookY: 26.88 },
             { id: 'l20_18', img: 'camp_backpack', label: '登山包', cat: 'backpack', x: 23.3, y: 79.7, w: 5.8, rot: 0, z: 18, bgAligned: true, sy: 0.95 },
             { id: 'l20_19', img: 'camp_backpack_blue', label: '登山包', cat: 'backpack', x: 33.6, y: 37.4, w: 5.8, rot: 4, z: 19, bgAligned: true, sy: 0.95 },
             { id: 'l20_20', img: 'kg_bag_dino', label: '恐龙书包', cat: 'backpack', x: 29.8, y: 34.0, w: 5.8, rot: 4, z: 20, bgAligned: true, sy: 0.95 },
@@ -4539,7 +4539,7 @@
             { id: 'l21_13', img: 'park_headband', label: '熊耳发箍', cat: 'headband', x: 32.49, y: 80.04, w: 4.4, rot: -8, z: 13, bgAligned: true, sy: 0.95 },
             { id: 'l21_14', img: 'park_headband', label: '熊耳发箍', cat: 'headband', x: 47.0, y: 39.1, w: 4.4, rot: -8, z: 14, bgAligned: true, sy: 0.95 },
             { id: 'l21_15', img: 'park_headband', label: '熊耳发箍', cat: 'headband', x: 25.4, y: 18.4, w: 4.4, rot: 8, z: 15, bgAligned: true, sy: 0.95 },
-            { id: 'l21_16', img: 'kg_bag_hung', label: '恐龙书包', cat: 'backpack', x: 77, y: 15.37, w: 5.5, rot: 0, z: 16, bgAligned: true, hookX: 77, hookY: 12.37 },
+            { id: 'l21_16', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 77, y: 15.37, w: 5.5, rot: 0, z: 16, bgAligned: true, hookX: 77, hookY: 12.37 },
             { id: 'l21_17', img: 'l6_rack_backpack', label: '登山包', cat: 'backpack', x: 80.4, y: 18.61, w: 5.2, rot: 0, z: 17, bgAligned: true, hookX: 80.4, hookY: 15.61 },
             { id: 'l21_18', img: 'kg_bag_dino', label: '恐龙书包', cat: 'backpack', x: 68.2, y: 48.6, w: 5.8, rot: 0, z: 18, bgAligned: true, sy: 0.95 },
             { id: 'l21_19', img: 'camp_backpack', label: '登山包', cat: 'backpack', x: 66.5, y: 85.0, w: 5.8, rot: 0, z: 19, bgAligned: true, sy: 0.95 },
@@ -4696,7 +4696,7 @@
             { id: 'l22_12', img: 'park_soda_cup', label: '游园汽水杯', cat: 'can', x: 67.5, y: 83.7, w: 2.9, rot: -4, z: 12, bgAligned: true, sy: 0.96 },
             { id: 'l22_13', img: 'soda_green', label: '绿易拉罐', cat: 'can', x: 84.7, y: 27.5, w: 2.6, rot: 0, z: 13, bgAligned: true, sy: 0.96 },
             { id: 'l22_14', img: 'park_soda_cup', label: '游园汽水杯', cat: 'can', x: 83.2, y: 67.6, w: 2.9, rot: 0, z: 14, bgAligned: true, sy: 0.96 },
-            { id: 'l22_15', img: 'kg_bag_hung', label: '恐龙书包', cat: 'backpack', x: 30.8, y: 32.24, w: 5.5, rot: 0, z: 15, bgAligned: true, hookX: 30.8, hookY: 29.24 },
+            { id: 'l22_15', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 30.8, y: 32.24, w: 5.5, rot: 0, z: 15, bgAligned: true, hookX: 30.8, hookY: 29.24 },
             { id: 'l22_16', img: 'l6_rack_backpack', label: '登山包', cat: 'backpack', x: 37.8, y: 28.22, w: 5.2, rot: 0, z: 16, bgAligned: true, hookX: 37.8, hookY: 25.22 },
             { id: 'l22_17', img: 'kg_bag_bear', label: '小熊书包', cat: 'backpack', x: 82.39, y: 79.05, w: 5.8, rot: 0, z: 17, bgAligned: true, sy: 0.95 },
             { id: 'l22_18', img: 'camp_backpack_red', label: '登山包', cat: 'backpack', x: 72.76, y: 9.46, w: 5.8, rot: 4, z: 18, bgAligned: true, sy: 0.95 },
@@ -4832,7 +4832,7 @@
             { id: 'l23_8', img: 'park_headband', label: '熊耳发箍', cat: 'headband', x: 86.8, y: 72.8, w: 4.4, rot: 0, z: 8, bgAligned: true, sy: 0.95 },
             { id: 'l23_9', img: 'park_headband', label: '熊耳发箍', cat: 'headband', x: 35.4, y: 52.9, w: 4.4, rot: 0, z: 116, bgAligned: true, sy: 0.95 },
             { id: 'l23_10', img: 'park_headband', label: '熊耳发箍', cat: 'headband', x: 70.8, y: 69.6, w: 4.4, rot: -12, z: 10, bgAligned: true, sy: 0.95 },
-            { id: 'l23_11', img: 'kg_bag_hung', label: '恐龙书包', cat: 'backpack', x: 84.2, y: 19.73, w: 5.5, rot: 0, z: 11, bgAligned: true, hookX: 84.2, hookY: 16.73 },
+            { id: 'l23_11', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 84.2, y: 19.73, w: 5.5, rot: 0, z: 11, bgAligned: true, hookX: 84.2, hookY: 16.73 },
             { id: 'l23_12', img: 'l6_rack_backpack', label: '登山包', cat: 'backpack', x: 88.8, y: 22.18, w: 5.2, rot: 0, z: 12, bgAligned: true, hookX: 88.8, hookY: 19.18 },
             { id: 'l23_13', img: 'camp_backpack_red', label: '登山包', cat: 'backpack', x: 93.92, y: 88.87, w: 5.8, rot: 0, z: 13, bgAligned: true, sy: 0.95 },
             { id: 'l23_14', img: 'kg_bag_dino', label: '恐龙书包', cat: 'backpack', x: 70.8, y: 39.2, w: 5.8, rot: -2, z: 14, bgAligned: true, sy: 0.95 },
@@ -4978,7 +4978,7 @@
             { id: 'l24_5', img: 'park_carousel_horse', label: '旋转木马摆件', cat: 'souvenir', x: 13.6, y: 57.4, w: 4.2, rot: 0, z: 27, bgAligned: true, sy: 0.96 },
             { id: 'l24_6', img: 'park_carousel_horse', label: '旋转木马摆件', cat: 'souvenir', x: 32.33, y: 69.77, w: 4.2, rot: 0, z: 6, bgAligned: true, sy: 0.96 },
             { id: 'l24_7', img: 'park_carousel_horse', label: '旋转木马摆件', cat: 'souvenir', x: 31.29, y: 74.63, w: 4.2, rot: 0, z: 6, bgAligned: true, sy: 0.96 },
-            { id: 'l24_8', img: 'kg_bag_hung', label: '恐龙书包', cat: 'backpack', x: 30.8, y: 30.5, w: 5.5, rot: 0, z: 8, bgAligned: true, hookX: 30.8, hookY: 27.5 },
+            { id: 'l24_8', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 30.8, y: 30.5, w: 5.5, rot: 0, z: 8, bgAligned: true, hookX: 30.8, hookY: 27.5 },
             { id: 'l24_9', img: 'l6_rack_backpack', label: '登山包', cat: 'backpack', x: 34, y: 27.8, w: 5.2, rot: 0, z: 9, bgAligned: true, hookX: 34, hookY: 24.8 },
             { id: 'l24_10', img: 'camp_backpack_red', label: '登山包', cat: 'backpack', x: 41.57, y: 71.39, w: 5.8, rot: 4, z: 1, bgAligned: true, sy: 0.95 },
             { id: 'l24_11', img: 'kg_bag_dino', label: '恐龙书包', cat: 'backpack', x: 28.6, y: 85.9, w: 5.8, rot: 4, z: 6, bgAligned: true, sy: 0.95 },
@@ -6415,7 +6415,7 @@
             { id: 'l33_123', img: 'gar_motor_oil_green', label: '机油桶', cat: 'auto_fluid', x: 45.5, y: 34.1, w: 3.8, rot: 7, bgAligned: true, flipX: true, sy: 0.92, z: 43 },
             { id: 'l33_124', img: 'kg_apron_hung', label: '画画围裙', cat: 'apron', x: 10.5, y: 19.5, w: 4.2, rot: 0, bgAligned: true, z: 25 },
             { id: 'l33_125', img: 'l6_rack_hat', label: '绿渔夫帽', cat: 'hat', x: 16.3, y: 14.5, w: 4.5, rot: 0, bgAligned: true, z: 22 },
-            { id: 'l33_126', img: 'kg_bag_hung', label: '恐龙书包', cat: 'backpack', x: 19.2, y: 12.8, w: 5, rot: 0, bgAligned: true, z: 20 },
+            { id: 'l33_126', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 19.2, y: 12.8, w: 5, rot: 0, bgAligned: true, z: 20 },
             { id: 'l33_127', img: 'draped_edge_pants_clean', label: '牛仔长裤', cat: 'cloth', x: 59.2, y: 90.5, w: 5.6, rot: 0, bgAligned: true, edgeX: 59.2, edgeY: 88.5, edgeDir: '/' },
             { id: 'l33_128', img: 'draped_edge_blanket_clean', label: '小毛毯', cat: 'blanket', x: 64.8, y: 87.4, w: 5.8, rot: 0, bgAligned: true, edgeX: 64.8, edgeY: 85.4, edgeDir: '/' },
           ]
@@ -6856,7 +6856,7 @@
             { id: 'l36_108', img: 'kg_blanket', label: '小毛毯', cat: 'blanket', x: 53.6, y: 83.3, w: 6, rot: 3, bgAligned: true, sy: 0.92, z: 31 },
             { id: 'l36_109', img: 'draped_edge_blanket_blue', label: '小毛毯', cat: 'blanket', x: 25.0, y: 35.8, w: 5.8, rot: 0, bgAligned: true, edgeX: 25.0, edgeY: 33.8, edgeDir: '/' },
             { id: 'l36_110', img: 'kg_apron_hung_mint', label: '画画围裙', cat: 'apron', x: 84, y: 21, w: 4.2, rot: 0, bgAligned: true, z: 27 },
-            { id: 'l36_111', img: 'kg_bag_hung', label: '恐龙书包', cat: 'backpack', x: 87.8, y: 25, w: 5, rot: 0, bgAligned: true, z: 25 },
+            { id: 'l36_111', img: 'kg_bag_hung', label: '粉色书包', cat: 'backpack', x: 87.8, y: 25, w: 5, rot: 0, bgAligned: true, z: 25 },
             { id: 'l36_112', img: 'kg_apron_hung_blue', label: '画画围裙', cat: 'apron', x: 91.8, y: 28, w: 4.2, rot: 0, bgAligned: true, z: 27 },
             { id: 'l36_113', img: 'draped_edge_pants_clean', label: '牛仔长裤', cat: 'cloth', x: 31.8, y: 29.6, w: 5.6, rot: 0, bgAligned: true, edgeX: 31.8, edgeY: 27.6, edgeDir: '/' },
             { id: 'l36_114', img: 'thermos', label: '绿热水瓶', cat: 'thermos', x: 16.84, y: 13.02, w: 2.9, rot: -4, bgAligned: true, sy: 0.92, z: 39 },
@@ -7842,7 +7842,7 @@
             { id: 'l43_7', img: 'toy_giftbox_open_mint', label: '敞开薄荷盒', cat: 'toy_gift', x: 86.0, y: 39.2, w: 7.8, rot: -2, z: 42, flipX: false, bgAligned: true },
             { id: 'l43_5', img: 'toy_giftbox_xl_mint', label: '薄荷大礼盒', cat: 'toy_gift', x: 85.6, y: 44.26, w: 7.4, rot: 0, z: 57, flipX: false, bgAligned: true },
             { id: 'l43_18', img: 'toy_robot_lying', label: '躺倒机器人', cat: 'toy_robot', x: 75.58, y: 38.25, w: 5.4, rot: 32, z: 40, flipX: false, bgAligned: true },
-            { id: 'l43_23', img: 'toy_robot_lying_red', label: '躺倒红机器', cat: 'toy_robot', x: 83.04, y: 39.68, w: 5.4, rot: -24, z: 40, flipX: true, bgAligned: true },
+            { id: 'l43_23', img: 'toy_robot_lying_red', label: '躺倒红机器人', cat: 'toy_robot', x: 83.04, y: 39.68, w: 5.4, rot: -24, z: 40, flipX: true, bgAligned: true },
             { id: 'l43_19', img: 'toy_robot_lying', label: '躺倒机器人', cat: 'toy_robot', x: 82.8, y: 47.2, w: 5.4, rot: 32, z: 55, flipX: false, bgAligned: true },
             { id: 'l43_83', img: 'plush_bear', label: '泰迪熊', cat: 'plush', x: 71.6, y: 49.6, w: 5.3, rot: -2, z: 45, flipX: false, bgAligned: true },
             { id: 'l43_44', img: 'toy_tamagotchi', label: '电子宠物蛋', cat: 'toy_pet', x: 79.65, y: 38.2, w: 4.6, rot: 21, z: 32, flipX: false, bgAligned: true },
@@ -7852,7 +7852,7 @@
             { id: 'l43_3', img: 'toy_giftbox_open', label: '敞开大礼盒', cat: 'toy_gift', x: 73.25, y: 68.15, w: 7.8, rot: 4, z: 17, flipX: false, bgAligned: true },
             { id: 'l43_2', img: 'toy_giftbox_xl', label: '丝带大礼盒', cat: 'toy_gift', x: 66.7, y: 65.23, w: 7.4, rot: 4, z: 17, flipX: false, bgAligned: true },
             { id: 'l43_1', img: 'toy_giftbox_xl', label: '丝带大礼盒', cat: 'toy_gift', x: 80.4, y: 63.2, w: 7.4, rot: -4, z: 17, flipX: false, bgAligned: true },
-            { id: 'l43_24', img: 'toy_robot_lying_red', label: '躺倒红机器', cat: 'toy_robot', x: 72.75, y: 58.38, w: 5.4, rot: -24, z: 40, flipX: true, bgAligned: true },
+            { id: 'l43_24', img: 'toy_robot_lying_red', label: '躺倒红机器人', cat: 'toy_robot', x: 72.75, y: 58.38, w: 5.4, rot: -24, z: 40, flipX: true, bgAligned: true },
             { id: 'l43_86', img: 'plush_bear_mint', label: '薄荷小熊', cat: 'plush', x: 66.8, y: 73.6, w: 5.3, rot: 0, z: 60, flipX: false, bgAligned: true },
             { id: 'l43_87', img: 'plush_bear_mint', label: '薄荷小熊', cat: 'plush', x: 63.36, y: 69.73, w: 5.3, rot: 0, z: 60, flipX: false, bgAligned: true },
             { id: 'l43_25', img: 'toy_dino_stand', label: '毛绒小恐龙', cat: 'plush', x: 67.94, y: 58.71, w: 5.2, rot: 2, z: 15, flipX: false, bgAligned: true },
@@ -8011,11 +8011,11 @@
             { id: 'l44_75', cat: 'toy_arcade', label: 'VR头显', img: 'toy_vr_headset', x: 26.71, y: 53.93, w: 4.8, rot: 15, z: 49, flipX: true, bgAligned: true },
             { id: 'l44_76', cat: 'toy_retro', label: '粉色像素机', img: 'toy_gameboy_pink', x: 59.15, y: 83.26, w: 4.4, rot: 11, z: 38, flipX: false, bgAligned: true },
             { id: 'l44_77', cat: 'toy_robot', label: '躺倒机器人', img: 'toy_robot_lying', x: 37.2, y: 53.6, w: 5.2, rot: -15, z: 5, flipX: true, bgAligned: true },
-            { id: 'l44_78', cat: 'toy_robot', label: '躺倒红机器', img: 'toy_robot_lying_red', x: 52.4, y: 91.2, w: 5.2, rot: 4, z: 53, flipX: true, bgAligned: true },
+            { id: 'l44_78', cat: 'toy_robot', label: '躺倒红机器人', img: 'toy_robot_lying_red', x: 52.4, y: 91.2, w: 5.2, rot: 4, z: 53, flipX: true, bgAligned: true },
             { id: 'l44_79', cat: 'plush', label: '毛绒小兔', img: 'plush_bunny', x: 41.68, y: 50.52, w: 5.2, rot: -1, z: 14, flipX: false, bgAligned: true },
             { id: 'l44_80', cat: 'toy_arcade', label: '无线手柄', img: 'toy_gamepad', x: 21.65, y: 66.12, w: 4.6, rot: 16, z: 49, flipX: false, bgAligned: true },
             { id: 'l44_81', cat: 'toy_gacha_cat', label: '薄荷扭蛋球', img: 'toy_gacha_mint', x: 16.55, y: 55.83, w: 3.6, rot: 2, z: 40, flipX: false, sy: 1.0, bgAligned: true },
-            { id: 'l44_82', cat: 'toy_robot', label: '躺倒红机器', img: 'toy_robot_lying_red', x: 56.61, y: 73.38, w: 5.2, rot: 4, z: 29, flipX: true, bgAligned: true },
+            { id: 'l44_82', cat: 'toy_robot', label: '躺倒红机器人', img: 'toy_robot_lying_red', x: 56.61, y: 73.38, w: 5.2, rot: 4, z: 29, flipX: true, bgAligned: true },
             { id: 'l44_83', cat: 'toy_yoyo_cat', label: '复古悠悠球', img: 'toy_yoyo_blue', x: 78.56, y: 60.22, w: 3.8, rot: 27, z: 36, flipX: true, bgAligned: true },
             { id: 'l44_84', cat: 'toy_arcade', label: '街机摇杆', img: 'toy_joystick', x: 70.0, y: 47.2, w: 5.2, rot: 1, z: 49, flipX: false, bgAligned: true },
             { id: 'l44_85', cat: 'toy_retro', label: '粉色像素机', img: 'toy_gameboy_pink', x: 34.8, y: 71.2, w: 4.4, rot: 10, z: 38, flipX: false, bgAligned: true },
@@ -8117,7 +8117,7 @@
             { id: 'l45_31', cat: 'toy_robot', label: '躺倒机器人', img: 'toy_robot_lying', x: 43.86, y: 32.39, w: 5.2, rot: 5, z: 40, flipX: true, bgAligned: true },
             { id: 'l45_32', cat: 'plush', label: '草莓小恐龙', img: 'toy_dino_stand_coral', x: 15.47, y: 58.06, w: 5.0, rot: 3, z: 32, flipX: false, bgAligned: true },
             { id: 'l45_33', cat: 'toy_robot', label: '红色机器人', img: 'toy_robot_stand_red', x: 54.28, y: 40.76, w: 4.6, rot: 1, z: 56, flipX: false, bgAligned: true },
-            { id: 'l45_34', cat: 'toy_robot', label: '躺倒红机器', img: 'toy_robot_lying_red', x: 39.60, y: 24.80, w: 5.2, rot: 11, z: 56, flipX: true, bgAligned: true },
+            { id: 'l45_34', cat: 'toy_robot', label: '躺倒红机器人', img: 'toy_robot_lying_red', x: 39.60, y: 24.80, w: 5.2, rot: 11, z: 56, flipX: true, bgAligned: true },
             { id: 'l45_35', cat: 'plush', label: '趴卧小恐龙', img: 'toy_dino_lying', x: 33.99, y: 80.06, w: 5.8, rot: -11, z: 44, flipX: true, bgAligned: true },
             { id: 'l45_36', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 75.80, y: 54.80, w: 5.2, rot: 5, z: 32, flipX: false, bgAligned: true },
             { id: 'l45_37', cat: 'toy_robot', label: '铁皮机器人', img: 'toy_robot_stand', x: 46.58, y: 84.05, w: 4.6, rot: 4, z: 40, flipX: false, bgAligned: true },
@@ -8131,7 +8131,7 @@
             { id: 'l45_45', cat: 'blocks', label: '拼插积木', img: 'kg_block_color', x: 38.33, y: 82.98, w: 4.4, rot: 21, z: 60, flipX: true, bgAligned: true },
             { id: 'l45_46', cat: 'toy_rubik_cat', label: '三阶魔方', img: 'toy_rubik', x: 68.75, y: 13.92, w: 3.8, rot: -12, z: 18, flipX: false, bgAligned: true },
             { id: 'l45_47', cat: 'plush', label: '毛绒小恐龙', img: 'toy_dino_stand', x: 80.90, y: 13.43, w: 5.0, rot: -3, z: 32, flipX: false, bgAligned: true },
-            { id: 'l45_48', cat: 'toy_robot', label: '躺倒红机器', img: 'toy_robot_lying_red', x: 22.14, y: 65.91, w: 4.6, rot: 5, z: 56, flipX: false, bgAligned: true },
+            { id: 'l45_48', cat: 'toy_robot', label: '躺倒红机器人', img: 'toy_robot_lying_red', x: 22.14, y: 65.91, w: 4.6, rot: 5, z: 56, flipX: false, bgAligned: true },
             { id: 'l45_49', cat: 'toy', label: '红小车', img: 'toy_car', x: 60.08, y: 18.70, w: 4.6, rot: 21, z: 4, flipX: false, bgAligned: true },
             { id: 'l45_50', cat: 'toy_kaleido_cat', label: '彩色万花筒', img: 'toy_kaleidoscope', x: 52.44, y: 46.38, w: 4.4, rot: -19, z: 14, flipX: true, bgAligned: true },
             { id: 'l45_51', cat: 'toy_top_cat', label: '彩虹陀螺', img: 'toy_spin_top', x: 68.78, y: 55.05, w: 3.6, rot: 4, z: 20, flipX: false, bgAligned: true },
@@ -8158,7 +8158,7 @@
             { id: 'l45_72', cat: 'toy', label: '蓝小车', img: 'toy_car_blue', x: 76.98, y: 50.18, w: 4.4, rot: 2, z: 24, flipX: false, bgAligned: true },
             { id: 'l45_73', cat: 'toy_rubik_cat', label: '三阶魔方', img: 'toy_rubik', x: 87.07, y: 67.96, w: 3.8, rot: 29, z: 18, flipX: true, bgAligned: true },
             { id: 'l45_74', cat: 'blocks', label: '拼插积木', img: 'kg_block_color', x: 73.59, y: 66.31, w: 4.4, rot: 34, z: 48, flipX: true, bgAligned: true },
-            { id: 'l45_75', cat: 'toy_robot', label: '躺倒红机器', img: 'toy_robot_lying_red', x: 90.58, y: 61.62, w: 5.2, rot: 27, z: 28, flipX: false, bgAligned: true },
+            { id: 'l45_75', cat: 'toy_robot', label: '躺倒红机器人', img: 'toy_robot_lying_red', x: 90.58, y: 61.62, w: 5.2, rot: 27, z: 28, flipX: false, bgAligned: true },
             { id: 'l45_76', cat: 'toy_slinky_cat', label: '彩虹弹簧圈', img: 'toy_slinky', x: 18.31, y: 63.56, w: 4.5, rot: 29, z: 16, flipX: false, bgAligned: true },
             { id: 'l45_77', cat: 'toy_top_cat', label: '彩虹陀螺', img: 'toy_spin_top_mint', x: 72.16, y: 71.51, w: 3.6, rot: 4, z: 20, flipX: false, bgAligned: true },
             { id: 'l45_78', cat: 'toy_gift', label: '敞开大礼盒', img: 'toy_giftbox_open', x: 70.78, y: 29.71, w: 5.0, rot: -1, z: 50, flipX: false, bgAligned: true },
@@ -8305,9 +8305,9 @@
             { id: 'l46_59', cat: 'toy_retro', label: '薄荷像素机', img: 'toy_gameboy', x: 40.62, y: 30.60, w: 4.4, rot: 36, z: 33, flipX: true, bgAligned: true },
             { id: 'l46_60', cat: 'toy_racing', label: '格子旗', img: 'toy_checkered_flag', x: 59.91, y: 55.63, w: 4.4, rot: 0, z: 55, flipX: false, bgAligned: true },
             { id: 'l46_61', cat: 'toy', label: '红小车', img: 'toy_car', x: 61.56, y: 60.65, w: 4.6, rot: 2, z: 58, flipX: true, bgAligned: true },
-            { id: 'l46_62', cat: 'toy_robot', label: '躺倒红机器', img: 'toy_robot_lying_red', x: 66.00, y: 46.44, w: 5.2, rot: 18, z: 49, flipX: false, bgAligned: true },
+            { id: 'l46_62', cat: 'toy_robot', label: '躺倒红机器人', img: 'toy_robot_lying_red', x: 66.00, y: 46.44, w: 5.2, rot: 18, z: 49, flipX: false, bgAligned: true },
             { id: 'l46_63', cat: 'toy_robot', label: '铁皮机器人', img: 'toy_robot_stand', x: 39.48, y: 34.47, w: 4.6, rot: 5, z: 23, flipX: false, bgAligned: true },
-            { id: 'l46_64', cat: 'toy_robot', label: '躺倒红机器', img: 'toy_robot_lying_red', x: 49.17, y: 50.56, w: 5.2, rot: -7, z: 49, flipX: false, bgAligned: true },
+            { id: 'l46_64', cat: 'toy_robot', label: '躺倒红机器人', img: 'toy_robot_lying_red', x: 49.17, y: 50.56, w: 5.2, rot: -7, z: 49, flipX: false, bgAligned: true },
             { id: 'l46_65', cat: 'toy_rubik_cat', label: '三阶魔方', img: 'toy_rubik', x: 31.55, y: 42.35, w: 3.8, rot: -34, z: 39, flipX: true, bgAligned: true },
             { id: 'l46_66', cat: 'toy_rubik_cat', label: '三阶魔方', img: 'toy_rubik', x: 55.22, y: 73.86, w: 3.8, rot: -16, z: 39, flipX: true, bgAligned: true },
             { id: 'l46_67', cat: 'toy', label: '蓝小车', img: 'toy_car_blue', x: 27.06, y: 70.84, w: 4.6, rot: 12, z: 58, flipX: false, bgAligned: true },
@@ -8338,7 +8338,7 @@
             { id: 'l46_92', cat: 'toy_slinky_cat', label: '彩虹弹簧圈', img: 'toy_slinky', x: 38.11, y: 83.11, w: 4.5, rot: 29, z: 37, flipX: true, bgAligned: true },
             { id: 'l46_93', cat: 'toy_yoyo_cat', label: '复古悠悠球', img: 'toy_yoyo', x: 61.90, y: 67.00, w: 3.8, rot: -8, z: 51, flipX: false, bgAligned: true },
             { id: 'l46_94', cat: 'toy', label: '蓝飞机', img: 'toy_plane', x: 37.71, y: 31.02, w: 4.8, rot: -14, z: 28, flipX: true, bgAligned: true },
-            { id: 'l46_95', cat: 'toy_robot', label: '躺倒红机器', img: 'toy_robot_lying_red', x: 41.49, y: 27.58, w: 5.2, rot: -5, z: 23, flipX: true, bgAligned: true },
+            { id: 'l46_95', cat: 'toy_robot', label: '躺倒红机器人', img: 'toy_robot_lying_red', x: 41.49, y: 27.58, w: 5.2, rot: -5, z: 23, flipX: true, bgAligned: true },
             { id: 'l46_96', cat: 'toy_top_cat', label: '彩虹陀螺', img: 'toy_spin_top', x: 59.91, y: 34.87, w: 3.6, rot: -2, z: 26, flipX: false, bgAligned: true },
             { id: 'l46_97', cat: 'toy_slinky_cat', label: '彩虹弹簧圈', img: 'toy_slinky', x: 15.93, y: 64.37, w: 4.5, rot: 4, z: 37, flipX: false, bgAligned: true },
             { id: 'l46_98', cat: 'toy', label: '红小车', img: 'toy_car', x: 63.28, y: 31.15, w: 4.4, rot: -8, z: 19, flipX: false, bgAligned: true },
@@ -8423,7 +8423,7 @@
             { id: 'l47_36', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 86.07, y: 72.45, w: 5.2, rot: 5, z: 43, flipX: false, bgAligned: true },
             { id: 'l47_37', cat: 'plush', label: '泰迪熊', img: 'plush_bear', x: 26.8, y: 33.6, w: 5.0, rot: -5, z: 23, flipX: false, bgAligned: true },
             { id: 'l47_38', cat: 'plush', label: '薄荷小熊', img: 'plush_bear_mint', x: 69.03, y: 30.59, w: 5.0, rot: -9, z: 43, flipX: true, bgAligned: true },
-            { id: 'l47_39', cat: 'toy_robot', label: '躺倒红机器', img: 'toy_robot_lying_red', x: 79.46, y: 31.22, w: 5.2, rot: -20, z: 14, flipX: false, bgAligned: true },
+            { id: 'l47_39', cat: 'toy_robot', label: '躺倒红机器人', img: 'toy_robot_lying_red', x: 79.46, y: 31.22, w: 5.2, rot: -20, z: 14, flipX: false, bgAligned: true },
             { id: 'l47_40', cat: 'toy_boardgame', label: '多米诺牌', img: 'toy_domino', x: 67.44, y: 26.82, w: 4.4, rot: -25, z: 47, flipX: true, bgAligned: true },
             { id: 'l47_41', cat: 'toy_slinky_cat', label: '彩虹弹簧圈', img: 'toy_slinky', x: 85.49, y: 67.36, w: 4.5, rot: -8, z: 36, flipX: false, bgAligned: true },
             { id: 'l47_42', cat: 'toy_boardgame', label: '国际象棋', img: 'toy_chess_piece', x: 53.82, y: 36.92, w: 4.8, rot: 2, z: 29, flipX: false, bgAligned: true },
@@ -8586,7 +8586,7 @@
             { id: 'l48_52', cat: 'toy_blindbox', label: '躺卧宇航员', img: 'toy_figure_lying', x: 50.72, y: 45.91, w: 4.8, rot: 15, z: 36, flipX: false, bgAligned: true },
             { id: 'l48_53', cat: 'toy_gacha_cat', label: '薄荷扭蛋球', img: 'toy_gacha_mint', x: 45.30, y: 42.92, w: 3.6, rot: 3, z: 54, flipX: false, sy: 1.0, bgAligned: true },
             { id: 'l48_54', cat: 'toy_blindbox', label: '躺卧宇航员', img: 'toy_figure_lying', x: 68.48, y: 57.96, w: 4.8, rot: -27, z: 52, flipX: false, bgAligned: true },
-            { id: 'l48_55', cat: 'toy_robot', label: '躺倒红机器', img: 'toy_robot_lying_red', x: 35.03, y: 50.18, w: 5.2, rot: -19, z: 26, flipX: true, bgAligned: true },
+            { id: 'l48_55', cat: 'toy_robot', label: '躺倒红机器人', img: 'toy_robot_lying_red', x: 35.03, y: 50.18, w: 5.2, rot: -19, z: 26, flipX: true, bgAligned: true },
             { id: 'l48_56', cat: 'toy_blindbox', label: '宇航员公仔', img: 'toy_figure_stand', x: 59.43, y: 76.35, w: 4.2, rot: 5, z: 56, flipX: false, bgAligned: true },
             { id: 'l48_57', cat: 'toy_blindbox', label: '珊瑚宇航员', img: 'toy_figure_stand_coral', x: 24.45, y: 68.01, w: 4.2, rot: -3, z: 36, flipX: false, bgAligned: true },
             { id: 'l48_58', cat: 'toy_retro', label: '薄荷像素机', img: 'toy_gameboy', x: 31.49, y: 73.23, w: 3.6, rot: 15, z: 22, flipX: true, bgAligned: true },
@@ -8602,7 +8602,7 @@
             { id: 'l48_68', cat: 'toy_blindbox', label: '宇航员公仔', img: 'toy_figure_stand', x: 48.57, y: 38.20, w: 4.6, rot: -2, z: 56, flipX: false, bgAligned: true },
             { id: 'l48_69', cat: 'plush', label: '粉色泰迪熊', img: 'plush_bear_pink', x: 66.0, y: 59.2, w: 5.2, rot: 1, z: 50, flipX: false, bgAligned: true },
             { id: 'l48_70', cat: 'toy_retro', label: '薄荷像素机', img: 'toy_gameboy', x: 71.16, y: 63.14, w: 4.4, rot: 33, z: 22, flipX: true, bgAligned: true },
-            { id: 'l48_71', cat: 'toy_robot', label: '躺倒红机器', img: 'toy_robot_lying_red', x: 41.2, y: 56.0, w: 5.2, rot: 30, z: 38, flipX: true, bgAligned: true },
+            { id: 'l48_71', cat: 'toy_robot', label: '躺倒红机器人', img: 'toy_robot_lying_red', x: 41.2, y: 56.0, w: 5.2, rot: 30, z: 38, flipX: true, bgAligned: true },
             { id: 'l48_72', cat: 'plush', label: '薄荷小熊', img: 'plush_bear_mint', x: 40.77, y: 85.32, w: 5.2, rot: 4, z: 58, flipX: false, bgAligned: true },
             { id: 'l48_73', cat: 'toy_gacha_cat', label: '粉色扭蛋球', img: 'toy_gacha', x: 64.95, y: 62.59, w: 3.6, rot: 5, z: 54, flipX: false, sy: 1.0, bgAligned: true },
             { id: 'l48_74', cat: 'toy_retro', label: '粉色像素机', img: 'toy_gameboy_pink', x: 27.6, y: 35.2, w: 4.4, rot: -3, z: 22, flipX: true, bgAligned: true },
@@ -9353,11 +9353,136 @@
             }
           }, 290);
         }
+        _buildCrumpleVariant(variantIdx) {
+          const sr = 22050;
+          const dur = 0.21 + (variantIdx % 3) * 0.018;
+          const n = Math.floor(sr * dur);
+          const raw = new Float32Array(n);
+          // Distinct seed per variation so consecutive taps never sound identical
+          let seed = (133791 + variantIdx * 7919) >>> 0;
+          const rand = () => {
+            seed = (seed * 1664525 + 1013904223) >>> 0;
+            return seed / 4294967296;
+          };
+          // Helper: add a 2nd-order bandpass-filtered irregular paper-fold burst
+          const addBandBurst = (delay, bdur, fc, q, amp, crackRate) => {
+            const i0 = Math.floor(delay * sr);
+            const blen = Math.max(8, Math.floor(bdur * sr));
+            const w0 = 2 * Math.PI * fc / sr;
+            const alpha = Math.sin(w0) / (2 * q);
+            const cw = Math.cos(w0);
+            const b0 = alpha / (1 + alpha);
+            const b2 = -b0;
+            const a1 = (-2 * cw) / (1 + alpha);
+            const a2 = (1 - alpha) / (1 + alpha);
+            let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+            const atk = 0.05 + rand() * 0.07;
+            const decPow = 1.6 + rand() * 1.1;
+            for (let j = 0; j < blen; j++) {
+              const idx = i0 + j;
+              if (idx >= n) break;
+              const t = j / blen;
+              const env = t < atk ? (t / atk) : Math.pow(Math.max(0, 1 - (t - atk) / (1 - atk)), decPow);
+              let x = rand() * 2 - 1;
+              // Micro-crease snaps inside the fold
+              if (rand() < crackRate) x *= (2.2 + rand() * 1.6);
+              const y = b0 * x + b2 * x2 - a1 * y1 - a2 * y2;
+              x2 = x1; x1 = x; y2 = y1; y1 = y;
+              raw[idx] += y * env * amp;
+            }
+          };
+          // 1. Soft initial paper-surface rub/rustle
+          addBandBurst(0.000, 0.048, 1300 + rand() * 450, 0.85, 0.55, 0.03);
+          // 2. Main irregular cluster of crisp paper-crease snaps (asymmetric spacing)
+          const mainCount = 3 + (variantIdx % 2);
+          let cursor = 0.022 + rand() * 0.014;
+          for (let k = 0; k < mainCount; k++) {
+            const fc = 1750 + rand() * 2600; // varied resonant pitch per crease
+            const q = 1.1 + rand() * 1.1;
+            const bdur = 0.024 + rand() * 0.032;
+            const amp = 0.85 + rand() * 0.45;
+            addBandBurst(cursor, bdur, fc, q, amp, 0.11);
+            cursor += 0.016 + rand() * 0.034; // organic non-metronomic gap
+          }
+          // 3. Tiny trailing paper rebound crackle
+          const tailDelay = Math.min(dur - 0.045, cursor + 0.018 + rand() * 0.022);
+          if (tailDelay > 0.06) {
+            addBandBurst(tailDelay, 0.036, 2600 + rand() * 1400, 1.35, 0.52, 0.08);
+          }
+          // Gentle high-pass (480Hz) to keep it clean and normalize to peak 0.86
+          const dt = 1 / sr;
+          const rcHp = 1 / (2 * Math.PI * 480);
+          const aHp = rcHp / (rcHp + dt);
+          const out = new Float32Array(n);
+          let prevX = 0, prevHp = 0, peak = 0;
+          for (let i = 0; i < n; i++) {
+            const x = raw[i];
+            const hp = aHp * (prevHp + x - prevX);
+            prevX = x; prevHp = hp;
+            out[i] = hp;
+            const a = Math.abs(hp);
+            if (a > peak) peak = a;
+          }
+          if (peak > 0) {
+            const scale = 0.86 / peak;
+            for (let i = 0; i < n; i++) out[i] *= scale;
+          }
+          return { sr, data: out };
+        }
+        _pickCrumpleIndex() {
+          const count = 4;
+          let idx = Math.floor(Math.random() * count);
+          if (idx === this._lastCrumpleIdx) idx = (idx + 1 + Math.floor(Math.random() * (count - 1))) % count;
+          this._lastCrumpleIdx = idx;
+          return idx;
+        }
+        _getCrumpleBuffer(idx) {
+          if (!this.ctx) return null;
+          if (!this._crumpleBufs) this._crumpleBufs = {};
+          if (this._crumpleBufs[idx]) return this._crumpleBufs[idx];
+          const { sr, data } = this._buildCrumpleVariant(idx);
+          const buf = this.ctx.createBuffer(1, data.length, sr);
+          buf.getChannelData(0).set(data);
+          this._crumpleBufs[idx] = buf;
+          return buf;
+        }
+        _getCrumpleWavUri(idx) {
+          if (!this._crumpleWavUris) this._crumpleWavUris = {};
+          if (this._crumpleWavUris[idx]) return this._crumpleWavUris[idx];
+          const { sr, data } = this._buildCrumpleVariant(idx);
+          const numSamples = data.length;
+          const bytes = new Uint8Array(44 + numSamples * 2);
+          const view = new DataView(bytes.buffer);
+          const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+          writeStr(0, 'RIFF');
+          view.setUint32(4, 36 + numSamples * 2, true);
+          writeStr(8, 'WAVE');
+          writeStr(12, 'fmt ');
+          view.setUint32(16, 16, true);
+          view.setUint16(20, 1, true);
+          view.setUint16(22, 1, true);
+          view.setUint32(24, sr, true);
+          view.setUint32(28, sr * 2, true);
+          view.setUint16(32, 2, true);
+          view.setUint16(34, 16, true);
+          writeStr(36, 'data');
+          view.setUint32(40, numSamples * 2, true);
+          for (let i = 0; i < numSamples; i++) {
+            const s = Math.max(-1, Math.min(1, data[i]));
+            view.setInt16(44 + i * 2, s < 0 ? s * 32768 : s * 32767, true);
+          }
+          let bin = '';
+          for (let i = 0; i < bytes.length; i += 0x8000) {
+            bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+          }
+          this._crumpleWavUris[idx] = 'data:audio/wav;base64,' + btoa(bin);
+          return this._crumpleWavUris[idx];
+        }
         play(type, arg) {
           if (this.sfxVol <= 0.01) return;
           this.init();
-          if (!this.ctx) return;
-          const now = this.ctx.currentTime;
+          if (!this.ctx && type !== 'crumple') return;
+          const now = this.ctx ? this.ctx.currentTime : 0;
           const v = this.sfxVol;
           const playTone = (oscType, f0, f1, delay, dur, gainPeak) => {
             const osc = this.ctx.createOscillator();
@@ -9391,6 +9516,41 @@
             playTone('sine', 190, 130, 0, 0.075, 0.11);
             playTone('sine', 150, 105, 0.075, 0.085, 0.09);
             this.vibrate(25);
+          } else if (type === 'crumple') {
+            const cIdx = this._pickCrumpleIndex();
+            const gainJitter = 0.88 + Math.random() * 0.24;
+            const playWavFallback = () => {
+              try {
+                const uri = this._getCrumpleWavUri(cIdx);
+                if (!uri) return;
+                const a = new Audio(uri);
+                a.volume = Math.min(1, Math.max(0.18, v * 0.78 * gainJitter));
+                const p = a.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+              } catch (_) {}
+            };
+            if (this.ctx && this.ctx.state === 'running') {
+              try {
+                const buf = this._getCrumpleBuffer(cIdx);
+                if (buf) {
+                  const src = this.ctx.createBufferSource();
+                  src.buffer = buf;
+                  src.playbackRate.value = 0.88 + Math.random() * 0.26;
+                  const g = this.ctx.createGain();
+                  g.gain.value = Math.min(1, Math.max(0.15, v * 0.68 * gainJitter));
+                  src.connect(g);
+                  g.connect(this.ctx.destination);
+                  src.start(0);
+                } else {
+                  playWavFallback();
+                }
+              } catch (_) {
+                playWavFallback();
+              }
+            } else {
+              playWavFallback();
+            }
+            this.vibrate([10, 18, 12]);
           } else if (type === 'win') {
             [523.25, 659.25, 783.99, 987.77, 1046.5].forEach((f, i) => playTone('triangle', f, f, i * 0.085, 0.34, 0.14));
             this.vibrate([25, 40, 25, 40, 45]);
@@ -9416,6 +9576,15 @@
         }
       }
       const sfx = new AudioEngine();
+      // Safari/iOS global gesture unlock so BGM & SFX resume reliably on first interaction
+      if (typeof document !== 'undefined') {
+        const unlockAudioOnGesture = () => {
+          if (!sfx.ctx || sfx.ctx.state === 'suspended') sfx.init();
+        };
+        ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((ev) => {
+          document.addEventListener(ev, unlockAudioOnGesture, { capture: true, passive: true });
+        });
+      }
 
       const SEAL_PHRASES = [
         { en: 'All packed!', badge: 'PACKED!' },
@@ -9426,149 +9595,137 @@
       let sealPhraseCursor = 0;
 
       const ITEM_EN_MAP = {
-        'U盘': 'USB drive',
-        '修枝剪': 'pruning shears',
-        '公主杂志': 'magazine',
-        '哑铃': 'dumbbell',
-        '喷雾清洁剂': 'spray bottle',
-        '坚果袋': 'nuts',
-        '多肉照': 'photo',
-        '太空杂志': 'magazine',
-        '头戴耳机': 'headphones',
-        '宇航员照': 'photo',
-        '小园艺铲': 'trowel',
-        '小白兔': 'bunny',
-        '尤克里里': 'ukulele',
-        '工程车': 'toy truck',
-        '巧克力棒': 'chocolate bar',
-        '帆布提包': 'tote bag',
-        '开衫外套': 'cardigan',
-        '户外外套': 'jacket',
-        '手提包': 'handbag',
-        '手机': 'smartphone',
-        '手柄': 'game controller',
-        '扫把': 'broom',
-        '摄像头': 'webcam',
-        '曲奇饼干': 'cookies',
-        '木吉他': 'guitar',
-        '木衣架': 'hanger',
-        '机械杂志': 'magazine',
-        '机械键盘': 'keyboard',
-        '条纹围巾': 'scarf',
-        '条纹毛衣': 'sweater',
-        '果汁': 'juice',
-        '棒棒糖': 'lollipop',
-        '橙短袖': 'T-shirt',
-        '橡胶手套': 'rubber gloves',
-        '泰迪熊': 'teddy bear',
-        '洒水壶': 'watering can',
-        '洗衣液': 'detergent',
-        '深色吉他': 'guitar',
-        '深衣架': 'hanger',
-        '清洁刷': 'scrub brush',
-        '游戏机': 'game console',
-        '爆米花': 'popcorn',
-        '牛仔外套': 'denim jacket',
-        '牛仔短裤': 'denim shorts',
-        '牛仔长裤': 'jeans',
-        '牛皮纸袋': 'paper bag',
-        '狗狗照': 'photo',
-        '猫咪照': 'photo',
-        '瓶装冰茶': 'iced tea',
-        '登山包': 'backpack',
-        '睡袋': 'sleeping bag',
-        '短裤': 'shorts',
-        '矿泉水瓶': 'water bottle',
-        '移动硬盘': 'hard drive',
-        '篮球': 'basketball',
-        '粉毛衣': 'sweater',
-        '精装书': 'book',
-        '红小车': 'toy car',
-        '红易拉罐': 'soda can',
-        '红条纹袜': 'socks',
-        '红热水瓶': 'thermos',
-        '纸箱': 'cardboard box',
-        '绿手机': 'smartphone',
-        '绿易拉罐': 'soda can',
-        '绿条纹袜': 'socks',
-        '绿渔夫帽': 'bucket hat',
-        '绿热水瓶': 'thermos',
-        '绿短袖': 'T-shirt',
-        '绿遮阳帽': 'sun hat',
-        '羽毛球拍': 'badminton racket',
-        '耳机': 'earbuds',
-        '草帽': 'straw hat',
-        '蓝卫衣': 'hoodie',
-        '蓝小车': 'toy car',
-        '蓝易拉罐': 'soda can',
-        '蓝条纹袜': 'socks',
-        '蓝遮阳帽': 'sun hat',
-        '蓝飞机': 'toy plane',
-        '蓝鸭舌帽': 'baseball cap',
-        '薯片': 'chips',
-        '跳绳': 'jump rope',
-        '钥匙': 'key',
-        '铃鼓': 'tambourine',
-        '露营杂志': 'magazine',
-        '露营杯': 'mug',
-        '露营水壶': 'kettle',
-        '露营灯': 'lantern',
-        '露营煎锅': 'frying pan',
-        '黄毛衣': 'sweater',
-        '针织毛衣': 'sweater',
-        '连帽卫衣': 'hoodie',
-        '鸭舌帽': 'baseball cap',
-        '渔夫帽': 'bucket hat',
-        '鼠标': 'mouse',
-        '蜡笔': 'crayon',
-        '水彩盘': 'watercolor',
-        '画笔': 'paintbrush',
-        '儿童剪刀': 'scissors',
-        '字母木块': 'wooden block',
-        '拼插积木': 'building block',
-        '积木塔': 'blocks',
-        '吸管杯': 'straw cup',
-        '学饮杯': 'sippy cup',
-        '苹果': 'apple',
-        '香蕉': 'banana',
-        '草莓': 'strawberry',
-        '橘子': 'orange',
-        '恐龙绘本': 'picture book',
-        '星空绘本': 'picture book',
-        '木琴': 'xylophone',
-        '沙锤': 'maracas',
-        '小足球': 'soccer ball',
-        '沙滩彩球': 'beach ball',
-        '小熊书包': 'backpack',
-        '恐龙书包': 'backpack',
-        '帆布运动鞋': 'sneakers',
-        '小雨靴': 'rain boots',
-        '画画围裙': 'apron',
-        '云朵抱枕': 'pillow',
-        '月亮抱枕': 'pillow',
-        '爱心抱枕': 'pillow',
-        '猫咪抱枕': 'pillow',
-        '星星抱枕': 'pillow',
-        '马克杯': 'mug',
-        '粉色书包': 'backpack',
-        '扳手': 'wrench',
-        '螺丝刀': 'screwdriver',
-        '手电筒': 'flashlight',
-        '强力胶带': 'duct tape',
-        '蓝保温箱': 'cooler',
-        '红保温箱': 'cooler',
-        '橙滑雪镜': 'ski goggles',
-        '蓝滑雪镜': 'ski goggles',
-        '棕雪地靴': 'snow boots',
-        '白雪地靴': 'snow boots',
-        '毛线帽': 'beanie',
-        '羽绒马甲': 'puffer vest',
-        '黑墨镜': 'sunglasses',
-        '粉墨镜': 'sunglasses',
-        '蓝人字拖': 'flip-flops',
-        '粉人字拖': 'flip-flops',
-        '扇贝': 'seashell',
-        '海螺': 'conch shell',
+        'U盘': 'USB Drive',
+        '修枝剪': 'Pruning Shears',
+        '公主杂志': 'Magazine',
+        '哑铃': 'Dumbbell',
+        '喷雾清洁剂': 'Spray Bottle',
+        '坚果袋': 'Nuts',
+        '太空杂志': 'Magazine',
+        '头戴耳机': 'Headphones',
+        '小园艺铲': 'Trowel',
+        '小白兔': 'Bunny',
+        '尤克里里': 'Ukulele',
+        '工程车': 'Toy Truck',
+        '巧克力棒': 'Chocolate Bar',
+        '帆布提包': 'Tote Bag',
+        '户外外套': 'Jacket',
+        '手提包': 'Handbag',
+        '手机': 'Smartphone',
+        '扫把': 'Broom',
+        '摄像头': 'Webcam',
+        '曲奇饼干': 'Cookies',
+        '木吉他': 'Guitar',
+        '木衣架': 'Hanger',
+        '机械杂志': 'Magazine',
+        '机械键盘': 'Keyboard',
+        '条纹围巾': 'Scarf',
+        '条纹毛衣': 'Sweater',
+        '果汁': 'Juice',
+        '棒棒糖': 'Lollipop',
+        '橙短袖': 'T-Shirt',
+        '橡胶手套': 'Rubber Gloves',
+        '泰迪熊': 'Teddy Bear',
+        '洒水壶': 'Watering Can',
+        '洗衣液': 'Detergent',
+        '深色吉他': 'Guitar',
+        '深衣架': 'Hanger',
+        '清洁刷': 'Scrub Brush',
+        '爆米花': 'Popcorn',
+        '牛仔外套': 'Denim Jacket',
+        '牛仔短裤': 'Denim Shorts',
+        '牛仔长裤': 'Jeans',
+        '牛皮纸袋': 'Paper Bag',
+        '瓶装冰茶': 'Iced Tea',
+        '登山包': 'Backpack',
+        '睡袋': 'Sleeping Bag',
+        '短裤': 'Shorts',
+        '矿泉水瓶': 'Water Bottle',
+        '移动硬盘': 'Hard Drive',
+        '篮球': 'Basketball',
+        '粉毛衣': 'Sweater',
+        '精装书': 'Book',
+        '红小车': 'Toy Car',
+        '红易拉罐': 'Soda Can',
+        '红条纹袜': 'Socks',
+        '红热水瓶': 'Thermos',
+        '纸箱': 'Cardboard Box',
+        '绿手机': 'Smartphone',
+        '绿易拉罐': 'Soda Can',
+        '绿条纹袜': 'Socks',
+        '绿渔夫帽': 'Bucket Hat',
+        '绿热水瓶': 'Thermos',
+        '绿短袖': 'T-Shirt',
+        '羽毛球拍': 'Badminton Racket',
+        '草帽': 'Straw Hat',
+        '蓝小车': 'Toy Car',
+        '蓝易拉罐': 'Soda Can',
+        '蓝条纹袜': 'Socks',
+        '蓝遮阳帽': 'Sun Hat',
+        '蓝飞机': 'Toy Plane',
+        '薯片': 'Chips',
+        '跳绳': 'Jump Rope',
+        '钥匙': 'Key',
+        '铃鼓': 'Tambourine',
+        '露营杂志': 'Magazine',
+        '露营杯': 'Mug',
+        '露营水壶': 'Kettle',
+        '露营灯': 'Lantern',
+        '露营煎锅': 'Frying Pan',
+        '针织毛衣': 'Sweater',
+        '连帽卫衣': 'Hoodie',
+        '鸭舌帽': 'Baseball Cap',
+        '渔夫帽': 'Bucket Hat',
+        '鼠标': 'Mouse',
+        '蜡笔': 'Crayon',
+        '水彩盘': 'Watercolor',
+        '画笔': 'Paintbrush',
+        '儿童剪刀': 'Scissors',
+        '字母木块': 'Wooden Block',
+        '拼插积木': 'Building Block',
+        '积木塔': 'Blocks',
+        '吸管杯': 'Straw Cup',
+        '学饮杯': 'Sippy Cup',
+        '苹果': 'Apple',
+        '香蕉': 'Banana',
+        '草莓': 'Strawberry',
+        '橘子': 'Orange',
+        '恐龙绘本': 'Picture Book',
+        '星空绘本': 'Picture Book',
+        '木琴': 'Xylophone',
+        '沙锤': 'Maracas',
+        '小足球': 'Soccer Ball',
+        '沙滩彩球': 'Beach Ball',
+        '小熊书包': 'Backpack',
+        '恐龙书包': 'Backpack',
+        '帆布运动鞋': 'Sneakers',
+        '小雨靴': 'Rain Boots',
+        '画画围裙': 'Apron',
+        '云朵抱枕': 'Pillow',
+        '月亮抱枕': 'Pillow',
+        '爱心抱枕': 'Pillow',
+        '猫咪抱枕': 'Pillow',
+        '星星抱枕': 'Pillow',
+        '马克杯': 'Mug',
+        '粉色书包': 'Backpack',
+        '扳手': 'Wrench',
+        '螺丝刀': 'Screwdriver',
+        '手电筒': 'Flashlight',
+        '强力胶带': 'Duct Tape',
+        '蓝保温箱': 'Cooler',
+        '红保温箱': 'Cooler',
+        '橙滑雪镜': 'Ski Goggles',
+        '蓝滑雪镜': 'Ski Goggles',
+        '棕雪地靴': 'Snow Boots',
+        '白雪地靴': 'Snow Boots',
+        '毛线帽': 'Beanie',
+        '羽绒马甲': 'Puffer Vest',
+        '黑墨镜': 'Sunglasses',
+        '粉墨镜': 'Sunglasses',
+        '蓝人字拖': 'Flip-Flops',
+        '粉人字拖': 'Flip-Flops',
+        '扇贝': 'Seashell',
+        '海螺': 'Conch Shell',
         '胶水棒': 'Glue Stick',
         '橡皮泥': 'Clay',
         '彩纸': 'Colored Paper',
@@ -9590,7 +9747,6 @@
         '呼啦圈': 'Hula Hoop',
         '小风车': 'Pinwheel',
         '游园门票': 'Park Ticket',
-        '爆米花': 'Popcorn',
         '棉花糖': 'Cotton Candy',
         '甜筒冰淇淋': 'Ice Cream Cone',
         '玉米热狗棒': 'Corn Dog',
@@ -9720,34 +9876,33 @@
         '船长三角帽': 'Captain Hat',
         '飞行护目帽': 'Aviator Goggles',
         '骑士短剑': 'Adventure Sword',
-        '丝带大礼盒': "Gift Box",
-        '敞开大礼盒': "Open Gift Box",
-        '薄荷大礼盒': "Mint Gift Box",
-        '敞开薄荷盒': "Open Mint Box",
-        '木质玩偶屋': "Wooden Dollhouse",
-        '彩绘摇摇马': "Rocking Horse",
-        '木质小火车': "Toy Train",
-        '铁皮机器人': "Tin Robot",
-        '躺倒机器人': "Fallen Robot",
-        '红色机器人': "Red Robot",
-        '躺倒红机器': "Fallen Red Robot",
-        '毛绒小恐龙': "Plush Dinosaur",
-        '趴卧小恐龙': "Sleepy Dinosaur",
-        '草莓小恐龙': "Berry Dinosaur",
-        '薄荷像素机': "Handheld Console",
-        '粉色像素机': "Pink Console",
-        '电子宠物蛋': "Digital Pet",
-        '套圈水机': "Water Ring Game",
-        '三阶魔方': "Rubik's Cube",
-        '彩虹弹簧圈': "Rainbow Slinky",
-        '彩色万花筒': "Kaleidoscope",
-        '彩虹陀螺': "Spinning Top",
-        '复古悠悠球': "Yo-Yo",
-        '粉色扭蛋球': "Capsule Toy",
-        '薄荷扭蛋球': "Mint Capsule Toy",
-        '俄罗斯套娃': "Nesting Doll",
-        '小丑惊喜盒': "Jack-in-the-Box",
-        '发条小老鼠': "Wind-Up Mouse",
+        '丝带大礼盒': 'Gift Box',
+        '敞开大礼盒': 'Open Gift Box',
+        '薄荷大礼盒': 'Mint Gift Box',
+        '敞开薄荷盒': 'Open Mint Box',
+        '木质玩偶屋': 'Wooden Dollhouse',
+        '彩绘摇摇马': 'Rocking Horse',
+        '木质小火车': 'Toy Train',
+        '铁皮机器人': 'Tin Robot',
+        '躺倒机器人': 'Fallen Robot',
+        '红色机器人': 'Red Robot',
+        '躺倒红机器人': 'Fallen Red Robot',
+        '毛绒小恐龙': 'Plush Dinosaur',
+        '趴卧小恐龙': 'Sleepy Dinosaur',
+        '草莓小恐龙': 'Berry Dinosaur',
+        '薄荷像素机': 'Handheld Console',
+        '粉色像素机': 'Pink Console',
+        '电子宠物蛋': 'Digital Pet',
+        '三阶魔方': 'Rubik\'s Cube',
+        '彩虹弹簧圈': 'Rainbow Slinky',
+        '彩色万花筒': 'Kaleidoscope',
+        '彩虹陀螺': 'Spinning Top',
+        '复古悠悠球': 'Yo-Yo',
+        '粉色扭蛋球': 'Capsule Toy',
+        '薄荷扭蛋球': 'Mint Capsule Toy',
+        '俄罗斯套娃': 'Nesting Doll',
+        '小丑惊喜盒': 'Jack-in-the-Box',
+        '发条小老鼠': 'Wind-Up Mouse',
         '薄荷小熊': 'Mint Teddy Bear',
         '粉色泰迪熊': 'Pink Teddy Bear',
         '毛绒小兔': 'Plush Bunny',
@@ -9818,118 +9973,112 @@
         'Plush Bunny': '/plʌʃ ˈbʌn.i/',
         'Pink Teddy Bear': '/pɪŋk ˈted.i ber/',
         'Mint Teddy Bear': '/mɪnt ˈted.i ber/',
-        'T-shirt': '/ˈtiː ʃɜːrt/',
-        'USB drive': '/ˌjuː.esˈbiː draɪv/',
-        'backpack': '/ˈbæk.pæk/',
-        'badminton racket': '/ˈbæd.mɪn.tən ˈræk.ɪt/',
-        'baseball cap': '/ˈbeɪs.bɔːl kæp/',
-        'basketball': '/ˈbæs.kɪt.bɔːl/',
-        'book': '/bʊk/',
-        'broom': '/bruːm/',
-        'bucket hat': '/ˈbʌk.ɪt hæt/',
-        'bunny': '/ˈbʌn.i/',
-        'cardboard box': '/ˈkɑːrd.bɔːrd bɑːks/',
-        'cardigan': '/ˈkɑːr.dɪ.ɡən/',
-        'chips': '/tʃɪps/',
-        'chocolate bar': '/ˈtʃɑːk.lət bɑːr/',
-        'cookies': '/ˈkʊk.iz/',
-        'denim jacket': '/ˈden.ɪm ˈdʒæk.ɪt/',
-        'denim shorts': '/ˈden.ɪm ʃɔːrts/',
-        'detergent': '/dɪˈtɜːr.dʒənt/',
-        'dumbbell': '/ˈdʌm.bel/',
-        'earbuds': '/ˈɪr.bʌdz/',
-        'frying pan': '/ˈfraɪ.ɪŋ pæn/',
-        'game console': '/ɡeɪm ˈkɑːn.soʊl/',
-        'game controller': '/ɡeɪm kənˈtroʊ.lər/',
-        'guitar': '/ɡɪˈtɑːr/',
-        'handbag': '/ˈhænd.bæɡ/',
-        'hanger': '/ˈhæŋ.ər/',
-        'hard drive': '/hɑːrd draɪv/',
-        'headphones': '/ˈhed.foʊnz/',
-        'hoodie': '/ˈhʊd.i/',
-        'iced tea': '/ˌaɪst ˈtiː/',
-        'jacket': '/ˈdʒæk.ɪt/',
-        'jeans': '/dʒiːnz/',
-        'juice': '/dʒuːs/',
-        'jump rope': '/ˈdʒʌmp roʊp/',
-        'kettle': '/ˈket.əl/',
-        'key': '/kiː/',
-        'keyboard': '/ˈkiː.bɔːrd/',
-        'lantern': '/ˈlæn.tərn/',
-        'lollipop': '/ˈlɑː.li.pɑːp/',
-        'magazine': '/ˈmæɡ.ə.ziːn/',
-        'mouse': '/maʊs/',
-        'mug': '/mʌɡ/',
-        'nuts': '/nʌts/',
-        'paper bag': '/ˈpeɪ.pər bæɡ/',
-        'photo': '/ˈfoʊ.toʊ/',
-        'popcorn': '/ˈpɑːp.kɔːrn/',
-        'pruning shears': '/ˈpruː.nɪŋ ʃɪrz/',
-        'rubber gloves': '/ˈrʌb.ər ɡlʌvz/',
-        'scarf': '/skɑːrf/',
-        'scrub brush': '/skrʌb brʌʃ/',
-        'shorts': '/ʃɔːrts/',
-        'sleeping bag': '/ˈsliː.pɪŋ bæɡ/',
-        'smartphone': '/ˈsmɑːrt.foʊn/',
-        'socks': '/sɑːks/',
-        'soda can': '/ˈsoʊ.də kæn/',
-        'spray bottle': '/spreɪ ˈbɑːt.əl/',
-        'straw hat': '/strɔː hæt/',
-        'sun hat': '/sʌn hæt/',
-        'sweater': '/ˈswet.ər/',
-        'tambourine': '/ˌtæm.bəˈriːn/',
-        'teddy bear': '/ˈted.i ber/',
-        'thermos': '/ˈθɜːr.məs/',
-        'tote bag': '/toʊt bæɡ/',
-        'toy car': '/tɔɪ kɑːr/',
-        'toy plane': '/tɔɪ pleɪn/',
-        'toy truck': '/tɔɪ trʌk/',
-        'trowel': '/ˈtraʊ.əl/',
-        'ukulele': '/ˌjuː.kəˈleɪ.li/',
-        'water bottle': '/ˈwɑː.tər ˈbɑːt.əl/',
-        'watering can': '/ˈwɑː.tər.ɪŋ kæn/',
-        'webcam': '/ˈweb.kæm/',
-        'crayon': '/ˈkreɪ.ɑːn/',
-        'watercolor': '/ˈwɑː.tərˌkʌl.ər/',
-        'paintbrush': '/ˈpeɪnt.brʌʃ/',
-        'scissors': '/ˈsɪz.ərz/',
-        'wooden block': '/ˈwʊd.ən blɑːk/',
-        'building block': '/ˈbɪl.dɪŋ blɑːk/',
-        'blocks': '/blɑːks/',
-        'straw cup': '/strɔː kʌp/',
-        'sippy cup': '/ˈsɪp.i kʌp/',
-        'apple': '/ˈæp.əl/',
-        'banana': '/bəˈnæn.ə/',
-        'strawberry': '/ˈstrɔː.ber.i/',
-        'orange': '/ˈɔːr.ɪndʒ/',
-        'picture book': '/ˈpɪk.tʃər bʊk/',
-        'xylophone': '/ˈzaɪ.lə.foʊn/',
-        'maracas': '/məˈrɑː.kəz/',
-        'soccer ball': '/ˈsɑːk.ər bɔːl/',
-        'beach ball': '/biːtʃ bɔːl/',
-        'sneakers': '/ˈsniː.kərz/',
-        'rain boots': '/reɪn buːts/',
-        'apron': '/ˈeɪ.prən/',
-        'pillow': '/ˈpɪl.oʊ/',
-        'wrench': '/rentʃ/',
-        'screwdriver': '/ˈskruː.draɪ.vər/',
-        'flashlight': '/ˈflæʃ.laɪt/',
-        'duct tape': '/ˈdʌkt teɪp/',
-        'cooler': '/ˈkuː.lər/',
-        'ski goggles': '/skiː ˈɡɑː.ɡəlz/',
-        'snow boots': '/snoʊ buːts/',
-        'beanie': '/ˈbiː.ni/',
-        'puffer vest': '/ˈpʌf.ər vest/',
-        'sunglasses': '/ˈsʌn.ɡlæs.ɪz/',
-        'flip-flops': '/ˈflɪp.flɑːps/',
-        'seashell': '/ˈsiː.ʃel/',
-        'conch shell': '/kɑːŋk ʃel/',
+        'T-Shirt': '/ˈtiː ʃɜːrt/',
+        'USB Drive': '/ˌjuː.esˈbiː draɪv/',
+        'Backpack': '/ˈbæk.pæk/',
+        'Badminton Racket': '/ˈbæd.mɪn.tən ˈræk.ɪt/',
+        'Baseball Cap': '/ˈbeɪs.bɔːl kæp/',
+        'Basketball': '/ˈbæs.kɪt.bɔːl/',
+        'Book': '/bʊk/',
+        'Broom': '/bruːm/',
+        'Bucket Hat': '/ˈbʌk.ɪt hæt/',
+        'Bunny': '/ˈbʌn.i/',
+        'Cardboard Box': '/ˈkɑːrd.bɔːrd bɑːks/',
+        'Chips': '/tʃɪps/',
+        'Chocolate Bar': '/ˈtʃɑːk.lət bɑːr/',
+        'Cookies': '/ˈkʊk.iz/',
+        'Denim Jacket': '/ˈden.ɪm ˈdʒæk.ɪt/',
+        'Denim Shorts': '/ˈden.ɪm ʃɔːrts/',
+        'Detergent': '/dɪˈtɜːr.dʒənt/',
+        'Dumbbell': '/ˈdʌm.bel/',
+        'Frying Pan': '/ˈfraɪ.ɪŋ pæn/',
+        'Guitar': '/ɡɪˈtɑːr/',
+        'Handbag': '/ˈhænd.bæɡ/',
+        'Hanger': '/ˈhæŋ.ər/',
+        'Hard Drive': '/hɑːrd draɪv/',
+        'Headphones': '/ˈhed.foʊnz/',
+        'Hoodie': '/ˈhʊd.i/',
+        'Iced Tea': '/ˌaɪst ˈtiː/',
+        'Jacket': '/ˈdʒæk.ɪt/',
+        'Jeans': '/dʒiːnz/',
+        'Juice': '/dʒuːs/',
+        'Jump Rope': '/ˈdʒʌmp roʊp/',
+        'Kettle': '/ˈket.əl/',
+        'Key': '/kiː/',
+        'Keyboard': '/ˈkiː.bɔːrd/',
+        'Lantern': '/ˈlæn.tərn/',
+        'Lollipop': '/ˈlɑː.li.pɑːp/',
+        'Magazine': '/ˈmæɡ.ə.ziːn/',
+        'Mouse': '/maʊs/',
+        'Mug': '/mʌɡ/',
+        'Nuts': '/nʌts/',
+        'Paper Bag': '/ˈpeɪ.pər bæɡ/',
+        'Popcorn': '/ˈpɑːp.kɔːrn/',
+        'Pruning Shears': '/ˈpruː.nɪŋ ʃɪrz/',
+        'Rubber Gloves': '/ˈrʌb.ər ɡlʌvz/',
+        'Scarf': '/skɑːrf/',
+        'Scrub Brush': '/skrʌb brʌʃ/',
+        'Shorts': '/ʃɔːrts/',
+        'Sleeping Bag': '/ˈsliː.pɪŋ bæɡ/',
+        'Smartphone': '/ˈsmɑːrt.foʊn/',
+        'Socks': '/sɑːks/',
+        'Soda Can': '/ˈsoʊ.də kæn/',
+        'Spray Bottle': '/spreɪ ˈbɑːt.əl/',
+        'Straw Hat': '/strɔː hæt/',
+        'Sun Hat': '/sʌn hæt/',
+        'Sweater': '/ˈswet.ər/',
+        'Tambourine': '/ˌtæm.bəˈriːn/',
+        'Teddy Bear': '/ˈted.i ber/',
+        'Thermos': '/ˈθɜːr.məs/',
+        'Tote Bag': '/toʊt bæɡ/',
+        'Toy Car': '/tɔɪ kɑːr/',
+        'Toy Plane': '/tɔɪ pleɪn/',
+        'Toy Truck': '/tɔɪ trʌk/',
+        'Trowel': '/ˈtraʊ.əl/',
+        'Ukulele': '/ˌjuː.kəˈleɪ.li/',
+        'Water Bottle': '/ˈwɑː.tər ˈbɑːt.əl/',
+        'Watering Can': '/ˈwɑː.tər.ɪŋ kæn/',
+        'Webcam': '/ˈweb.kæm/',
+        'Crayon': '/ˈkreɪ.ɑːn/',
+        'Watercolor': '/ˈwɑː.tərˌkʌl.ər/',
+        'Paintbrush': '/ˈpeɪnt.brʌʃ/',
+        'Scissors': '/ˈsɪz.ərz/',
+        'Wooden Block': '/ˈwʊd.ən blɑːk/',
+        'Building Block': '/ˈbɪl.dɪŋ blɑːk/',
+        'Blocks': '/blɑːks/',
+        'Straw Cup': '/strɔː kʌp/',
+        'Sippy Cup': '/ˈsɪp.i kʌp/',
+        'Apple': '/ˈæp.əl/',
+        'Banana': '/bəˈnæn.ə/',
+        'Strawberry': '/ˈstrɔː.ber.i/',
+        'Orange': '/ˈɔːr.ɪndʒ/',
+        'Picture Book': '/ˈpɪk.tʃər bʊk/',
+        'Xylophone': '/ˈzaɪ.lə.foʊn/',
+        'Maracas': '/məˈrɑː.kəz/',
+        'Soccer Ball': '/ˈsɑːk.ər bɔːl/',
+        'Beach Ball': '/biːtʃ bɔːl/',
+        'Sneakers': '/ˈsniː.kərz/',
+        'Rain Boots': '/reɪn buːts/',
+        'Apron': '/ˈeɪ.prən/',
+        'Pillow': '/ˈpɪl.oʊ/',
+        'Wrench': '/rentʃ/',
+        'Screwdriver': '/ˈskruː.draɪ.vər/',
+        'Flashlight': '/ˈflæʃ.laɪt/',
+        'Duct Tape': '/ˈdʌkt teɪp/',
+        'Cooler': '/ˈkuː.lər/',
+        'Ski Goggles': '/skiː ˈɡɑː.ɡəlz/',
+        'Snow Boots': '/snoʊ buːts/',
+        'Beanie': '/ˈbiː.ni/',
+        'Puffer Vest': '/ˈpʌf.ər vest/',
+        'Sunglasses': '/ˈsʌn.ɡlæs.ɪz/',
+        'Flip-Flops': '/ˈflɪp.flɑːps/',
+        'Seashell': '/ˈsiː.ʃel/',
+        'Conch Shell': '/kɑːŋk ʃel/',
         'Glue Stick': '/ˈɡluː stɪk/',
         'Clay': '/kleɪ/',
         'Colored Paper': '/ˈkʌl.ɚd ˈpeɪ.pɚ/',
         'Sticker Book': '/ˈstɪk.ɚ bʊk/',
         'Blanket': '/ˈblæŋ.kɪt/',
-        'Plush Bunny': '/plʌʃ ˈbʌn.i/',
         'Nightlight': '/ˈnaɪt.laɪt/',
         'Sleep Mask': '/sliːp mæsk/',
         'Lunch Tray': '/lʌntʃ treɪ/',
@@ -9945,12 +10094,10 @@
         'Hula Hoop': '/ˈhuː.lə huːp/',
         'Pinwheel': '/ˈpɪn.wiːl/',
         'Park Ticket': '/pɑːrk ˈtɪk.ɪt/',
-        'Popcorn': '/ˈpɑːp.kɔːrn/',
         'Cotton Candy': '/ˈkɑːt.ən ˈkæn.di/',
         'Ice Cream Cone': '/aɪs kriːm koʊn/',
         'Corn Dog': '/kɔːrn dɔːɡ/',
         'Pretzel': '/ˈpret.səl/',
-        'Lollipop': '/ˈlɑː.li.pɑːp/',
         'Soda Cup': '/ˈsoʊ.də kʌp/',
         'Instant Camera': '/ˈɪn.stənt ˈkæm.rə/',
         'Heart Balloon': '/hɑːrt bəˈluːn/',
@@ -10075,34 +10222,33 @@
         'Captain Hat': '/ˈkæptən hæt/',
         'Aviator Goggles': '/ˈeɪvieɪtər ˈɡɑːɡəlz/',
         'Adventure Sword': '/ədˈvɛntʃər sɔːrd/',
-        "Gift Box": '/ɡɪft bɑːks/',
-        "Open Gift Box": '/ˈoʊpən ɡɪft bɑːks/',
-        "Mint Gift Box": '/mɪnt ɡɪft bɑːks/',
-        "Open Mint Box": '/ˈoʊpən mɪnt bɑːks/',
-        "Wooden Dollhouse": '/ˈwʊdən ˈdɑːlhaʊs/',
-        "Rocking Horse": '/ˈrɑːkɪŋ hɔːrs/',
-        "Toy Train": '/tɔɪ treɪn/',
-        "Tin Robot": '/tɪn ˈroʊbɑːt/',
-        "Fallen Robot": '/ˈfɔːlən ˈroʊbɑːt/',
-        "Red Robot": '/red ˈroʊbɑːt/',
-        "Fallen Red Robot": '/ˈfɔːlən red ˈroʊbɑːt/',
-        "Plush Dinosaur": '/plʌʃ ˈdaɪnəsɔːr/',
-        "Sleepy Dinosaur": '/ˈsliːpi ˈdaɪnəsɔːr/',
-        "Berry Dinosaur": '/ˈberi ˈdaɪnəsɔːr/',
-        "Handheld Console": '/ˈhændheld ˈkɑːnsoʊl/',
-        "Pink Console": '/pɪŋk ˈkɑːnsoʊl/',
-        "Digital Pet": '/ˈdɪdʒɪtl pet/',
-        "Water Ring Game": '/ˈwɔːtər rɪŋ ɡeɪm/',
-        "Rubik's Cube": '/ˈruːbɪks kjuːb/',
-        "Rainbow Slinky": '/ˈreɪnboʊ ˈslɪŋki/',
-        "Kaleidoscope": '/kəˈlaɪdəskoʊp/',
-        "Spinning Top": '/ˈspɪnɪŋ tɑːp/',
-        "Yo-Yo": '/ˈjoʊjoʊ/',
-        "Capsule Toy": '/ˈkæpsəl tɔɪ/',
-        "Mint Capsule Toy": '/mɪnt ˈkæpsəl tɔɪ/',
-        "Nesting Doll": '/ˈnestɪŋ dɑːl/',
-        "Jack-in-the-Box": '/ˌdʒæk ɪn ðə ˈbɑːks/',
-        "Wind-Up Mouse": '/ˈwaɪnd ʌp maʊs/',
+        'Gift Box': '/ɡɪft bɑːks/',
+        'Open Gift Box': '/ˈoʊpən ɡɪft bɑːks/',
+        'Mint Gift Box': '/mɪnt ɡɪft bɑːks/',
+        'Open Mint Box': '/ˈoʊpən mɪnt bɑːks/',
+        'Wooden Dollhouse': '/ˈwʊdən ˈdɑːlhaʊs/',
+        'Rocking Horse': '/ˈrɑːkɪŋ hɔːrs/',
+        'Toy Train': '/tɔɪ treɪn/',
+        'Tin Robot': '/tɪn ˈroʊbɑːt/',
+        'Fallen Robot': '/ˈfɔːlən ˈroʊbɑːt/',
+        'Red Robot': '/red ˈroʊbɑːt/',
+        'Fallen Red Robot': '/ˈfɔːlən red ˈroʊbɑːt/',
+        'Plush Dinosaur': '/plʌʃ ˈdaɪnəsɔːr/',
+        'Sleepy Dinosaur': '/ˈsliːpi ˈdaɪnəsɔːr/',
+        'Berry Dinosaur': '/ˈberi ˈdaɪnəsɔːr/',
+        'Handheld Console': '/ˈhændheld ˈkɑːnsoʊl/',
+        'Pink Console': '/pɪŋk ˈkɑːnsoʊl/',
+        'Digital Pet': '/ˈdɪdʒɪtl pet/',
+        'Rubik\'s Cube': '/ˈruːbɪks kjuːb/',
+        'Rainbow Slinky': '/ˈreɪnboʊ ˈslɪŋki/',
+        'Kaleidoscope': '/kəˈlaɪdəskoʊp/',
+        'Spinning Top': '/ˈspɪnɪŋ tɑːp/',
+        'Yo-Yo': '/ˈjoʊjoʊ/',
+        'Capsule Toy': '/ˈkæpsəl tɔɪ/',
+        'Mint Capsule Toy': '/mɪnt ˈkæpsəl tɔɪ/',
+        'Nesting Doll': '/ˈnestɪŋ dɑːl/',
+        'Jack-in-the-Box': '/ˌdʒæk ɪn ðə ˈbɑːks/',
+        'Wind-Up Mouse': '/ˈwaɪnd ʌp maʊs/',
         'Wooden Shield': '/ˈwʊdən ʃiːld/',
         'Blue Shield': '/bluː ʃiːld/',
         'Wooden Bow': '/ˈwʊdən boʊ/',
@@ -10147,118 +10293,112 @@
         'Plush Bunny': { en: 'hug the plush bunny', zh: '抱抱毛绒兔' },
         'Pink Teddy Bear': { en: 'cuddle the pink teddy bear', zh: '抱抱粉色泰迪熊' },
         'Mint Teddy Bear': { en: 'hold the mint teddy bear', zh: '抱抱薄荷泰迪熊' },
-        'T-shirt': { en: 'fold the T-shirt', zh: '叠好T恤' },
-        'USB drive': { en: 'plug in the USB drive', zh: '插上U盘' },
-        'apple': { en: 'wash the apple', zh: '洗洗苹果' },
-        'apron': { en: 'put on an apron', zh: '穿上围裙' },
-        'backpack': { en: 'pack the backpack', zh: '收拾背包' },
-        'badminton racket': { en: 'swing the racket', zh: '挥动球拍' },
-        'banana': { en: 'peel a banana', zh: '剥香蕉' },
-        'baseball cap': { en: 'wear a baseball cap', zh: '戴鸭舌帽' },
-        'basketball': { en: 'shoot a basketball', zh: '投篮' },
-        'beach ball': { en: 'toss the beach ball', zh: '抛沙滩球' },
-        'blocks': { en: 'stack the blocks', zh: '堆起积木' },
-        'book': { en: 'put the book away', zh: '把书收好' },
-        'broom': { en: 'sweep with a broom', zh: '用扫把扫地' },
-        'bucket hat': { en: 'put on a bucket hat', zh: '戴渔夫帽' },
-        'building block': { en: 'snap the blocks together', zh: '拼插积木' },
-        'bunny': { en: 'hug the plush bunny', zh: '抱抱小兔子' },
-        'cardboard box': { en: 'seal the cardboard box', zh: '封好纸箱' },
-        'cardigan': { en: 'button up the cardigan', zh: '扣上开衫' },
-        'chips': { en: 'crunch on chips', zh: '嘎吱吃薯片' },
-        'chocolate bar': { en: 'share a chocolate bar', zh: '分享巧克力棒' },
-        'cookies': { en: 'bake some cookies', zh: '烤些曲奇饼干' },
-        'crayon': { en: 'color with a crayon', zh: '用蜡笔涂色' },
-        'denim jacket': { en: 'throw on a denim jacket', zh: '套上牛仔外套' },
-        'denim shorts': { en: 'fold the denim shorts', zh: '叠好牛仔短裤' },
-        'detergent': { en: 'pour the detergent', zh: '倒洗衣液' },
-        'dumbbell': { en: 'lift a dumbbell', zh: '举哑铃' },
-        'earbuds': { en: 'put in the earbuds', zh: '戴上入耳耳机' },
-        'frying pan': { en: 'heat the frying pan', zh: '热一下煎锅' },
-        'game console': { en: 'turn on the console', zh: '打开游戏机' },
-        'game controller': { en: 'hold the controller', zh: '握住手柄' },
-        'guitar': { en: 'strum the guitar', zh: '弹吉他' },
-        'handbag': { en: 'carry a handbag', zh: '拎手提包' },
-        'hanger': { en: 'hang it on a hanger', zh: '挂在衣架上' },
-        'hard drive': { en: 'back up the hard drive', zh: '备份移动硬盘' },
-        'headphones': { en: 'put on headphones', zh: '戴上头戴耳机' },
-        'hoodie': { en: 'pull on a hoodie', zh: '套上卫衣' },
-        'iced tea': { en: 'sip some iced tea', zh: '喝口冰茶' },
-        'jacket': { en: 'zip up the jacket', zh: '拉上外套拉链' },
-        'jeans': { en: 'fold the jeans', zh: '叠好牛仔裤' },
-        'juice': { en: 'pour a glass of juice', zh: '倒一杯果汁' },
-        'jump rope': { en: 'jump rope daily', zh: '每天跳绳' },
-        'kettle': { en: 'boil the kettle', zh: '烧开水壶' },
-        'key': { en: 'turn the key', zh: '转动钥匙' },
-        'keyboard': { en: 'type on the keyboard', zh: '敲击键盘' },
-        'lantern': { en: 'light the lantern', zh: '点亮露营灯' },
-        'lollipop': { en: 'lick a lollipop', zh: '舔棒棒糖' },
-        'magazine': { en: 'flip through a magazine', zh: '翻阅杂志' },
-        'maracas': { en: 'shake the maracas', zh: '摇响沙锤' },
-        'mouse': { en: 'click the mouse', zh: '点击鼠标' },
-        'mug': { en: 'fill the mug', zh: '倒满马克杯' },
-        'nuts': { en: 'snack on nuts', zh: '吃点坚果' },
-        'orange': { en: 'peel an orange', zh: '剥橘子' },
-        'paintbrush': { en: 'dip the paintbrush', zh: '蘸一下画笔' },
-        'paper bag': { en: 'fold the paper bag', zh: '折好牛皮纸袋' },
-        'photo': { en: 'frame a photo', zh: '裱起照片' },
-        'picture book': { en: 'read a picture book', zh: '读绘本' },
-        'pillow': { en: 'fluff the pillow', zh: '拍松抱枕' },
-        'popcorn': { en: 'pop some popcorn', zh: '爆点爆米花' },
-        'pruning shears': { en: 'trim with shears', zh: '用修枝剪修剪' },
-        'rain boots': { en: 'splash in rain boots', zh: '穿雨靴踩水' },
-        'rubber gloves': { en: 'slip on rubber gloves', zh: '戴上橡胶手套' },
-        'scarf': { en: 'wrap up in a scarf', zh: '围上围巾' },
-        'scissors': { en: 'cut with scissors', zh: '用剪刀剪' },
-        'scrub brush': { en: 'scrub with a brush', zh: '用刷子刷洗' },
-        'shorts': { en: 'put on some shorts', zh: '穿上短裤' },
-        'sippy cup': { en: 'drink from a sippy cup', zh: '用学饮杯喝水' },
-        'sleeping bag': { en: 'roll up the sleeping bag', zh: '卷好睡袋' },
-        'smartphone': { en: 'charge the smartphone', zh: '给手机充电' },
-        'sneakers': { en: 'lace up the sneakers', zh: '系好运动鞋带' },
-        'soccer ball': { en: 'kick the soccer ball', zh: '踢足球' },
-        'socks': { en: 'pair up the socks', zh: '把袜子配成对' },
-        'soda can': { en: 'pop open a soda can', zh: '拉开易拉罐' },
-        'spray bottle': { en: 'mist with a spray bottle', zh: '用喷雾瓶喷一喷' },
-        'straw cup': { en: 'sip from a straw cup', zh: '用吸管杯喝' },
-        'straw hat': { en: 'put on a straw hat', zh: '戴上草帽' },
-        'strawberry': { en: 'pick a strawberry', zh: '摘一颗草莓' },
-        'sun hat': { en: 'wear a sun hat', zh: '戴遮阳帽' },
-        'sweater': { en: 'fold the sweater', zh: '叠好毛衣' },
-        'tambourine': { en: 'tap the tambourine', zh: '拍响铃鼓' },
-        'teddy bear': { en: 'cuddle the teddy bear', zh: '抱抱泰迪熊' },
-        'thermos': { en: 'keep warm in a thermos', zh: '用热水瓶保温' },
-        'tote bag': { en: 'pack a tote bag', zh: '装好帆布提包' },
-        'toy car': { en: 'push the toy car', zh: '推小汽车' },
-        'toy plane': { en: 'fly the toy plane', zh: '放飞小飞机' },
-        'toy truck': { en: 'load the toy truck', zh: '装满工程车' },
-        'trowel': { en: 'dig with a trowel', zh: '用园艺铲挖土' },
-        'ukulele': { en: 'play the ukulele', zh: '弹尤克里里' },
-        'water bottle': { en: 'refill the water bottle', zh: '给水瓶加水' },
-        'watercolor': { en: 'paint with watercolor', zh: '用水彩画画' },
-        'watering can': { en: 'water the plants', zh: '用洒水壶浇花' },
-        'webcam': { en: 'adjust the webcam', zh: '调好摄像头' },
-        'wooden block': { en: 'stack wooden blocks', zh: '搭字母木块' },
-        'xylophone': { en: 'tap the xylophone', zh: '敲响木琴' },
-        'wrench': { en: 'tighten with a wrench', zh: '用扳手拧紧' },
-        'screwdriver': { en: 'turn the screwdriver', zh: '拧螺丝刀' },
-        'flashlight': { en: 'shine the flashlight', zh: '打开手电筒' },
-        'duct tape': { en: 'tear off duct tape', zh: '撕一段胶带' },
-        'cooler': { en: 'pack the cooler', zh: '装满保温箱' },
-        'ski goggles': { en: 'wear ski goggles', zh: '戴上滑雪镜' },
-        'snow boots': { en: 'lace up snow boots', zh: '穿好雪地靴' },
-        'beanie': { en: 'pull on a beanie', zh: '戴上毛线帽' },
-        'puffer vest': { en: 'zip up the vest', zh: '拉好马甲拉链' },
-        'sunglasses': { en: 'put on sunglasses', zh: '戴上墨镜' },
-        'flip-flops': { en: 'slip on flip-flops', zh: '穿上人字拖' },
-        'seashell': { en: 'collect a seashell', zh: '捡一枚贝壳' },
-        'conch shell': { en: 'listen to a conch', zh: '听听海螺声' },
+        'T-Shirt': { en: 'fold the T-shirt', zh: '叠好T恤' },
+        'USB Drive': { en: 'plug in the USB drive', zh: '插上U盘' },
+        'Apple': { en: 'wash the apple', zh: '洗洗苹果' },
+        'Apron': { en: 'put on an apron', zh: '穿上围裙' },
+        'Backpack': { en: 'pack the backpack', zh: '收拾背包' },
+        'Badminton Racket': { en: 'swing the racket', zh: '挥动球拍' },
+        'Banana': { en: 'peel a banana', zh: '剥香蕉' },
+        'Baseball Cap': { en: 'wear a baseball cap', zh: '戴鸭舌帽' },
+        'Basketball': { en: 'shoot a basketball', zh: '投篮' },
+        'Beach Ball': { en: 'toss the beach ball', zh: '抛沙滩球' },
+        'Blocks': { en: 'stack the blocks', zh: '堆起积木' },
+        'Book': { en: 'put the book away', zh: '把书收好' },
+        'Broom': { en: 'sweep with a broom', zh: '用扫把扫地' },
+        'Bucket Hat': { en: 'put on a bucket hat', zh: '戴渔夫帽' },
+        'Building Block': { en: 'snap the blocks together', zh: '拼插积木' },
+        'Bunny': { en: 'hug the plush bunny', zh: '抱抱小兔子' },
+        'Cardboard Box': { en: 'seal the cardboard box', zh: '封好纸箱' },
+        'Chips': { en: 'crunch on chips', zh: '嘎吱吃薯片' },
+        'Chocolate Bar': { en: 'share a chocolate bar', zh: '分享巧克力棒' },
+        'Cookies': { en: 'bake some cookies', zh: '烤些曲奇饼干' },
+        'Crayon': { en: 'color with a crayon', zh: '用蜡笔涂色' },
+        'Denim Jacket': { en: 'throw on a denim jacket', zh: '套上牛仔外套' },
+        'Denim Shorts': { en: 'fold the denim shorts', zh: '叠好牛仔短裤' },
+        'Detergent': { en: 'pour the detergent', zh: '倒洗衣液' },
+        'Dumbbell': { en: 'lift a dumbbell', zh: '举哑铃' },
+        'Frying Pan': { en: 'heat the frying pan', zh: '热一下煎锅' },
+        'Guitar': { en: 'strum the guitar', zh: '弹吉他' },
+        'Handbag': { en: 'carry a handbag', zh: '拎手提包' },
+        'Hanger': { en: 'hang it on a hanger', zh: '挂在衣架上' },
+        'Hard Drive': { en: 'back up the hard drive', zh: '备份移动硬盘' },
+        'Headphones': { en: 'put on headphones', zh: '戴上头戴耳机' },
+        'Hoodie': { en: 'pull on a hoodie', zh: '套上卫衣' },
+        'Iced Tea': { en: 'sip some iced tea', zh: '喝口冰茶' },
+        'Jacket': { en: 'zip up the jacket', zh: '拉上外套拉链' },
+        'Jeans': { en: 'fold the jeans', zh: '叠好牛仔裤' },
+        'Juice': { en: 'pour a glass of juice', zh: '倒一杯果汁' },
+        'Jump Rope': { en: 'jump rope daily', zh: '每天跳绳' },
+        'Kettle': { en: 'boil the kettle', zh: '烧开水壶' },
+        'Key': { en: 'turn the key', zh: '转动钥匙' },
+        'Keyboard': { en: 'type on the keyboard', zh: '敲击键盘' },
+        'Lantern': { en: 'light the lantern', zh: '点亮露营灯' },
+        'Lollipop': { en: 'unwrap the lollipop', zh: '拆开棒棒糖' },
+        'Magazine': { en: 'flip through a magazine', zh: '翻阅杂志' },
+        'Maracas': { en: 'shake the maracas', zh: '摇响沙锤' },
+        'Mouse': { en: 'click the mouse', zh: '点击鼠标' },
+        'Mug': { en: 'fill the mug', zh: '倒满马克杯' },
+        'Nuts': { en: 'snack on nuts', zh: '吃点坚果' },
+        'Orange': { en: 'peel an orange', zh: '剥橘子' },
+        'Paintbrush': { en: 'dip the paintbrush', zh: '蘸一下画笔' },
+        'Paper Bag': { en: 'fold the paper bag', zh: '折好牛皮纸袋' },
+        'Picture Book': { en: 'read a picture book', zh: '读绘本' },
+        'Pillow': { en: 'fluff the pillow', zh: '拍松抱枕' },
+        'Popcorn': { en: 'share the popcorn', zh: '分享爆米花' },
+        'Pruning Shears': { en: 'trim with shears', zh: '用修枝剪修剪' },
+        'Rain Boots': { en: 'splash in rain boots', zh: '穿雨靴踩水' },
+        'Rubber Gloves': { en: 'slip on rubber gloves', zh: '戴上橡胶手套' },
+        'Scarf': { en: 'wrap up in a scarf', zh: '围上围巾' },
+        'Scissors': { en: 'cut with scissors', zh: '用剪刀剪' },
+        'Scrub Brush': { en: 'scrub with a brush', zh: '用刷子刷洗' },
+        'Shorts': { en: 'put on some shorts', zh: '穿上短裤' },
+        'Sippy Cup': { en: 'drink from a sippy cup', zh: '用学饮杯喝水' },
+        'Sleeping Bag': { en: 'roll up the sleeping bag', zh: '卷好睡袋' },
+        'Smartphone': { en: 'charge the smartphone', zh: '给手机充电' },
+        'Sneakers': { en: 'lace up the sneakers', zh: '系好运动鞋带' },
+        'Soccer Ball': { en: 'kick the soccer ball', zh: '踢足球' },
+        'Socks': { en: 'pair up the socks', zh: '把袜子配成对' },
+        'Soda Can': { en: 'pop open a soda can', zh: '拉开易拉罐' },
+        'Spray Bottle': { en: 'mist with a spray bottle', zh: '用喷雾瓶喷一喷' },
+        'Straw Cup': { en: 'sip from a straw cup', zh: '用吸管杯喝' },
+        'Straw Hat': { en: 'put on a straw hat', zh: '戴上草帽' },
+        'Strawberry': { en: 'pick a strawberry', zh: '摘一颗草莓' },
+        'Sun Hat': { en: 'wear a sun hat', zh: '戴遮阳帽' },
+        'Sweater': { en: 'fold the sweater', zh: '叠好毛衣' },
+        'Tambourine': { en: 'tap the tambourine', zh: '拍响铃鼓' },
+        'Teddy Bear': { en: 'cuddle the teddy bear', zh: '抱抱泰迪熊' },
+        'Thermos': { en: 'keep warm in a thermos', zh: '用热水瓶保温' },
+        'Tote Bag': { en: 'pack a tote bag', zh: '装好帆布提包' },
+        'Toy Car': { en: 'push the toy car', zh: '推小汽车' },
+        'Toy Plane': { en: 'fly the toy plane', zh: '放飞小飞机' },
+        'Toy Truck': { en: 'load the toy truck', zh: '装满工程车' },
+        'Trowel': { en: 'dig with a trowel', zh: '用园艺铲挖土' },
+        'Ukulele': { en: 'play the ukulele', zh: '弹尤克里里' },
+        'Water Bottle': { en: 'refill the water bottle', zh: '给水瓶加水' },
+        'Watercolor': { en: 'paint with watercolor', zh: '用水彩画画' },
+        'Watering Can': { en: 'water the plants', zh: '用洒水壶浇花' },
+        'Webcam': { en: 'adjust the webcam', zh: '调好摄像头' },
+        'Wooden Block': { en: 'stack wooden blocks', zh: '搭字母木块' },
+        'Xylophone': { en: 'tap the xylophone', zh: '敲响木琴' },
+        'Wrench': { en: 'tighten with a wrench', zh: '用扳手拧紧' },
+        'Screwdriver': { en: 'turn the screwdriver', zh: '拧螺丝刀' },
+        'Flashlight': { en: 'shine the flashlight', zh: '打开手电筒' },
+        'Duct Tape': { en: 'tear off duct tape', zh: '撕一段胶带' },
+        'Cooler': { en: 'pack the cooler', zh: '装满保温箱' },
+        'Ski Goggles': { en: 'wear ski goggles', zh: '戴上滑雪镜' },
+        'Snow Boots': { en: 'lace up snow boots', zh: '穿好雪地靴' },
+        'Beanie': { en: 'pull on a beanie', zh: '戴上毛线帽' },
+        'Puffer Vest': { en: 'zip up the vest', zh: '拉好马甲拉链' },
+        'Sunglasses': { en: 'put on sunglasses', zh: '戴上墨镜' },
+        'Flip-Flops': { en: 'slip on flip-flops', zh: '穿上人字拖' },
+        'Seashell': { en: 'collect a seashell', zh: '捡一枚贝壳' },
+        'Conch Shell': { en: 'listen to a conch', zh: '听听海螺声' },
         'Glue Stick': { en: 'cap the glue stick', zh: '盖好胶水棒' },
         'Clay': { en: 'pack the clay', zh: '收好橡皮泥' },
         'Colored Paper': { en: 'stack colored paper', zh: '摞好彩纸' },
         'Sticker Book': { en: 'close the sticker book', zh: '合上贴纸本' },
         'Blanket': { en: 'fold the blanket', zh: '叠好小毛毯' },
-        'Plush Bunny': { en: 'hug the plush bunny', zh: '抱抱毛绒兔' },
         'Nightlight': { en: 'turn on the nightlight', zh: '打开小夜灯' },
         'Sleep Mask': { en: 'put away sleep mask', zh: '收好眼罩' },
         'Lunch Tray': { en: 'clear the lunch tray', zh: '收好分格餐盘' },
@@ -10274,12 +10414,10 @@
         'Hula Hoop': { en: 'spin the hula hoop', zh: '转呼啦圈' },
         'Pinwheel': { en: 'spin the pinwheel', zh: '吹转小风车' },
         'Park Ticket': { en: 'scan the park ticket', zh: '扫码入园门票' },
-        'Popcorn': { en: 'share the popcorn', zh: '分享爆米花' },
         'Cotton Candy': { en: 'eat cotton candy', zh: '吃棉花糖' },
         'Ice Cream Cone': { en: 'lick the ice cream cone', zh: '吃甜筒冰淇淋' },
         'Corn Dog': { en: 'dip the corn dog', zh: '蘸酱吃热狗棒' },
         'Pretzel': { en: 'bite the pretzel', zh: '咬一口椒盐卷饼' },
-        'Lollipop': { en: 'unwrap the lollipop', zh: '拆开棒棒糖' },
         'Soda Cup': { en: 'sip the soda cup', zh: '喝一口汽水杯' },
         'Instant Camera': { en: 'snap a photo', zh: '拍张拍立得' },
         'Heart Balloon': { en: 'hold the heart balloon', zh: '牵好爱心气球' },
@@ -10404,34 +10542,33 @@
         'Captain Hat': { en: 'Put on the captain hat', zh: '戴上船长三角帽' },
         'Aviator Goggles': { en: 'Strap on aviator goggles', zh: '戴好飞行护目帽' },
         'Adventure Sword': { en: 'Sheathe the adventure sword', zh: '收起骑士短剑' },
-        "Gift Box": { en: "Open the ribbon gift box", zh: '拆开丝带大礼盒' },
-        "Open Gift Box": { en: "Peek inside the open gift box", zh: '看看敞开的大礼盒' },
-        "Mint Gift Box": { en: "Wrap the mint gift box", zh: '包好薄荷大礼盒' },
-        "Open Mint Box": { en: "Close the open mint box", zh: '盖上敞开的薄荷盒' },
-        "Wooden Dollhouse": { en: "Set up the wooden dollhouse", zh: '摆好木质玩偶屋' },
-        "Rocking Horse": { en: "Ride the painted rocking horse", zh: '骑上彩绘摇摇马' },
-        "Toy Train": { en: "Push the wooden toy train", zh: '推动木质小火车' },
-        "Tin Robot": { en: "Wind up the tin robot", zh: '给铁皮机器人上发条' },
-        "Fallen Robot": { en: "Pick up the fallen robot", zh: '扶起躺倒的机器人' },
-        "Red Robot": { en: "March the red robot forward", zh: '让红色机器人前进' },
-        "Fallen Red Robot": { en: "Stand the red robot back up", zh: '把倒下的红机器人扶正' },
-        "Plush Dinosaur": { en: "Hug the plush dinosaur", zh: '抱抱毛绒小恐龙' },
-        "Sleepy Dinosaur": { en: "Tuck in the sleepy dinosaur", zh: '安顿好趴卧小恐龙' },
-        "Berry Dinosaur": { en: "Display the berry dinosaur", zh: '摆好草莓小恐龙' },
-        "Handheld Console": { en: "Play the handheld console", zh: '玩复古像素掌机' },
-        "Pink Console": { en: "Charge the pink console", zh: '给粉色像素机充电' },
-        "Digital Pet": { en: "Feed the little digital pet", zh: '喂喂电子宠物蛋' },
-        "Water Ring Game": { en: "Press the water ring game", zh: '按一下套圈水机' },
-        "Rubik's Cube": { en: "Twist the Rubik's cube", zh: '转动三阶魔方' },
-        "Rainbow Slinky": { en: "Bounce the rainbow slinky", zh: '拉动彩虹弹簧圈' },
-        "Kaleidoscope": { en: "Look through the kaleidoscope", zh: '看看彩色万花筒' },
-        "Spinning Top": { en: "Spin the colorful top", zh: '转起彩虹陀螺' },
-        "Yo-Yo": { en: "Toss the wooden yo-yo", zh: '甩出复古悠悠球' },
-        "Capsule Toy": { en: "Pop open the capsule toy", zh: '拧开粉色扭蛋球' },
-        "Mint Capsule Toy": { en: "Collect the mint capsule toy", zh: '收好薄荷扭蛋球' },
-        "Nesting Doll": { en: "Stack the nesting doll", zh: '收好俄罗斯套娃' },
-        "Jack-in-the-Box": { en: "Crank the jack-in-the-box", zh: '摇动小丑惊喜盒' },
-        "Wind-Up Mouse": { en: "Wind up the toy mouse", zh: '给发条小老鼠上弦' },
+        'Gift Box': { en: 'Open the ribbon gift box', zh: '拆开丝带大礼盒' },
+        'Open Gift Box': { en: 'Peek inside the open gift box', zh: '看看敞开的大礼盒' },
+        'Mint Gift Box': { en: 'Wrap the mint gift box', zh: '包好薄荷大礼盒' },
+        'Open Mint Box': { en: 'Close the open mint box', zh: '盖上敞开的薄荷盒' },
+        'Wooden Dollhouse': { en: 'Set up the wooden dollhouse', zh: '摆好木质玩偶屋' },
+        'Rocking Horse': { en: 'Ride the painted rocking horse', zh: '骑上彩绘摇摇马' },
+        'Toy Train': { en: 'Push the wooden toy train', zh: '推动木质小火车' },
+        'Tin Robot': { en: 'Wind up the tin robot', zh: '给铁皮机器人上发条' },
+        'Fallen Robot': { en: 'Pick up the fallen robot', zh: '扶起躺倒的机器人' },
+        'Red Robot': { en: 'March the red robot forward', zh: '让红色机器人前进' },
+        'Fallen Red Robot': { en: 'Stand the red robot back up', zh: '把倒下的红机器人扶正' },
+        'Plush Dinosaur': { en: 'Hug the plush dinosaur', zh: '抱抱毛绒小恐龙' },
+        'Sleepy Dinosaur': { en: 'Tuck in the sleepy dinosaur', zh: '安顿好趴卧小恐龙' },
+        'Berry Dinosaur': { en: 'Display the berry dinosaur', zh: '摆好草莓小恐龙' },
+        'Handheld Console': { en: 'Play the handheld console', zh: '玩复古像素掌机' },
+        'Pink Console': { en: 'Charge the pink console', zh: '给粉色像素机充电' },
+        'Digital Pet': { en: 'Feed the little digital pet', zh: '喂喂电子宠物蛋' },
+        'Rubik\'s Cube': { en: 'Twist the Rubik\'s cube', zh: '转动三阶魔方' },
+        'Rainbow Slinky': { en: 'Bounce the rainbow slinky', zh: '拉动彩虹弹簧圈' },
+        'Kaleidoscope': { en: 'Look through the kaleidoscope', zh: '看看彩色万花筒' },
+        'Spinning Top': { en: 'Spin the colorful top', zh: '转起彩虹陀螺' },
+        'Yo-Yo': { en: 'Toss the wooden yo-yo', zh: '甩出复古悠悠球' },
+        'Capsule Toy': { en: 'Pop open the capsule toy', zh: '拧开粉色扭蛋球' },
+        'Mint Capsule Toy': { en: 'Collect the mint capsule toy', zh: '收好薄荷扭蛋球' },
+        'Nesting Doll': { en: 'Stack the nesting doll', zh: '收好俄罗斯套娃' },
+        'Jack-in-the-Box': { en: 'Crank the jack-in-the-box', zh: '摇动小丑惊喜盒' },
+        'Wind-Up Mouse': { en: 'Wind up the toy mouse', zh: '给发条小老鼠上弦' },
         'Wooden Shield': { en: 'Raise the wooden shield', zh: '举起橡木圆盾' },
         'Blue Shield': { en: 'Carry the blue shield', zh: '背上蓝纹圆盾' },
         'Wooden Bow': { en: 'String the wooden bow', zh: '给猎人长弓上弦' },
@@ -10575,17 +10712,17 @@
           this.sfx = audioEngine;
           this.enabled = true;
           this.seq = 0;
-          this.audio = new Audio();
-          this.audio.preload = 'auto';
+          this.audio = null;
           this.fallbackTimer = null;
           this.queueTimer = null;
           this.isSpeaking = false;
           this.lastWord = '';
           this.queuedWords = [];
           this.enVoice = null;
-          this._loadVoices();
           this._unlocked = false;
-          if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          const hasLocalTTS = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+          this._loadVoices();
+          if (hasLocalTTS) {
             try {
               window.speechSynthesis.onvoiceschanged = () => this._loadVoices();
             } catch (_) {}
@@ -10608,10 +10745,27 @@
             if (!voices.length) return;
             const enUS = voices.filter(v => /^en[-_]US/i.test(v.lang));
             const enNA = voices.filter(v => /^en[-_](US|CA)/i.test(v.lang));
-            const pickBest = (list) =>
-              list.find(v => /Samantha|Google US English|Alex|Ava|Nicky|Aaron|Aria|Jenny|Guy|Natural|Enhanced/i.test(v.name)) || list[0];
-            this.enVoice = (enUS.length ? pickBest(enUS) : (enNA.length ? pickBest(enNA) : null));
+            const enAny = voices.filter(v => /^en[-_]/i.test(v.lang));
+            const pickBest = (list) => {
+              const local = list.filter(v => v.localService);
+              const pool = local.length ? local : list;
+              return pool.find(v => /Samantha|Alex|Ava|Nicky|Aaron|Allison|Susan|Tom|Aria|Jenny|Guy|Natural|Enhanced/i.test(v.name)) || pool[0];
+            };
+            this.enVoice = enUS.length ? pickBest(enUS) : (enNA.length ? pickBest(enNA) : (enAny.length ? pickBest(enAny) : null));
           } catch (_) {}
+        }
+        _disposeAudio() {
+          if (!this.audio) return;
+          try {
+            this.audio.onplaying = null;
+            this.audio.ontimeupdate = null;
+            this.audio.onended = null;
+            this.audio.onerror = null;
+            this.audio.pause();
+            this.audio.removeAttribute('src');
+            this.audio.load();
+          } catch (_) {}
+          this.audio = null;
         }
         _clearQueue() {
           this.queuedWords = [];
@@ -10639,13 +10793,7 @@
             clearTimeout(this.fallbackTimer);
             this.fallbackTimer = null;
           }
-          try {
-            this.audio.onplaying = null;
-            this.audio.onended = null;
-            this.audio.onerror = null;
-            this.audio.pause();
-            this.audio.currentTime = 0;
-          } catch (_) {}
+          this._disposeAudio();
           if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
             try { window.speechSynthesis.cancel(); } catch (_) {}
           }
@@ -10692,7 +10840,6 @@
         _playNow(word) {
           if (!this.enabled || !word) return;
           if (this.sfx && this.sfx.sfxVol <= 0.01) return;
-          this._unlockLocal();
           const seq = ++this.seq;
           this.isSpeaking = true;
           this.lastWord = word.trim().toLowerCase();
@@ -10700,19 +10847,25 @@
             clearTimeout(this.fallbackTimer);
             this.fallbackTimer = null;
           }
-          try {
-            this.audio.onplaying = null;
-            this.audio.onended = null;
-            this.audio.onerror = null;
-            this.audio.pause();
-          } catch (_) {}
-          if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-            try { window.speechSynthesis.cancel(); } catch (_) {}
-          }
+          this._disposeAudio();
 
-          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          const offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+          const q = word.trim().toLowerCase();
+          if (!this._youdaoFailed) this._youdaoFailed = new Set();
+          if (offline || this._youdaoFailed.has(q)) {
             this._speakLocal(word, seq);
             return;
+          }
+
+          this._unlockLocal();
+          if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            try {
+              const synth = window.speechSynthesis;
+              if (synth.speaking || synth.pending) {
+                synth.cancel();
+                this._lastCancelAt = Date.now();
+              }
+            } catch (_) {}
           }
 
           let fellBack = false;
@@ -10723,35 +10876,38 @@
               clearTimeout(this.fallbackTimer);
               this.fallbackTimer = null;
             }
-            try {
-              this.audio.onplaying = null;
-              this.audio.onended = null;
-              this.audio.onerror = null;
-              this.audio.pause();
-            } catch (_) {}
+            this._disposeAudio();
             this._speakLocal(word, seq);
           };
 
           const vol = this.sfx ? Math.min(1, Math.max(0.2, this.sfx.sfxVol)) : 0.85;
-          const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=2`;
+          const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(q)}&type=2`;
 
-          this.audio.volume = vol;
-          this.audio.onplaying = () => {
-            if (seq === this.seq && this.fallbackTimer) {
+          const a = new Audio(url);
+          a.preload = 'auto';
+          a.volume = vol;
+          this.audio = a;
+          a.ontimeupdate = () => {
+            if (seq === this.seq && a.currentTime > 0.04 && this.fallbackTimer) {
               clearTimeout(this.fallbackTimer);
               this.fallbackTimer = null;
             }
           };
-          this.audio.onended = () => this._onSpeechFinish(seq);
-          this.audio.onerror = () => triggerFallback();
-          this.audio.src = url;
+          a.onended = () => this._onSpeechFinish(seq);
+          a.onerror = () => {
+            if (seq !== this.seq) return;
+            this._youdaoFailed.add(q);
+            triggerFallback();
+          };
 
           this.fallbackTimer = setTimeout(() => triggerFallback(), 1200);
 
           try {
-            const p = this.audio.play();
+            const p = a.play();
             if (p && typeof p.catch === 'function') {
-              p.catch(() => triggerFallback());
+              p.catch(() => {
+                if (seq === this.seq) triggerFallback();
+              });
             }
           } catch (_) {
             triggerFallback();
@@ -10765,16 +10921,30 @@
           }
           try {
             if (!this.enVoice) this._loadVoices();
-            window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(word);
-            u.lang = 'en-US';
-            if (this.enVoice) u.voice = this.enVoice;
-            u.rate = 0.96;
-            u.pitch = 1.0;
-            u.volume = this.sfx ? Math.min(1, Math.max(0.2, this.sfx.sfxVol)) : 0.85;
-            u.onend = () => this._onSpeechFinish(seq);
-            u.onerror = () => this._onSpeechFinish(seq);
-            window.speechSynthesis.speak(u);
+            const synth = window.speechSynthesis;
+            const doSpeak = () => {
+              if (seq !== this.seq || !this.enabled) return;
+              const u = new SpeechSynthesisUtterance(word);
+              this._curUtterance = u; // prevent Chrome GC before onend
+              u.lang = 'en-US';
+              if (this.enVoice) u.voice = this.enVoice;
+              u.rate = 0.96;
+              u.pitch = 1.0;
+              u.volume = this.sfx ? Math.min(1, Math.max(0.2, this.sfx.sfxVol)) : 0.85;
+              u.onend = () => { if (this._curUtterance === u) this._curUtterance = null; this._onSpeechFinish(seq); };
+              u.onerror = () => { if (this._curUtterance === u) this._curUtterance = null; this._onSpeechFinish(seq); };
+              synth.speak(u);
+            };
+            const recentlyCancelled = this._lastCancelAt && (Date.now() - this._lastCancelAt < 60);
+            if (synth.speaking || synth.pending) {
+              synth.cancel();
+              this._lastCancelAt = Date.now();
+              setTimeout(doSpeak, 50);
+            } else if (recentlyCancelled) {
+              setTimeout(doSpeak, 50);
+            } else {
+              doSpeak();
+            }
           } catch (_) {
             this._onSpeechFinish(seq);
           }
@@ -12590,9 +12760,7 @@
         clearIdleHint();
 
         if (isItemOccluded(item)) {
-          sfx.play('blocked');
-          const m = getItemMetrics(item);
-          showBlockedBubble(m.cx, m.cy - (m.h * (item.sy || 1)) * 0.25);
+          sfx.play('crumple');
           triggerItemShake(item.id);
           return;
         }
@@ -14145,6 +14313,31 @@
         return { clearedWrong: wasWrong, autoMastered, count: nextCount };
       }
 
+      const WORD_ZH_OVERRIDE = {
+        'Backpack': '背包',
+        'Bucket Hat': '渔夫帽',
+        'Cooler': '保温箱',
+        'Flip-Flops': '人字拖',
+        'Guitar': '吉他',
+        'Hanger': '衣架',
+        'Lollipop': '棒棒糖',
+        'Magazine': '杂志',
+        'Mug': '马克杯',
+        'Picture Book': '绘本',
+        'Pillow': '抱枕',
+        'Plush Bunny': '毛绒兔',
+        'Ski Goggles': '滑雪镜',
+        'Smartphone': '手机',
+        'Snow Boots': '雪地靴',
+        'Socks': '袜子',
+        'Soda Can': '易拉罐',
+        'Sunglasses': '墨镜',
+        'Sweater': '毛衣',
+        'T-Shirt': '短袖T恤',
+        'Thermos': '热水瓶',
+        'Toy Car': '玩具小车',
+      };
+
       function buildVocabIndex() {
         const map = new Map();
         const lvlIds = Object.keys(LEVELS).map(Number).sort((a, b) => a - b);
@@ -14158,7 +14351,7 @@
               map.set(en, {
                 en,
                 ipa: ITEM_IPA_MAP[en] || '',
-                zh: it.label,
+                zh: WORD_ZH_OVERRIDE[en] || it.label,
                 img: it.img,
                 phrase: ITEM_PHRASE_MAP[en] || null,
                 levels: [lvlId]
