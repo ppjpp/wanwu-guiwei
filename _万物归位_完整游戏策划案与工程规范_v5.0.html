@@ -38,13 +38,13 @@
 <main>
   <header class="hero">
     <h1>《万物归位》完整游戏策划案与工程规范 v5.0</h1>
-    <p style="margin:0;color:var(--muted);">唯一现行事实源（Single Source of Truth）· 直接对齐 <code>index.html</code>、<code>scripts/validate_levels.py</code> 与 <code>scripts/surface_grounding.py</code>（全 48 关生效）。</p>
+    <p style="margin:0;color:var(--muted);">唯一现行事实源（Single Source of Truth）· 直接对齐 <code>index.html</code>、<code>scripts/validate_levels.py</code> 与 <code>scripts/surface_grounding.py</code>（全 54 关生效）。</p>
     <div class="meta-row">
-      <span class="pill accent">v5.6.9 权威基线（48 关 · 8 大主题 · 279 高频美式词库 100% 有道覆盖）</span>
-      <span class="pill mint">48 关 · 8 大主题（各满 6 关 / 方案 A）</span>
-      <span class="pill">495 注册资源 · 446 离线掩码</span>
-      <span class="pill">279 美式英语词条（100% 有道发音 · General American IPA）</span>
-      <span class="pill">Gate 1–8 + 承重面脚印门禁 · 小红书整包 ZIP ≤ 10 MiB</span>
+      <span class="pill accent">v5.7.0 权威基线（54 关 · 9 大主题 · 291 高频美式词库 100% 有道覆盖）</span>
+      <span class="pill mint">54 关 · 9 大主题（各满 6 关 / 方案 A）</span>
+      <span class="pill">513 注册资源 · 458 离线掩码</span>
+      <span class="pill">291 美式英语词条（100% 有道发音 · General American IPA）</span>
+      <span class="pill">Gate 1–9 + 承重面脚印门禁 · 小红书整包 ZIP ≤ 10 MiB</span>
     </div>
   </header>
 
@@ -60,7 +60,7 @@
 
   <section id="s1" class="card">
     <h2>一、全局总览与 48 关量化总表</h2>
-    <p><strong>《万物归位》</strong>是一款融合<strong>高俯视 45° 等轴测手绘整理收纳</strong>与<strong>轻量化美式英语听读记忆</strong>的竖屏 H5 小游戏（单源码 <code>index.html</code>，支持 GitHub Pages 试玩与小红书迷你工具离线包）。当前实装 <strong>48 关</strong>，按<strong>方案 A 主题分章（1 主题 = 6 关 = 手账 1 满页，共 8 满页）</strong>排布：</p>
+    <p><strong>《万物归位》</strong>是一款融合<strong>高俯视 45° 等轴测手绘整理收纳</strong>与<strong>轻量化美式英语听读记忆</strong>的竖屏 H5 小游戏（单源码 <code>index.html</code>，支持 GitHub Pages 试玩与小红书迷你工具离线包）。当前实装 <strong>54 关</strong>，按<strong>方案 A 主题分章（1 主题 = 6 关 = 手账 1 满页，共 9 满页）</strong>排布：</p>
     <ul>
       <li><strong>🏠 居家系列（L1–L6）</strong>：L1《童趣小书房》、L2《周末次卧》、L3《阳光大客厅》、L4《天台小花园》、L5《暖心小厨房》、L6《阳光衣帽间》</li>
       <li><strong>🎒 校园系列（L7–L12）</strong>：L7《阳光幼儿园》、L8《创意美工室》、L9《阳光小食堂》、L10《快乐音乐角》、L11《户外大操场》、L12《温馨午睡室》</li>
@@ -70,6 +70,7 @@
       <li><strong>🔧 修理厂系列（L31–L36）</strong>：L31《阳光汽车修理间》、L32《轮胎与换机油工位》、L33《复古摩托与单车工坊》、L34《自助泡泡洗车场》、L35《车身彩绘与贴膜间》、L36《配件库与修理工休息角》（新增 45 件专属修理厂与金属精密五金精灵、6 个工业/洗车/涂装分类与 6 张 1376×688 宽幅场景）</li>
       <li><strong>🧭 冒险之旅系列（L37–L42）</strong>：按「启航明快 → 考古深入 → 洞穴夜幕 → 宝库终局」的难度与叙事梯度排布——L37《热带海盗船甲板》（2★）、L38《古遗迹考古庭院》（3★）、L39《荧光水晶秘境洞》（4★）、L40《星空极光观测台》（2★）、L41《月夜云海飞艇舱》（3★）、L42《月影海蚀宝藏洞》（4★），新增 42 件专属冒险/宝藏/武器精灵（33 基础 + 9 多色变体）与全量白名单承重面零悬空落位。</li>
       <li><strong>🧸 玩具店系列（L43–L48）</strong>：L43《奇趣玩具屋》（2★）、L44《复古街机厅》（3★）、L45《奇趣积木坊》（4★）、L46《迷你赛车馆》（2★）、L47《欢乐桌游吧》（3★）、L48《梦幻盲盒馆》（4★），新增 52 件专属玩具/街机/积木/赛车/桌游/盲盒精灵（含原生 XL 物理大件与高频双态摆件）与全量白名单承重面零悬空落位。</li>
+      <li><strong>☕ 街角市集系列（L49–L54）</strong>：L49《暖香烘焙屋》（2★）、L50《街角花艺坊》（3★）、L51《复古黑胶书屋》（4★）、L52《复古古着店》（2★）、L53《周末农夫市集》（3★）、L54《复古邮局文创馆》（4★），新增 6 张 1376×688 底图、12 件市集招牌精灵、5 个单字新分类（烘焙点心 / 鲜花绿植 / 复古音像 / 时尚配饰 / 信件邮包）与 12 个美式词条，全量配置 2.5D 白名单承重面零悬空落位。</li>
     </ul>
     <table>
       <thead>
@@ -88,6 +89,7 @@
         <tr><td class="num">L31–L36</td><td>汽车修理间 / 轮胎工位 / 摩托工坊 / 泡泡洗车 / 彩绘间 / 配件库</td><td>🔧 修理厂</td><td class="num">89–128</td><td>1376×688（2.00 先裁后布）</td><td class="num">2.6%–6.2%</td><td class="num">42.8–45.8px</td><td class="num">2★→3★→4★（双轮阶梯）</td></tr>
         <tr><td class="num">L37–L42</td><td>海盗船甲板 / 古遗迹庭院 / 荧光水晶洞 / 极光观测台 / 云海飞艇舱 / 海蚀宝藏洞</td><td>🧭 冒险之旅</td><td class="num">90–128</td><td>1376×688（2.00 满铺石/铁/铜/木）</td><td class="num">3.1%–6.4%</td><td class="num">44.5–47.4px</td><td class="num">2★→3★→4★（双轮阶梯）</td></tr>
         <tr><td class="num">L43–L48</td><td>奇趣玩具屋 / 复古街机厅 / 奇趣积木坊 / 迷你赛车馆 / 欢乐桌游吧 / 梦幻盲盒馆</td><td>🧸 玩具店</td><td class="num">90–124</td><td>1376×688（2.00 先裁后布）</td><td class="num">3.4%–7.8%</td><td class="num">49.7–56.4px</td><td class="num">2★→3★→4★（双轮阶梯）</td></tr>
+        <tr><td class="num">L49–L54</td><td>暖香烘焙屋 / 街角花艺坊 / 复古黑胶书屋 / 复古古着店 / 周末农夫市集 / 复古邮局文创馆</td><td>☕ 街角市集</td><td class="num">90–124</td><td>1376×688（2.00 先裁后布）</td><td class="num">2.6%–8.6%</td><td class="num">45.0–57.0px</td><td class="num">2★→3★→4★（双轮阶梯）</td></tr>
       </tbody>
     </table>
     <div class="callout"><strong>宽幅关数值与阶梯铁律（v5.3 标准）</strong>：零纯干扰物（箱物账目核平）、<strong>全 48 关单箱上限 ≤ 6 件</strong> + 运行时同屏箱子去重保护（<code>popNextDistinctCat</code>）；每主题 6 关拆为 2 组 × 3 档（🌿 轻松 <code>2★</code> → ⭐ 标准 <code>3★</code> → 🔥 挑战 <code>4★</code>，前三关减重复不减种类 ~90/115/128 件，后三关满屏结构阶梯 ~110/115/128 件）；策略临时槽位峰值 <code>≤ 4.1 / 5</code>、400×540 均宽 <code>≥ 42.0px</code>；<strong>星级判定统一为 3★ ≤ 件数×3s、2★ ≤ 件数×5s</strong>。</div>
@@ -124,6 +126,7 @@
       <li><strong>宽幅关 4 档宽度标准</strong>（<code>w</code> 严格落在 <code>2.4%–8.8%</code>，全关 <code>max/min ≤ 4.5x</code>）：S 档 <code>2.4%–3.2%</code>（易拉罐、矿泉水瓶、冰茶、甜筒、汽水杯、徽章、钥匙、手机、水果）；M 档 <code>3.5%–5.0%</code>（小食、相机、水晶球、鸭舌帽、发箍、墨镜、泰迪熊、套圈、气球）；L 档 <code>5.2%–6.8%</code>（背包、叠放毛衣卫衣、草帽/遮阳帽、抱枕、平铺/搭挂毛毯、牛仔长裤）；XL 档 <code>7.0%–8.8%</code>（睡袋、吉他、大纸箱、呼啦圈）。</li>
       <li><strong>细长竖图小件红线（Gate 8）</strong>：高/宽比 ≥ 1.6 的小件（<code>soda_*</code>、<code>drink_*</code>、<code>park_soda_cup</code>、<code>park_ice_cream</code>）在宽幅关宽度强制 <code>≤ 3.2%</code>（易拉罐 <code>2.6%</code>、水瓶 <code>2.7%</code>、甜筒 <code>2.8%</code>），严禁为凑均宽盲目拉大小件。</li>
       <li><strong>跨关复用锁死基准宽</strong>：复用已有素材（毛衣、卫衣、泰迪熊、背包、曲奇等）必须沿用既有宽幅关基准 <code>w%</code>。</li>
+      <li><strong>每关必配 XL/L 尺寸大件硬规</strong>：每个宽幅关卡必须配置至少 2–3 类 <code>L（5.2%–6.8%）</code> / <code>XL（6.8%–8.8%）</code> 物理大件作为场景视觉锚点与浅层压底物（严禁全部堆砌 S/M 碎小件）；大件仅落位于地板或宽大主桌台面，严禁放上窄隔板。</li>
     </ul>
     <h3>3. 挂件与 90° 搭挂 4 层景深硬规 &amp; 放置常识</h3>
     <ol>
@@ -217,6 +220,7 @@
   <section id="s7" class="card">
     <h2>七、版本变更摘要与历史归档</h2>
     <ul>
+      <li><strong>v5.7.0（2026-12-04）</strong>：① 新增第 9 主题《☕ 街角市集》（L49–L54，全游戏扩至 <strong>54 关 / 9 大主题</strong>，513 注册资源 / 458 离线掩码 / 291 美式词条），新增 6 张 1376×688 底图、12 件市集招牌精灵、5 个单字新分类与全量 L49–L54 <code>level_surfaces.json</code> 2.5D 白名单承重面配置；② 完成 <code>VoiceEngine</code> 有道发音稳定性升级（<code>preconnect</code> 预连接、复用并随手势解锁单个 <code>Audio</code> 实例、3 词物品纳入有道、45 秒失败冷却重试）；③ 策划案正式写入「每关必配 XL/L 尺寸大件」硬规并同步 54 关/9 主题基线。</li>
       <li><strong>v5.6.9（2026-12-03）</strong>：① 词库降难提效：基于有道接口全量实测，精简 108 处带冗余颜色/材质/状态修饰或偏生僻的词条（红/绿/蓝宝石与紫水晶统一为 <code>Gem</code>，生僻词替换为 <code>Fossil</code>、<code>Dice</code>、<code>Telescope</code>、<code>Jumper Cables</code>、<code>Air Mattress</code>、<code>Joystick</code>、<code>Gamepad</code>、<code>Game Console</code>、<code>Race Car</code>、<code>Remote Control</code>、<code>Blind Box</code>、<code>Capsule</code>、<code>Playing Cards</code>、<code>Ring Toss</code>、<code>Wind-Up Toy</code> 等），全词库收敛为 <strong>279 个高频核心美式词条</strong>，实测单词有道发音覆盖率由 66.2% 提升至 <strong>100%（279/279）</strong>，且 48 关原有收纳分组零改动、同关跨箱零重名碰撞；② 同步更新 <code>ITEM_IPA_MAP</code>（279）、<code>ITEM_PHRASE_MAP</code>（279）与 <code>WORD_ZH_OVERRIDE</code>（44 条泛指中文），并在 <code>validate_levels.py</code> 中为美式词 <code>Jumper Cables</code> 豁免英式 <code>jumper</code> 规则；③ <code>VoiceEngine</code> 新增 <code>speakPhrase()</code> 并将 3 词及以上日常短语直连浏览器本机离线美音，消除首播无效 500 请求。</li>
       <li><strong>v5.6.8（2026-12-03）</strong>：① 中英词表全面精校：修复 3 处图词不符（<code>躺倒红机器 → 躺倒红机器人</code>、<code>beach_sunglasses_coral</code> <code>黑墨镜 → 粉墨镜</code>、<code>kg_bag_hung</code> 统一为 <code>粉色书包</code>），清理 13 个僵尸词条与重复 <code>lollipop</code>，全词库 349 个在用标签统一为 <strong>317 个首字母大写（Title Case）美式英语词条</strong>；在 <code>buildVocabIndex()</code> 中新增 <code>WORD_ZH_OVERRIDE</code>（22 个多标签复用词强制展示泛指中文），并强化 Gate 5B 校验（零僵尸键、100% Title Case、图词唯一性守护）；② 语音引擎 <code>VoiceEngine</code> 加固：统一转小写请求有道接口、改为每次新建独立 <code>new Audio(url)</code> 解决不支持 <code>Accept-Ranges</code> 流的连点静默问题，改用 <code>ontimeupdate</code> 真实进度（<code>&gt; 0.04s</code>）校验起播并保留 1.2 秒自动兜底，本地兜底严格优先系统离线美音（<code>localService</code>）；③ 交互与音效升级：点击被遮挡物品移除「被挡住了」文字气泡、改配 4 组不规则多频段预烘焙 PCM 自然揉纸团音效（附 HTML5 WAV 兜底），并新增全局首次交互自动唤醒 Safari <code>AudioContext</code> 防止刷新后 BGM/音效静默。</li>
       <li><strong>v5.6.7（2026-12-03）</strong>：① 彻底修复小红书离线包 36 处 CSS 缺口：提取独立基础样式 <code>scripts/tailwind_base.css</code>，新增零外部依赖编译器 <code>scripts/tw_compile.py</code>（100% 覆盖 <code>missing = 0</code> 断言）与版本号一致性断言接入 <code>build_minitool.py</code>，同时为 <code>#victory-ceremony-layer</code> / <code>#btn-back-to-result</code> 补充内联 <code>z-index: 45/46</code> 双保险；② <code>validate_levels.py</code> 消除 <code>set</code> 遍历随机抖动（跨随机种子极差归零），将 Gate 2C/2D 升级为阻断级 <code>errors</code>、清理废弃 <code>dining</code> 规则，并新增 Gate 7 掩码 1:1 覆盖校验与 Gate 9 承重面精准落位审计（17 关阻断 / 31 关提醒）；③ 新增 <code>scripts/gen_sprite_masks.py</code> 离线掩码生成器并接入 <code>release_prep.py</code>，补全 <code>.gitignore</code> 防止误提交大文件，同步策划案数值与 Gate 2D 品类参考区间口径。</li>

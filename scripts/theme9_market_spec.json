@@ -1,0 +1,248 @@
+{
+  "theme": {
+    "key": "market",
+    "name": "街角市集",
+    "icon": "☕",
+    "levels": [49, 50, 51, 52, 53, 54],
+    "showcase_level": 49
+  },
+  "sprite_sheet": {
+    "raw_file": "raw_theme9/mkt_sprites_sheet.jpg",
+    "cols": 4,
+    "rows": 3,
+    "order": [
+      "mkt_cake", "mkt_coffee", "mkt_flower", "mkt_plant",
+      "mkt_record", "mkt_lamp", "mkt_perfume", "mkt_belt",
+      "mkt_bread", "mkt_honey", "mkt_letter", "mkt_package"
+    ]
+  },
+  "new_bgs": {
+    "mkt_bakery_wide": "assets/bg/mkt_bakery_wide.jpg",
+    "mkt_flower_wide": "assets/bg/mkt_flower_wide.jpg",
+    "mkt_vinyl_wide": "assets/bg/mkt_vinyl_wide.jpg",
+    "mkt_boutique_wide": "assets/bg/mkt_boutique_wide.jpg",
+    "mkt_farmers_wide": "assets/bg/mkt_farmers_wide.jpg",
+    "mkt_post_wide": "assets/bg/mkt_post_wide.jpg"
+  },
+  "new_sprites": {
+    "mkt_cake": "assets/sprites/mkt_cake.png",
+    "mkt_coffee": "assets/sprites/mkt_coffee.png",
+    "mkt_flower": "assets/sprites/mkt_flower.png",
+    "mkt_plant": "assets/sprites/mkt_plant.png",
+    "mkt_record": "assets/sprites/mkt_record.png",
+    "mkt_lamp": "assets/sprites/mkt_lamp.png",
+    "mkt_perfume": "assets/sprites/mkt_perfume.png",
+    "mkt_belt": "assets/sprites/mkt_belt.png",
+    "mkt_bread": "assets/sprites/mkt_bread.png",
+    "mkt_honey": "assets/sprites/mkt_honey.png",
+    "mkt_letter": "assets/sprites/mkt_letter.png",
+    "mkt_package": "assets/sprites/mkt_package.png"
+  },
+  "new_vocab": [
+    { "sprite": "mkt_cake", "cat": "bakery", "w": 4.4, "zh": "奶油蛋糕", "en": "Cake", "ipa": "/keɪk/", "phrase_en": "slice the cream cake", "phrase_zh": "切一块奶油蛋糕", "youdao_http": 200 },
+    { "sprite": "mkt_coffee", "cat": "bakery", "w": 3.8, "zh": "拿铁咖啡", "en": "Coffee", "ipa": "/ˈkɔː.fi/", "phrase_en": "sip a warm coffee", "phrase_zh": "喝一口热咖啡", "youdao_http": 200 },
+    { "sprite": "mkt_flower", "cat": "floral", "w": 6.8, "zh": "鲜花束", "en": "Flower", "ipa": "/ˈflaʊ.ər/", "phrase_en": "wrap a fresh flower", "phrase_zh": "包一束鲜花", "youdao_http": 200 },
+    { "sprite": "mkt_plant", "cat": "floral", "w": 4.4, "zh": "多肉盆栽", "en": "Plant", "ipa": "/plænt/", "phrase_en": "water the potted plant", "phrase_zh": "给盆栽浇浇水", "youdao_http": 200 },
+    { "sprite": "mkt_record", "cat": "vinyl", "w": 5.4, "zh": "黑胶唱片", "en": "Record", "ipa": "/ˈrek.ərd/", "phrase_en": "spin a vinyl record", "phrase_zh": "放一张黑胶唱片", "youdao_http": 200 },
+    { "sprite": "mkt_lamp", "cat": "vinyl", "w": 6.4, "zh": "复古台灯", "en": "Lamp", "ipa": "/læmp/", "phrase_en": "turn on the lamp", "phrase_zh": "打开复古台灯", "youdao_http": 200 },
+    { "sprite": "mkt_perfume", "cat": "boutique", "w": 3.6, "zh": "香水瓶", "en": "Perfume", "ipa": "/pərˈfjuːm/", "phrase_en": "spray some light perfume", "phrase_zh": "喷一点淡香水", "youdao_http": 200 },
+    { "sprite": "mkt_belt", "cat": "boutique", "w": 4.8, "zh": "复古皮带", "en": "Belt", "ipa": "/belt/", "phrase_en": "buckle the leather belt", "phrase_zh": "系好复古皮带", "youdao_http": 200 },
+    { "sprite": "mkt_bread", "cat": "bakery", "w": 6.0, "zh": "法棍面包", "en": "Bread", "ipa": "/bred/", "phrase_en": "slice the crusty bread", "phrase_zh": "切开脆皮法棍", "youdao_http": 200 },
+    { "sprite": "mkt_honey", "cat": "bakery", "w": 3.8, "zh": "蜂蜜罐", "en": "Honey", "ipa": "/ˈhʌn.i/", "phrase_en": "drizzle sweet golden honey", "phrase_zh": "淋上金黄蜂蜜", "youdao_http": 200 },
+    { "sprite": "mkt_letter", "cat": "post_mail", "w": 4.4, "zh": "火漆信件", "en": "Letter", "ipa": "/ˈlet.ər/", "phrase_en": "seal the paper letter", "phrase_zh": "封好火漆信件", "youdao_http": 200 },
+    { "sprite": "mkt_package", "cat": "post_mail", "w": 7.2, "zh": "麻绳邮包", "en": "Package", "ipa": "/ˈpæk.ɪdʒ/", "phrase_en": "tie up the package", "phrase_zh": "捆好麻绳邮包", "youdao_http": 200 }
+  ],
+  "new_categories": {
+    "bakery": { "name": "烘焙点心", "label": "Bakery", "ipa": "/ˈbeɪ.kər.i/", "audio": "bakery" },
+    "floral": { "name": "鲜花绿植", "label": "Flowers", "ipa": "/ˈflaʊ.ərz/", "audio": "flowers" },
+    "vinyl": { "name": "复古音像", "label": "Records", "ipa": "/ˈrek.ərdz/", "audio": "records" },
+    "boutique": { "name": "时尚配饰", "label": "Fashion", "ipa": "/ˈfæʃ.ən/", "audio": "fashion" },
+    "post_mail": { "name": "信件邮包", "label": "Mail", "ipa": "/meɪl/", "audio": "mail" }
+  },
+  "gate2_rules_note": "Every reused sprite MUST keep its exact canonical_cat and base_w from existing wide levels (L3-L48). Never mix snack into bakery, never mix cups & mug, never mix can & tropical_drink.",
+  "levels": [
+    {
+      "id": 49,
+      "title": "暖香烘焙屋",
+      "bg": "mkt_bakery_wide",
+      "target_stars": "2★",
+      "target_items": 90,
+      "xl_l_anchors": ["cardboard_box (XL 6.8%)", "kg_apron* (L 5.4-5.6%)", "kit_teapot (4.7%)"],
+      "hero_sprites": [
+        { "img": "mkt_cake", "cat": "bakery", "w": 4.4 },
+        { "img": "mkt_coffee", "cat": "bakery", "w": 3.8 }
+      ],
+      "reuse_sprites": [
+        { "img": "kit_toast", "cat": "breakfast", "w": 3.3 },
+        { "img": "kg_sandwich", "cat": "breakfast", "w": 3.8 },
+        { "img": "kg_milk_box", "cat": "breakfast", "w": 3.1 },
+        { "img": "kit_rolling_pin", "cat": "kitchenware", "w": 4.6 },
+        { "img": "kit_whisk", "cat": "kitchenware", "w": 3.8 },
+        { "img": "kit_teapot", "cat": "kitchenware", "w": 4.7 },
+        { "img": "kit_bowl", "cat": "kitchenware", "w": 4.4 },
+        { "img": "kit_oven_mitt", "cat": "kitchenware", "w": 4.2 },
+        { "img": "snack_cookie", "cat": "snack", "w": 4.1 },
+        { "img": "kg_strawberry", "cat": "fruits", "w": 2.6 },
+        { "img": "kg_apron", "cat": "apron", "w": 5.6 },
+        { "img": "kg_apron_pink", "cat": "apron", "w": 5.4 },
+        { "img": "paper_bag", "cat": "paper_bag", "w": 4.1 },
+        { "img": "cardboard_box", "cat": "box", "w": 6.76 },
+        { "img": "camping_mug", "cat": "mug", "w": 3.2 },
+        { "img": "camping_mug_red", "cat": "mug", "w": 3.2 }
+      ]
+    },
+    {
+      "id": 50,
+      "title": "街角花艺坊",
+      "bg": "mkt_flower_wide",
+      "target_stars": "3★",
+      "target_items": 110,
+      "xl_l_anchors": ["mkt_flower (XL 6.8%)", "cardboard_box (XL 6.76%)", "hat_straw (L 5.6%)", "handbag (L 5.53%)"],
+      "hero_sprites": [
+        { "img": "mkt_flower", "cat": "floral", "w": 6.8 },
+        { "img": "mkt_plant", "cat": "floral", "w": 4.4 }
+      ],
+      "reuse_sprites": [
+        { "img": "watering_can", "cat": "garden", "w": 4.1 },
+        { "img": "garden_trowel", "cat": "garden", "w": 3.6 },
+        { "img": "garden_shears", "cat": "garden", "w": 3.91 },
+        { "img": "adv_pottery_vase", "cat": "adv_pottery", "w": 3.6 },
+        { "img": "adv_pottery_vase_blue", "cat": "adv_pottery", "w": 3.6 },
+        { "img": "gloves_work", "cat": "gloves", "w": 4.2 },
+        { "img": "gloves_work_pink", "cat": "gloves", "w": 4.2 },
+        { "img": "kg_apron", "cat": "apron", "w": 5.6 },
+        { "img": "kg_apron_mint", "cat": "apron", "w": 5.4 },
+        { "img": "kg_scissors", "cat": "art", "w": 3.6 },
+        { "img": "paper_bag", "cat": "paper_bag", "w": 4.1 },
+        { "img": "hat_straw", "cat": "hat", "w": 5.6 },
+        { "img": "clean_spray", "cat": "clean", "w": 3.4 },
+        { "img": "handbag", "cat": "bag", "w": 5.53 },
+        { "img": "cardboard_box", "cat": "box", "w": 6.76 }
+      ]
+    },
+    {
+      "id": 51,
+      "title": "复古黑胶书屋",
+      "bg": "mkt_vinyl_wide",
+      "target_stars": "4★",
+      "target_items": 124,
+      "xl_l_anchors": ["guitar / guitar_dark (XL 7.8-8.6%)", "mkt_lamp (L 6.4%)", "inst_ukulele (L 5.8%)", "mkt_record (L 5.4%)"],
+      "hero_sprites": [
+        { "img": "mkt_record", "cat": "vinyl", "w": 5.4 },
+        { "img": "mkt_lamp", "cat": "vinyl", "w": 6.4 }
+      ],
+      "reuse_sprites": [
+        { "img": "book_open", "cat": "book", "w": 4.8 },
+        { "img": "book_open_blue", "cat": "book", "w": 5.12 },
+        { "img": "book_open_green", "cat": "book", "w": 5.12 },
+        { "img": "mag_1", "cat": "book", "w": 4.71 },
+        { "img": "mag_2", "cat": "book", "w": 4.71 },
+        { "img": "mag_3", "cat": "book", "w": 4.71 },
+        { "img": "adv_field_journal", "cat": "adv_map", "w": 4.5 },
+        { "img": "adv_field_journal_teal", "cat": "adv_map", "w": 4.5 },
+        { "img": "elec_1", "cat": "pc", "w": 3.89 },
+        { "img": "guitar", "cat": "inst", "w": 7.8 },
+        { "img": "guitar_dark", "cat": "inst", "w": 8.6 },
+        { "img": "inst_ukulele", "cat": "inst", "w": 5.8 },
+        { "img": "inst_tambourine", "cat": "inst", "w": 4.5 },
+        { "img": "adv_magnifying_glass", "cat": "adv_magnifier_cat", "w": 3.2 },
+        { "img": "adv_hourglass", "cat": "adv_hourglass_cat", "w": 3.2 },
+        { "img": "park_camera", "cat": "camera", "w": 3.8 },
+        { "img": "camping_mug", "cat": "mug", "w": 3.2 }
+      ]
+    },
+    {
+      "id": 52,
+      "title": "复古古着店",
+      "bg": "mkt_boutique_wide",
+      "target_stars": "2★",
+      "target_items": 92,
+      "xl_l_anchors": ["cardboard_box (XL 6.76%)", "cloth_1..3* (L 6.4%)", "top_orange/mint (L 6.6%)", "hat_straw (L 5.6%)"],
+      "hero_sprites": [
+        { "img": "mkt_perfume", "cat": "boutique", "w": 3.6 },
+        { "img": "mkt_belt", "cat": "boutique", "w": 4.8 }
+      ],
+      "reuse_sprites": [
+        { "img": "cloth_1", "cat": "cloth", "w": 6.4 },
+        { "img": "cloth_1_mint", "cat": "cloth", "w": 6.4 },
+        { "img": "cloth_1_coral", "cat": "cloth", "w": 6.4 },
+        { "img": "cloth_2", "cat": "cloth", "w": 6.4 },
+        { "img": "cloth_3", "cat": "cloth", "w": 6.4 },
+        { "img": "cloth_3_rose", "cat": "cloth", "w": 6.4 },
+        { "img": "top_orange", "cat": "cloth", "w": 6.6 },
+        { "img": "top_mint", "cat": "cloth", "w": 6.6 },
+        { "img": "shorts", "cat": "cloth", "w": 6.15 },
+        { "img": "hanger_wood", "cat": "hanger", "w": 5.0 },
+        { "img": "hanger_dark", "cat": "hanger", "w": 5.0 },
+        { "img": "hat_straw", "cat": "hat", "w": 5.6 },
+        { "img": "hat_bucket_pink", "cat": "hat", "w": 5.4 },
+        { "img": "hat_cap_red", "cat": "hat", "w": 4.8 },
+        { "img": "beach_sunglasses_black", "cat": "sunglasses", "w": 4.3 },
+        { "img": "beach_sunglasses_coral", "cat": "sunglasses", "w": 4.3 },
+        { "img": "handbag", "cat": "bag", "w": 5.53 },
+        { "img": "kg_sneakers", "cat": "shoes", "w": 4.6 },
+        { "img": "cardboard_box", "cat": "box", "w": 6.76 },
+        { "img": "paper_bag", "cat": "paper_bag", "w": 4.1 }
+      ]
+    },
+    {
+      "id": 53,
+      "title": "周末农夫市集",
+      "bg": "mkt_farmers_wide",
+      "target_stars": "3★",
+      "target_items": 112,
+      "xl_l_anchors": ["cardboard_box (XL 6.76%)", "rv_cooler_* (L 6.1%)", "mkt_bread (L 6.0%)", "hat_straw (L 5.6%)"],
+      "hero_sprites": [
+        { "img": "mkt_bread", "cat": "bakery", "w": 6.0 },
+        { "img": "mkt_honey", "cat": "bakery", "w": 3.8 }
+      ],
+      "reuse_sprites": [
+        { "img": "kg_apple", "cat": "fruits", "w": 2.8 },
+        { "img": "kg_banana", "cat": "fruits", "w": 3.5 },
+        { "img": "kg_orange", "cat": "fruits", "w": 2.8 },
+        { "img": "kg_strawberry", "cat": "fruits", "w": 2.6 },
+        { "img": "drink_tea", "cat": "can", "w": 2.7 },
+        { "img": "drink_water", "cat": "can", "w": 2.7 },
+        { "img": "wp_coconut_drink", "cat": "can", "w": 3.8 },
+        { "img": "wp_pineapple_juice", "cat": "can", "w": 3.6 },
+        { "img": "snack_nuts", "cat": "snack", "w": 4.3 },
+        { "img": "snack_choco", "cat": "snack", "w": 4.1 },
+        { "img": "paper_bag", "cat": "paper_bag", "w": 4.1 },
+        { "img": "cardboard_box", "cat": "box", "w": 6.76 },
+        { "img": "rv_cooler_blue", "cat": "coolers", "w": 6.1 },
+        { "img": "rv_cooler_red", "cat": "coolers", "w": 6.1 },
+        { "img": "hat_straw", "cat": "hat", "w": 5.6 },
+        { "img": "handbag", "cat": "bag", "w": 5.53 }
+      ]
+    },
+    {
+      "id": 54,
+      "title": "复古邮局文创馆",
+      "bg": "mkt_post_wide",
+      "target_stars": "4★",
+      "target_items": 124,
+      "xl_l_anchors": ["toy_giftbox_xl* (XL 7.4%)", "mkt_package (XL 7.2%)", "cardboard_box (XL 6.76%)", "kg_sticker_book (L 5.2%)"],
+      "hero_sprites": [
+        { "img": "mkt_letter", "cat": "post_mail", "w": 4.4 },
+        { "img": "mkt_package", "cat": "post_mail", "w": 7.2 }
+      ],
+      "reuse_sprites": [
+        { "img": "cardboard_box", "cat": "box", "w": 6.76 },
+        { "img": "paper_bag", "cat": "paper_bag", "w": 4.1 },
+        { "img": "toy_giftbox_xl", "cat": "toy_gift", "w": 7.4 },
+        { "img": "toy_giftbox_xl_mint", "cat": "toy_gift", "w": 7.4 },
+        { "img": "kg_sticker_book", "cat": "pic_book", "w": 5.2 },
+        { "img": "kg_colored_paper", "cat": "art", "w": 5.0 },
+        { "img": "kg_crayon", "cat": "art", "w": 3.2 },
+        { "img": "kg_paintbrush", "cat": "art", "w": 3.1 },
+        { "img": "kg_glue_stick", "cat": "art", "w": 3.1 },
+        { "img": "kg_scissors", "cat": "art", "w": 3.6 },
+        { "img": "adv_map_scroll", "cat": "adv_map", "w": 4.8 },
+        { "img": "adv_field_journal", "cat": "adv_map", "w": 4.5 },
+        { "img": "park_pin_badge", "cat": "souvenir", "w": 3.0 },
+        { "img": "park_snow_globe", "cat": "souvenir", "w": 3.7 },
+        { "img": "keys", "cat": "keys", "w": 2.6 }
+      ]
+    }
+  ]
+}

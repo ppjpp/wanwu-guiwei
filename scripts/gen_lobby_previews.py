@@ -12,7 +12,7 @@ import json, os, re, subprocess, tempfile
 ROOT = '/Users/ppjpp/Documents/Gemini-Doc'
 HTML_PATH = os.path.join(ROOT, 'index.html')
 OUT_DIR = os.path.join(ROOT, 'assets', 'preview')
-PRESET_LEVELS = [43, 37, 5, 21, 25, 16, 31, 7]
+PRESET_LEVELS = [49, 43, 37, 5, 21, 25, 16, 31, 7]
 
 os.makedirs(OUT_DIR, exist_ok=True)
 html = open(HTML_PATH, encoding='utf-8').read()
