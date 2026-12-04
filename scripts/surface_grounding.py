@@ -192,7 +192,25 @@ def compute_footprint(it, fp_map, bg_w, bg_h, x=None, y=None):
     return foot_c, foot_y, half_span, top_y, left_x, right_x
 
 
-def check_item_pos(it, cfg, fp_map, bg_w, bg_h, x=None, y=None):
+def _check_wall_barriers(cfg, lx, top_y, rx, fy, scope):
+    barriers = cfg.get("wall_barriers", [])
+    if not barriers:
+        return None
+    bw_x = max(0.2, rx - lx)
+    bh_y = max(0.2, fy - top_y)
+    xs = [lx + 0.12 * bw_x, 0.5 * (lx + rx), rx - 0.12 * bw_x]
+    ys = [top_y + 0.08 * bh_y, top_y + 0.50 * bh_y, fy - 0.05 * bh_y]
+    body_pts = [(bx, by) for bx in xs for by in ys]
+    for wb in barriers:
+        applies = wb.get("applies_to", "floor")
+        if applies == "floor" and scope != "floor":
+            continue
+        if any(point_in_shape(bx, by, wb) for bx, by in body_pts):
+            return wb["name"]
+    return None
+
+
+def check_item_pos(it, cfg, fp_map, bg_w, bg_h, x=None, y=None, is_autofix=False, container_counts=None):
     ex = is_exempt(it, cfg)
     if ex and x is None and y is None:
         return True, f"exempt:{ex}", None
@@ -201,24 +219,47 @@ def check_item_pos(it, cfg, fp_map, bg_w, bg_h, x=None, y=None):
         return False, "OUT_OF_BOUNDS", (fc, fy, hs)
     pts = [(fc - hs, fy), (fc, fy), (fc + hs, fy)]
 
-    ceiling_breach = None
+    elevated_rejection = None
     vis_h = fy - top_y
     for s in cfg.get("elevated", []):
         if all(point_in_shape(px, py, s) for px, py in pts):
+            allow_fix = s.get("allow_autofix", not s.get("is_container", False))
+            if is_autofix and not allow_fix:
+                elevated_rejection = f"AUTOFIX_LOCKED({s['name']})"
+                continue
+            max_w = s.get("max_w_pct")
+            if max_w is not None and it["w"] > max_w:
+                elevated_rejection = f"CONTAINER_OVERSIZED({s['name']}:{it['w']:.1f}%>{max_w:.1f}%)"
+                continue
+            max_n = s.get("max_items")
+            if container_counts is not None and max_n is not None and container_counts.get(s["name"], 0) >= max_n:
+                elevated_rejection = f"CONTAINER_OVERFLOW({s['name']}>{max_n})"
+                continue
             max_h = s.get("max_h_pct")
             if max_h is not None and vis_h > max_h:
-                ceiling_breach = f"SHELF_CEILING_BREACH({s['name']}:{vis_h:.1f}%>{max_h:.1f}%)"
+                elevated_rejection = f"SHELF_CEILING_BREACH({s['name']}:{vis_h:.1f}%>{max_h:.1f}%)"
+                continue
+            wb_hit = _check_wall_barriers(cfg, lx, top_y, rx, fy, scope="elevated")
+            if wb_hit:
+                elevated_rejection = f"WALL_BARRIER({wb_hit})"
                 continue
             return True, s["name"], (fc, fy, hs)
 
     exclusions = cfg.get("floor_exclusions", [])
+    floor_wb_breach = None
     for s in cfg.get("floor", []):
         if all(point_in_shape(px, py, s) for px, py in pts):
             if not any(point_in_shape(px, py, ex_s) for px, py in pts for ex_s in exclusions):
+                wb_hit = _check_wall_barriers(cfg, lx, top_y, rx, fy, scope="floor")
+                if wb_hit:
+                    floor_wb_breach = f"WALL_BARRIER({wb_hit})"
+                    break
                 return True, s["name"], (fc, fy, hs)
 
-    if ceiling_breach:
-        return False, ceiling_breach, (fc, fy, hs)
+    if floor_wb_breach:
+        return False, floor_wb_breach, (fc, fy, hs)
+    if elevated_rejection:
+        return False, elevated_rejection, (fc, fy, hs)
     for s in cfg.get("elevated", []):
         if any(point_in_shape(px, py, s) for px, py in pts):
             return False, f"EDGE_OVERHANG({s['name']})", (fc, fy, hs)
@@ -368,6 +409,9 @@ for job in jobs {
             if let ex = overlay["floor_exclusions"] as? [[String: Any]] {
                 drawShapes(ex, stroke: CGColor(red: 1, green: 0.7, blue: 0, alpha: 0.85), fill: CGColor(red: 1, green: 0.7, blue: 0, alpha: 0.08))
             }
+            if let wb = overlay["wall_barriers"] as? [[String: Any]] {
+                drawShapes(wb, stroke: CGColor(red: 0.95, green: 0.15, blue: 0.55, alpha: 0.9), fill: CGColor(red: 0.95, green: 0.15, blue: 0.55, alpha: 0.12))
+            }
             if let el = overlay["elevated"] as? [[String: Any]] {
                 drawShapes(el, stroke: CGColor(red: 0, green: 0.8, blue: 1, alpha: 0.9), fill: CGColor(red: 0, green: 0.8, blue: 1, alpha: 0.14))
             }
@@ -429,9 +473,12 @@ def cmd_audit(args):
         lvl = levels[str(lid)]
         bw, bh = vl.get_image_size(clean_asset_path(assets[lvl["bg"]]))
         fails = []
+        container_counts = Counter()
         for it in lvl["items"]:
-            ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh)
-            if not ok:
+            ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts)
+            if ok:
+                container_counts[reason] += 1
+            else:
                 fails.append((it, reason, fp))
         total_fails += len(fails)
         c = Counter(r.split("(")[0] for _, r, _ in fails)
@@ -461,10 +508,12 @@ def cmd_fix(args):
         lvl = copy.deepcopy(levels[str(lid)])
         bw, bh = vl.get_image_size(clean_asset_path(assets[lvl["bg"]]))
         placed, failing = [], []
+        container_counts = Counter()
         for it in lvl["items"]:
-            ok, _, _ = check_item_pos(it, cfg, fp_map, bw, bh)
+            ok, reason, _ = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts)
             if ok:
                 placed.append((it["x"], it["y"]))
+                container_counts[reason] += 1
             else:
                 failing.append(it)
 
@@ -472,29 +521,35 @@ def cmd_fix(args):
         blk = html[sL:eL]
         for it in failing:
             ox, oy = it["x"], it["y"]
-            best, best_score = None, 1e9
-            for gx, gy in grid_pts:
-                dist = math.hypot(gx - ox, gy - oy)
-                if dist > 26.0:
-                    continue
-                ok, _, _ = check_item_pos(it, cfg, fp_map, bw, bh, gx, gy)
-                if not ok:
-                    continue
-                crowd = 0.0
-                for px, py in placed:
-                    d2 = (gx - px) ** 2 + (gy - py) ** 2
-                    if d2 < 9.0:
-                        crowd += (9.0 - d2) * 1.8
-                    elif d2 < 20.0:
-                        crowd += (20.0 - d2) * 0.25
-                if dist + crowd < best_score:
-                    best_score = dist + crowd
-                    best = (gx, gy)
+            best, best_surf, best_score = None, None, 1e9
+            for max_d in (26.0, 42.0):
+                for gx, gy in grid_pts:
+                    dist = math.hypot(gx - ox, gy - oy)
+                    if dist > max_d:
+                        continue
+                    ok, sname, _ = check_item_pos(it, cfg, fp_map, bw, bh, gx, gy, is_autofix=True, container_counts=container_counts)
+                    if not ok:
+                        continue
+                    crowd = 0.0
+                    for px, py in placed:
+                        d2 = (gx - px) ** 2 + (gy - py) ** 2
+                        if d2 < 9.0:
+                            crowd += (9.0 - d2) * 1.8
+                        elif d2 < 20.0:
+                            crowd += (20.0 - d2) * 0.25
+                    if dist + crowd < best_score:
+                        best_score = dist + crowd
+                        best = (gx, gy)
+                        best_surf = sname
+                if best is not None:
+                    break
             if best is None:
                 raise RuntimeError(f"No valid surface spot found for {it['id']} in L{lid}")
             nx, ny = round(best[0], 1), round(best[1], 1)
             it["x"], it["y"] = nx, ny
             placed.append((nx, ny))
+            if best_surf:
+                container_counts[best_surf] += 1
             blk = patch_item_in_block(blk, it["id"], x=nx, y=ny)
 
         print(f"[FIXED] L{lid} {lvl.get('title','')}: grounded {len(failing)} items strictly inside LEVELS[{lid}]")
@@ -545,18 +600,92 @@ def cmd_fix(args):
     print(f"[OK] Saved {vl.INDEX_HTML}")
 
 
+def _shape_bbox(shape):
+    if shape["type"] == "poly":
+        xs = [p[0] for p in shape["pts"]]
+        ys = [p[1] for p in shape["pts"]]
+        return min(xs), min(ys), max(xs), max(ys)
+    if shape["type"] == "ellipse":
+        return shape["cx"] - shape["rx"], shape["cy"] - shape["ry"], shape["cx"] + shape["rx"], shape["cy"] + shape["ry"]
+    return None
+
+
+def _write_zoom_sheet(cfg, bad_items, img_path, out_zoom_path):
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return
+    rois = []
+    for s in cfg.get("elevated", []):
+        bb = _shape_bbox(s)
+        if bb:
+            rois.append((s["name"], bb[0], bb[1], bb[2], bb[3]))
+    for wb in cfg.get("wall_barriers", []):
+        bb = _shape_bbox(wb)
+        if bb and (bb[2] - bb[0]) * (bb[3] - bb[1]) < 1200:
+            rois.append((wb["name"], bb[0], bb[1], bb[2], bb[3]))
+    if not rois and not bad_items:
+        return
+
+    padded = []
+    for name, x0, y0, x1, y1 in rois:
+        px0 = max(0.0, min(x0 - 6.0, 0.5 * (x0 + x1) - 11.0))
+        py0 = max(0.0, min(y0 - 6.0, 0.5 * (y0 + y1) - 11.0))
+        px1 = min(100.0, max(x1 + 6.0, 0.5 * (x0 + x1) + 11.0))
+        py1 = min(100.0, max(y1 + 6.0, 0.5 * (y0 + y1) + 11.0))
+        merged = False
+        for i, (mname, mx0, my0, mx1, my1) in enumerate(padded):
+            ix0, iy0 = max(px0, mx0), max(py0, my0)
+            ix1, iy1 = min(px1, mx1), min(py1, my1)
+            if ix1 > ix0 and iy1 > iy0:
+                inter = (ix1 - ix0) * (iy1 - iy0)
+                smaller = min((px1 - px0) * (py1 - py0), (mx1 - mx0) * (my1 - my0))
+                if inter > 0.35 * max(smaller, 1e-3):
+                    padded[i] = (f"{mname}+{name}", min(px0, mx0), min(py0, my0), max(px1, mx1), max(py1, my1))
+                    merged = True
+                    break
+        if not merged:
+            padded.append((name, px0, py0, px1, py1))
+
+    im = Image.open(img_path).convert("RGB")
+    bw, bh = im.size
+    tiles = []
+    for name, x0, y0, x1, y1 in padded[:8]:
+        crop = im.crop((int(bw * x0 / 100.0), int(bh * y0 / 100.0), int(bw * x1 / 100.0), int(bh * y1 / 100.0)))
+        cw, ch = crop.size
+        zoom = crop.resize((max(1, cw * 2), max(1, ch * 2)), Image.Resampling.LANCZOS)
+        tiles.append((name, zoom))
+    if not tiles:
+        return
+    cols = 2
+    cell_w = max(t[1].width for t in tiles)
+    cell_h = max(t[1].height for t in tiles) + 28
+    rows = (len(tiles) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * cell_w + (cols + 1) * 12, rows * cell_h + (rows + 1) * 12), (24, 24, 28))
+    draw = ImageDraw.Draw(sheet)
+    for idx, (name, tile) in enumerate(tiles):
+        r, c = divmod(idx, cols)
+        ox = 12 + c * (cell_w + 12)
+        oy = 12 + r * (cell_h + 12)
+        draw.text((ox + 4, oy + 4), name[:46], fill=(255, 230, 140))
+        sheet.paste(tile, (ox, oy + 24))
+    sheet.save(out_zoom_path, quality=92)
+    print(f"[OK] Rendered zooms: {out_zoom_path}")
+
+
 def cmd_render(args):
     _, assets, levels = load_game_data()
     surfaces = load_surfaces()
     os.makedirs(args.out, exist_ok=True)
     needed = {it["img"] for lid in args.levels for it in levels[str(lid)]["items"]}
-    fp_map = ensure_footprints(assets, needed) if args.overlay else {}
+    fp_map = ensure_footprints(assets, needed) if (args.overlay or args.zooms) else {}
     jobs = []
     for lid in args.levels:
         lvl = levels[str(lid)]
         bg_p = clean_asset_path(assets[lvl["bg"]])
         bw, bh = vl.get_image_size(bg_p)
         job = {
+            "lid": lid,
             "bg_path": bg_p, "bg_w": bw, "bg_h": bh,
             "out_path": os.path.join(args.out, f"l{lid}_{'overlay' if args.overlay else 'scene'}.jpg"),
             "items": [
@@ -566,23 +695,31 @@ def cmd_render(args):
                 for it in lvl["items"]
             ]
         }
+        bad_fps = []
         if args.overlay and str(lid) in surfaces:
             cfg = surfaces[str(lid)]
-            bad_fps = []
+            container_counts = Counter()
             for it in lvl["items"]:
-                ok, _, fp = check_item_pos(it, cfg, fp_map, bw, bh)
-                if not ok and fp:
+                ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts)
+                if ok:
+                    container_counts[reason] += 1
+                elif fp:
                     bad_fps.append([fp[0], fp[1], fp[2]])
             job["overlay"] = {
                 "elevated": cfg.get("elevated", []),
                 "floor_exclusions": cfg.get("floor_exclusions", []),
+                "wall_barriers": cfg.get("wall_barriers", []),
                 "floor": cfg.get("floor", []),
                 "failing_footprints": bad_fps
             }
+        job["_bad_fps"] = bad_fps
         jobs.append(job)
     run_swift_renderer("render", jobs)
     for j in jobs:
         print(f"[OK] Rendered: {j['out_path']}")
+        lid_str = str(j["lid"])
+        if (args.zooms or args.overlay) and lid_str in surfaces:
+            _write_zoom_sheet(surfaces[lid_str], j["_bad_fps"], j["out_path"], os.path.join(args.out, f"l{j['lid']}_zooms.jpg"))
 
 
 def main():
@@ -608,6 +745,7 @@ def main():
     p_ren = sub.add_parser("render", help="渲染实景验收图（支持承重面与红线脚印叠加）")
     p_ren.add_argument("--levels", type=int, nargs="+", required=True)
     p_ren.add_argument("--overlay", action="store_true")
+    p_ren.add_argument("--zooms", action="store_true")
     p_ren.add_argument("--out", default="/tmp/sg")
     p_ren.set_defaults(func=cmd_render)
 

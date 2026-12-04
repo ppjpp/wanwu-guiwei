@@ -614,6 +614,16 @@ def main():
                 errors.append(f"L{lid}({title}) 策略模拟平均临时槽位峰值 {avg_pk:.2f} > 4.10 红线")
             if stars > 4:
                 errors.append(f"L{lid}({title}) 综合难度 {stars}★ > 4★ 红线")
+        if is_wide:
+            eff_tier = max(stars, 4 if len(items) >= 120 else (3 if len(items) >= 110 else 2))
+            min_cats = 11 if eff_tier >= 4 else (10 if eff_tier == 3 else 9)
+            ucats_cnt = len({c["id"] for c in lvl["categories"]})
+            if ucats_cnt < min_cats:
+                msg = f"L{lid}({title}) {eff_tier}★档品类数 {ucats_cnt} < {min_cats} 下限"
+                if lid >= 49:
+                    errors.append(f"Gate 2D · {msg}")
+                else:
+                    warnings.append(f"Gate 2D · 历史存量{msg}")
 
         label = f"L{lid} {title[:5]}"
         print(
@@ -935,9 +945,12 @@ print(issues.joined(separator: ", "))
                 bw, bh = asset_sizes.get(lvl["bg"], (1376, 688))
                 cfg = surfaces[str(lid)]
                 bad_cnt = 0
+                c_counts = Counter()
                 for it in lvl["items"]:
-                    ok_pos, _, _ = sg.check_item_pos(it, cfg, fp_map, bw, bh)
-                    if not ok_pos:
+                    ok_pos, reason, _ = sg.check_item_pos(it, cfg, fp_map, bw, bh, container_counts=c_counts)
+                    if ok_pos:
+                        c_counts[reason] += 1
+                    else:
                         bad_cnt += 1
                 if bad_cnt > 0:
                     g9_fails.append(f"L{lid}({bad_cnt}件)")

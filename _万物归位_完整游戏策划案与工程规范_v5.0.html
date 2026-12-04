@@ -40,26 +40,26 @@
     <h1>《万物归位》完整游戏策划案与工程规范 v5.0</h1>
     <p style="margin:0;color:var(--muted);">唯一现行事实源（Single Source of Truth）· 直接对齐 <code>index.html</code>、<code>scripts/validate_levels.py</code> 与 <code>scripts/surface_grounding.py</code>（全 54 关生效）。</p>
     <div class="meta-row">
-      <span class="pill accent">v5.7.0 权威基线（54 关 · 9 大主题 · 291 高频美式词库 100% 有道覆盖）</span>
+      <span class="pill accent">v5.7.2 权威基线（54 关 · 9 大主题 · 292 高频美式词库 100% 有道覆盖）</span>
       <span class="pill mint">54 关 · 9 大主题（各满 6 关 / 方案 A）</span>
-      <span class="pill">513 注册资源 · 458 离线掩码</span>
-      <span class="pill">291 美式英语词条（100% 有道发音 · General American IPA）</span>
+      <span class="pill">521 注册资源 · 466 离线掩码</span>
+      <span class="pill">292 美式英语词条（100% 有道发音 · General American IPA）</span>
       <span class="pill">Gate 1–9 + 承重面脚印门禁 · 小红书整包 ZIP ≤ 10 MiB</span>
     </div>
   </header>
 
   <nav class="toc">
-    <a href="#s1">一、全局总览与 48 关总表</a>
+    <a href="#s1">一、全局总览与 54 关总表</a>
     <a href="#s2">二、核心玩法、手账 UI 与解锁/开发者模式</a>
     <a href="#s3">三、空间美术、物理比例与水上踩坑红线</a>
     <a href="#s4">四、分类纯度与纯美式词库规范</a>
-    <a href="#s5">五、Gate 1–8 门禁与视觉验收 SOP</a>
+    <a href="#s5">五、Gate 1–9 门禁与视觉验收 SOP</a>
     <a href="#s6">六、技术架构、小红书合图与发布铁律</a>
     <a href="#s7">七、版本变更与历史归档</a>
   </nav>
 
   <section id="s1" class="card">
-    <h2>一、全局总览与 48 关量化总表</h2>
+    <h2>一、全局总览与 54 关量化总表</h2>
     <p><strong>《万物归位》</strong>是一款融合<strong>高俯视 45° 等轴测手绘整理收纳</strong>与<strong>轻量化美式英语听读记忆</strong>的竖屏 H5 小游戏（单源码 <code>index.html</code>，支持 GitHub Pages 试玩与小红书迷你工具离线包）。当前实装 <strong>54 关</strong>，按<strong>方案 A 主题分章（1 主题 = 6 关 = 手账 1 满页，共 9 满页）</strong>排布：</p>
     <ul>
       <li><strong>🏠 居家系列（L1–L6）</strong>：L1《童趣小书房》、L2《周末次卧》、L3《阳光大客厅》、L4《天台小花园》、L5《暖心小厨房》、L6《阳光衣帽间》</li>
@@ -70,7 +70,7 @@
       <li><strong>🔧 修理厂系列（L31–L36）</strong>：L31《阳光汽车修理间》、L32《轮胎与换机油工位》、L33《复古摩托与单车工坊》、L34《自助泡泡洗车场》、L35《车身彩绘与贴膜间》、L36《配件库与修理工休息角》（新增 45 件专属修理厂与金属精密五金精灵、6 个工业/洗车/涂装分类与 6 张 1376×688 宽幅场景）</li>
       <li><strong>🧭 冒险之旅系列（L37–L42）</strong>：按「启航明快 → 考古深入 → 洞穴夜幕 → 宝库终局」的难度与叙事梯度排布——L37《热带海盗船甲板》（2★）、L38《古遗迹考古庭院》（3★）、L39《荧光水晶秘境洞》（4★）、L40《星空极光观测台》（2★）、L41《月夜云海飞艇舱》（3★）、L42《月影海蚀宝藏洞》（4★），新增 42 件专属冒险/宝藏/武器精灵（33 基础 + 9 多色变体）与全量白名单承重面零悬空落位。</li>
       <li><strong>🧸 玩具店系列（L43–L48）</strong>：L43《奇趣玩具屋》（2★）、L44《复古街机厅》（3★）、L45《奇趣积木坊》（4★）、L46《迷你赛车馆》（2★）、L47《欢乐桌游吧》（3★）、L48《梦幻盲盒馆》（4★），新增 52 件专属玩具/街机/积木/赛车/桌游/盲盒精灵（含原生 XL 物理大件与高频双态摆件）与全量白名单承重面零悬空落位。</li>
-      <li><strong>☕ 街角市集系列（L49–L54）</strong>：L49《暖香烘焙屋》（2★）、L50《街角花艺坊》（3★）、L51《复古黑胶书屋》（4★）、L52《复古古着店》（2★）、L53《周末农夫市集》（3★）、L54《复古邮局文创馆》（4★），新增 6 张 1376×688 底图、12 件市集招牌精灵、5 个单字新分类（烘焙点心 / 鲜花绿植 / 复古音像 / 时尚配饰 / 信件邮包）与 12 个美式词条，全量配置 2.5D 白名单承重面零悬空落位。</li>
+      <li><strong>☕ 街角市集系列（L49–L54）</strong>：L49《暖香烘焙屋》（2★，10 类）、L50《街角花艺坊》（3★，11 类）、L51《复古黑胶书屋》（4★，11 类）、L52《复古古着店》（2★，10 类，含右侧金色挂衣架 <code>2+2</code> 精准悬挂）、L53《周末农夫市集》（3★，10 类）、L54《复古邮局文创馆》（4★，13 类），含 6 张 1376×688 底图、20 件市集招牌与双态/悬挂精灵、拆清后的直白单品分类（烘焙点心 / 咖啡 / 鲜花绿植 / 台灯 / 黑胶唱片 / 香水 / 皮带 / 蜂蜜 / 信件 / 邮包）与全量 2.5D 白名单承重面（含 L52 <code>brass_rack</code> 悬挂区）零悬空落位。</li>
     </ul>
     <table>
       <thead>
@@ -92,14 +92,14 @@
         <tr><td class="num">L49–L54</td><td>暖香烘焙屋 / 街角花艺坊 / 复古黑胶书屋 / 复古古着店 / 周末农夫市集 / 复古邮局文创馆</td><td>☕ 街角市集</td><td class="num">90–124</td><td>1376×688（2.00 先裁后布）</td><td class="num">2.6%–8.6%</td><td class="num">45.0–57.0px</td><td class="num">2★→3★→4★（双轮阶梯）</td></tr>
       </tbody>
     </table>
-    <div class="callout"><strong>宽幅关数值与阶梯铁律（v5.3 标准）</strong>：零纯干扰物（箱物账目核平）、<strong>全 48 关单箱上限 ≤ 6 件</strong> + 运行时同屏箱子去重保护（<code>popNextDistinctCat</code>）；每主题 6 关拆为 2 组 × 3 档（🌿 轻松 <code>2★</code> → ⭐ 标准 <code>3★</code> → 🔥 挑战 <code>4★</code>，前三关减重复不减种类 ~90/115/128 件，后三关满屏结构阶梯 ~110/115/128 件）；策略临时槽位峰值 <code>≤ 4.1 / 5</code>、400×540 均宽 <code>≥ 42.0px</code>；<strong>星级判定统一为 3★ ≤ 件数×3s、2★ ≤ 件数×5s</strong>。</div>
+    <div class="callout"><strong>宽幅关数值与阶梯铁律（v5.3 标准 / v5.7.1 补强）</strong>：零纯干扰物（箱物账目核平）、<strong>全关单箱上限 ≤ 6 件</strong> + 运行时同屏箱子去重保护（<code>popNextDistinctCat</code>）；每主题 6 关拆为 2 组 × 3 档（🌿 轻松 <code>2★</code> → ⭐ 标准 <code>3★</code> → 🔥 挑战 <code>4★</code>，前三关减重复不减种类 ~90/115/128 件，后三关满屏结构阶梯 ~110/115/128 件）；<strong>按难度设定宽幅关独立品类下限（上限 ≤ 15 类）：<code>2★ 轻松 ≥ 9 类</code>、<code>3★ 标准 ≥ 10 类</code>、<code>4★ 挑战 ≥ 11 类</code>（124–128 件挑战关推荐 <code>12–14</code> 类，严禁复合类硬凑）</strong>；策略临时槽位峰值 <code>≤ 4.1 / 5</code>、400×540 均宽 <code>≥ 42.0px</code>；<strong>星级判定统一为 3★ ≤ 件数×3s、2★ ≤ 件数×5s</strong>。</div>
   </section>
 
   <section id="s2" class="card">
     <h2>二、核心玩法、手账 UI 与双语学习系统</h2>
     <ul>
       <li><strong>暖调鼠尾草绿首页与全局 Toast</strong>：主进度按钮、关卡手账入口、「📖 单词本」、排行榜（小红书 9.51+ 接口，45s 缓存 + 本地降级）、关注作者（站内复制小红书号 <code>294921436</code>）与分享；<code>#toast</code> 挂载在最外层 <code>.game-shell</code>（<code>z-[90]</code>），确保封面、选关、单词本与局内均可正常弹出提示。</li>
-      <li><strong>2×3 分页手账关卡页（8 满页 / 每页 6 关）与每批 3 关递进解锁</strong>：顶部 9 个主题筛选（全部 / 🏠 居家 / 🎒 校园 / 🏕️ 户外 / 🎡 游乐园 / 🌊 水上 / 🔧 修理厂 / 🧭 冒险之旅 / 🧸 玩具店）；每批解锁 <code>UNLOCK_BATCH_SIZE = 3</code> 关，当前批次 3 关全部完成后自动解锁下 3 关并弹祝贺提示。所有 48 张 <code>h-24</code> 明信片缩略图保持 <strong>100% 全彩清晰无遮挡</strong>（吸引玩家），未解锁卡片仅在底部信息栏保留单处 <code>🔒 未解锁</code> 与「完成前3关解锁」，严禁在图上加灰蒙层或重复角标。</li>
+      <li><strong>2×3 分页手账关卡页（9 满页 / 每页 6 关）与每批 3 关递进解锁</strong>：顶部 10 个主题筛选（全部 / 🏠 居家 / 🎒 校园 / 🏕️ 户外 / 🎡 游乐园 / 🌊 水上 / 🔧 修理厂 / 🧭 冒险之旅 / 🧸 玩具店 / ☕ 街角市集）；每批解锁 <code>UNLOCK_BATCH_SIZE = 3</code> 关，当前批次 3 关全部完成后自动解锁下 3 关并弹祝贺提示。所有 54 张 <code>h-24</code> 明信片缩略图保持 <strong>100% 全彩清晰无遮挡</strong>（吸引玩家），未解锁卡片仅在底部信息栏保留单处 <code>🔒 未解锁</code> 与「完成前3关解锁」，严禁在图上加灰蒙层或重复角标。</li>
       <li><strong>低调开发者模式（QA 验证入口）</strong>：封面标题下与底部版本号（统一读取 <code>APP_VERSION</code>）均支持长按 <strong>3 秒</strong>切换开发者模式（按住时仅浮现柔和暖琥珀微光，无显眼文字提示；开启后变为 <code>vX.Y.Z · DEV</code>）；开启后选关页显示开发者工具栏（<code>全部解锁 / 恢复锁定 / 退出</code>）且未解锁卡片支持单击单关解锁，退出或恢复锁定无损还原正常进度。</li>
       <li><strong>紧凑双行 HUD</strong>：顶部收纳箱「进度条 + <code>x/y</code>（满箱 ✓）」合一胶囊（高 68px），下方 5+2 临时槽位（锁定态暖蜜羊皮纸卡，支持答题 / 分享好友 / 一次性关注小红书作者解锁）与<strong>双行常驻美式词条栏</strong>（单词 + General American IPA + 高频美式短语点读）。</li>
       <li><strong>三层镂空点击容错（<code>hitTestItem</code>）</strong>：① 离线预烘焙 <code>32×32</code> 像素位图精确命中（<code>assets/sprite_masks.js</code>）→ ② <code>filledMask</code> 闭合镂空命中（衣架/泳圈/护目镜/剪刀/套圈等）→ ③ 5px/11px 八方向触控容错。</li>
@@ -118,7 +118,7 @@
       <li><strong>严格高俯角 45° 平行斜轴等轴测（严禁正面一点透视）</strong>：所有新关底图必须采用 <strong>38°–45° 高俯角平行斜轴等轴测</strong>（墙体、地板纹理、货架、桌台、宝箱全部沿统一的两组平行斜轴延伸）。<strong>硬禁令</strong>：① 严禁正面舞台式一点透视与左右对称框景（如居中洞口、左右对称门柱）；② 严禁 0° 纯水平正面横摆的桌子或柜台；③ 顶部天空、洞顶、远景或后墙等不可放置死区须控制在画幅 <strong>≤ 25%</strong>（尽量收敛于右上/左上斜角），确保 <strong>≥ 72%–78%</strong> 为平整宽敞的水平承载面（地板/台面/层板），且全画幅满铺、零白边/米白留边。</li>
       <li><strong>材质与家具随场景差异化</strong>：严禁不同主题千篇一律使用纯木质桌架；家具与承重面材质必须贴合地貌（如山洞/溶洞优先采用雕花岩石架、玄武岩台、锻铁矿箱；天文/飞艇采用石板、黄铜、锻铁；海蚀宝库采用大理石、青铜、珊瑚石台；仅船甲板、树屋、居家等场景以木质为主）。</li>
       <li><strong>单关专属特色视觉锚点（Hero Anchor）</strong>：每张关卡底图必须内置 <strong>1–2 处强辨识度的标志性主题视觉锚点</strong>（如玩具店的复古抓娃娃机、巨型积木城堡、弯道赛车台、桌游展示圆桌、盲盒扭蛋墙；海盗船的船尾舵轮、骷髅帆旗、黑铁大炮与甲板罗盘等），让玩家 1 秒区分同主题下不同关卡的场景个性与记忆点；锚点须以大型固定建筑/主家具/地面徽记形式自然融入底图（退居轻线中低对比背景层，必要时纳入 <code>floor_exclusions</code> 隔离带），严禁做成易误导点击的零散小物件。</li>
-      <li><strong>空场景纯净生成</strong>：底图严禁包含任何人物、文字、LOGO 或可收集小杂物，并预置清晰的平顶桌台、分层货架/格子柜及可选挂架与直边长椅。</li>
+      <li><strong>空场景纯净生成 · 家具“少而大”与前景强轮廓分层</strong>：底图严禁包含任何人物、文字、LOGO 或可收集小杂物，采用同色系轻细线条低对比平涂退后（目标亮度 <code>72%–79%</code>、饱和度 <code>30%–42%</code>）；每屏仅置 2–3 件大尺度主家具，任何承重隔板/书架<strong>单格净高必须 ≥ 画高 18%、进深足够完整承托标准物品（<code>w = 3.6%–4.8%</code>）</strong>，严禁缩图迁就窄隔板。前景精灵原图采用暖墨棕 <code>#321c11</code> 手绘墨线，运行时由 Alpha 硬阈值（<code>&gt;= 95</code>）生成细实线纯墨黑 <code>#140d09</code> 外框（<code>outlineR = clamp(maxDim × 0.00644, 0.77, 2.66)</code>），开阔场景采用 <strong>4–6 堆浅层聚堆 + 25%–35% 留白通道</strong>。</li>
       <li><strong>先裁至 2.00–2.06 + 白名单承重面建模再布点</strong>：新生成 <code>1376×768</code>（1.79）底图须先垂直裁切至 <code>1376×688</code>（2.00）或 <code>1376×668</code>（2.06），再通过 <code>scripts/surface_grounding.py grid</code> 读取坐标，在 <code>scripts/level_surfaces.json</code> 中登记<strong>白名单承重面（台面顶面/逐层板/地板）+ 家具立面隔离带（<code>floor_exclusions</code>）</strong>，最后用真实底边脚印（Bottom Footprint）校验零悬空、零压边、零贴侧板。</li>
     </ul>
     <h3>2. 四档物理比例与细长竖图红线</h3>
@@ -126,7 +126,7 @@
       <li><strong>宽幅关 4 档宽度标准</strong>（<code>w</code> 严格落在 <code>2.4%–8.8%</code>，全关 <code>max/min ≤ 4.5x</code>）：S 档 <code>2.4%–3.2%</code>（易拉罐、矿泉水瓶、冰茶、甜筒、汽水杯、徽章、钥匙、手机、水果）；M 档 <code>3.5%–5.0%</code>（小食、相机、水晶球、鸭舌帽、发箍、墨镜、泰迪熊、套圈、气球）；L 档 <code>5.2%–6.8%</code>（背包、叠放毛衣卫衣、草帽/遮阳帽、抱枕、平铺/搭挂毛毯、牛仔长裤）；XL 档 <code>7.0%–8.8%</code>（睡袋、吉他、大纸箱、呼啦圈）。</li>
       <li><strong>细长竖图小件红线（Gate 8）</strong>：高/宽比 ≥ 1.6 的小件（<code>soda_*</code>、<code>drink_*</code>、<code>park_soda_cup</code>、<code>park_ice_cream</code>）在宽幅关宽度强制 <code>≤ 3.2%</code>（易拉罐 <code>2.6%</code>、水瓶 <code>2.7%</code>、甜筒 <code>2.8%</code>），严禁为凑均宽盲目拉大小件。</li>
       <li><strong>跨关复用锁死基准宽</strong>：复用已有素材（毛衣、卫衣、泰迪熊、背包、曲奇等）必须沿用既有宽幅关基准 <code>w%</code>。</li>
-      <li><strong>每关必配 XL/L 尺寸大件硬规</strong>：每个宽幅关卡必须配置至少 2–3 类 <code>L（5.2%–6.8%）</code> / <code>XL（6.8%–8.8%）</code> 物理大件作为场景视觉锚点与浅层压底物（严禁全部堆砌 S/M 碎小件）；大件仅落位于地板或宽大主桌台面，严禁放上窄隔板。</li>
+      <li><strong>每关必配 XL/L 尺寸大件 &amp; 3D 球体正圆锁死</strong>：每个宽幅关卡必须配置至少 2–3 类 <code>L（5.2%–6.8%）</code> / <code>XL（6.8%–8.8%）</code> 物理大件（8–14 件）作为场景视觉锚点与浅层压底物（低 <code>z</code> 露头 ≥ 45%，严禁全部堆砌 S/M 碎小件）；大件仅落位于地板或宽大主桌台面，严禁放上窄隔板；全 54 关 3D 球体锁定 <code>sy = 1.0</code>。</li>
     </ul>
     <h3>3. 挂件与 90° 搭挂 4 层景深硬规 &amp; 放置常识</h3>
     <ol>
@@ -144,7 +144,7 @@
       <li><strong>手账排布混乱与未解锁文案重复</strong>：跨主题穿插破坏章节节奏，且卡片曾同时在缩略图角标与底部信息栏重复显示「待解锁 / 未解锁」。<strong>红线</strong>：严格执行「1 主题 = 6 关 = 1 满页」章节排布；未解锁卡片仅在底部保留单处 <code>🔒 未解锁</code>，手账彩图零遮挡。</li>
       <li><strong>全局 Toast 作用域错位与双版本号冲突</strong>：<code>#toast</code> 原先嵌套在 <code>#screen-game</code> 内部导致封面/选关页提示完全不可见，且封面曾并存旧 <code>v3.6.1</code> 与新 <code>v5.0</code>。<strong>红线</strong>：全局提示层必须挂载在 <code>.game-shell</code> 顶层（<code>z-[90]</code>）；封面版本号统一单一真源，开发者长按入口仅给低调暖光反馈。</li>
       <li><strong>批处理坐标正则误伤 <code>sy:</code> 字段</strong>：批量调坐标脚本使用 <code>y:\s*[\d.]+</code> 曾误替换纵向缩放字段 <code>sy:</code> 导致物品被压扁。<strong>红线</strong>：脚本修改坐标必须加词边界 <code>\by:</code> 或使用精确键名解析。</li>
-      <li><strong>小红书离线包整包 10 MiB 硬上限与高清 WebP 管线</strong>：小红书小工具官方硬上限为<strong>整包 ZIP ≤ 10 MiB</strong> 且<strong>总文件数 &lt; 200</strong>（零内联 <code>&lt;script&gt;</code>、零外部 CDN）。通过 <code>scripts/build_minitool.py</code>（Pillow libwebp）将底图转 <code>1024px</code> 高清 WebP（q=82）、精灵合图为 <code>160–200px</code> RGBA WebP 图集（q=85）并必打 <code>assets/sprite_masks.js</code>，48 关整包仅 <strong>7.06 MiB / 70 文件</strong>，预留充足空间稳撑 80 关。</li>
+      <li><strong>小红书离线包整包 10 MiB 硬上限与高清 WebP 管线</strong>：小红书小工具官方硬上限为<strong>整包 ZIP ≤ 10 MiB</strong> 且<strong>总文件数 &lt; 200</strong>（零内联 <code>&lt;script&gt;</code>、零外部 CDN）。通过 <code>scripts/build_minitool.py</code>（Pillow libwebp）将底图转 <code>1024px</code> 高清 WebP（q=82）、精灵合图为 <code>160–200px</code> RGBA WebP 图集（q=85）并必打 <code>assets/sprite_masks.js</code>（48 关基准仅 7.06 MiB / 70 文件，54 关同样稳控在 ≤ 10 MiB 内）。</li>
     </ol>
     <h3>5. 2.5D 承重面精准落位与防漂浮工程体系（v5.4 核心沉淀）</h3>
     <ol>
@@ -152,7 +152,7 @@
       <li><strong>白名单承重面 + 家具立面隔离带（Exclusion Moat）</strong>：摒弃只画天空/墙面黑名单的旧做法，在 <code>scripts/level_surfaces.json</code> 中逐关声明水平顶面（桌台/逐层板/床垫/石墩）与室内地板；<strong>关键铁律</strong>：每个抬高家具必须在 <code>floor_exclusions</code> 中抠除其完整 2.5D 轮廓（顶面 + 垂直前立面/侧板/桌腿），防止贴在柜门或圆桌外缘的物品被误判为「踩在地板上」。</li>
       <li><strong>货架层高留足余量 &amp; 禁全局大矩形随机克隆</strong>：生成带货架/岩架的新底图时优先采用大层高 2 层宽间距，避免高物品上方穿模；扩量补件严禁在全局矩形内随机撒点，只能在白名单承重面安全区内采样或围绕已落地锚点 <code>±2%</code> 微调。</li>
       <li><strong>严格关卡作用域写回防跨关串改</strong>：历史扩关存在跨关同前缀物品 ID（如 L16 与 L23 共用 <code>l23_*</code>），批量脚本严禁全局替换，必须先定位 <code>LEVELS[id]</code> 精确代码块边界再写入。</li>
-      <li><strong>固化提速工具链与复用技能</strong>：已沉淀 <code>scripts/surface_grounding.py</code>（一键 <code>grid / audit / fix --rebalance-z / render --overlay</code>，内置贴图脚印增量缓存 <code>.footprint_cache.json</code>）与 <code>wanwu-surface-grounding</code> 技能，所有新关从首版起直接零漂浮出图。</li>
+      <li><strong>固化提速工具链与复用技能（v5.7.2 升级）</strong>：已沉淀 <code>scripts/surface_grounding.py</code>（一键 <code>grid / audit / fix --rebalance-z / render --overlay --zooms</code>，内置贴图脚印增量缓存 <code>.footprint_cache.json</code>）与 <code>wanwu-surface-grounding</code> 技能，并支持 <strong><code>wall_barriers</code> 整框硬避障</strong>（门帘/帐篷壁/房车尾板悬垂/拖车后栏全外接框阻断穿模）、<strong><code>elevated</code> 窄容器保护</strong>（<code>is_container / allow_autofix: false / max_items / max_w_pct / max_h_pct</code>，防止 <code>fix</code> 将地上大件吸进小拖车/窄尾板/吊床），以及<strong>高危区域自动 2× 特写拼图</strong>（<code>_zooms.jpg</code>）。截至 v5.7.2，<code>scripts/level_surfaces.json</code> 已覆盖 <strong>29/54 关</strong>（<code>L6 / L7 / L9 / L12 / L13–L18 / L23 / L37–L54</code>）。</li>
     </ol>
   </section>
 
@@ -161,16 +161,16 @@
     <ul>
       <li><strong>0.5 秒一眼归类原则</strong>：禁止使用抽象大类（黑名单：<code>小衣服 / 随身物品 / 杂物 / 玩偶服饰 / 其他 / 小物件 / 日用品 / 嘉年华奖品</code>）以及「A 与 B」复合分类名（如「门票与相机」拆分为「游园门票」+「拍立得相机」）。</li>
       <li><strong>单品唯一归属原则（1 物品贴图 = 1 标准分类，Gate 2 自动阻断）</strong>：同一张物品贴图（<code>img</code>）在全游戏只能绑定唯一标准分类 ID，严禁跨关改换门庭（例如曲奇饼干/巧克力棒全游戏 100% 归「零食」，绝不得混入「甜点糖果」或「早餐」；沙滩彩球 100% 归「运动器材」，绝不得混入「游园玩具」；三明治不混入「游园小食」）。仅历史 L2 单屏卧室细分（上衣/短裤）及既有老关白名单豁免，任何新增串类由 Gate 2 直接红线拦截。</li>
-      <li><strong>跨关命名全局统一</strong>：全 48 关同一分类 ID 同名同义——<code>pic_book</code> 统一为<strong>「绘本图书」</strong>，<code>backpack</code> 统一为<strong>「背包」</strong>，<code>blanket</code> 独立为<strong>「毛毯」</strong>（不混入「衣物」），<code>headband</code> 独立为<strong>「发箍」</strong>（不混入「帽子」），<code>can</code>「饮料」不含空杯。</li>
+      <li><strong>跨关命名全局统一</strong>：全 54 关同一分类 ID 同名同义——<code>pic_book</code> 统一为<strong>「绘本图书」</strong>，<code>backpack</code> 统一为<strong>「背包」</strong>，<code>blanket</code> 独立为<strong>「毛毯」</strong>（不混入「衣物」），<code>headband</code> 独立为<strong>「发箍」</strong>（不混入「帽子」），<code>can</code>「饮料」不含空杯。</li>
       <li><strong>同关「近亲分类互斥」铁律（Gate 2C）</strong>：语义或视觉外形高度相近的分类严禁同关并存——包括 <code>毛绒玩偶×恐龙玩偶</code>、<code>积木玩具×积木模型</code>、<code>饮料×热带特饮</code>、<code>冰棒冷饮×甜点糖果</code>、<code>汽车部件×机械零件</code>、<code>零食×游园小食</code>、<code>水杯×露营杯</code>、<code>书籍×绘本图书</code>、<code>早餐×餐具餐点</code>；同时严禁按材质归类（如“大型木玩”）或往大类塞入外形无关附庸品（如导航仪器里的沙漏/放大镜、藏宝图册里的漂流瓶、遥控赛车里的奖杯/格子旗）。</li>
-      <li><strong>品类数上限与箱队列防连刷规范（Gate 2D）</strong>：宽幅关独立品类数硬上限为 <strong><code>≤ 15 类</code></strong>（推荐参考区间：🌿 轻松 9–11 / ⭐ 标准 11–13 / 🔥 挑战 13–15，实际以不认知过载与槽位峰值波浪为准，不强行拆改已调优老关）；单品独立成类须每关投放 ≥ 4 件凑满 1 整箱，不出现碎箱；同时硬约束<strong>单品类箱数占比 ≤ 30%</strong>（配重目标 ≤ 25% / ≤ 5 箱）且<strong>静态箱队列零相邻同品类</strong>，从数据层彻底杜绝同品类连刷。</li>
-      <li><strong>禁止冷僻素材与抽象兜底类 · 单品直呼其名与同款换色变体（原则 6）</strong>：严禁为凑品类引入普通玩家难以一眼认出的冷僻物品素材，严禁在细分主题内设置“复古玩具 / 大件摆件 / 木质玩具”等与具体品类界限模糊的抽象兜底类；对于辨识度高但难以归入大类的既有单品（如陀螺、悠悠球、摇摇马、玩偶屋、套娃、小丑盒、发条鼠等），应直接采用<strong>单品直呼其名 + 同款换色变体（50/50 混排）</strong>，并按关卡子主题错峰轮换出场，做到零素材浪费、零理解门槛。</li>
+      <li><strong>品类数上下限与箱队列防连刷规范（Gate 2D）</strong>：宽幅关独立品类数硬上限为 <strong><code>≤ 15 类</code></strong>，硬下限按难度分档：<strong><code>2★ ≥ 9 类</code>、<code>3★ ≥ 10 类</code>、<code>4★ ≥ 11 类</code></strong>（推荐理想区间：🌿 轻松 9–11 / ⭐ 标准 11–13 / 🔥 挑战 12–14；L49+ 新关直接阻断，14 个早期存量老关 <code>L6 / L8–L12 / L20–L24 / L32–L34</code> 以 <code>[WARN]</code> 标出分批补齐）；单品独立成类须每关投放 ≥ 4 件凑满 1 整箱，不出现碎箱；同时硬约束<strong>单品类箱数占比 ≤ 30%</strong>（配重目标 ≤ 25% / ≤ 5 箱）且<strong>静态箱队列零相邻同品类</strong>，从数据层彻底杜绝同品类连刷。</li>
+      <li><strong>禁止冷僻素材与抽象兜底类 · 单品直呼其名与同款换色/双态强制混排（原则 6 / v5.7.1 补强）</strong>：严禁为凑品类引入普通玩家难以一眼认出的冷僻物品素材，严禁在细分主题内设置“复古玩具 / 大件摆件 / 木质玩具 / 时尚配饰”等与具体品类界限模糊的抽象兜底或复合大类；对于辨识度高但难以归入大类的既有单品（如陀螺、悠悠球、摇摇马、玩偶屋、套娃、小丑盒、发条鼠、香水、皮带、信件、邮包等），应直接采用<strong>单品直呼其名</strong>。<strong>变体强制混排铁律</strong>：只要某精灵存在已注册的兄弟变体或第二状态（如 <code>_open / _flat / _sleeve / _green / _teal / _blue / _retro</code> 等），单关出现 ≥ 4 件时必须按 50/50 混排；<strong>跨形态双态尺寸对齐原则</strong>：第二状态改变长宽比时（如扁平折叠 vs 立体敞口纸箱、单盘 vs 封套、圆罩 vs 竖罩台灯），不可直接复用原 <code>w%</code>，须按 400×540 渲染像素高度与视觉体量重新对齐。</li>
       <li><strong>100% 纯美式英语与 General American IPA</strong>：全量 <code>ITEM_EN_MAP / ITEM_IPA_MAP / ITEM_PHRASE_MAP / CAT_EN_MAP</code> 与语音播报（有道 <code>type=2</code> + 本地 <code>en-US</code> 兜底）严禁英式用词与 RP 音标符号（<code>ɒ / əʊ / ɪə / eə</code>）。</li>
     </ul>
   </section>
 
   <section id="s5" class="card">
-    <h2>五、Gate 1–8 自动化门禁与双图视觉验收 SOP</h2>
+    <h2>五、Gate 1–9 自动化门禁与双图视觉验收 SOP</h2>
     <table>
       <thead>
         <tr><th class="num">门禁</th><th>校验项（<code>python3 scripts/validate_levels.py</code>）</th><th>阻断红线</th></tr>
@@ -183,7 +183,7 @@
         <tr><td class="num">Gate 5</td><td>纯美式英语、General American IPA 与短语 100% 覆盖（零 RP/英式词）</td><td>漏配或含英式词/RP 音标阻断</td></tr>
         <tr><td class="num">Gate 6</td><td>关键 UI 层级红线（<code>#quiz-modal z-[70]</code>、<code>#word-dock</code>）</td><td>缺失直接阻断</td></tr>
         <tr><td class="num">Gate 7</td><td>全库精灵连通域零游离碎点 + <code>HANG_ANCHORS</code> / <code>EDGE_ANCHORS</code> 与 <code>flipX</code> 校验 + <code>sprite_masks.js</code> 1:1 覆盖校验</td><td>存在孤岛碎点、斜边反向或掩码缺失阻断</td></tr>
-        <tr><td class="num">Gate 8</td><td><strong>全 48 关统一生效</strong>：四边外接框零出框 + 细长竖图小件 <code>w ≤ 3.2%</code> + 复合分类名告警</td><td>任何出框或竖图小件超宽阻断</td></tr>
+        <tr><td class="num">Gate 8</td><td><strong>全 54 关统一生效</strong>：四边外接框零出框 + 细长竖图小件 <code>w ≤ 3.2%</code> + 复合分类名告警</td><td>任何出框或竖图小件超宽阻断</td></tr>
         <tr><td class="num">Gate 9</td><td>2.5D 白名单承重面精准落位审计（<code>scripts/level_surfaces.json</code>）</td><td>已配置关卡存在悬空/探边直接阻断；未配置老关输出待补齐提醒</td></tr>
       </tbody>
     </table>
@@ -191,7 +191,7 @@
     <ol>
       <li><strong>棋盘格接触表复查</strong>：白底 3×3 切片外围漫水抠图后，对含镂空洞素材补跑闭合纯白孔洞挖空，目视确认零白洞、零白边、无畸形。</li>
       <li><strong>4× 空底红十字锚点巡检（<code>python3 scripts/audit_anchors.py</code>）</strong>：在空底图上以 4× 放大逐一核对每件 90° 折痕搭挂件是否严丝合缝咬合家具前缘。</li>
-      <li><strong>115 件全量合成预览图目视核验</strong>：核对前景/后排景深、椅背/立柱避让、食物离地及四边余量后方可收尾。</li>
+      <li><strong>全量合成预览图目视核验</strong>：核对前景/后排景深、椅背/立柱避让、食物离地及四边余量后方可收尾。</li>
     </ol>
   </section>
 
@@ -199,8 +199,9 @@
     <h2>六、技术架构、小红书合图与按需发布铁律</h2>
     <ul>
       <li><strong>单源码架构</strong>：<code>index.html</code> + <code>assets/bg/</code> + <code>assets/sprites/</code> + <code>assets/sprite_masks.js</code> 为唯一开发真源，禁止把图片 Base64 塞进主 HTML；按关懒加载 + 后台预载下一关。</li>
-      <li><strong>预烘焙变体与离线像素掩码</strong>：所有颜色变体均预烘焙为独立透明 PNG（<code>COLOR_VARIANTS = {}</code>），由 <code>scripts/gen_sprite_masks.py</code> 为全库 446 个精灵统一生成离线 <code>32×32</code> Alpha 命中/遮挡位图 <code>assets/sprite_masks.js</code>（87.3 KB，100% 覆盖），兼顾移动端首帧性能与精准点击。</li>
-      <li><strong>小红书迷你工具规范方案（整包 ZIP ≤ 10 MiB 且总文件数 &lt; 200）</strong>：通过 <code>scripts/build_minitool.py</code> + <code>scripts/tw_compile.py</code> 采用全量高清 WebP 管线——49 张底图（<code>1024px</code> WebP q=82）、446 个精灵拼合为 <code>1024×1024</code> 透明 RGBA WebP 图集（<code>160–200px</code> q=85）、8 张首页实机预览图（WebP），同步打入 <code>assets/sprite_masks.js</code>、100% 覆盖零缺失断言的离线 Tailwind CSS（基于 <code>scripts/tailwind_base.css</code> 现编）与外置 <code>assets/app.js</code>，整包 ≤ 10 MiB 且通过小红书官方 <code>audit_artifact.py</code> 与版本号一致性校验。</li>
+      <li><strong>预烘焙变体与离线像素掩码</strong>：所有颜色/双态变体均预烘焙为独立透明 PNG（<code>COLOR_VARIANTS = {}</code>），由 <code>scripts/gen_sprite_masks.py</code> 为全库 <strong>466 个</strong>精灵统一生成离线 <code>32×32</code> Alpha 命中/遮挡位图 <code>assets/sprite_masks.js</code>（91.2 KB，100% 覆盖），兼顾移动端首帧性能与精准点击。</li>
+      <li><strong>宽幅关左右预览与拖拽渲染性能铁律（v5.7.1）</strong>：静态世界（底图 + z 排序 + 接触阴影 + <code>shadowBlur</code> 投影）统一烘焙至离屏 <code>worldCacheCanvas</code>（仅在 <code>state.items</code> 变更或视口尺寸改变时调用 <code>markWorldDirty()</code> 重建），<code>runIntroPan()</code> 与 <code>pointermove</code> 平移缩放全程单次 <code>drawImage</code> 输出并由 <code>scheduleDraw()</code> 做 <code>requestAnimationFrame</code> 合批；<code>isItemOccluded</code> 改走 <code>refreshOcclusionCache()</code> 缓存结果，严禁在平移循环内每帧 O(N²) 重算遮挡；宽幅关 <code>beforeSnapshot</code> 截图与下一关预加载须延后至开场左右预览结束后执行（<code>2450ms / 2800ms</code>），确保预览丝滑无卡滞。</li>
+      <li><strong>小红书迷你工具规范方案（整包 ZIP ≤ 10 MiB 且总文件数 &lt; 200）</strong>：通过 <code>scripts/build_minitool.py</code> + <code>scripts/tw_compile.py</code> 采用全量高清 WebP 管线——55 张底图（<code>1024px</code> WebP q=82）、466 个精灵拼合为 <code>1024×1024</code> 透明 RGBA WebP 图集（<code>160–200px</code> q=85）、9 张主题实机预览图（WebP），同步打入 <code>assets/sprite_masks.js</code>、100% 覆盖零缺失断言的离线 Tailwind CSS（基于 <code>scripts/tailwind_base.css</code> 现编）与外置 <code>assets/app.js</code>，整包 ≤ 10 MiB 且通过小红书官方 <code>audit_artifact.py</code> 与版本号一致性校验。</li>
       <li><strong>三位版本号递增与资源破缓存铁律（<code>vMAJOR.MINOR.PATCH</code>）</strong>：
         <ul>
           <li><code>MAJOR</code>（大版本，如 <code>v5 → v6</code>）：核心玩法重构、UI/架构大改版或存档结构破坏性变更；</li>
@@ -220,6 +221,8 @@
   <section id="s7" class="card">
     <h2>七、版本变更摘要与历史归档</h2>
     <ul>
+      <li><strong>v5.7.2（2026-12-05）</strong>：① <strong>搭挂件专项复核与 L14/L15/L17/L18 精准整理</strong>：<code>audit_anchors.py</code> 全库 50 件 90° 边缘搭放件全绿通过；核查并修复 L15/L17/L18 7 件椅背/非边缘搭放错位（椅背挂衣对齐、平放件改用 <code>cloth_*</code>）、L15 吊床/左下树干/餐桌杂物及 L14 木栈道 4 处细节（拉绳煎锅/雪边鞋壶/直立旋转角收敛至 <code>±4°</code>/右椅坐垫）；② <strong>补齐户外主题 L13–L18 全套 <code>level_surfaces.json</code>（总覆盖 23 → 29/54 关）</strong>：为海边/雪山/湖畔/秋日/房车/森林 6 关逐一建立白名单地面、码头/吊床/木箱/尾板高台、秋日篝火石圈排斥区及树木遮挡区，并将 L14/L17/L18 回稳至 <code>3★/3★/4★</code>；③ <strong><code>surface_grounding.py</code> 3 项防穿模升级 + Gate 9 容器上限校验</strong>：新增 <code>wall_barriers</code> 整框避障（防 L18 帐篷杂志穿帘、防 L17 房车尾板/保险杠悬空衣物、防 L18 拖车后沿叠压）、<code>elevated</code> 窄容器保护（<code>is_container / max_items / max_w_pct / max_h_pct</code>，锁死 L17 房车尾板仅留工具 2 件、L18 拖车仅留杯+薯片 2 件）与 <code>render --zooms</code> 自动 2× 局部特写拼图，并排除 L17 左下松树幼苗；④ 全局版本升至 <code>v5.7.2</code>，刷新大厅实机预览并重建小红书高清 WebP 离线包，全 54 关 Gate 1–9 全绿通过。</li>
+      <li><strong>v5.7.1（2026-12-05）</strong>：① <strong>L52 挂衣架 <code>2+2</code> 精准悬挂</strong>：新增带钩悬挂精灵 <code>mkt_hung_jacket</code>（<code>Jacket</code>）与 <code>mkt_hung_dress</code>（<code>Dress /dres/</code>），标定 <code>HANG_ANCHORS</code> 沿金色斜杆线性排布，并在 <code>level_surfaces.json</code> 配置 L52 <code>brass_rack</code> 悬挂区；② <strong>第 9 主题分类纯度拆清与 L54 扩类</strong>：拆掉歧义/复合类（L52 <code>时尚配饰 → 香水 + 皮带</code>、L49 <code>咖啡</code>、L51 <code>台灯 + 黑胶唱片 + 钥匙</code> 11 类、L53 <code>蜂蜜</code>、L54 <code>信件 + 邮包 + 拍立得相机 + 沙漏 + 露营杯</code> 13 类），并正式写入<strong>分难度品类下限</strong>（<code>2★ ≥ 9</code>、<code>3★ ≥ 10</code>、<code>4★ ≥ 11</code>）接入 Gate 2D 门禁（同步标出 14 个早期存量待补关：<code>L6 / L8–L12 / L20–L24 / L32–L34</code>）；③ <strong>第 9 主题招牌件双态化与 400×540 尺寸对齐</strong>：新增 6 个 <code>#321c11</code> 粗墨线第二状态精灵（<code>cardboard_box_open</code>、<code>mkt_letter_open</code>、<code>mkt_package_flat</code>、<code>mkt_record_sleeve</code>、<code>mkt_lamp_green</code>、<code>mkt_sneakers_retro</code>），并 50/50 混入现有 <code>adv_magnifying_glass_teal</code> / <code>adv_hourglass_blue</code>（全库 <strong>521 资源 / 466 掩码 / 292 词条</strong>），调优 <code>mkt_lamp_green</code>（<code>4.8%</code>）与 <code>mkt_record_sleeve</code>（<code>6.8%</code>）视觉体量；④ <strong>宽幅关预览与拖拽性能优化</strong>：落地 <code>worldCacheCanvas</code> 离屏缓存、<code>refreshOcclusionCache()</code> 遮挡缓存、<code>scheduleDraw()</code> rAF 合批与延后截图预加载，全局版本升至 <code>v5.7.1</code> 破除 Safari 缓存。</li>
       <li><strong>v5.7.0（2026-12-04）</strong>：① 新增第 9 主题《☕ 街角市集》（L49–L54，全游戏扩至 <strong>54 关 / 9 大主题</strong>，513 注册资源 / 458 离线掩码 / 291 美式词条），新增 6 张 1376×688 底图、12 件市集招牌精灵、5 个单字新分类与全量 L49–L54 <code>level_surfaces.json</code> 2.5D 白名单承重面配置；② 完成 <code>VoiceEngine</code> 有道发音稳定性升级（<code>preconnect</code> 预连接、复用并随手势解锁单个 <code>Audio</code> 实例、3 词物品纳入有道、45 秒失败冷却重试）；③ 策划案正式写入「每关必配 XL/L 尺寸大件」硬规并同步 54 关/9 主题基线。</li>
       <li><strong>v5.6.9（2026-12-03）</strong>：① 词库降难提效：基于有道接口全量实测，精简 108 处带冗余颜色/材质/状态修饰或偏生僻的词条（红/绿/蓝宝石与紫水晶统一为 <code>Gem</code>，生僻词替换为 <code>Fossil</code>、<code>Dice</code>、<code>Telescope</code>、<code>Jumper Cables</code>、<code>Air Mattress</code>、<code>Joystick</code>、<code>Gamepad</code>、<code>Game Console</code>、<code>Race Car</code>、<code>Remote Control</code>、<code>Blind Box</code>、<code>Capsule</code>、<code>Playing Cards</code>、<code>Ring Toss</code>、<code>Wind-Up Toy</code> 等），全词库收敛为 <strong>279 个高频核心美式词条</strong>，实测单词有道发音覆盖率由 66.2% 提升至 <strong>100%（279/279）</strong>，且 48 关原有收纳分组零改动、同关跨箱零重名碰撞；② 同步更新 <code>ITEM_IPA_MAP</code>（279）、<code>ITEM_PHRASE_MAP</code>（279）与 <code>WORD_ZH_OVERRIDE</code>（44 条泛指中文），并在 <code>validate_levels.py</code> 中为美式词 <code>Jumper Cables</code> 豁免英式 <code>jumper</code> 规则；③ <code>VoiceEngine</code> 新增 <code>speakPhrase()</code> 并将 3 词及以上日常短语直连浏览器本机离线美音，消除首播无效 500 请求。</li>
       <li><strong>v5.6.8（2026-12-03）</strong>：① 中英词表全面精校：修复 3 处图词不符（<code>躺倒红机器 → 躺倒红机器人</code>、<code>beach_sunglasses_coral</code> <code>黑墨镜 → 粉墨镜</code>、<code>kg_bag_hung</code> 统一为 <code>粉色书包</code>），清理 13 个僵尸词条与重复 <code>lollipop</code>，全词库 349 个在用标签统一为 <strong>317 个首字母大写（Title Case）美式英语词条</strong>；在 <code>buildVocabIndex()</code> 中新增 <code>WORD_ZH_OVERRIDE</code>（22 个多标签复用词强制展示泛指中文），并强化 Gate 5B 校验（零僵尸键、100% Title Case、图词唯一性守护）；② 语音引擎 <code>VoiceEngine</code> 加固：统一转小写请求有道接口、改为每次新建独立 <code>new Audio(url)</code> 解决不支持 <code>Accept-Ranges</code> 流的连点静默问题，改用 <code>ontimeupdate</code> 真实进度（<code>&gt; 0.04s</code>）校验起播并保留 1.2 秒自动兜底，本地兜底严格优先系统离线美音（<code>localService</code>）；③ 交互与音效升级：点击被遮挡物品移除「被挡住了」文字气泡、改配 4 组不规则多频段预烘焙 PCM 自然揉纸团音效（附 HTML5 WAV 兜底），并新增全局首次交互自动唤醒 Safari <code>AudioContext</code> 防止刷新后 BGM/音效静默。</li>
@@ -247,7 +250,5 @@
     </details>
   </section>
 </main>
-
-<section><h2>v5.5.0–v5.6.1 美术、布局与工程升级铁律（带工程护栏）</h2><ul><li><strong>前景细纯黑强轮廓 + 底图轻线退后</strong>：底图强制同色系轻细线条低对比平涂（禁止重黑粗边），目标亮度控制在 <code>72%–79%</code>、饱和度 <code>30%–42%</code>（避免高光泛白占比过高导致画面发灰发淡）。前景素材由运行时 Alpha 硬阈值（<code>&gt;= 95</code>）生成细实线纯墨黑 <code>#140d09</code> 外框（<code>outlineR = clamp(maxDim × 0.00644, 0.77, 2.66)</code>），扩张后二次纯黑实化彻底消除斑驳感。</li><li><strong>4–6 堆浅层聚堆 + 25%–35% 留白通道</strong>：开阔桌台/地板关采用 1.5–2 层浅层搭边聚堆（大件压底露头 ≥ 45%），留出 25%–35% 干净地板通道，同品类分散 <code>z</code> 值并严格对齐波浪难度节奏（<code>🌿 轻松 ≤ 2.0/5</code>、<code>⭐ 标准 2.3–3.2/5</code>、<code>🔥 挑战 3.4–4.0/5</code>）。</li><li><strong>一关一地标 · 底图特色视觉锚点铁律（v5.6.1 补齐）</strong>：每关底图必配 1–2 处专属大型主题锚点（固定装置、特色主家具或地面地标，如抓娃娃机、赛车赛道、船舵大炮与骷髅旗等），确保同主题 6 关互不雷同且一眼识别；锚点严格走轻线退后画风，绝不冒充前景可点杂物。</li><li><strong>家具“少而大”、真能装东西 &amp; 严禁缩图迁就窄隔板红线（v5.6.1 强化）</strong>：保持 <code>1376×688 (2.00)</code> 宽幅，每屏仅置 2–3 件大尺度主家具，任何承重隔板/书架/展示柜<strong>单格净高必须 ≥ 画高 18%、进深足够完整承托标准物理尺寸（<code>w = 3.6%–4.8%</code>）物品</strong>；隔层上严禁摆放 XL 超大件，同时<strong>严禁为了迁就过窄底图隔板而缩小精灵尺寸</strong>或被迫将隔板完全空置——若旧底图隔板先天过窄，必须从底图重绘改为宽大厚实的大隔层。</li><li><strong>单品单类纯度 &amp; 高频大件双态 + 球体正圆锁死</strong>：严禁出现“A与B”复合分类或视觉混淆单品（如水上乐园禁用易与鸭子泳圈混淆的小黄鸭、玩具店拆分魔方/弹簧圈/万花筒及像素掌机/电子宠物、冒险之旅拆分探险工具为手提灯/考古工具/探险水壶/攀岩绳）；全 48 关 3D 球体锁定 <code>sy = 1.0</code> 并统一开启双指缩放。</li><li><strong>原生 XL 物理大件选品铁律（v5.5.0 起）</strong>：新主题开案固定规划 2–3 类现实物理尺度 ≥ 60cm 的原生大件（大礼盒、木玩偶屋、摇摇木马、折叠棋盘、端盒盲盒、遥控越野车等），宽幅自然给到 <code>w = 6.8%–8.8%</code>，每关控制在 8–14 件作为杂物堆底层压底锚点（低 <code>z</code> 露头），严禁靠硬拉大小件凑体量差。</li><li><strong>未通关断点续玩（v5.6.1 新增）</strong>：通过 <code>wanwu_level_drafts_v1</code> 按关卡 ID 自动持久化剩余物品、箱子进度、出箱队列、临时槽位及用时，关卡列表展示蓝色「进行中」角标，通关/失败/重置时自动清理。</li></ul></section>
 </body>
 </html>
