@@ -40,7 +40,7 @@ VIEWPORT_H = 540.0
 BANNED_CAT_NAMES = {"小衣服", "随身物品", "杂物", "玩偶服饰", "其他", "小物件", "日用品", "嘉年华奖品"}
 RP_IPA_PATTERNS = ["ɒ", "əʊ", "ɪə", "eə"]
 BRITISH_VOCAB_BLACKLIST = [
-    r"\bcrisps\b", r"\bbiscuits?\b", r"\bjumper\b", r"\btrainers\b",
+    r"\bcrisps\b", r"\bbiscuits?\b", r"\bjumper\b(?!\s+cables?\b)", r"\btrainers\b",
     r"\bskipping rope\b", r"\btorch\b", r"\brubbish\b", r"\btrousers\b",
     r"\bsweets\b", r"\bcolour\b", r"\bflavour\b", r"\bplimsolls\b",
 ]
