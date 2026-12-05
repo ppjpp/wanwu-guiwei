@@ -246,13 +246,43 @@ def check_item_pos(it, cfg, fp_map, bg_w, bg_h, x=None, y=None, is_autofix=False
 
     elevated_rejection = None
     vis_h = fy - top_y
+    half_vis_w = 0.5 * (rx - lx)
     for s in cfg.get("elevated", []):
         if all(point_in_shape(px, py, s) for px, py in pts):
-            if s.get("inset_check"):
-                y_waist = fy - min(2.0, 0.18 * vis_h)
-                waist_pts = [(fc - 0.55 * hs, y_waist), (fc, y_waist), (fc + 0.55 * hs, y_waist)]
+            if s.get("inset_check") or s.get("strict_base_contain"):
+                if s.get("strict_base_contain"):
+                    y_waist = fy - min(1.8, 0.20 * vis_h)
+                    inset_hw = max(0.55 * hs, 0.65 * half_vis_w)
+                    waist_pts = [
+                        (fc - inset_hw, fy),
+                        (fc + inset_hw, fy),
+                        (fc - inset_hw, y_waist),
+                        (fc, y_waist),
+                        (fc + inset_hw, y_waist),
+                    ]
+                    if "_lying" in it["img"]:
+                        y_flat_top = top_y + 0.15 * vis_h
+                        waist_pts.extend([
+                            (fc - 0.5 * inset_hw, y_flat_top),
+                            (fc, y_flat_top),
+                            (fc + 0.5 * inset_hw, y_flat_top),
+                        ])
+                else:
+                    y_waist = fy - min(2.0, 0.18 * vis_h)
+                    waist_pts = [(fc - 0.55 * hs, y_waist), (fc, y_waist), (fc + 0.55 * hs, y_waist)]
                 if not all(point_in_shape(wx, wy, s) for wx, wy in waist_pts):
                     elevated_rejection = f"BACK_EDGE_OVERHANG({s['name']})"
+                    continue
+            if s.get("contain_top"):
+                y_upper = top_y + 0.20 * vis_h
+                if not point_in_shape(fc, y_upper, s):
+                    elevated_rejection = f"TOP_BODY_OVERHANG({s['name']})"
+                    continue
+            p_sil = s.get("parent_silhouette")
+            if p_sil:
+                sil_shape = next((ex for ex in cfg.get("floor_exclusions", []) if ex["name"] == p_sil), None)
+                if sil_shape and not point_in_shape(fc, top_y, sil_shape):
+                    elevated_rejection = f"SHELF_ROOF_ESCAPE({s['name']})"
                     continue
             allow_fix = s.get("allow_autofix", not s.get("is_container", False))
             if is_autofix and not allow_fix:
@@ -446,6 +476,24 @@ for job in jobs {
             if let el = overlay["elevated"] as? [[String: Any]] {
                 drawShapes(el, stroke: CGColor(red: 0, green: 0.8, blue: 1, alpha: 0.9), fill: CGColor(red: 0, green: 0.8, blue: 1, alpha: 0.14))
             }
+            if let good = overlay["valid_footprints"] as? [[Double]] {
+                ctx.setStrokeColor(CGColor(red: 0.15, green: 0.95, blue: 0.35, alpha: 0.9)); ctx.setLineWidth(2.0)
+                for fp in good {
+                    let y = CGFloat(h) * (1.0 - CGFloat(fp[1]) / 100.0)
+                    let x1 = CGFloat(w) * CGFloat(fp[0] - fp[2]) / 100.0
+                    let x2 = CGFloat(w) * CGFloat(fp[0] + fp[2]) / 100.0
+                    ctx.move(to: CGPoint(x: x1, y: y)); ctx.addLine(to: CGPoint(x: x2, y: y)); ctx.strokePath()
+                }
+            }
+            if let caps = overlay["elevated_top_caps"] as? [[Double]] {
+                ctx.setStrokeColor(CGColor(red: 1.0, green: 0.55, blue: 0.0, alpha: 0.9)); ctx.setLineWidth(2.0)
+                for tc in caps {
+                    let y = CGFloat(h) * (1.0 - CGFloat(tc[1]) / 100.0)
+                    let x1 = CGFloat(w) * CGFloat(tc[0] - tc[2]) / 100.0
+                    let x2 = CGFloat(w) * CGFloat(tc[0] + tc[2]) / 100.0
+                    ctx.move(to: CGPoint(x: x1, y: y)); ctx.addLine(to: CGPoint(x: x2, y: y)); ctx.strokePath()
+                }
+            }
             if let bad = overlay["failing_footprints"] as? [[Double]] {
                 ctx.setStrokeColor(CGColor(red: 1, green: 0.1, blue: 0.1, alpha: 1.0)); ctx.setLineWidth(3.5)
                 for fp in bad {
@@ -470,9 +518,50 @@ for job in jobs {
         subprocess.run(["swift", sw_p, mode, cfg_p], check=True)
 
 
+def _parse_roi(roi_str):
+    parts = [float(v.strip()) for v in roi_str.split(",")]
+    if len(parts) != 4:
+        raise ValueError(f"Invalid --roi '{roi_str}', expected x0,y0,x1,y1 (percent 0..100)")
+    x0, y0, x1, y1 = parts
+    return max(0.0, min(99.0, x0)), max(0.0, min(99.0, y0)), max(1.0, min(100.0, x1)), max(1.0, min(100.0, y1))
+
+
+def _write_roi_ruler(bg_path, roi, out_path):
+    from PIL import Image, ImageDraw
+    x0, y0, x1, y1 = roi
+    im = Image.open(bg_path).convert("RGB")
+    w, h = im.size
+    im3 = im.resize((w * 3, h * 3), Image.Resampling.NEAREST)
+    draw = ImageDraw.Draw(im3)
+    cx0, cy0 = int(x0 / 100.0 * w * 3), int(y0 / 100.0 * h * 3)
+    cx1, cy1 = int(x1 / 100.0 * w * 3), int(y1 / 100.0 * h * 3)
+    for p in range(max(1, int(x0)), min(100, int(x1) + 1)):
+        px = int(p / 100.0 * w * 3)
+        col = (0, 220, 255) if p % 5 == 0 else (255, 220, 0)
+        draw.line([(px, cy0), (px, cy1)], fill=col, width=2 if p % 5 == 0 else 1)
+        if p % 2 == 0 and px + 14 < cx1:
+            draw.text((px + 2, cy0 + 4), str(p), fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0))
+    for p in range(max(1, int(y0)), min(100, int(y1) + 1)):
+        py = int(p / 100.0 * h * 3)
+        col = (0, 220, 255) if p % 5 == 0 else (255, 220, 0)
+        draw.line([(cx0, py), (cx1, py)], fill=col, width=2 if p % 5 == 0 else 1)
+        if p % 2 == 0 and py + 12 < cy1:
+            draw.text((cx0 + 4, py + 1), str(p), fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0))
+    im3.crop((cx0, cy0, cx1, cy1)).save(out_path, quality=92)
+
+
 def cmd_grid(args):
     _, assets, levels = load_game_data()
     os.makedirs(args.out, exist_ok=True)
+    if args.roi:
+        roi = _parse_roi(args.roi)
+        for lid in args.levels:
+            lvl = levels[str(lid)]
+            bg_p = clean_asset_path(assets[lvl["bg"]])
+            out_p = os.path.join(args.out, f"l{lid}_ruler_roi.jpg")
+            _write_roi_ruler(bg_p, roi, out_p)
+            print(f"[OK] Generated 3x labeled ROI ruler: {out_p}")
+        return
     jobs = []
     for lid in args.levels:
         lvl = levels[str(lid)]
@@ -519,6 +608,41 @@ def cmd_audit(args):
             s["name"] for s in cfg.get("elevated", [])
             if not s.get("allow_empty", False) and container_counts.get(s["name"], 0) == 0
         ]
+        # Structural surface-config hazard check: wide thin slanted shelves without elevated wall_barriers
+        elev_barriers = [wb for wb in cfg.get("wall_barriers", []) if wb.get("applies_to", "floor") != "floor"]
+        thin_wide_warnings = []
+        for s in cfg.get("elevated", []):
+            bb = _shape_bbox(s)
+            if not bb or s.get("type") != "poly":
+                continue
+            xs = sorted(p[0] for p in s["pts"])
+            span_x = bb[2] - bb[0]
+            # Estimate vertical slice height at midpoint x
+            mx = 0.5 * (bb[0] + bb[2])
+            ys_mid = [round(y_i, 1) for y_i in [p * 0.5 for p in range(200)] if point_in_shape(mx, y_i, s)]
+            mid_h = (max(ys_mid) - min(ys_mid)) if ys_mid else (bb[3] - bb[1])
+            if span_x >= 18.0 and mid_h <= 5.5 and not elev_barriers:
+                thin_wide_warnings.append(f"{s['name']}(宽{span_x:.0f}%×纵深{mid_h:.1f}%)")
+        if args.verbose and thin_wide_warnings:
+            print(f"    [WARN] L{lid} 长条薄隔板未按立板分仓或缺少 elevated wall_barriers: {', '.join(thin_wide_warnings)}")
+        # Check stacked shelves headroom vs max_h_pct & parent_silhouette roof height
+        elev_polys = [s for s in cfg.get("elevated", []) if s.get("type") == "poly"]
+        for s in elev_polys:
+            mh = s.get("max_h_pct")
+            if mh is None:
+                continue
+            bb = _shape_bbox(s)
+            cx = 0.5 * (bb[0] + bb[2])
+            s_floor_y = sum(p[1] for p in s["pts"]) / len(s["pts"])
+            for other in elev_polys:
+                if other["name"] == s["name"]:
+                    continue
+                ob = _shape_bbox(other)
+                if min(bb[2], ob[2]) - max(bb[0], ob[0]) > 4.0:
+                    o_y = sum(p[1] for p in other["pts"]) / len(other["pts"])
+                    gap = s_floor_y - o_y
+                    if 4.0 < gap < mh - 2.0 and args.verbose:
+                        print(f"    [WARN] L{lid} {s['name']} max_h_pct={mh}% > 与上层 {other['name']} 间距({gap:.1f}%)，可能穿透上层隔板")
         if args.verbose and empty_elevs:
             print(f"    [INFO] L{lid} 空置可利用台面/格位: {', '.join(empty_elevs)}")
         if args.verbose:
@@ -582,8 +706,14 @@ def cmd_fix(args):
                             crowd += (6.0 - ds) * 3.5
                         if ds < 3.5:
                             crowd += 12.0
-                    if dist + crowd < best_score:
-                        best_score = dist + crowd
+                    # Edge-clearance penalty: prefer interior points comfortably away from shelf/table rims & dividers
+                    edge_pen = 0.0
+                    for edx, edy in ((-0.8, 0.0), (0.8, 0.0), (0.0, -0.8), (0.0, 0.8)):
+                        n_ok, _, _ = check_item_pos(it, cfg, fp_map, bw, bh, gx + edx, gy + edy, is_autofix=True, container_counts=container_counts)
+                        if not n_ok:
+                            edge_pen += 2.2
+                    if dist + crowd + edge_pen < best_score:
+                        best_score = dist + crowd + edge_pen
                         best = (gx, gy)
                         best_surf = sname
                 if best is not None:
@@ -759,6 +889,8 @@ def cmd_render(args):
     needed = {it["img"] for lid in args.levels for it in levels[str(lid)]["items"]}
     fp_map = ensure_footprints(assets, needed) if (args.overlay or args.zooms) else {}
     jobs = []
+    tag_part = f"_{args.tag}" if getattr(args, "tag", None) else ""
+    roi = _parse_roi(args.roi) if getattr(args, "roi", None) else None
     for lid in args.levels:
         lvl = levels[str(lid)]
         bg_p = clean_asset_path(assets[lvl["bg"]])
@@ -766,7 +898,7 @@ def cmd_render(args):
         job = {
             "lid": lid,
             "bg_path": bg_p, "bg_w": bw, "bg_h": bh,
-            "out_path": os.path.join(args.out, f"l{lid}_{'overlay' if args.overlay else 'scene'}.jpg"),
+            "out_path": os.path.join(args.out, f"l{lid}{tag_part}_{'overlay' if args.overlay else 'scene'}.jpg"),
             "items": [
                 {"id": it["id"], "path": clean_asset_path(assets[it["img"]]),
                  "x": it["x"], "y": it["y"], "w": it["w"], "rot": it.get("rot", 0),
@@ -775,20 +907,31 @@ def cmd_render(args):
             ]
         }
         bad_fps = []
+        good_fps = []
+        top_caps = []
         if args.overlay and str(lid) in surfaces:
             cfg = surfaces[str(lid)]
+            elev_names = {s["name"] for s in cfg.get("elevated", [])}
             container_counts = Counter()
             for it in lvl["items"]:
                 ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts)
+                fc, fy, hs, top_y, lx, rx = compute_footprint(it, fp_map, bw, bh)
                 if ok:
                     container_counts[reason] += 1
+                    if fp and not reason.startswith("exempt:"):
+                        good_fps.append([fp[0], fp[1], fp[2]])
+                    if reason in elev_names:
+                        top_caps.append([0.5 * (lx + rx), top_y, 0.35 * (rx - lx)])
                 elif fp:
                     bad_fps.append([fp[0], fp[1], fp[2]])
+                    top_caps.append([0.5 * (lx + rx), top_y, 0.35 * (rx - lx)])
             job["overlay"] = {
                 "elevated": cfg.get("elevated", []),
                 "floor_exclusions": cfg.get("floor_exclusions", []),
                 "wall_barriers": cfg.get("wall_barriers", []),
                 "floor": cfg.get("floor", []),
+                "valid_footprints": good_fps,
+                "elevated_top_caps": top_caps,
                 "failing_footprints": bad_fps
             }
         job["_bad_fps"] = bad_fps
@@ -796,9 +939,19 @@ def cmd_render(args):
     run_swift_renderer("render", jobs)
     for j in jobs:
         print(f"[OK] Rendered: {j['out_path']}")
+        if roi:
+            from PIL import Image
+            rx0, ry0, rx1, ry1 = roi
+            im = Image.open(j["out_path"]).convert("RGB")
+            iw, ih = im.size
+            crop = im.crop((int(iw * rx0 / 100.0), int(ih * ry0 / 100.0), int(iw * rx1 / 100.0), int(ih * ry1 / 100.0)))
+            zoom = crop.resize((max(1, crop.width * 2), max(1, crop.height * 2)), Image.Resampling.LANCZOS)
+            roi_out = j["out_path"].replace(".jpg", "_roi.jpg")
+            zoom.save(roi_out, quality=92)
+            print(f"[OK] Rendered ROI 2x zoom: {roi_out}")
         lid_str = str(j["lid"])
         if (args.zooms or args.overlay) and lid_str in surfaces:
-            _write_zoom_sheet(surfaces[lid_str], j["_bad_fps"], j["out_path"], os.path.join(args.out, f"l{j['lid']}_zooms.jpg"))
+            _write_zoom_sheet(surfaces[lid_str], j["_bad_fps"], j["out_path"], os.path.join(args.out, f"l{j['lid']}{tag_part}_zooms.jpg"))
 
 
 def main():
@@ -807,6 +960,7 @@ def main():
 
     p_grid = sub.add_parser("grid", help="生成带百分比坐标网格的纯净底图")
     p_grid.add_argument("--levels", type=int, nargs="+", required=True)
+    p_grid.add_argument("--roi", help="可选裁切区 x0,y0,x1,y1 (生成带 2%% 数字标尺的 3x 局部放大图)")
     p_grid.add_argument("--out", default="/tmp/sg")
     p_grid.set_defaults(func=cmd_grid)
 
@@ -825,6 +979,8 @@ def main():
     p_ren.add_argument("--levels", type=int, nargs="+", required=True)
     p_ren.add_argument("--overlay", action="store_true")
     p_ren.add_argument("--zooms", action="store_true")
+    p_ren.add_argument("--roi", help="可选局部 2x 放大裁切区 x0,y0,x1,y1 (同时输出 *_roi.jpg)")
+    p_ren.add_argument("--tag", help="可选输出文件名前缀标签 (如 before / after)")
     p_ren.add_argument("--out", default="/tmp/sg")
     p_ren.set_defaults(func=cmd_render)
 

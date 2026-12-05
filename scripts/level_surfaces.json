@@ -8977,116 +8977,169 @@
           "y_max": 28.0
         }
       ],
+      "wall_barriers": [
+        {
+          "name": "shelf_side_L",
+          "type": "poly",
+          "pts": [
+            [
+              5.5,
+              11.0
+            ],
+            [
+              8.5,
+              10.0
+            ],
+            [
+              8.5,
+              46.0
+            ],
+            [
+              5.5,
+              47.0
+            ]
+          ],
+          "applies_to": "elevated"
+        },
+        {
+          "name": "shelf_side_R",
+          "type": "poly",
+          "pts": [
+            [
+              37.6,
+              0.0
+            ],
+            [
+              39.4,
+              0.0
+            ],
+            [
+              39.4,
+              26.0
+            ],
+            [
+              37.6,
+              26.0
+            ]
+          ],
+          "applies_to": "elevated"
+        },
+        {
+          "name": "shelf_roof",
+          "type": "poly",
+          "pts": [
+            [
+              5.5,
+              9.0
+            ],
+            [
+              37.6,
+              -2.5
+            ],
+            [
+              37.6,
+              -0.5
+            ],
+            [
+              5.5,
+              11.0
+            ]
+          ],
+          "applies_to": "elevated"
+        }
+      ],
       "elevated": [
         {
-          "name": "shelf_tier1",
+          "name": "shelf_upper",
           "type": "poly",
           "pts": [
             [
-              10.2,
-              18.0
+              8.9,
+              24.6
             ],
             [
-              35.5,
-              2.5
+              34.4,
+              7.2
             ],
             [
-              35.5,
-              5.2
+              37.4,
+              8.8
             ],
             [
-              10.2,
-              21.2
+              8.9,
+              27.8
             ]
-          ]
+          ],
+          "max_h_pct": 10.8
         },
         {
-          "name": "shelf_tier2",
+          "name": "shelf_lower",
           "type": "poly",
           "pts": [
             [
-              10.2,
-              27.6
+              8.9,
+              39.2
             ],
             [
-              35.5,
-              10.6
+              34.4,
+              19.6
             ],
             [
-              35.5,
-              13.2
+              37.4,
+              21.6
             ],
             [
-              10.2,
-              31.0
+              8.9,
+              42.0
             ]
-          ]
-        },
-        {
-          "name": "shelf_tier3",
-          "type": "poly",
-          "pts": [
-            [
-              10.2,
-              37.5
-            ],
-            [
-              35.5,
-              18.5
-            ],
-            [
-              35.5,
-              21.0
-            ],
-            [
-              10.2,
-              40.8
-            ]
-          ]
+          ],
+          "max_h_pct": 10.5
         },
         {
           "name": "counter_mid_top",
           "type": "poly",
           "pts": [
             [
-              47.0,
-              31.5
+              45.2,
+              32.0
             ],
             [
-              51.2,
-              28.5
+              50.6,
+              27.2
             ],
             [
-              66.5,
-              39.8
+              67.8,
+              39.2
             ],
             [
-              62.2,
-              43.0
+              62.6,
+              44.2
             ]
-          ]
+          ],
+          "strict_base_contain": true
         },
         {
           "name": "counter_right_top",
           "type": "poly",
           "pts": [
             [
-              66.5,
-              43.2
+              64.8,
+              44.8
             ],
             [
-              70.2,
-              40.5
+              68.8,
+              40.6
             ],
             [
-              85.0,
-              51.2
+              86.8,
+              52.2
             ],
             [
-              81.2,
-              54.5
+              83.0,
+              56.6
             ]
-          ]
+          ],
+          "strict_base_contain": true
         },
         {
           "name": "bench_top",
@@ -9184,9 +9237,9 @@
           "name": "round_table_body",
           "type": "ellipse",
           "cx": 61.0,
-          "cy": 79.2,
-          "rx": 15.2,
-          "ry": 16.5
+          "cy": 80.2,
+          "rx": 15.4,
+          "ry": 17.5
         }
       ],
       "floor": [
@@ -9199,8 +9252,8 @@
               72.0
             ],
             [
-              45.0,
-              41.5
+              44.2,
+              46.2
             ],
             [
               45.8,
@@ -13314,74 +13367,151 @@
     "37": {
       "title": "热带海盗船甲板",
       "target_stars": 2,
+      "wall_barriers": [
+        {
+          "name": "shelf_side_L",
+          "type": "poly",
+          "pts": [
+            [
+              10.0,
+              32.0
+            ],
+            [
+              13.8,
+              32.0
+            ],
+            [
+              13.8,
+              64.5
+            ],
+            [
+              10.0,
+              63.0
+            ]
+          ],
+          "applies_to": "elevated"
+        },
+        {
+          "name": "shelf_side_R",
+          "type": "poly",
+          "pts": [
+            [
+              37.4,
+              4.0
+            ],
+            [
+              39.5,
+              4.0
+            ],
+            [
+              39.5,
+              38.5
+            ],
+            [
+              37.4,
+              38.5
+            ]
+          ],
+          "applies_to": "elevated"
+        },
+        {
+          "name": "shelf_roof",
+          "type": "poly",
+          "pts": [
+            [
+              10.5,
+              25.0
+            ],
+            [
+              38.0,
+              0.5
+            ],
+            [
+              38.0,
+              6.0
+            ],
+            [
+              13.8,
+              30.5
+            ]
+          ],
+          "applies_to": "elevated"
+        }
+      ],
       "elevated": [
         {
           "name": "shelf_upper",
           "type": "poly",
           "pts": [
             [
-              15.2,
-              42.5
+              13.8,
+              42.0
             ],
             [
-              34.2,
-              20.6
+              35.8,
+              18.0
             ],
             [
-              36.8,
-              22.8
+              37.4,
+              19.6
             ],
             [
-              15.8,
-              46.8
+              13.8,
+              47.4
             ]
           ],
-          "max_h_pct": 14.5
+          "max_h_pct": 13.5,
+          "strict_base_contain": true,
+          "parent_silhouette": "shelf_body"
         },
         {
           "name": "shelf_lower",
           "type": "poly",
           "pts": [
             [
-              15.2,
-              56.5
+              13.8,
+              56.6
             ],
             [
-              34.2,
-              35.0
+              35.8,
+              32.8
             ],
             [
-              36.8,
-              36.8
+              37.4,
+              34.4
             ],
             [
-              15.8,
-              60.2
+              13.8,
+              62.6
             ]
           ],
-          "max_h_pct": 14.0
+          "max_h_pct": 12.8,
+          "strict_base_contain": true,
+          "parent_silhouette": "shelf_body"
         },
         {
           "name": "chart_table",
           "type": "poly",
           "pts": [
             [
-              32.8,
-              58.5
+              33.6,
+              58.4
             ],
             [
               51.5,
-              37.8
+              38.8
             ],
             [
-              63.2,
+              62.2,
               51.0
             ],
             [
               44.6,
-              71.8
+              71.0
             ]
-          ]
+          ],
+          "inset_check": true,
+          "contain_top": true
         },
         {
           "name": "crate_top",
@@ -13438,20 +13568,20 @@
           "type": "poly",
           "pts": [
             [
-              30.5,
+              30.2,
               58.0
             ],
             [
               51.5,
-              35.5
+              34.2
+            ],
+            [
+              66.6,
+              51.5
             ],
             [
               65.5,
-              50.8
-            ],
-            [
-              64.8,
-              68.5
+              69.0
             ],
             [
               44.5,
@@ -16013,46 +16143,50 @@
         {
           "name": "shelf_tier_mid",
           "type": "poly",
-          "max_h_pct": 17.5,
+          "max_h_pct": 11.5,
+          "strict_base_contain": true,
+          "parent_silhouette": "bookshelf_silhouette",
           "pts": [
             [
-              24,
-              24
+              24.0,
+              20.6
             ],
             [
-              41,
-              8
+              38.2,
+              6.4
             ],
             [
-              43,
-              12
+              42.0,
+              10.4
             ],
             [
-              26,
-              28
+              24.0,
+              26.8
             ]
           ]
         },
         {
           "name": "shelf_tier_bot",
           "type": "poly",
-          "max_h_pct": 17.5,
+          "max_h_pct": 13.0,
+          "strict_base_contain": true,
+          "parent_silhouette": "bookshelf_silhouette",
           "pts": [
             [
-              24,
-              41
+              24.0,
+              38.0
             ],
             [
-              41,
-              25
+              38.2,
+              24.4
             ],
             [
-              43,
-              29
+              42.0,
+              28.0
             ],
             [
-              26,
-              45
+              24.0,
+              44.4
             ]
           ]
         }
@@ -16176,6 +16310,85 @@
             ]
           ]
         }
+      ],
+      "wall_barriers": [
+        {
+          "name": "shelf_side_L",
+          "type": "poly",
+          "applies_to": "elevated",
+          "pts": [
+            [
+              18.0,
+              8.0
+            ],
+            [
+              24.0,
+              13.0
+            ],
+            [
+              24.0,
+              47.0
+            ],
+            [
+              18.0,
+              42.0
+            ]
+          ]
+        },
+        {
+          "name": "shelf_side_R",
+          "type": "poly",
+          "applies_to": "elevated",
+          "pts": [
+            [
+              42.2,
+              2.0
+            ],
+            [
+              44.5,
+              3.0
+            ],
+            [
+              44.5,
+              32.0
+            ],
+            [
+              42.2,
+              30.0
+            ]
+          ]
+        },
+        {
+          "name": "shelf_roof",
+          "type": "poly",
+          "applies_to": "elevated",
+          "pts": [
+            [
+              18.0,
+              7.0
+            ],
+            [
+              34.0,
+              0.0
+            ],
+            [
+              44.0,
+              0.0
+            ],
+            [
+              44.0,
+              2.5
+            ],
+            [
+              24.0,
+              14.0
+            ],
+            [
+              18.0,
+              10.0
+            ]
+          ]
+        }
       ]
     },
     "48": {
@@ -16227,48 +16440,110 @@
           ]
         },
         {
-          "name": "cabinet_mid",
+          "name": "cabinet_mid_L",
           "type": "poly",
-          "max_h_pct": 17.5,
+          "max_h_pct": 11.0,
+          "strict_base_contain": true,
+          "parent_silhouette": "cabinet_silhouette",
           "pts": [
             [
-              14,
-              33
+              14.6,
+              30.0
             ],
             [
-              37,
-              11
+              22.8,
+              22.2
             ],
             [
-              39,
-              15
+              26.8,
+              26.4
             ],
             [
-              16,
-              37
+              14.6,
+              38.0
             ]
           ]
         },
         {
-          "name": "cabinet_bot",
+          "name": "cabinet_mid_R",
           "type": "poly",
-          "max_h_pct": 17.5,
+          "max_h_pct": 11.0,
+          "strict_base_contain": true,
+          "parent_silhouette": "cabinet_silhouette",
           "pts": [
             [
-              14,
-              47
+              27.4,
+              17.8
             ],
             [
-              37,
-              25
+              35.8,
+              9.8
             ],
             [
-              39,
-              29
+              37.0,
+              11.2
             ],
             [
-              16,
-              51
+              37.0,
+              16.4
+            ],
+            [
+              27.4,
+              25.8
+            ]
+          ]
+        },
+        {
+          "name": "cabinet_bot_L",
+          "type": "poly",
+          "max_h_pct": 11.0,
+          "strict_base_contain": true,
+          "parent_silhouette": "cabinet_silhouette",
+          "pts": [
+            [
+              14.6,
+              44.4
+            ],
+            [
+              22.8,
+              36.6
+            ],
+            [
+              26.8,
+              40.8
+            ],
+            [
+              14.6,
+              52.2
+            ]
+          ]
+        },
+        {
+          "name": "cabinet_bot_R",
+          "type": "poly",
+          "max_h_pct": 11.0,
+          "strict_base_contain": true,
+          "parent_silhouette": "cabinet_silhouette",
+          "pts": [
+            [
+              27.4,
+              32.0
+            ],
+            [
+              35.8,
+              24.0
+            ],
+            [
+              37.0,
+              25.2
+            ],
+            [
+              37.0,
+              30.6
+            ],
+            [
+              27.4,
+              40.0
             ]
           ]
         }
@@ -16392,11 +16667,230 @@
             ]
           ]
         }
+      ],
+      "wall_barriers": [
+        {
+          "name": "cabinet_divider_upright",
+          "type": "poly",
+          "applies_to": "elevated",
+          "pts": [
+            [
+              26.6,
+              11.5
+            ],
+            [
+              27.6,
+              11.5
+            ],
+            [
+              27.6,
+              41.2
+            ],
+            [
+              26.6,
+              41.2
+            ]
+          ]
+        },
+        {
+          "name": "cabinet_divider_side_mid",
+          "type": "poly",
+          "applies_to": "elevated",
+          "pts": [
+            [
+              22.8,
+              15.0
+            ],
+            [
+              26.8,
+              11.8
+            ],
+            [
+              26.8,
+              26.2
+            ],
+            [
+              22.8,
+              22.0
+            ]
+          ]
+        },
+        {
+          "name": "cabinet_divider_side_bot",
+          "type": "poly",
+          "applies_to": "elevated",
+          "pts": [
+            [
+              22.8,
+              28.5
+            ],
+            [
+              26.8,
+              26.4
+            ],
+            [
+              26.8,
+              40.6
+            ],
+            [
+              22.8,
+              36.4
+            ]
+          ]
+        },
+        {
+          "name": "cabinet_roof",
+          "type": "poly",
+          "applies_to": "elevated",
+          "pts": [
+            [
+              10.0,
+              14.0
+            ],
+            [
+              26.0,
+              0.0
+            ],
+            [
+              37.5,
+              0.0
+            ],
+            [
+              37.5,
+              2.5
+            ],
+            [
+              14.5,
+              23.0
+            ],
+            [
+              10.0,
+              19.0
+            ]
+          ]
+        },
+        {
+          "name": "cabinet_side_L",
+          "type": "poly",
+          "applies_to": "elevated",
+          "pts": [
+            [
+              9.5,
+              16.0
+            ],
+            [
+              14.5,
+              22.0
+            ],
+            [
+              14.5,
+              53.0
+            ],
+            [
+              9.5,
+              47.0
+            ]
+          ]
+        },
+        {
+          "name": "cabinet_side_R",
+          "type": "poly",
+          "applies_to": "elevated",
+          "pts": [
+            [
+              37.0,
+              2.0
+            ],
+            [
+              39.8,
+              5.0
+            ],
+            [
+              39.8,
+              32.0
+            ],
+            [
+              37.0,
+              29.0
+            ]
+          ]
+        }
       ]
     },
     "49": {
       "title": "暖香烘焙屋",
       "target_stars": 2,
+      "wall_barriers": [
+        {
+          "name": "case_post_L",
+          "type": "poly",
+          "pts": [
+            [
+              57.0,
+              22.5
+            ],
+            [
+              58.4,
+              22.5
+            ],
+            [
+              58.4,
+              46.0
+            ],
+            [
+              57.0,
+              46.0
+            ]
+          ],
+          "applies_to": "elevated"
+        },
+        {
+          "name": "case_divider_top",
+          "type": "poly",
+          "pts": [
+            [
+              69.9,
+              37.5
+            ],
+            [
+              75.5,
+              31.3
+            ],
+            [
+              76.9,
+              33.0
+            ],
+            [
+              71.5,
+              39.1
+            ]
+          ],
+          "applies_to": "elevated"
+        },
+        {
+          "name": "case_post_R",
+          "type": "poly",
+          "pts": [
+            [
+              90.7,
+              48.0
+            ],
+            [
+              92.2,
+              48.0
+            ],
+            [
+              92.2,
+              66.0
+            ],
+            [
+              90.7,
+              66.0
+            ]
+          ],
+          "applies_to": "elevated"
+        }
+      ],
       "elevated": [
         {
           "name": "l_counter_upper",
@@ -16495,46 +16989,48 @@
           "type": "poly",
           "pts": [
             [
-              58.0,
-              24.0
+              58.2,
+              23.6
             ],
             [
-              63.5,
-              17.5
+              63.2,
+              17.6
             ],
             [
-              76.2,
-              32.0
+              75.4,
+              31.4
             ],
             [
-              70.5,
-              38.8
+              70.0,
+              37.6
             ]
           ],
-          "max_h_pct": 14.0
+          "max_h_pct": 14.0,
+          "strict_base_contain": true
         },
         {
           "name": "glass_case_top_2",
           "type": "poly",
           "pts": [
             [
-              71.8,
-              40.0
+              71.6,
+              39.2
             ],
             [
-              77.5,
+              77.0,
               33.2
             ],
             [
-              90.8,
-              49.5
+              90.6,
+              49.2
             ],
             [
               85.0,
-              56.2
+              55.4
             ]
           ],
-          "max_h_pct": 14.0
+          "max_h_pct": 14.0,
+          "strict_base_contain": true
         },
         {
           "name": "espresso_counter_L",
@@ -16564,46 +17060,48 @@
           "type": "poly",
           "pts": [
             [
-              59.0,
-              32.5
+              59.2,
+              31.2
             ],
             [
-              64.0,
-              27.0
+              63.8,
+              26.2
             ],
             [
               74.0,
-              38.5
+              37.6
             ],
             [
-              69.0,
-              44.0
+              69.2,
+              42.6
             ]
           ],
-          "max_h_pct": 11.0
+          "max_h_pct": 6.6,
+          "strict_base_contain": true
         },
         {
           "name": "glass_case_mid_2",
           "type": "poly",
           "pts": [
             [
-              73.0,
-              48.5
+              73.2,
+              47.4
             ],
             [
-              78.0,
-              43.0
+              77.8,
+              42.4
             ],
             [
-              88.5,
-              55.5
+              88.4,
+              54.4
             ],
             [
-              83.5,
-              61.0
+              83.6,
+              59.4
             ]
           ],
-          "max_h_pct": 11.0
+          "max_h_pct": 6.5,
+          "strict_base_contain": true
         }
       ],
       "floor": [
@@ -17987,6 +18485,100 @@
     "54": {
       "title": "复古邮局文创馆",
       "target_stars": 4,
+      "wall_barriers": [
+        {
+          "name": "cabinet_post_L",
+          "type": "poly",
+          "pts": [
+            [
+              53.2,
+              0.0
+            ],
+            [
+              55.0,
+              0.0
+            ],
+            [
+              55.0,
+              38.0
+            ],
+            [
+              53.2,
+              36.0
+            ]
+          ],
+          "applies_to": "elevated"
+        },
+        {
+          "name": "cabinet_divider_LM",
+          "type": "poly",
+          "pts": [
+            [
+              67.6,
+              8.0
+            ],
+            [
+              69.2,
+              8.0
+            ],
+            [
+              69.2,
+              49.0
+            ],
+            [
+              67.6,
+              49.0
+            ]
+          ],
+          "applies_to": "elevated"
+        },
+        {
+          "name": "cabinet_divider_MR",
+          "type": "poly",
+          "pts": [
+            [
+              80.4,
+              23.0
+            ],
+            [
+              82.2,
+              23.0
+            ],
+            [
+              82.2,
+              66.0
+            ],
+            [
+              80.4,
+              66.0
+            ]
+          ],
+          "applies_to": "elevated"
+        },
+        {
+          "name": "cabinet_post_R",
+          "type": "poly",
+          "pts": [
+            [
+              92.8,
+              38.0
+            ],
+            [
+              95.0,
+              38.0
+            ],
+            [
+              95.0,
+              76.0
+            ],
+            [
+              92.8,
+              76.0
+            ]
+          ],
+          "applies_to": "elevated"
+        }
+      ],
       "elevated": [
         {
           "name": "table_front",
@@ -18032,145 +18624,151 @@
               63.5
             ]
           ],
-          "max_h_pct": 16.0
+          "max_h_pct": 13.0
         },
         {
           "name": "shelf_L_mid",
           "type": "poly",
           "pts": [
             [
-              55.0,
+              55.2,
               12.2
             ],
             [
-              58.5,
-              10.2
+              58.8,
+              9.8
             ],
             [
-              67.2,
-              22.0
+              67.4,
+              21.4
             ],
             [
-              64.0,
-              24.2
+              64.2,
+              23.8
             ]
           ],
-          "max_h_pct": 15.0
+          "max_h_pct": 13.5,
+          "strict_base_contain": true
         },
         {
           "name": "shelf_L_bot",
           "type": "poly",
           "pts": [
             [
-              54.8,
-              31.2
+              55.0,
+              31.0
             ],
             [
-              58.0,
-              28.8
+              58.4,
+              28.6
             ],
             [
-              67.2,
-              41.0
+              67.4,
+              40.2
             ],
             [
-              64.0,
-              43.2
+              64.2,
+              42.6
             ]
           ],
-          "max_h_pct": 15.0
+          "max_h_pct": 15.0,
+          "strict_base_contain": true
         },
         {
           "name": "shelf_M_mid",
           "type": "poly",
           "pts": [
             [
-              69.0,
-              28.2
+              69.2,
+              27.6
             ],
             [
-              72.5,
-              25.8
+              72.6,
+              25.0
             ],
             [
-              80.0,
-              36.5
+              80.2,
+              35.4
             ],
             [
-              76.8,
-              38.8
+              77.0,
+              38.0
             ]
           ],
-          "max_h_pct": 15.0
+          "max_h_pct": 13.5,
+          "strict_base_contain": true
         },
         {
           "name": "shelf_M_bot",
           "type": "poly",
           "pts": [
             [
-              69.0,
-              46.8
+              69.2,
+              46.0
             ],
             [
-              72.5,
-              44.2
+              72.6,
+              43.4
             ],
             [
-              80.0,
-              55.0
+              80.2,
+              53.8
             ],
             [
-              76.8,
-              57.2
+              77.0,
+              56.2
             ]
           ],
-          "max_h_pct": 15.0
+          "max_h_pct": 15.0,
+          "strict_base_contain": true
         },
         {
           "name": "shelf_R_mid",
           "type": "poly",
           "pts": [
             [
-              82.0,
-              43.8
+              82.2,
+              43.0
             ],
             [
-              85.5,
-              41.2
+              85.6,
+              40.4
             ],
             [
-              92.5,
-              51.5
+              92.6,
+              50.6
             ],
             [
               89.2,
-              53.8
+              53.2
             ]
           ],
-          "max_h_pct": 15.0
+          "max_h_pct": 13.5,
+          "strict_base_contain": true
         },
         {
           "name": "shelf_R_bot",
           "type": "poly",
           "pts": [
             [
-              82.0,
-              62.8
+              82.2,
+              60.4
             ],
             [
-              85.5,
-              60.2
+              85.6,
+              57.8
             ],
             [
-              92.5,
-              70.5
+              92.6,
+              68.0
             ],
             [
               89.2,
-              72.8
+              70.6
             ]
           ],
-          "max_h_pct": 15.0
+          "max_h_pct": 15.0,
+          "strict_base_contain": true
         }
       ],
       "floor": [

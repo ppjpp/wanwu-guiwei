@@ -929,6 +929,45 @@ print(issues.joined(separator: ", "))
     if compound_cat_warns:
         warnings.append(f"Gate 8 · 发现复合分类名（建议拆分纯类）: {sorted(set(compound_cat_warns))}")
 
+    # 8C: Same-sprite width consistency & stand/lying visual volume parity check
+    pose_warns = []
+    mixed_w_warns = []
+    for lid in check_ids:
+        lv = levels[str(lid)]
+        is_wide = float(lv.get("worldWidthRatio", 1)) >= 1.8
+        if not is_wide:
+            continue
+        bw, bh = asset_sizes.get(lv["bg"], (1376, 688))
+        scale = 540.0 / max(1.0, float(bh))
+        world_w = float(bw) * scale
+        by_img_ws = defaultdict(set)
+        sprite_diag = {}
+        for it in lv["items"]:
+            if it.get("hookX") is not None or it.get("edgeX") is not None:
+                continue
+            ik = it["img"]
+            w_pct = float(it.get("w", 4.0))
+            by_img_ws[ik].add(round(w_pct, 2))
+            dims = get_img_dims(assets_src.get(ik, ""))
+            if dims:
+                rw = (w_pct / 100.0) * world_w
+                rh = rw * (dims[1] / max(1, dims[0])) * float(it.get("sy", 1.0))
+                sprite_diag[ik] = (rw**2 + rh**2) ** 0.5
+        for ik, ws in sorted(by_img_ws.items()):
+            if len(ws) > 1:
+                mixed_w_warns.append(f"L{lid}:{ik}{sorted(ws)}")
+        for ik, diag_s in sorted(sprite_diag.items()):
+            if "_stand" in ik:
+                lying_k = ik.replace("_stand", "_lying")
+                if lying_k in sprite_diag:
+                    ratio_d = max(diag_s, sprite_diag[lying_k]) / max(1.0, min(diag_s, sprite_diag[lying_k]))
+                    if ratio_d > 1.35:
+                        pose_warns.append(f"L{lid}:{ik}({diag_s:.0f}px)vs{lying_k}({sprite_diag[lying_k]:.0f}px,{ratio_d:.2f}x)")
+    if mixed_w_warns:
+        warnings.append(f"Gate 8C · 同关同图存在多档 w% 混用 ({len(mixed_w_warns)}处): {', '.join(mixed_w_warns[:8])}")
+    if pose_warns:
+        warnings.append(f"Gate 8C · 同角色站/躺双姿态体长对角线失衡 (>1.35x): {', '.join(pose_warns[:8])}")
+
     # Gate 9: 2.5D Surface Grounding Audit (blocking for configured levels, warn for unconfigured)
     surfaces_path = os.path.join(ROOT_DIR, "scripts", "level_surfaces.json")
     if os.path.exists(surfaces_path):
