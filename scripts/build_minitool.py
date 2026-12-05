@@ -214,7 +214,8 @@ atlas_intercept = """        if (ATLAS_MAP[key]) {
           LOAD_PROMISES[key] = loadAtlasSheet(rect[0]).then(function (sheet) {
             if (!sheet || !sheet.naturalWidth) return null;
             const c = sliceFromAtlas(key, sheet, rect);
-            if (state.screen === 'game') drawScene();
+            markWorldDirty();
+            if (state.screen === 'game') scheduleDraw();
             return c;
           });
           return LOAD_PROMISES[key];

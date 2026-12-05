@@ -10094,12 +10094,15 @@
           im.onload = () => {
             if (LOADED[key] !== im) { resolve(im); return; }
             if (!key.endsWith('_bg') && !key.endsWith('_wide')) buildHitBuffer(key, im);
-            if (state.screen === 'game') drawScene();
+            markWorldDirty();
+            if (state.screen === 'game') scheduleDraw();
             resolve(im);
           };
           im.onerror = () => {
             if (LOADED[key] === im) delete LOADED[key];
             delete LOAD_PROMISES[key];
+            markWorldDirty();
+            if (state.screen === 'game') scheduleDraw();
             resolve(im);
           };
           im.src = src;
@@ -10121,6 +10124,14 @@
       function isLevelLoaded(lvlId) {
         const keys = getLevelAssetKeys(lvlId);
         return keys.every(k => LOADED[k] && LOADED[k].complete && LOADED[k].naturalWidth > 0);
+      }
+
+      function hasPendingLevelAssets(lvlId) {
+        return getLevelAssetKeys(lvlId).some(k => {
+          if (!LOAD_PROMISES[k]) return false;
+          const im = LOADED[k];
+          return !(im && im.complete && im.naturalWidth > 0);
+        });
       }
 
       const MAX_CACHED_LEVELS = 4;
@@ -12017,7 +12028,7 @@
       const LOBBY_SHOWCASE_PRESETS = [
         { id: 49, theme: '☕ 街角市集' },
         { id: 43, theme: '🧸 玩具店' },
-        { id: 37, theme: '🧭 冒险之旅' },
+        { id: 42, theme: '🧭 冒险之旅' },
         { id: 5,  theme: '🏠 居家' },
         { id: 7,  theme: '🎒 校园' },
         { id: 16, theme: '🏕️ 户外' },
@@ -12844,7 +12855,7 @@
         worldCacheCtx.clearRect(0, 0, base.dw, base.dh);
         worldCacheCtx.drawImage(bgImg, 0, 0, base.dw, base.dh);
         renderSceneItems(worldCacheCtx, lvl, 0, 0, 0, true);
-        worldCacheKey = key;
+        worldCacheKey = hasPendingLevelAssets(lvl.id) ? '' : key;
         return true;
       }
 
@@ -14184,6 +14195,7 @@
         Promise.all([assetsReady, minDelay]).then(() => {
           if (state.levelLoadToken !== loadToken || state.screen !== 'game') return;
           irisLabel.textContent = `正在进入第 ${getLevelDisplayNum(lvl.id)} 关`;
+          markWorldDirty();
           renderBoxes();
           resizeCanvas();
           // Pre-position wide level at left edge right as iris opens
