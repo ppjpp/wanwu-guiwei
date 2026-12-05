@@ -153,11 +153,27 @@ def point_in_poly(x, y, poly):
 
 
 def point_in_shape(x, y, shape):
-    if shape["type"] == "poly":
+    st = shape.get("type", "rect" if "x_min" in shape else "poly")
+    if st == "poly":
         return point_in_poly(x, y, shape["pts"])
-    if shape["type"] == "ellipse":
+    if st == "ellipse":
         return ((x - shape["cx"]) / shape["rx"]) ** 2 + ((y - shape["cy"]) / shape["ry"]) ** 2 <= 1.0
+    if st == "rect":
+        return shape["x_min"] <= x <= shape["x_max"] and shape["y_min"] <= y <= shape["y_max"]
     return False
+
+
+def is_special_layered(it, cfg):
+    sp = it["img"]
+    return (
+        "edgeX" in it
+        or "hookX" in it
+        or sp.startswith("draped_")
+        or "draped" in sp
+        or "hung" in sp
+        or "_rack_" in sp
+        or sp in cfg.get("hang_sprites", [])
+    )
 
 
 def is_exempt(it, cfg):
@@ -211,10 +227,19 @@ def _check_wall_barriers(cfg, lx, top_y, rx, fy, scope):
 
 
 def check_item_pos(it, cfg, fp_map, bg_w, bg_h, x=None, y=None, is_autofix=False, container_counts=None):
+    fc, fy, hs, top_y, lx, rx = compute_footprint(it, fp_map, bg_w, bg_h, x, y)
     ex = is_exempt(it, cfg)
     if ex and x is None and y is None:
-        return True, f"exempt:{ex}", None
-    fc, fy, hs, top_y, lx, rx = compute_footprint(it, fp_map, bg_w, bg_h, x, y)
+        if ex != "hang_zone" and "hookX" not in it:
+            wb_hit = _check_wall_barriers(cfg, lx, top_y, rx, fy, scope="draped")
+            if wb_hit:
+                return False, f"WALL_BARRIER({wb_hit})", (fc, fy, hs)
+        # Verify non-edgeX draped items (e.g. chair-back scarves) lie inside configured draped_zones
+        draped_zones = cfg.get("draped_zones", [])
+        if draped_zones and it["img"].startswith("draped_") and "edgeX" not in it:
+            if not any(point_in_shape(it["x"], it["y"], dz) for dz in draped_zones):
+                return False, "DRAPED_OFF_SUPPORT", (fc, fy, hs)
+        return True, f"exempt:{ex}", (fc, fy, hs)
     if top_y < 1.0 or fy > 98.8 or lx < 1.0 or rx > 99.0:
         return False, "OUT_OF_BOUNDS", (fc, fy, hs)
     pts = [(fc - hs, fy), (fc, fy), (fc + hs, fy)]
@@ -223,6 +248,12 @@ def check_item_pos(it, cfg, fp_map, bg_w, bg_h, x=None, y=None, is_autofix=False
     vis_h = fy - top_y
     for s in cfg.get("elevated", []):
         if all(point_in_shape(px, py, s) for px, py in pts):
+            if s.get("inset_check"):
+                y_waist = fy - min(2.0, 0.18 * vis_h)
+                waist_pts = [(fc - 0.55 * hs, y_waist), (fc, y_waist), (fc + 0.55 * hs, y_waist)]
+                if not all(point_in_shape(wx, wy, s) for wx, wy in waist_pts):
+                    elevated_rejection = f"BACK_EDGE_OVERHANG({s['name']})"
+                    continue
             allow_fix = s.get("allow_autofix", not s.get("is_container", False))
             if is_autofix and not allow_fix:
                 elevated_rejection = f"AUTOFIX_LOCKED({s['name']})"
@@ -484,6 +515,12 @@ def cmd_audit(args):
         c = Counter(r.split("(")[0] for _, r, _ in fails)
         status = "PASS" if not fails else "FAIL"
         print(f"[{status}] L{lid} {lvl.get('title','')}: {len(fails)}/{len(lvl['items'])} failing {dict(c) if fails else ''}")
+        empty_elevs = [
+            s["name"] for s in cfg.get("elevated", [])
+            if not s.get("allow_empty", False) and container_counts.get(s["name"], 0) == 0
+        ]
+        if args.verbose and empty_elevs:
+            print(f"    [INFO] L{lid} 空置可利用台面/格位: {', '.join(empty_elevs)}")
         if args.verbose:
             for it, reason, fp in fails:
                 print(f"    {it['id']:8s} {it['img']:24s} xy=({it['x']:4.1f},{it['y']:4.1f}) foot=({fp[0]:4.1f},{fp[1]:4.1f}) -> {reason}")
@@ -507,9 +544,11 @@ def cmd_fix(args):
         cfg = surfaces[str(lid)]
         lvl = copy.deepcopy(levels[str(lid)])
         bw, bh = vl.get_image_size(clean_asset_path(assets[lvl["bg"]]))
-        placed, failing = [], []
+        placed, failing, special_pts = [], [], []
         container_counts = Counter()
         for it in lvl["items"]:
+            if is_special_layered(it, cfg):
+                special_pts.append((it["x"], it["y"]))
             ok, reason, _ = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts)
             if ok:
                 placed.append((it["x"], it["y"]))
@@ -537,6 +576,12 @@ def cmd_fix(args):
                             crowd += (9.0 - d2) * 1.8
                         elif d2 < 20.0:
                             crowd += (20.0 - d2) * 0.25
+                    for sx, sy in special_pts:
+                        ds = math.hypot(gx - sx, gy - sy)
+                        if ds < 6.0:
+                            crowd += (6.0 - ds) * 3.5
+                        if ds < 3.5:
+                            crowd += 12.0
                     if dist + crowd < best_score:
                         best_score = dist + crowd
                         best = (gx, gy)
@@ -566,15 +611,49 @@ def cmd_fix(args):
             z_done = {}
             min_z = min(it.get("z", 10) for it in lvl["items"])
             max_z = max(it.get("z", 10) for it in lvl["items"])
-            for step in range(15):
+            # Lock 4-layer spec z order for hung (z=5) & draped/edge items (z=16-17) before tuning
+            edge_slot = 0
+            for sit in lvl["items"]:
+                if "hookX" in sit and sit.get("z") != 5:
+                    sit["z"] = 5
+                    z_done[sit["id"]] = 5
+                    blk = patch_item_in_block(blk, sit["id"], z=5)
+                elif ("edgeX" in sit or sit["img"].startswith("draped_") or "draped" in sit["img"]):
+                    nz_d = 16 + (edge_slot % 2)
+                    edge_slot += 1
+                    if sit.get("z") != nz_d:
+                        sit["z"] = nz_d
+                        z_done[sit["id"]] = nz_d
+                        blk = patch_item_in_block(blk, sit["id"], z=nz_d)
+            for step in range(25):
                 if lo <= cur_avg <= hi:
                     break
-                cands = [it for it in lvl["items"] if it["id"] not in z_done]
+                cands = [
+                    it for it in lvl["items"]
+                    if it["id"] not in z_done and not is_special_layered(it, cfg)
+                ]
                 if cur_avg < lo:
                     pool = [(it, min_z - step - 1) for it in cands if it["cat"] in early_cats][:20] + \
                            [(it, max_z + step + 1) for it in cands if it["cat"] in late_cats][:20]
                 else:
-                    pool = [(it, max_z + step + 1) for it in cands if it["cat"] in early_cats][:25]
+                    # Prefer unblocking geometrically occluded early-box items and lowering their upper late blockers
+                    early_blocked = []
+                    blocker_hits = Counter()
+                    early_items = [x for x in lvl["items"] if x["cat"] in early_cats]
+                    for ei in early_items:
+                        max_blk_z = None
+                        for up in lvl["items"]:
+                            if up["id"] == ei["id"] or up.get("z", 10) <= ei.get("z", 10):
+                                continue
+                            if abs(up["x"] - ei["x"]) < (up["w"] + ei["w"]) * 0.55 and abs(up["y"] - ei["y"]) < (up["w"] + ei["w"]) * 0.8:
+                                max_blk_z = up.get("z", 10) if max_blk_z is None else max(max_blk_z, up.get("z", 10))
+                                if not is_special_layered(up, cfg) and up["id"] not in z_done:
+                                    blocker_hits[up["id"]] += 1
+                        if max_blk_z is not None and not is_special_layered(ei, cfg) and ei["id"] not in z_done:
+                            early_blocked.append((ei, max_blk_z + 1))
+                    by_id = {x["id"]: x for x in lvl["items"]}
+                    top_blockers = [(by_id[bid], min_z - step - 1) for bid, _ in blocker_hits.most_common(20)]
+                    pool = early_blocked[:20] + top_blockers + [(it, max_z + step + 1) for it in cands if it["cat"] in early_cats][:15]
                 best_c, best_d = None, 999
                 for it, nz in pool:
                     oz = it.get("z", 10)
