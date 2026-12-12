@@ -239,6 +239,9 @@ def update_item_raw(raw, new_x, new_y, new_z):
     return s
 
 
+_SIM_CTX = {}
+
+
 def sim_lvl_diff(lv_dict, items, bg_size, sprite_sizes, runs=15):
     lv_copy = dict(lv_dict)
     lv_copy["items"] = [
@@ -258,11 +261,22 @@ def sim_lvl_diff(lv_dict, items, bg_size, sprite_sizes, runs=15):
             "hookY": it["hookY"],
             "edgeX": it["edgeX"],
             "edgeY": it["edgeY"],
+            "edgeDir": it["edgeDir"],
         }
         for it in items
     ]
-    avg_p, _mx, _wr, stars = vl.simulate_level_difficulty(lv_copy, bg_size, sprite_sizes, runs=runs)
-    return avg_p, stars
+    mc = _SIM_CTX["mcache"]
+    res = vl.simulate_level_difficulty(
+        lv_copy,
+        bg_size,
+        sprite_sizes,
+        sp_mask_cache=(mc.masks, mc.dims, mc.samples, mc.ensure),
+        hang_anchors=_SIM_CTX["hang"],
+        edge_anchors=_SIM_CTX["edge"],
+        runs_2b=runs,
+        runs_3b=runs,
+    )
+    return res["norm_avg_pk"], res["stars"]
 
 
 def main():
@@ -270,6 +284,7 @@ def main():
     ap.add_argument("--levels", nargs="+", type=int, help="仅扫描或修复指定关卡 ID")
     ap.add_argument("--all", action="store_true", help="扫描或修复全部关卡")
     ap.add_argument("--dry-run", action="store_true", help="只读审计：发现残余灰区返回非零退出码，不写回 index.html")
+    ap.add_argument("--fast", action="store_true", help="仅清灰区不做慢速星级重排（适合后续紧跟 tune_difficulty.py）")
     args = ap.parse_args()
 
     if not args.all and not args.levels:
@@ -284,6 +299,7 @@ def main():
     assets = load_html_assets(html, _jdata.get("COLOR_VARIANTS"))
     hang_anchors, edge_anchors = parse_anchors(html)
     mcache = MaskCache(assets)
+    _SIM_CTX.update({"mcache": mcache, "hang": hang_anchors, "edge": edge_anchors})
     surfaces = sg.load_surfaces()
 
     lvl_matches = [
@@ -537,7 +553,7 @@ def main():
         solve_level(check_diff=False)
 
         new_peak, new_stars = sim_lvl_diff(lv_dict, items, bg_size, sprite_sizes)
-        if (new_stars != orig_stars or new_peak > 4.05) and lid >= 3:
+        if (not args.fast) and (new_stars != orig_stars) and lid >= 3:
             snap = [(it["x"], it["y"]) for it in items]
             items_orig = parse_level_items(lvl_block)
             bias_order = [None, "occlude", "separate"] if (new_stars > orig_stars or new_peak > 4.05) else ["occlude", None, "separate"]

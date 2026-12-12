@@ -5,7 +5,7 @@
   1. JS 语法校验 (macOS jsc) + 贴图/背景资源存在性
   2. 箱物账目严格核平 + 分类纯度与跨关命名一致性
   3. 四档物理尺寸红线 (2.4%–8.8%, max/min <= 4.5x) + 400×540 跨关像素宽度对齐
-  4. 遮挡关系与策略难度模拟 (L4+ 宽幅大关平均槽位峰值 <= 4.1 / 5, 难度 <= 4★)
+  4. 遮挡关系与三类真人画像过关率模拟 (老手7槽 >= 95%, 普通7槽 >= 75%, 难度 <= 4★)
   5. 纯美式英语、General American IPA 与短语 100% 覆盖（零英式用词/RP 音标）
   6. 关键 UI/弹窗层级红线 (#quiz-modal z-[70], #word-dock)
 
@@ -161,210 +161,368 @@ def is_draped_sprite(img_key):
     return img_key.startswith(DRAPED_PREFIXES) or img_key.endswith("_v2") or img_key.endswith("_hung")
 
 
-def simulate_level_difficulty(lvl, bg_size, sprite_sizes, runs=15):
+SPHERICAL_SPRITE_RE = re.compile(
+    r"(?:soccer|basketball|beachball|volleyball|tennis_ball|baseball|bowling|yarn_ball|globe|marble|balloon|apple|orange|peach|tomato|pumpkin|gacha|ball\b)",
+    re.I,
+)
+
+
+def simulate_level_difficulty(
+    lvl,
+    bg_size,
+    sprite_sizes,
+    sp_mask_cache=None,
+    hang_anchors=None,
+    edge_anchors=None,
+    runs_2b=25,
+    runs_3b=15,
+):
     """
-    几何遮挡 + 贪心前瞻策略模拟（使用真实贴图宽高比与旋转包围盒核心区）
-    返回: (avg_peak, max_peak, win_rate_5slots, star_rating)
+    与 index.html 100% 对齐的 18×18 真实像素掩码遮挡 + 真人视角策略模拟
+    - 严格复现 computeItemOccluded：alpha>25 采样、18×18 网格、半径 0.80、多上层联合遮挡
+      (overlapPoints >= 10 或 >= 4 且占比 >= 4.5%)、正逆变换 translate->rotate->scale(flipX, sy)
+    - 严格复现 findNextDistinctCatIdx 运行时补箱防连刷机制
+    - 去除上帝视角未来箱子剧透 (无 next_cats 偷看)，同时输出 2箱5槽 与 3箱7槽 真人胜率
+    返回: (avg_peak_2b, max_peak_2b, win_rate_5, avg_peak_3b, win_rate_7, init_occ_cnt, stars)
     """
+    hang_anchors = hang_anchors or {}
+    edge_anchors = edge_anchors or {}
+    sp_alpha, sp_dims, sp_pts, ensure_mask = sp_mask_cache
+
     bg_w, bg_h = bg_size
-    img_ratio = bg_w / bg_h
-    view_ratio = VIEWPORT_W / VIEWPORT_H
-    if view_ratio > img_ratio:
-        dw = VIEWPORT_W
-        dh = VIEWPORT_W / img_ratio
-    else:
-        dh = VIEWPORT_H
-        dw = VIEWPORT_H * img_ratio
-    dx = (VIEWPORT_W - dw) / 2.0
-    dy = (VIEWPORT_H - dh) / 2.0
+    dh = 1000.0
+    dw = dh * (bg_w / max(1.0, float(bg_h)))
 
     raw_items = lvl["items"]
+    n_items = len(raw_items)
     metrics = []
     for idx, it in enumerate(raw_items):
-        sw, sh = sprite_sizes.get(it["img"], (100, 100))
-        aspect = sh / max(sw, 1)
-        if it.get("bgAligned"):
-            w = (it["w"] / 100.0) * dw
-            h_tmp = w * aspect
-            if it.get("hookX") is not None and it.get("hookY") is not None:
-                hx, hy = (0.5, 0.07)
-                sy_v = it.get("sy", 1.0)
-                ax = (1.0 - hx) if it.get("flipX") else hx
-                cx = dx + (it["hookX"] / 100.0) * dw + (0.5 - ax) * w
-                cy = dy + (it["hookY"] / 100.0) * dh + (0.5 - hy) * h_tmp * sy_v
-            elif it.get("edgeX") is not None and it.get("edgeY") is not None:
-                ex, ey = (0.54, 0.37)
-                sy_v = it.get("sy", 1.0)
-                ax = (1.0 - ex) if it.get("flipX") else ex
-                cx = dx + (it["edgeX"] / 100.0) * dw + (0.5 - ax) * w
-                cy = dy + (it["edgeY"] / 100.0) * dh + (0.5 - ey) * h_tmp * sy_v
-            else:
-                cx = dx + (it["x"] / 100.0) * dw
-                cy = dy + (it["y"] / 100.0) * dh
+        ik = it["img"]
+        ensure_mask(ik)
+        sw, sh = sp_dims[ik]
+        pw = (float(it["w"]) / 100.0) * dw
+        ph = pw * (sh / max(1, sw))
+        sy_eff = 1.0 if SPHERICAL_SPRITE_RE.search(ik) else float(it.get("sy", 1.0))
+        if it.get("hookX") is not None and it.get("hookY") is not None:
+            hx, hy = hang_anchors.get(ik, (0.5, 0.07))
+            ax = (1.0 - hx) if it.get("flipX") else hx
+            cx = (float(it["hookX"]) / 100.0) * dw + (0.5 - ax) * pw
+            cy = (float(it["hookY"]) / 100.0) * dh + (0.5 - hy) * ph * sy_eff
+        elif it.get("edgeX") is not None and it.get("edgeY") is not None:
+            ex, ey, ndir = edge_anchors.get(ik, (0.54, 0.37, "/"))
+            eff_flip = (it.get("edgeDir") != ndir) if it.get("edgeDir") else bool(it.get("flipX"))
+            ax = (1.0 - ex) if eff_flip else ex
+            cx = (float(it["edgeX"]) / 100.0) * dw + (0.5 - ax) * pw
+            cy = (float(it["edgeY"]) / 100.0) * dh + (0.5 - ey) * ph * sy_eff
         else:
-            w = (it["w"] / 100.0) * VIEWPORT_W
-            cx = (it["x"] / 100.0) * VIEWPORT_W
-            cy = (it["y"] / 100.0) * VIEWPORT_H
-        h = w * aspect
-        rad = math.radians(it.get("rot", 0))
+            cx = (float(it["x"]) / 100.0) * dw
+            cy = (float(it["y"]) / 100.0) * dh
+        rad = math.radians(float(it.get("rot", 0.0)))
         metrics.append({
             "idx": idx,
             "id": it["id"],
             "cat": it["cat"],
+            "img": ik,
             "cx": cx,
             "cy": cy,
-            "w": w,
-            "h": h,
-            "sy": it.get("sy", 1.0),
-            "z": it.get("z", 1),
+            "w": pw,
+            "h": ph,
+            "size": max(pw, ph),
             "cos": math.cos(rad),
             "sin": math.sin(rad),
             "cos_n": math.cos(-rad),
             "sin_n": math.sin(-rad),
-            "size": max(w, h),
+            "fx": -1.0 if it.get("flipX") else 1.0,
+            "sy": sy_eff,
+            "z": float(it.get("z", 1.0)),
         })
 
-    # Precompute pairwise occlusion graph (who blocks whom)
-    # Using shrunk solid core (0.78x) to approximate non-transparent sprite silhouette
-    def point_in_core(m, px, py):
-        ddx = px - m["cx"]
-        ddy = (py - m["cy"]) / m["sy"]
-        lx = ddx * m["cos_n"] - ddy * m["sin_n"]
-        ly = ddx * m["sin_n"] + ddy * m["cos_n"]
-        return abs(lx) <= m["w"] * 0.39 and abs(ly) <= m["h"] * 0.39
+    # Precompute exact per-point upper-item bitmasks for O(1)-fast dynamic multi-upper occlusion
+    point_coverers = [[] for _ in range(n_items)]
+    any_blocker_mask = [0] * n_items
+    solid_cnt = [0] * n_items
+    # reverse map: item j -> list of lower item indices that j touches at least 1 solid point of
+    touches_lower = [[] for _ in range(n_items)]
+    cats = [m["cat"] for m in metrics]
 
-    blockers = {m["id"]: set() for m in metrics}
-    steps = 7  # 7x7 = 49 core sample points; >= 3 hits (~6%) triggers occlusion
-    for m in metrics:
-        uppers = [
-            o for o in metrics
-            if o["id"] != m["id"]
-            and (o["z"] > m["z"] or (o["z"] == m["z"] and o["idx"] > m["idx"]))
-            and math.hypot(o["cx"] - m["cx"], o["cy"] - m["cy"]) < (m["size"] + o["size"]) * 0.65
+    for i, m in enumerate(metrics):
+        ups = [
+            j for j, om in enumerate(metrics)
+            if j != i
+            and (om["z"] > m["z"] or (om["z"] == m["z"] and j > i))
+            and math.hypot(om["cx"] - m["cx"], om["cy"] - m["cy"]) < (m["size"] + om["size"]) * 0.80
         ]
-        if not uppers:
+        pts = sp_pts[m["img"]]
+        solid_cnt[i] = len(pts)
+        if not ups or not pts:
             continue
-        for up in uppers:
-            hits = 0
-            for gx in range(steps):
-                lx = ((gx + 0.5) / steps - 0.5) * m["w"] * 0.78
-                for gy in range(steps):
-                    ly = ((gy + 0.5) / steps - 0.5) * m["h"] * 0.78
-                    sx = m["cx"] + lx * m["cos"] - ly * m["sin"]
-                    sy_p = m["cy"] + (lx * m["sin"] + ly * m["cos"]) * m["sy"]
-                    if point_in_core(up, sx, sy_p):
-                        hits += 1
-                        if hits >= 3:
-                            break
-                if hits >= 3:
-                    break
-            if hits >= 3:
-                blockers[m["id"]].add(up["id"])
+        p_cov = []
+        all_mask = 0
+        for uo, vo in pts:
+            lx0 = uo * m["w"] * m["fx"]
+            ly0 = vo * m["h"] * m["sy"]
+            sx = m["cx"] + lx0 * m["cos"] - ly0 * m["sin"]
+            sy_p = m["cy"] + lx0 * m["sin"] + ly0 * m["cos"]
+            pm = 0
+            for j in ups:
+                om = metrics[j]
+                dx_p = sx - om["cx"]
+                dy_p = sy_p - om["cy"]
+                ux = (dx_p * om["cos_n"] - dy_p * om["sin_n"]) * om["fx"]
+                uy = (dx_p * om["sin_n"] + dy_p * om["cos_n"]) / om["sy"]
+                if abs(ux) <= om["w"] * 0.5 and abs(uy) <= om["h"] * 0.5:
+                    wi_o, hi_o = sp_dims[om["img"]]
+                    uo_px = int(((ux + om["w"] * 0.5) / om["w"]) * wi_o)
+                    vo_px = int(((uy + om["h"] * 0.5) / om["h"]) * hi_o)
+                    if 0 <= uo_px < wi_o and 0 <= vo_px < hi_o and sp_alpha[om["img"]][vo_px * wi_o + uo_px] > 25:
+                        pm |= (1 << j)
+            if pm:
+                p_cov.append(pm)
+                all_mask |= pm
+        point_coverers[i] = p_cov
+        any_blocker_mask[i] = all_mask
+        tmp = all_mask
+        while tmp:
+            lsb = tmp & -tmp
+            j = lsb.bit_length() - 1
+            touches_lower[j].append(i)
+            tmp ^= lsb
 
-    # Reverse graph: who does item X unblock?
-    unblocks = defaultdict(set)
-    for blocked_id, bset in blockers.items():
-        for b in bset:
-            unblocks[b].add(blocked_id)
+    def is_occluded(i, rem_mask):
+        if not (any_blocker_mask[i] & rem_mask):
+            return False
+        ov = 0
+        for pm in point_coverers[i]:
+            if pm & rem_mask:
+                ov += 1
+                if ov >= 10:
+                    return True
+        return ov >= 4 and solid_cnt[i] > 0 and (ov / solid_cnt[i]) >= 0.045
 
-    item_by_id = {m["id"]: m for m in metrics}
+    full_mask = (1 << n_items) - 1
+    init_occ_cnt = sum(1 for i in range(n_items) if is_occluded(i, full_mask))
 
-    def run_once(rng):
-        remaining = set(item_by_id.keys())
+    def run_once(rng, num_boxes, persona="expert"):
+        """
+        persona:
+          - 'expert': 全图视野 + 精准拆压 (无未来箱剧透)，验证理论可解性
+          - 'normal': 半屏视野 (400×540) + 18% 跨屏漏看 + 25% 模糊拆压点偏，核心普通真人档
+          - 'novice': 半屏视野 + 30% 跨屏漏看 + 45% 模糊拆压点偏，验证全解锁抗卡死底线
+        """
+        rem_mask = full_mask
+        rem_set = set(range(n_items))
         queue = [dict(c) for c in lvl["categories"]]
-        boxes = [
-            {"cat": queue[0]["id"], "need": queue[0]["total"]},
-            {"cat": queue[1]["id"], "need": queue[1]["total"]},
-        ]
-        q_idx = 2
+        boxes = [None] * num_boxes
+
+        view_w = (VIEWPORT_W / VIEWPORT_H) * dh  # ~740.7 in dh=1000 space
+        half_view = view_w * 0.55
+        cam_x = dw * 0.5
+
+        if persona == "normal":
+            miss_offscreen_p = 0.18
+            dig_noise_p = 0.25
+        elif persona == "novice":
+            miss_offscreen_p = 0.30
+            dig_noise_p = 0.45
+        else:
+            miss_offscreen_p = 0.0
+            dig_noise_p = 0.0
+
+        def in_view(i):
+            if persona == "expert" or dw <= view_w * 1.05:
+                return True
+            return abs(metrics[i]["cx"] - cam_x) <= half_view
+
+        def pop_next_cat(exclude_box_idx, avoid_cat=None):
+            if not queue:
+                return None
+            active_ids = {
+                bx["cat"] for bi, bx in enumerate(boxes)
+                if bi != exclude_box_idx and bx is not None
+            }
+            if avoid_cat:
+                for qi, c in enumerate(queue):
+                    if c["id"] not in active_ids and c["id"] != avoid_cat:
+                        return queue.pop(qi)
+            for qi, c in enumerate(queue):
+                if c["id"] not in active_ids:
+                    return queue.pop(qi)
+            return queue.pop(0)
+
+        for bi in range(num_boxes):
+            nxt = pop_next_cat(bi, None)
+            if nxt:
+                boxes[bi] = {"cat": nxt["id"], "need": nxt["total"]}
+
         slots = []
         peak = 0
 
         def drain_slots():
-            nonlocal q_idx
             changed = True
             while changed:
                 changed = False
-                for b_i in range(len(boxes)):
-                    b = boxes[b_i]
+                for bi in range(num_boxes):
+                    b = boxes[bi]
                     if b is None:
                         continue
-                    for s_i in range(len(slots) - 1, -1, -1):
-                        if slots[s_i] == b["cat"] and b["need"] > 0:
-                            slots.pop(s_i)
+                    for si in range(len(slots) - 1, -1, -1):
+                        if slots[si] == b["cat"] and b["need"] > 0:
+                            slots.pop(si)
                             b["need"] -= 1
                             changed = True
                             if b["need"] == 0:
-                                if q_idx < len(queue):
-                                    boxes[b_i] = {"cat": queue[q_idx]["id"], "need": queue[q_idx]["total"]}
-                                    q_idx += 1
-                                else:
-                                    boxes[b_i] = None
+                                finished_cat = b["cat"]
+                                nxt = pop_next_cat(bi, finished_cat)
+                                boxes[bi] = {"cat": nxt["id"], "need": nxt["total"]} if nxt else None
                                 break
 
-        while remaining:
-            avail = sorted(iid for iid in remaining if not (blockers[iid] & remaining))
+        while rem_set:
+            occ_now = {i for i in rem_set if is_occluded(i, rem_mask)}
+            avail = sorted(rem_set - occ_now)
             if not avail:
                 return 99  # deadlock
             active_cats = {b["cat"] for b in boxes if b is not None}
-            next_cats = {queue[i]["id"] for i in range(q_idx, min(q_idx + 2, len(queue)))}
 
-            # 1. Direct hit to active box
-            direct = [iid for iid in avail if item_by_id[iid]["cat"] in active_cats]
+            # 1. Direct hit to an active box
+            direct = [i for i in avail if cats[i] in active_cats]
+            pick_direct = None
             if direct:
-                # Prefer items that unblock the most active-cat items
-                direct.sort(
-                    key=lambda iid: (
-                        sum(1 for u in unblocks[iid] if u in remaining and item_by_id[u]["cat"] in active_cats),
-                        len(unblocks[iid] & remaining),
-                        rng.random(),
-                    ),
-                    reverse=True,
-                )
-                pick = direct[0]
-                remaining.remove(pick)
-                cat = item_by_id[pick]["cat"]
-                for b_i, b in enumerate(boxes):
+                if persona == "expert":
+                    def score_direct(i):
+                        u_act = 0
+                        u_any = 0
+                        for low in touches_lower[i]:
+                            if low in occ_now:
+                                u_any += 1
+                                if cats[low] in active_cats:
+                                    u_act += 1
+                        return (u_act, u_any, rng.random())
+                    pick_direct = max(direct, key=score_direct)
+                else:
+                    direct_in = [i for i in direct if in_view(i)]
+                    if direct_in:
+                        pick_direct = min(
+                            direct_in,
+                            key=lambda i: abs(metrics[i]["cx"] - cam_x) * 0.001 + rng.random() * 1.5,
+                        )
+                    elif rng.random() >= miss_offscreen_p:
+                        pick_direct = min(
+                            direct,
+                            key=lambda i: abs(metrics[i]["cx"] - cam_x) * 0.001 + rng.random() * 1.5,
+                        )
+
+            if pick_direct is not None:
+                rem_set.remove(pick_direct)
+                rem_mask ^= (1 << pick_direct)
+                cam_x = metrics[pick_direct]["cx"]
+                cat = cats[pick_direct]
+                for bi, b in enumerate(boxes):
                     if b and b["cat"] == cat and b["need"] > 0:
                         b["need"] -= 1
                         if b["need"] == 0:
-                            if q_idx < len(queue):
-                                boxes[b_i] = {"cat": queue[q_idx]["id"], "need": queue[q_idx]["total"]}
-                                q_idx += 1
-                            else:
-                                boxes[b_i] = None
+                            nxt = pop_next_cat(bi, cat)
+                            boxes[bi] = {"cat": nxt["id"], "need": nxt["total"]} if nxt else None
                         break
                 drain_slots()
                 continue
 
-            # 2. Must put into temp slot: pick item that best unblocks active cats or belongs to upcoming cats
-            def score_slot_pick(iid):
-                u_rem = unblocks[iid] & remaining
-                unblock_active = sum(1 for u in u_rem if item_by_id[u]["cat"] in active_cats)
-                is_upcoming = 1 if item_by_id[iid]["cat"] in next_cats else 0
-                return (unblock_active * 5 + is_upcoming * 2 + len(u_rem) * 0.4, rng.random())
+            # 2. Move an exposed item to a temp slot (NO future queue lookahead)
+            if persona == "expert":
+                def score_slot_pick(i):
+                    next_mask = rem_mask ^ (1 << i)
+                    freed_active = 0
+                    touches_active = 0
+                    freed_any = 0
+                    for low in touches_lower[i]:
+                        if low in occ_now:
+                            is_act = cats[low] in active_cats
+                            if not is_occluded(low, next_mask):
+                                freed_any += 1
+                                if is_act:
+                                    freed_active += 1
+                            elif is_act:
+                                touches_active += 1
+                    same_in_slot = 1 if cats[i] in slots else 0
+                    return (freed_active * 10 + touches_active * 3 + freed_any * 1.2 + same_in_slot * 0.4, rng.random())
+                pick = max(avail, key=score_slot_pick)
+            else:
+                touch_act = []
+                touch_any = []
+                for i in avail:
+                    t_act = False
+                    t_any = False
+                    for low in touches_lower[i]:
+                        if low in occ_now:
+                            t_any = True
+                            if cats[low] in active_cats:
+                                t_act = True
+                                break
+                    if t_act:
+                        touch_act.append(i)
+                    if t_any:
+                        touch_any.append(i)
 
-            pick = max(avail, key=score_slot_pick)
-            remaining.remove(pick)
-            slots.append(item_by_id[pick]["cat"])
+                use_noise = rng.random() < dig_noise_p
+                if touch_act and not use_noise:
+                    cand_in = [i for i in touch_act if in_view(i)]
+                    pool = cand_in if (cand_in and rng.random() < 0.75) else touch_act
+                    pick = rng.choice(pool)
+                elif touch_any:
+                    cand_in = [i for i in touch_any if in_view(i)]
+                    pool = cand_in if (cand_in and rng.random() < 0.75) else touch_any
+                    pick = max(pool, key=lambda i: (0.3 if cats[i] in slots else 0.0) + rng.random())
+                else:
+                    cand_in = [i for i in avail if in_view(i)]
+                    pool = cand_in if cand_in else avail
+                    pick = rng.choice(pool)
+
+            rem_set.remove(pick)
+            rem_mask ^= (1 << pick)
+            cam_x = metrics[pick]["cx"]
+            slots.append(cats[pick])
             peak = max(peak, len(slots))
             drain_slots()
 
         return peak
 
-    peaks = [run_once(random.Random(1000 + r)) for r in range(runs)]
-    avg_peak = sum(peaks) / len(peaks)
-    max_peak = max(peaks)
-    win_rate = sum(1 for p in peaks if p <= 4) / len(peaks) * 100.0
-    if avg_peak <= 2.2:
+    exp_2b = [run_once(random.Random(1000 + r), 2, "expert") for r in range(runs_2b)]
+    exp_3b = [run_once(random.Random(2000 + r), 3, "expert") for r in range(runs_3b)]
+    exp_avg_pk = sum(exp_2b) / len(exp_2b)
+    exp_win5 = sum(1 for p in exp_2b if p <= 4) / len(exp_2b) * 100.0
+    exp_win7 = sum(1 for p in exp_3b if p <= 6) / len(exp_3b) * 100.0
+
+    norm_2b = [run_once(random.Random(3000 + r), 2, "normal") for r in range(40)]
+    norm_3b = [run_once(random.Random(4000 + r), 3, "normal") for r in range(25)]
+    norm_avg_pk = sum(norm_2b) / len(norm_2b)
+    norm_win5 = sum(1 for p in norm_2b if p <= 4) / len(norm_2b) * 100.0
+    norm_win7 = sum(1 for p in norm_3b if p <= 6) / len(norm_3b) * 100.0
+
+    nov_3b = [run_once(random.Random(5000 + r), 3, "novice") for r in range(25)]
+    nov_win7 = sum(1 for p in nov_3b if p <= 6) / len(nov_3b) * 100.0
+
+    # Star rating anchored to Normal Human 5-slot win rate & 7-slot survival
+    if exp_win7 < 95.0 or norm_win7 < 75.0:
+        stars = 5
+    elif norm_win5 >= 80.0:
         stars = 2
-    elif avg_peak <= 3.3:
+    elif norm_win5 >= 45.0:
         stars = 3
-    elif avg_peak <= 4.1:
+    elif norm_win5 >= 15.0 or norm_win7 >= 85.0:
         stars = 4
     else:
         stars = 5
-    return avg_peak, max_peak, win_rate, stars
+
+    return {
+        "exp_avg_pk": exp_avg_pk,
+        "exp_win5": exp_win5,
+        "exp_win7": exp_win7,
+        "norm_avg_pk": norm_avg_pk,
+        "norm_win5": norm_win5,
+        "norm_win7": norm_win7,
+        "nov_win7": nov_win7,
+        "init_occ": init_occ_cnt,
+        "stars": stars,
+    }
 
 
 def main():
@@ -479,12 +637,37 @@ def main():
             if box_totals[cid] != item_totals[cid]:
                 errors.append(f"L{lid}({title}) 分类 '{cid}' 箱子容量 {box_totals[cid]} != 物品数 {item_totals[cid]}")
 
-    # Cross-level category Chinese name consistency check
+    # Cross-level category Chinese name consistency check (blocking)
+    name_inconsistent = []
     for cid, pairs in cat_name_history.items():
         names = {n for n, _ in pairs}
         if len(names) > 1:
             detail = ", ".join(f"L{l}:{n}" for n, l in sorted(pairs, key=lambda x: x[1]))
-            warnings.append(f"分类 ID '{cid}' 跨关中文名不统一: {detail}")
+            name_inconsistent.append(f"{cid}({detail})")
+            errors.append(f"Gate 2 · 分类 ID '{cid}' 跨关中文名不统一: {detail}")
+
+    # Gate 2E: Global 1-category-1-icon binding & zero draped/furniture-hung box icons
+    cat_icon_history = defaultdict(set)
+    icon_to_cat_ids = defaultdict(set)
+    draped_box_icons = []
+    DRAPED_ICON_TOKENS = ("draped", "chair", "rack", "hook", "sofa")
+    for lid in target_ids:
+        for c in levels[str(lid)]["categories"]:
+            cid, ic = c["id"], c["icon"]
+            cat_icon_history[cid].add(ic)
+            icon_to_cat_ids[ic].add(cid)
+            if any(tok in ic for tok in DRAPED_ICON_TOKENS) or ic.endswith("_hung"):
+                draped_box_icons.append(f"L{lid}:{cid}({ic})")
+    multi_icon_cats = [f"{cid}:{sorted(ics)}" for cid, ics in sorted(cat_icon_history.items()) if len(ics) > 1]
+    shared_cat_icons = [f"{ic}:{sorted(cids)}" for ic, cids in sorted(icon_to_cat_ids.items()) if len(cids) > 1]
+    if multi_icon_cats:
+        errors.append(f"Gate 2E · 存在跨关多图标分类 ({len(multi_icon_cats)}个): {', '.join(multi_icon_cats[:6])}")
+    if shared_cat_icons:
+        errors.append(f"Gate 2E · 存在跨分类共用同一盒子图标 ({len(shared_cat_icons)}个): {', '.join(shared_cat_icons[:6])}")
+    if draped_box_icons:
+        errors.append(f"Gate 2E · 禁止使用挂放/搭边变形图作盒子图标 ({len(draped_box_icons)}处): {', '.join(draped_box_icons[:6])}")
+    if not name_inconsistent and not multi_icon_cats and not shared_cat_icons and not draped_box_icons:
+        print(f"[PASS] Gate 2E · 全关命名与盒子图标「一类一图」校验通过（{len(cat_icon_history)} 分类 = {len(icon_to_cat_ids)} 唯一图标）")
 
     # Gate 2B: Reverse uniqueness check (1 sprite img = 1 canonical category across all levels)
     LEGACY_ITEM_CAT_ALLOWLIST = {
@@ -519,7 +702,7 @@ def main():
         ("ice_treat", "sweet", "冰棒冷饮×甜点糖果"),
         ("auto_part", "mech_part", "汽车部件×机械零件"),
         ("snack", "park_snack", "零食×游园小食"),
-        ("cups", "mug", "水杯×露营杯"),
+        ("cups", "mug", "水杯×马克杯"),
         ("book", "pic_book", "书籍×绘本图书"),
     ]
     IMPLICIT_COMPOUND_OR_MATERIAL_CATS = {"toy_doll", "toy_spin", "toy_wood"}
@@ -565,10 +748,46 @@ def main():
     else:
         print("[PASS] Gate 2D · 全部宽幅关箱队列零静态相邻同品类校验通过")
 
-    # Gate 3 & 4: 4-tier physical scale + 400x540 rendered px width + strategy difficulty
-    print("\n--- 关卡尺寸、像素宽度与策略难度总表 ---")
-    print(f"{'关卡':<14} {'件数':>4} {'底图尺寸':<11} {'宽高比':>6} {'w范围(%)':<13} {'比值':>5} {'均宽px':>7} {'槽位峰值':>8} {'难度':>4}")
-    print("-" * 82)
+    # Shared 18×18 pixel mask cache + anchor tables (used by both Gate 4 and Gate 8D)
+    from PIL import Image as _PilImage
+    _hang_anch = {}
+    _m_ha = re.search(r"const HANG_ANCHORS\s*=\s*\{(.*?)\};", script_code, re.S)
+    if _m_ha:
+        for _mk in re.finditer(r"(\w+):\s*\[\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\]", _m_ha.group(1)):
+            _hang_anch[_mk.group(1)] = (float(_mk.group(2)), float(_mk.group(3)))
+    _edge_anch = {}
+    _m_ea = re.search(r"const EDGE_ANCHORS\s*=\s*\{(.*?)\};", script_code, re.S)
+    if _m_ea:
+        for _mk in re.finditer(r"(\w+):\s*\[\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*'([^']+)'\s*\]", _m_ea.group(1)):
+            _edge_anch[_mk.group(1)] = (float(_mk.group(2)), float(_mk.group(3)), _mk.group(4))
+    _sp_alpha, _sp_dims, _sp_pts = {}, {}, {}
+
+    def _ensure_sp_mask(ik):
+        if ik in _sp_alpha:
+            return
+        _rel = assets_src.get(ik, "").split("?")[0]
+        _im = _PilImage.open(os.path.join(ROOT_DIR, _rel)).convert("RGBA")
+        _w, _h = _im.size
+        _sp_dims[ik] = (_w, _h)
+        _al = _im.tobytes("raw", "A")
+        _sp_alpha[ik] = _al
+        _pts = []
+        for _gx in range(18):
+            _uf = (_gx + 0.5) / 18.0
+            _u = min(_w - 1, int(_uf * _w))
+            for _gy in range(18):
+                _vf = (_gy + 0.5) / 18.0
+                _v = min(_h - 1, int(_vf * _h))
+                if _al[_v * _w + _u] > 25:
+                    _pts.append((_uf - 0.5, _vf - 0.5))
+        _sp_pts[ik] = _pts
+
+    _sp_mask_cache = (_sp_alpha, _sp_dims, _sp_pts, _ensure_sp_mask)
+
+    # Gate 3 & 4: 4-tier physical scale + 400x540 rendered px width + 3-persona real pixel-mask difficulty
+    print("\n--- 关卡尺寸、像素宽度与三类真人画像难度总表 (18×18 真实像素遮挡) ---")
+    print(f"{'关卡':<13} {'件数':>4} {'均宽px':>6} {'初遮挡':>6} {'老手5槽':>7} {'老手7槽':>7} {'普通5槽':>7} {'普通7槽':>7} {'新手7槽':>7} {'体感':>4}")
+    print("-" * 88)
 
     wide_benchmark_px = defaultdict(dict)  # sprite_key -> {lid: avg_px}
 
@@ -607,13 +826,18 @@ def main():
                 if matched:
                     wide_benchmark_px[sp_key][lid] = sum(matched) / len(matched)
 
-        # Difficulty simulation (strict gate on L4+ wide levels)
-        avg_pk, max_pk, win_rt, stars = simulate_level_difficulty(lvl, bg_sz, asset_sizes)
-        if is_wide and lid >= 4:
-            if avg_pk > 4.1:
-                errors.append(f"L{lid}({title}) 策略模拟平均临时槽位峰值 {avg_pk:.2f} > 4.10 红线")
-            if stars > 4:
-                errors.append(f"L{lid}({title}) 综合难度 {stars}★ > 4★ 红线")
+        # 3-persona real pixel-mask difficulty simulation
+        sim = simulate_level_difficulty(
+            lvl, bg_sz, asset_sizes, _sp_mask_cache, _hang_anch, _edge_anch
+        )
+        stars = sim["stars"]
+        if is_wide and lid >= 3:
+            if sim["exp_win7"] < 95.0:
+                errors.append(f"Gate 4 · L{lid}({title}) 老手 3箱7槽 胜率仅 {sim['exp_win7']:.0f}% < 95%（全解锁仍有卡死风险）")
+            elif sim["norm_win7"] < 75.0:
+                errors.append(f"Gate 4 · L{lid}({title}) 普通玩家全解锁 3箱7槽 胜率仅 {sim['norm_win7']:.0f}% < 75%（存在卡死风险）")
+            elif lid >= 4 and stars > 4:
+                errors.append(f"Gate 4 · L{lid}({title}) 真人模拟综合难度 {stars}★ > 4★ 红线（普通5槽 {sim['norm_win5']:.0f}% / 7槽 {sim['norm_win7']:.0f}%）")
         if is_wide:
             eff_tier = max(stars, 4 if len(items) >= 120 else (3 if len(items) >= 110 else 2))
             min_cats = 11 if eff_tier >= 4 else (10 if eff_tier == 3 else 9)
@@ -626,9 +850,11 @@ def main():
                     warnings.append(f"Gate 2D · 历史存量{msg}")
 
         label = f"L{lid} {title[:5]}"
+        occ_str = f"{sim['init_occ']}/{len(items)}"
         print(
-            f"{label:<14} {len(items):>4} {bg_w}x{bg_h:<6} {aspect:>6.2f} "
-            f"{min_w:4.1f}%-{max_w:4.1f}%   {ratio:>4.2f}x {avg_px:>6.1f}px {avg_pk:>5.2f}/5  {stars:>3}★"
+            f"{label:<13} {len(items):>4} {avg_px:>5.1f}p {occ_str:>6} "
+            f"{sim['exp_win5']:>6.0f}% {sim['exp_win7']:>6.0f}% {sim['norm_win5']:>6.0f}% "
+            f"{sim['norm_win7']:>6.0f}% {sim['nov_win7']:>6.0f}% {stars:>3}★"
         )
 
     # Print cross-level reused item pixel width comparison
@@ -968,43 +1194,8 @@ print(issues.joined(separator: ", "))
     if pose_warns:
         warnings.append(f"Gate 8C · 同角色站/躺双姿态体长对角线失衡 (>1.35x): {', '.join(pose_warns[:8])}")
 
-    # 8D: Anti-Micro-Overlap Guard (no item left in ambiguous 0.5%-9.0% pixel overlap zone)
-    from PIL import Image as _PilImage
-    _spherical_re = re.compile(
-        r"(?:soccer|basketball|beachball|volleyball|tennis_ball|baseball|bowling|yarn_ball|globe|marble|balloon|apple|orange|peach|tomato|pumpkin|gacha|ball\b)",
-        re.I,
-    )
-    _hang_anch = {}
-    _m_ha = re.search(r"const HANG_ANCHORS\s*=\s*\{(.*?)\};", script_code, re.S)
-    if _m_ha:
-        for _mk in re.finditer(r"(\w+):\s*\[\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\]", _m_ha.group(1)):
-            _hang_anch[_mk.group(1)] = (float(_mk.group(2)), float(_mk.group(3)))
-    _edge_anch = {}
-    _m_ea = re.search(r"const EDGE_ANCHORS\s*=\s*\{(.*?)\};", script_code, re.S)
-    if _m_ea:
-        for _mk in re.finditer(r"(\w+):\s*\[\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*'([^']+)'\s*\]", _m_ea.group(1)):
-            _edge_anch[_mk.group(1)] = (float(_mk.group(2)), float(_mk.group(3)), _mk.group(4))
-    _sp_alpha, _sp_dims, _sp_pts = {}, {}, {}
-
-    def _ensure_sp_mask(ik):
-        if ik in _sp_alpha:
-            return
-        _rel = assets_src.get(ik, "").split("?")[0]
-        _im = _PilImage.open(os.path.join(ROOT_DIR, _rel)).convert("RGBA")
-        _w, _h = _im.size
-        _sp_dims[ik] = (_w, _h)
-        _al = _im.tobytes("raw", "A")
-        _sp_alpha[ik] = _al
-        _pts = []
-        for _gx in range(18):
-            _uf = (_gx + 0.5) / 18.0
-            _u = min(_w - 1, int(_uf * _w))
-            for _gy in range(18):
-                _vf = (_gy + 0.5) / 18.0
-                _v = min(_h - 1, int(_vf * _h))
-                if _al[_v * _w + _u] > 25:
-                    _pts.append((_uf - 0.5, _vf - 0.5))
-        _sp_pts[ik] = _pts
+    # 8D: Anti-Micro-Overlap Guard (reuses shared 18×18 pixel mask cache from Gate 4)
+    _spherical_re = SPHERICAL_SPRITE_RE
 
     micro_ov_errors = []
     for lid in check_ids:
