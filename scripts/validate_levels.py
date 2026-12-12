@@ -968,6 +968,128 @@ print(issues.joined(separator: ", "))
     if pose_warns:
         warnings.append(f"Gate 8C · 同角色站/躺双姿态体长对角线失衡 (>1.35x): {', '.join(pose_warns[:8])}")
 
+    # 8D: Anti-Micro-Overlap Guard (no item left in ambiguous 0.5%-9.0% pixel overlap zone)
+    from PIL import Image as _PilImage
+    _spherical_re = re.compile(
+        r"(?:soccer|basketball|beachball|volleyball|tennis_ball|baseball|bowling|yarn_ball|globe|marble|balloon|apple|orange|peach|tomato|pumpkin|gacha|ball\b)",
+        re.I,
+    )
+    _hang_anch = {}
+    _m_ha = re.search(r"const HANG_ANCHORS\s*=\s*\{(.*?)\};", script_code, re.S)
+    if _m_ha:
+        for _mk in re.finditer(r"(\w+):\s*\[\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\]", _m_ha.group(1)):
+            _hang_anch[_mk.group(1)] = (float(_mk.group(2)), float(_mk.group(3)))
+    _edge_anch = {}
+    _m_ea = re.search(r"const EDGE_ANCHORS\s*=\s*\{(.*?)\};", script_code, re.S)
+    if _m_ea:
+        for _mk in re.finditer(r"(\w+):\s*\[\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*'([^']+)'\s*\]", _m_ea.group(1)):
+            _edge_anch[_mk.group(1)] = (float(_mk.group(2)), float(_mk.group(3)), _mk.group(4))
+    _sp_alpha, _sp_dims, _sp_pts = {}, {}, {}
+
+    def _ensure_sp_mask(ik):
+        if ik in _sp_alpha:
+            return
+        _rel = assets_src.get(ik, "").split("?")[0]
+        _im = _PilImage.open(os.path.join(ROOT_DIR, _rel)).convert("RGBA")
+        _w, _h = _im.size
+        _sp_dims[ik] = (_w, _h)
+        _al = _im.tobytes("raw", "A")
+        _sp_alpha[ik] = _al
+        _pts = []
+        for _gx in range(18):
+            _uf = (_gx + 0.5) / 18.0
+            _u = min(_w - 1, int(_uf * _w))
+            for _gy in range(18):
+                _vf = (_gy + 0.5) / 18.0
+                _v = min(_h - 1, int(_vf * _h))
+                if _al[_v * _w + _u] > 25:
+                    _pts.append((_uf - 0.5, _vf - 0.5))
+        _sp_pts[ik] = _pts
+
+    micro_ov_errors = []
+    for lid in check_ids:
+        lv = levels[str(lid)]
+        bw, bh = asset_sizes.get(lv["bg"], (1376, 688))
+        dh = 1000.0
+        dw = dh * (bw / max(1.0, float(bh)))
+        l_items = lv["items"]
+        l_met = []
+        for it in l_items:
+            ik = it["img"]
+            _ensure_sp_mask(ik)
+            wi, hi = _sp_dims[ik]
+            pw = (float(it["w"]) / 100.0) * dw
+            ph = pw * (hi / max(1, wi))
+            sy_eff = 1.0 if _spherical_re.search(ik) else float(it.get("sy", 1.0))
+            if it.get("hookX") is not None and it.get("hookY") is not None:
+                hx, hy = _hang_anch.get(ik, (0.5, 0.07))
+                ax = (1.0 - hx) if it.get("flipX") else hx
+                cx = (float(it["hookX"]) / 100.0) * dw + (0.5 - ax) * pw
+                cy = (float(it["hookY"]) / 100.0) * dh + (0.5 - hy) * ph * sy_eff
+                anch = True
+            elif it.get("edgeX") is not None and it.get("edgeY") is not None:
+                ex, ey, ndir = _edge_anch.get(ik, (0.54, 0.37, "/"))
+                eff_flip = (it.get("edgeDir") != ndir) if it.get("edgeDir") else bool(it.get("flipX"))
+                ax = (1.0 - ex) if eff_flip else ex
+                cx = (float(it["edgeX"]) / 100.0) * dw + (0.5 - ax) * pw
+                cy = (float(it["edgeY"]) / 100.0) * dh + (0.5 - ey) * ph * sy_eff
+                anch = True
+            else:
+                cx = (float(it["x"]) / 100.0) * dw
+                cy = (float(it["y"]) / 100.0) * dh
+                anch = False
+            rad = math.radians(float(it.get("rot", 0.0)))
+            l_met.append({
+                "cx": cx, "cy": cy, "w": pw, "h": ph, "size": max(pw, ph),
+                "cos": math.cos(rad), "sin": math.sin(rad),
+                "cos_n": math.cos(-rad), "sin_n": math.sin(-rad),
+                "fx": -1.0 if it.get("flipX") else 1.0, "sy": sy_eff,
+                "z": float(it.get("z", 1.0)), "anch": anch, "img": ik,
+            })
+
+        for idx, it in enumerate(l_items):
+            m = l_met[idx]
+            ups = [
+                oi for oi, om in enumerate(l_met)
+                if oi != idx and (om["z"] > m["z"] or (om["z"] == m["z"] and oi > idx))
+                and math.hypot(om["cx"] - m["cx"], om["cy"] - m["cy"]) < (m["size"] + om["size"]) * 0.80
+            ]
+            if not ups:
+                continue
+            pts = _sp_pts[m["img"]]
+            if not pts:
+                continue
+            ov = 0
+            touch_anch = True
+            for uo, vo in pts:
+                lx0 = uo * m["w"] * m["fx"]
+                ly0 = vo * m["h"] * m["sy"]
+                sx = m["cx"] + lx0 * m["cos"] - ly0 * m["sin"]
+                sy = m["cy"] + lx0 * m["sin"] + ly0 * m["cos"]
+                for oi in ups:
+                    om = l_met[oi]
+                    dx = sx - om["cx"]
+                    dy = sy - om["cy"]
+                    ux = (dx * om["cos_n"] - dy * om["sin_n"]) * om["fx"]
+                    uy = (dx * om["sin_n"] + dy * om["cos_n"]) / om["sy"]
+                    if abs(ux) <= om["w"] * 0.5 and abs(uy) <= om["h"] * 0.5:
+                        wi_o, hi_o = _sp_dims[om["img"]]
+                        uo_px = int(((ux + om["w"] * 0.5) / om["w"]) * wi_o)
+                        vo_px = int(((uy + om["h"] * 0.5) / om["h"]) * hi_o)
+                        if 0 <= uo_px < wi_o and 0 <= vo_px < hi_o and _sp_alpha[om["img"]][vo_px * wi_o + uo_px] > 25:
+                            ov += 1
+                            if not om["anch"]:
+                                touch_anch = False
+                            break
+            ratio = ov / len(pts)
+            if 0.005 < ratio < 0.090 and not (m["anch"] and touch_anch):
+                micro_ov_errors.append(f"L{lid}:{it['id']}({ratio*100:.1f}%)")
+
+    if micro_ov_errors:
+        errors.append(f"Gate 8D · 存在临界微遮挡灰区物品 (0.5%-9.0%, {len(micro_ov_errors)}处): {', '.join(micro_ov_errors[:10])}")
+    else:
+        print(f"[PASS] Gate 8D · 全量临界微遮挡灰区 (0.5%-9.0%) 零残余校验通过")
+
     # Gate 9: 2.5D Surface Grounding Audit (blocking for configured levels, warn for unconfigured)
     surfaces_path = os.path.join(ROOT_DIR, "scripts", "level_surfaces.json")
     if os.path.exists(surfaces_path):
