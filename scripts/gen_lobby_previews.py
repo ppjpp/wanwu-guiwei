@@ -7,27 +7,69 @@ Uses macOS Swift CoreGraphics with 1:1 game rendering fidelity:
   - Grounded warm-brown elliptical contact shadows
   - Solid #140d09 thin outline around every sprite
 """
-import json, os, re, subprocess, tempfile
+import argparse, json, os, re, subprocess, tempfile
 
-ROOT = '/Users/ppjpp/Documents/Gemini-Doc'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HTML_PATH = os.path.join(ROOT, 'index.html')
 OUT_DIR = os.path.join(ROOT, 'assets', 'preview')
-PRESET_LEVELS = [49, 43, 42, 5, 21, 25, 16, 31, 7]
 
-os.makedirs(OUT_DIR, exist_ok=True)
+ap = argparse.ArgumentParser(description='Generate lightweight 760x380 real-game lobby before-preview JPGs.')
+ap.add_argument('--levels', nargs='+', type=int, help='Only regenerate previews for specified showcase level IDs')
+ap.add_argument('--list', action='store_true', help='List LOBBY_SHOWCASE_PRESETS parsed from index.html without rendering')
+args = ap.parse_args()
+
 html = open(HTML_PATH, encoding='utf-8').read()
 
-# Parse ASSETS_SRC
+# Auto-parse LOBBY_SHOWCASE_PRESETS from index.html (single source of truth)
+m_presets = re.search(r'const LOBBY_SHOWCASE_PRESETS\s*=\s*\[(.*?)\]', html, re.S)
+assert m_presets, "LOBBY_SHOWCASE_PRESETS not found in index.html"
+PRESET_ENTRIES = [
+    (int(m.group(1)), m.group(2))
+    for m in re.finditer(r"\{\s*id:\s*(\d+)\s*,\s*theme:\s*'([^']+)'", m_presets.group(1))
+]
+PRESET_LEVELS = [lid for lid, _ in PRESET_ENTRIES]
+
+if args.levels:
+    wanted = set(args.levels)
+    PRESET_LEVELS = [lid for lid in PRESET_LEVELS if lid in wanted]
+    assert PRESET_LEVELS, f"Requested levels {sorted(wanted)} not found in LOBBY_SHOWCASE_PRESETS"
+
+if args.list:
+    print(f"=== LOBBY_SHOWCASE_PRESETS ({len(PRESET_ENTRIES)} 主题展示关) ===")
+    for lid, theme_name in PRESET_ENTRIES:
+        if args.levels and lid not in PRESET_LEVELS:
+            continue
+        p = os.path.join(OUT_DIR, f'before_l{lid}.jpg')
+        st = f"{os.path.getsize(p)/1024:.1f} KB" if os.path.exists(p) else "MISSING"
+        print(f"  L{lid:02d}  {theme_name:14} -> assets/preview/before_l{lid}.jpg ({st})")
+    raise SystemExit(0)
+
+os.makedirs(OUT_DIR, exist_ok=True)
+
+# Parse ASSETS_SRC (+ COLOR_VARIANTS base fallback)
 m_assets = re.search(r'const ASSETS_SRC\s*=\s*\{(.*?)\};', html, re.S)
 assets = {}
 for m in re.finditer(r"(\w+):\s*'([^']+)'", m_assets.group(1)):
     path = m.group(2).split('?')[0]
     assets[m.group(1)] = os.path.join(ROOT, path)
+m_cv = re.search(r'const COLOR_VARIANTS\s*=\s*\{(.*?)\};', html, re.S)
+if m_cv:
+    for m in re.finditer(r"(\w+):\s*\{[^}]*base:\s*'([^']+)'", m_cv.group(1)):
+        if m.group(2) in assets and m.group(1) not in assets:
+            assets[m.group(1)] = assets[m.group(2)]
 
-# Parse round sphere keys (getEffectiveSy forces sy=1.0 for spheres)
-ROUND_SPHERES = {
-    'basketball', 'kg_soccer', 'kg_beachball', 'park_snow_globe', 'toy_gacha', 'toy_gacha_mint'
-}
+# Parse HANG_ANCHORS & EDGE_ANCHORS for safe coordinate fallback
+hang_anchors = {}
+m_ha = re.search(r'const HANG_ANCHORS\s*=\s*\{(.*?)\};', html, re.S)
+if m_ha:
+    for m in re.finditer(r'(\w+):\s*\[\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\]', m_ha.group(1)):
+        hang_anchors[m.group(1)] = (float(m.group(2)), float(m.group(3)))
+
+# Match index.html getEffectiveSy spherical regex
+SPHERICAL_RE = re.compile(
+    r'(?:soccer|basketball|beachball|volleyball|tennis_ball|baseball|bowling|yarn_ball|globe|marble|balloon|apple|orange|peach|tomato|pumpkin|gacha|ball\b)',
+    re.I,
+)
 
 jobs = []
 for lvl_id in PRESET_LEVELS:
@@ -43,19 +85,29 @@ for lvl_id in PRESET_LEVELS:
         img_k = img_m.group(1)
         if img_k not in assets:
             continue
-        x = float(re.search(r'\bx:\s*([-\d.]+)', s).group(1))
-        y = float(re.search(r'\by:\s*([-\d.]+)', s).group(1))
-        w = float(re.search(r'\bw:\s*([-\d.]+)', s).group(1))
+        xm = re.search(r'\bx:\s*([-\d.]+)', s)
+        ym = re.search(r'\by:\s*([-\d.]+)', s)
+        hxm = re.search(r'\bhookX:\s*([-\d.]+)', s)
+        hym = re.search(r'\bhookY:\s*([-\d.]+)', s)
+        exm = re.search(r'\bedgeX:\s*([-\d.]+)', s)
+        eym = re.search(r'\bedgeY:\s*([-\d.]+)', s)
+        wm = re.search(r'\bw:\s*([-\d.]+)', s)
+        if not wm:
+            continue
+        x = float(xm.group(1)) if xm else (float(hxm.group(1)) if hxm else (float(exm.group(1)) if exm else 50.0))
+        y = float(ym.group(1)) if ym else (float(hym.group(1)) if hym else (float(eym.group(1)) if eym else 50.0))
+        w = float(wm.group(1))
         rot_m = re.search(r'\brot:\s*([-\d.]+)', s)
         z_m = re.search(r'\bz:\s*([-\d.]+)', s)
         sy_m = re.search(r'\bsy:\s*([-\d.]+)', s)
         rot = float(rot_m.group(1)) if rot_m else 0.0
         z = float(z_m.group(1)) if z_m else 0.0
-        sy = 1.0 if img_k in ROUND_SPHERES else (float(sy_m.group(1)) if sy_m else 1.0)
+        sy = 1.0 if SPHERICAL_RE.search(img_k) else (float(sy_m.group(1)) if sy_m else 1.0)
         flipX = 'flipX: true' in s
         is_draped = (
             img_k.startswith(('draped_', 'sofa_', 'chair_', 'lounge_', 'camp_draped_', 'camp_hung_', 'l6_'))
             or img_k.endswith('_v2')
+            or img_k.endswith('_hung')
             or 'hookX:' in s
             or 'edgeX:' in s
         )

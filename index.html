@@ -1168,10 +1168,16 @@
 
         <div id="quiz-options" class="grid gap-2"></div>
         <div id="quiz-follow-bar" class="hidden mt-3 pt-2.5 border-t border-dashed border-[#d4be98] space-y-2">
-          <button id="btn-quiz-share-unlock" type="button" class="w-full py-2 px-3 rounded-xl bg-[#eefaf5] active:bg-[#d8f3e8] border-2 border-[#4eb89c] text-[#1f6b56] text-xs font-black flex items-center justify-center gap-1.5 transition">
-            <span>📤</span>
-            <span>分享好友 · 免答题解锁</span>
-          </button>
+          <div id="quiz-quick-unlock-row" class="grid grid-cols-2 gap-2">
+            <button id="btn-quiz-share-unlock" type="button" class="w-full py-2 px-2 rounded-xl bg-[#eefaf5] active:bg-[#d8f3e8] border-2 border-[#4eb89c] text-[#1f6b56] text-[11.5px] font-black flex items-center justify-center gap-1 transition">
+              <span>📤</span>
+              <span>分享好友解锁</span>
+            </button>
+            <button id="btn-quiz-comment-unlock" type="button" class="w-full py-2 px-2 rounded-xl bg-[#fff6e0] active:bg-[#fde9bd] border-2 border-[#d99b26] text-[#7a4b0b] text-[11.5px] font-black flex items-center justify-center gap-1 transition">
+              <span>💬</span>
+              <span>笔记留言解锁</span>
+            </button>
+          </div>
           <button id="btn-quiz-follow-unlock" type="button" class="w-full py-2 px-3 rounded-xl bg-[#fff1ee] active:bg-[#fde2dc] border-2 border-[#e07a5f] text-[#b4432a] text-xs font-black flex items-center justify-center gap-1.5 transition">
             <span>📕</span>
             <span id="quiz-follow-btn-text">关注小红书作者 · 免答题解锁</span>
@@ -9891,7 +9897,8 @@
       function isValidLevelDraft(lvlId, d) {
         const lvl = LEVELS[lvlId];
         if (!lvl || !d || !Array.isArray(d.itemIds) || d.itemIds.length === 0) return false;
-        return d.itemIds.length < lvl.items.length;
+        const hasUnlock = (d.unlockedSlots || 5) > 5 || (Array.isArray(d.boxes) && d.boxes[2] && !d.boxes[2].locked);
+        return d.itemIds.length < lvl.items.length || hasUnlock;
       }
       function loadAllLevelDrafts() {
         try {
@@ -9935,7 +9942,9 @@
           if (state.screen !== 'game' || state.ended || !state.currentLevelId) return;
           const lvl = LEVELS[state.currentLevelId];
           if (!lvl) return;
-          const hasSortedAny = state.items.length < lvl.items.length
+          const hasUnlock = (state.unlockedSlots || 5) > 5 || (state.boxes[2] && !state.boxes[2].locked);
+          const hasSortedAny = hasUnlock
+            || state.items.length < lvl.items.length
             || state.slots.some(s => !!s)
             || state.boxes.some(b => b && !b.locked && ((b.count || 0) > 0 || (b.reserved || 0) > 0));
           if (!hasSortedAny) return;
@@ -13096,7 +13105,7 @@
             el.innerHTML = `
               <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/90 border border-[#c99b52] text-sm leading-none shadow-sm">🎓</span>
               <span class="text-[11px] font-black text-[#4a3018] mt-0.5 leading-tight">答题解锁</span>
-              <span class="text-[8.5px] font-bold text-[#8a5a1e] leading-tight">${isAuthorFollowed() ? '答题 / 分享' : '答题 / 分享 / 关注'}</span>
+              <span class="text-[8px] font-bold text-[#8a5a1e] leading-tight">${isAuthorFollowed() ? '答题/分享/留言' : '答题/分享/留言/关注'}</span>
             `;
             el.addEventListener('click', () => {
               sfx.init();
@@ -13105,12 +13114,14 @@
                 required: isDevMode() ? 1 : 5,
                 allowFollowUnlock: true,
                 onSuccess: () => {
+                  if (!state.boxes[idx] || !state.boxes[idx].locked) return;
                   const nextCat = popNextDistinctCat(idx);
                   state.boxes[idx] = nextCat ? { catId: nextCat.id, name: nextCat.name, count: 0, reserved: 0, total: nextCat.total, icon: nextCat.icon } : null;
-                  showToast('答题通关！已解锁第 3 个分类箱');
+                  showToast('解锁成功！已开启第 3 个分类箱');
                   pullFromSlotsToBoxes();
                   renderBoxes();
                   renderSlots();
+                  saveLevelDraft();
                   checkWin();
                 }
               });
@@ -13172,9 +13183,11 @@
                 required: isDevMode() ? 1 : 3,
                 allowFollowUnlock: true,
                 onSuccess: () => {
+                  if (state.unlockedSlots >= 7) return;
                   state.unlockedSlots = Math.min(7, state.unlockedSlots + 1);
-                  showToast('答对了！已解锁额外临时槽位');
+                  showToast('解锁成功！已额外开启 1 个临时槽位');
                   renderSlots();
+                  saveLevelDraft();
                 }
               });
             });
@@ -14534,10 +14547,16 @@
           sfx.play('nice');
           markAuthorFollowed();
           const cb = _pendingFollowUnlockCb;
+          const activeMatch = !!(quizSession && quizSession.onSuccess === cb);
           closeAuthorModal();
-          if (typeof voice !== 'undefined' && voice) voice.stop();
-          if (typeof closeEnglishQuiz === 'function') closeEnglishQuiz();
-          if (cb) cb();
+          if (activeMatch) {
+            consumeQuizUnlockOnce();
+          } else {
+            if (typeof voice !== 'undefined' && voice) voice.stop();
+            if (typeof closeEnglishQuiz === 'function') closeEnglishQuiz();
+            if (cb) cb();
+            saveLevelDraft();
+          }
         });
       }
       if (authorModal) {
@@ -14580,22 +14599,34 @@
         return '推荐一款超治愈的收纳寻物 + 美式英语小游戏《万物归位》！轻点归位超解压，还能顺便记美式词汇和短语～';
       }
 
-      function triggerGameShare(isWin, onShared) {
+      function triggerGameShare(isWin, onShared, onCancel) {
         sfx.init();
         const text = getShareSummary(isWin);
+        let settled = false;
         const doneShare = function () {
+          if (settled) return;
+          settled = true;
           if (typeof onShared === 'function') onShared();
+        };
+        const cancelShare = function () {
+          if (settled) return;
+          settled = true;
+          if (typeof onCancel === 'function') onCancel();
         };
         const mt = (typeof window !== 'undefined' && window.xhs && window.xhs.miniTool) ? window.xhs.miniTool : null;
         if (mt && typeof mt.share === 'function') {
           try {
             mt.share({
+              type: 'card',
               success: function () {
-                showToast('已分享给好友！');
+                showToast('已拉起小红书分享！');
                 doneShare();
               },
-              fail: function () {
-                copyTextWithFallback(text, '已复制分享文案，发给好友一起来玩吧！');
+              fail: function (err) {
+                const msg = (err && err.errCode === 15503)
+                  ? '今日原生分享已达上限，已复制分享文案发给好友即可！'
+                  : '已复制分享文案，发给好友一起来玩吧！';
+                copyTextWithFallback(text, msg);
                 doneShare();
               }
             });
@@ -14611,7 +14642,8 @@
             doneShare();
           }).catch(function (err) {
             if (err && err.name === 'AbortError') {
-              if (typeof onShared === 'function') showToast('已取消分享，可继续答题或重新分享解锁');
+              if (typeof onShared === 'function') showToast('已取消分享，可继续答题或选择其他方式解锁');
+              cancelShare();
               return;
             }
             copyTextWithFallback(text, '已复制分享文案，发给好友一起来玩吧！');
@@ -14623,18 +14655,21 @@
         doneShare();
       }
 
-      function triggerXhsComment(customText, includeWinSnapshot) {
+      function triggerXhsComment(customText, includeWinSnapshot, snapExtra, customCopyHint) {
         sfx.init();
         const lvl = LEVELS[state.currentLevelId] || { id: state.currentLevelId, title: '' };
         const stars = includeWinSnapshot ? calcLevelStars(state.currentLevelId, state.seconds) : 0;
         const commentText = customText || getShareSummary(true);
-        const copyHint = includeWinSnapshot ? '已复制战绩评论文案，去小红书评论区粘贴即可发布！' : '已复制留言文案，去小红书评论区粘贴即可留言！';
+        const copyHint = customCopyHint || (includeWinSnapshot ? '已复制战绩评论文案，去小红书评论区粘贴即可发布！' : '已复制留言文案，去小红书评论区粘贴即可留言！');
         const mt = (typeof window !== 'undefined' && window.xhs && window.xhs.miniTool) ? window.xhs.miniTool : null;
         if (mt && typeof mt.interactionOpenApi === 'function') {
           const openComment = function (filePath) {
-            const snap = includeWinSnapshot
-              ? { levelId: lvl.id, seconds: state.seconds, stars: stars }
-              : { levelId: lvl.id, source: 'author_modal' };
+            const snap = Object.assign(
+              includeWinSnapshot
+                ? { levelId: lvl.id, seconds: state.seconds, stars: stars }
+                : { levelId: lvl.id, source: 'author_modal' },
+              snapExtra || {}
+            );
             const payload = {
               action: 'post_comment',
               content: commentText,
@@ -15142,24 +15177,63 @@
       }
 
       const quizFollowBar = document.getElementById('quiz-follow-bar');
+      const quizQuickUnlockRow = document.getElementById('quiz-quick-unlock-row');
       const btnQuizShareUnlock = document.getElementById('btn-quiz-share-unlock');
+      const btnQuizCommentUnlock = document.getElementById('btn-quiz-comment-unlock');
       const btnQuizFollowUnlock = document.getElementById('btn-quiz-follow-unlock');
       const quizFollowBtnText = document.getElementById('quiz-follow-btn-text');
+
+      function setQuickUnlockButtonsDisabled(disabled) {
+        if (btnQuizShareUnlock) btnQuizShareUnlock.disabled = !!disabled;
+        if (btnQuizCommentUnlock) btnQuizCommentUnlock.disabled = !!disabled;
+      }
+
+      function consumeQuizUnlockOnce() {
+        if (!quizSession || quizSession.consumed) return false;
+        quizSession.consumed = true;
+        setQuickUnlockButtonsDisabled(true);
+        const cb = quizSession.onSuccess;
+        if (voice) voice.stop();
+        closeEnglishQuiz();
+        if (cb) cb();
+        saveLevelDraft();
+        return true;
+      }
+
       if (btnQuizShareUnlock) {
         btnQuizShareUnlock.addEventListener('click', function () {
-          if (!quizSession || !quizSession.allowShareUnlock) return;
-          const cb = quizSession.onSuccess;
-          triggerGameShare(false, function () {
-            sfx.play('nice');
-            if (voice) voice.stop();
-            closeEnglishQuiz();
-            if (cb) cb();
-          });
+          if (!quizSession || !quizSession.allowShareUnlock || quizSession.consumed) return;
+          setQuickUnlockButtonsDisabled(true);
+          triggerGameShare(
+            false,
+            function () {
+              sfx.play('nice');
+              consumeQuizUnlockOnce();
+            },
+            function () {
+              if (quizSession && !quizSession.consumed) setQuickUnlockButtonsDisabled(false);
+            }
+          );
+        });
+      }
+      if (btnQuizCommentUnlock) {
+        btnQuizCommentUnlock.addEventListener('click', function () {
+          if (!quizSession || !quizSession.allowCommentUnlock || quizSession.consumed) return;
+          sfx.play('nice');
+          if (!consumeQuizUnlockOnce()) return;
+          const lvl = LEVELS[state.currentLevelId] || { id: state.currentLevelId, title: '' };
+          const draftComment = `我在《万物归位》玩第 ${lvl.id} 关「${lvl.title}」来打卡啦！边整理边学美式英语超解压～`;
+          triggerXhsComment(
+            draftComment,
+            false,
+            { action: 'unlock_comment', levelId: lvl.id },
+            '已为你解锁 1 次！留言文案已复制，去小红书评论区粘贴即可发布～'
+          );
         });
       }
       if (btnQuizFollowUnlock) {
         btnQuizFollowUnlock.addEventListener('click', function () {
-          if (!quizSession || !quizSession.allowFollowUnlock || isAuthorFollowed()) return;
+          if (!quizSession || !quizSession.allowFollowUnlock || quizSession.consumed || isAuthorFollowed()) return;
           sfx.init();
           openAuthorModal(quizSession.onSuccess);
         });
@@ -15169,15 +15243,18 @@
       function openEnglishQuiz({ title, required, onSuccess, customPool, quizType, allowFollowUnlock }) {
         if (state.quizOpen) return;
         state.quizOpen = true;
-        const canShareUnlock = !!allowFollowUnlock;
+        const canQuickUnlock = !!allowFollowUnlock;
         const canFollowUnlock = !!allowFollowUnlock && !isAuthorFollowed();
-        quizSession = { title, required, solved: 0, onSuccess, customPool: customPool || null, quizType: quizType || null, allowShareUnlock: canShareUnlock, allowFollowUnlock: canFollowUnlock, usedInSession: new Set(), locked: false, timer: null };
+        quizSession = { title, required, solved: 0, onSuccess, customPool: customPool || null, quizType: quizType || null, allowShareUnlock: canQuickUnlock, allowCommentUnlock: canQuickUnlock, allowFollowUnlock: canFollowUnlock, consumed: false, usedInSession: new Set(), locked: false, timer: null };
+        setQuickUnlockButtonsDisabled(false);
         quizTitleEl.textContent = title;
         const quizCollectTip = document.getElementById('quiz-collect-tip');
         if (quizCollectTip) quizCollectTip.classList.toggle('hidden', !allowFollowUnlock);
         if (quizFollowBar) {
-          quizFollowBar.classList.toggle('hidden', !(canShareUnlock || canFollowUnlock));
-          if (btnQuizShareUnlock) btnQuizShareUnlock.classList.toggle('hidden', !canShareUnlock);
+          quizFollowBar.classList.toggle('hidden', !(canQuickUnlock || canFollowUnlock));
+          if (quizQuickUnlockRow) quizQuickUnlockRow.classList.toggle('hidden', !canQuickUnlock);
+          if (btnQuizShareUnlock) btnQuizShareUnlock.classList.toggle('hidden', !canQuickUnlock);
+          if (btnQuizCommentUnlock) btnQuizCommentUnlock.classList.toggle('hidden', !canQuickUnlock);
           if (btnQuizFollowUnlock) btnQuizFollowUnlock.classList.toggle('hidden', !canFollowUnlock);
           if (quizFollowBtnText) {
             quizFollowBtnText.textContent = '关注小红书作者 · 免答题解锁';
@@ -15365,10 +15442,8 @@
           scheduleQuizAdvance(560, 1800, () => {
             if (!quizSession) return;
             if (done) {
-              const cb = quizSession.onSuccess;
-              closeEnglishQuiz();
               sfx.play('nice');
-              if (cb) cb();
+              consumeQuizUnlockOnce();
             } else {
               renderNextQuizQuestion();
             }
@@ -15402,17 +15477,19 @@
             required: isDevMode() ? 1 : 3,
             allowFollowUnlock: true,
             onSuccess: () => {
-              state.unlockedSlots += 1;
+              if (state.unlockedSlots >= 7) return;
+              state.unlockedSlots = Math.min(7, state.unlockedSlots + 1);
               state.ended = false;
               resultModal.classList.add('hidden');
               renderSlots();
+              saveLevelDraft();
               state.timerId = setInterval(() => {
                 if (!state.ended && !state.quizOpen && state.screen === 'game') {
                   state.seconds += 1;
                   timerEl.textContent = fmtTime(state.seconds);
                 }
               }, 1000);
-              showToast('答题复活成功！已解锁额外槽位');
+              showToast('复活成功！已额外解锁 1 个临时槽位');
             }
           });
         }
@@ -16247,7 +16324,39 @@
       syncXhsSafeArea();
       window.addEventListener('resize', function () { resizeCanvas(); syncXhsSafeArea(); });
       window.addEventListener('orientationchange', function () { setTimeout(function () { resizeCanvas(); syncXhsSafeArea(); }, 180); });
-      window.onload = () => switchScreen('lobby');
+      let _snapshotResumed = false;
+      function tryResumeFromLaunchSnapshot(launchOpts) {
+        if (_snapshotResumed) return true;
+        try {
+          const rawInfo = launchOpts && (launchOpts.miniToolSnapshotInfo || (launchOpts.query && launchOpts.query.miniToolSnapshotInfo));
+          if (!rawInfo) return false;
+          const snap = (typeof rawInfo === 'string') ? JSON.parse(rawInfo) : rawInfo;
+          if (snap && snap.action === 'unlock_comment' && snap.levelId && getLevelDraft(snap.levelId) && isLevelPlayable(snap.levelId)) {
+            _snapshotResumed = true;
+            switchScreen('game');
+            startLevel(snap.levelId);
+            showToast('留言打卡成功！已恢复你的关卡与解锁状态 ✨');
+            return true;
+          }
+        } catch (_) {}
+        return false;
+      }
+      window.onload = () => {
+        const lo = (typeof window !== 'undefined' && window.xhs) ? window.xhs.launchOptions : null;
+        if (tryResumeFromLaunchSnapshot(lo)) return;
+        switchScreen('lobby');
+        const mt = (typeof window !== 'undefined' && window.xhs && window.xhs.miniTool) ? window.xhs.miniTool : null;
+        if (mt && typeof mt.getLaunchOptions === 'function') {
+          try {
+            const p = mt.getLaunchOptions();
+            if (p && typeof p.then === 'function') {
+              p.then((res) => {
+                if (state && state.screen === 'lobby') tryResumeFromLaunchSnapshot(res);
+              }).catch(() => {});
+            }
+          } catch (_) {}
+        }
+      };
 
       // Silently preload the resolved next/active level assets on home screen
       setTimeout(() => preloadLevelAssets(resolveHomePlayLevelId(state.currentLevelId)), 350);

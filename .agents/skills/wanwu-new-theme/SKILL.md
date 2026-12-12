@@ -1,0 +1,95 @@
+---
+name: wanwu-new-theme
+description: >-
+  End-to-end 6-stage SOP for adding a new 6-level chapter/theme in 《万物归位》:
+  sprite reuse discovery, GDD-aligned spec validation, 1376x688 BG/sheet preprocessing
+  with offline pre-baked variants, 2.5D surface calibration, anti-micro-overlap fixing (Gate 8D),
+  and final verification.
+---
+
+# 《万物归位》新主题开发标准流 (v5.8+ · GDD 对齐版)
+
+每次新增一个 6 关主题（`2★ / 3★ / 4★` × 2 组），严格按以下 6 个阶段推进，并确保与《完整游戏策划案与工程规范》第三/四/五/六章 100% 一致：
+
+---
+
+## 阶段一：复用盘点与 Spec 预审（写代码前先对齐红线）
+1. **盘点可复用精灵与当前包体预算**：
+   ```bash
+   python3 scripts/prep_theme_assets.py --catalog --query <关键词...>
+   ```
+   - 优先复用现有 470+ 精灵（必须沿用原规范分类与宽幅关基准 `w%`）；控制每章全新手绘原图 **≤ 20 张**，`wanwu-guiwei-minitool.zip` 必须 `≤ 10.00 MiB`。
+   - **变体预烘焙铁律（严禁使用 `COLOR_VARIANTS` 运行时变色）**：保持 `const COLOR_VARIANTS = {};`，同款换色变体必须在 Spec 的 `prebaked_variants` 中声明，构建前由工具**离线预烘焙为独立透明 PNG**（每张在 160px 图集中仅约 `6.5 KB`）。
+2. **编写 `scripts/themeN_<key>_spec.json`**（格式参考 `scripts/theme9_market_spec.json`）：
+   - 支持 `sprite_sheet` / `sprite_sheets`、`bg_options`、`hollow_hole_items`、`prebaked_variants`、`new_vocab`、`levels`。
+   - **品类与词库红线（Gate 2C/2D + Gate 5）**：
+     - 独立品类数：**`2★ ≥ 9`、`3★ ≥ 10`、`4★ ≥ 11`**，硬上限 **`≤ 15` 类**；
+     - 禁止复合类（`A 与 B`）、抽象兜底类（`大件摆件 / 时尚配饰 / 复古玩具 / 小物件`）与同关近亲冲突（`plush×toy_dino`、`can×tropical_drink`、`snack×park_snack`、`cups×mug`、`book×pic_book` 等）；辨识度高的单品（如香水/皮带/猫爬架等）直接**单品直呼其名**，不引入冷僻词；
+     - 每词条必须为**纯美式英语首字母大写（Title Case）+ General American IPA**（零英式拼写/RP 音标）并确保 **100% 有道 `type=2` 发音覆盖**。
+3. **跑零代码 Spec 预检**：
+   ```bash
+   python3 scripts/prep_theme_assets.py --verify-spec scripts/themeN_<key>_spec.json
+   ```
+   - 确认 `0` 处 Gate 2B 串类、Gate 2C 近亲冲突、Gate 2D 下限/上限违规、Gate 5 英式用词/RP 音标/Title Case 异常及体积超标。
+
+---
+
+## 阶段二：GDD 防穿模友好生图与拼版规范
+1. **底图（6 张 `1376×688` / AR 2.00）硬红线**：
+   - **严格 38°–45° 高俯角平行斜轴等轴测**：严禁正面一点透视、左右对称门柱或 `0°` 水平横摆柜台；顶部天空/后墙死区 **`≤ 25%`**，确保 **`≥ 72%–78%`** 为平整宽敞承载面且全画幅满铺零白边。
+   - **材质随场景差异化**：严禁千篇一律全用木架（按地貌选用瓷砖、不锈钢、石阶、藤编、彩绘货架等）。
+   - **单关 Hero Anchor（1–2 处固定地标锚点）**：每张底图内置 1–2 个强辨识度大型固定地标区分关卡；空场景严禁出现人物、文字、LOGO 或可拾取小杂物，采用低对比轻细线平涂退后（目标亮度 **`72%–79%`**、饱和度 **`30%–42%`**）。
+   - **隔板与容器尺寸**：每屏 2–3 件主家具，承重隔板**单格净高 ≥ 画高 18%** 且进深完整承托 `w=3.6%–4.8%` 物品；优先开放 2 层大间距架台与干净地板，少用密格玻璃立板柜。
+2. **新精灵拼版（纯白底 `4×3` / `4×4` 网格）**：
+   - 使用暖墨棕 `#321c11` 粗墨线与统一白底构图；带封闭内孔（杯耳、绳圈、空心项圈扣）的条目写入 `hollow_hole_items`。
+
+---
+
+## 阶段三：一键批量预处理与双检查出图
+```bash
+python3 scripts/prep_theme_assets.py --spec scripts/themeN_<key>_spec.json \
+  --raw-dir raw_themeN --style l25 --grid-dir /tmp/sg --contact-sheet /tmp/sg/themeN_sheet.jpg
+```
+- 自动完成 `1376×688` 裁切调色与亮度/饱和度统计、5% 坐标网格出图、纯白泛洪去底 + 内孔去白 + 连通域碎点清理（Gate 7）、**切片 MD5 重复图检测**、`prebaked_variants` 离线预烘焙独立 PNG 变体生成，以及透明棋盘格拼版预览。
+- 查看 `/tmp/sg/themeN_sheet.jpg` 确认零白洞、零白边、无重复切片、无断臂碎点。
+
+---
+
+## 阶段四：写入 `index.html` 与 2.5D 承重面校准
+1. 在 `index.html` 注册 `ASSETS_SRC`（带当前版本 `?v=X.Y.Z`，保持 `COLOR_VARIANTS = {}`）、`ITEM_EN_MAP / ITEM_IPA_MAP / ITEM_PHRASE_MAP`、`CAT_EN_MAP`、`LEVEL_LIST_META` 与 6 关 `LEVELS` 数据：
+   - **宽幅关必配开关**：显式写 `allowPan: true, allowPinchZoom: true, worldWidthRatio: 1.9`；
+   - **尺寸与混排**：保留每关 2–3 类 `XL/L` 底层大件（`5.2%–8.8%`、8–14 件、低 `z` 露头 `≥ 45%`），细长竖图 `w ≤ 3.2%`，站姿 `_stand` 与躺姿 `_lying` 按 400×540 对角线体长比 `≤ 1.35x` 对齐；同一精灵有兄弟/双态变体且单关 `≥ 4` 件时 **50/50 混排**；
+   - **摆放常识与 4 层景深**：无包装/裸露食物**严禁落地**（仅限 `elevated_zones`）；直立件角度 `±5°` 内，扁平/手持件 **`±15°–55°` 宽角度散落 + 50% `flipX` 镜像**，严守 `墙面挂件(z=5) < 90°搭挂(z=16-18) < 台面静物(z=20-24) < 前景地面`。
+2. 参考 `wanwu-surface-grounding` 技能配置 `scripts/level_surfaces.json`，运行：
+   ```bash
+   python3 scripts/surface_grounding.py fix --levels <id1 id2 ...> --rebalance-z
+   ```
+
+---
+
+## 阶段五：微遮挡清理 + 离线掩码 + 双视图视觉验收
+1. **自动消除 `0.5%–9.0%` 临界微遮挡（保原星级）**：
+   ```bash
+   python3 scripts/fix_overlaps.py --levels <id1 id2 ...>
+   ```
+2. **刷新 32×32 离线像素掩码**：
+   ```bash
+   python3 scripts/gen_sprite_masks.py
+   ```
+3. **双视图与 4× 锚点验收**：
+   ```bash
+   python3 scripts/surface_grounding.py render --levels <id1 id2 ...> --overlay --out /tmp/sg
+   ```
+   若本主题新增或修改了 `draped_edge_*` 90° 边缘搭挂件，必须同步运行 `python3 scripts/audit_anchors.py` 检查 `/tmp/audit_edges_empty_4x.jpg`。
+
+---
+
+## 阶段六：一键全量验收与按需发包
+1. 运行只读全检流水线（必须全绿 0 失败）：
+   ```bash
+   python3 scripts/release_prep.py --verify-only
+   ```
+   依次校对：`sprite_masks` 1:1 覆盖、54+ 全关承重面 0 失败、`fix_overlaps --all --dry-run` 0 灰区、离线 Tailwind `missing=0`、以及 `validate_levels.py` 全量 Gate 1–9 + Gate 8D。
+2. 仅在用户明确要求发版/同步时执行：
+   - 更新 `LOBBY_SHOWCASE_PRESETS` 后运行 `python3 scripts/gen_lobby_previews.py --levels <showcase_id>`；
+   - 运行 `python3 scripts/release_prep.py --bump minor`（**新增 6 关主题必升 `MINOR`，同时确保新图/改图 `ASSETS_SRC` 的 `?v=X.Y.Z` 同步新版本**）并按需 `git push`。
