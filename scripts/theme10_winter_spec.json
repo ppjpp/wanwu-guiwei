@@ -1,0 +1,361 @@
+{
+  "theme": {
+    "key": "winter",
+    "name": "暖冬雪国",
+    "icon": "❄️",
+    "levels": [55, 56, 57, 58, 59, 60],
+    "showcase_level": 55
+  },
+  "sprite_sheet": {
+    "raw_file": "raw_theme10/win_sprites_sheet.png",
+    "cols": 4,
+    "rows": 3,
+    "order": [
+      "win_snowboard", "win_sled", "win_firewood", "win_wreath",
+      "win_pinecone", "win_ice_skates", "win_earmuffs_pink", "win_snowman",
+      "win_mittens_red", "win_hot_cocoa", "win_gingerbread", "win_candle"
+    ]
+  },
+  "hollow_hole_items": [
+    "win_wreath",
+    "win_earmuffs_pink",
+    "win_hot_cocoa"
+  ],
+  "new_bgs": {
+    "win_cabin_wide": "assets/bg/win_cabin_wide.jpg",
+    "win_ski_wide": "assets/bg/win_ski_wide.jpg",
+    "win_rink_wide": "assets/bg/win_rink_wide.jpg",
+    "win_cocoa_wide": "assets/bg/win_cocoa_wide.jpg",
+    "win_workshop_wide": "assets/bg/win_workshop_wide.jpg",
+    "win_terrace_wide": "assets/bg/win_terrace_wide.jpg"
+  },
+  "bg_options": {
+    "win_cabin_wide": { "crop": "center", "style": "none" },
+    "win_ski_wide": { "crop": "center", "style": "none" },
+    "win_rink_wide": { "crop": "center", "style": "none" },
+    "win_cocoa_wide": { "crop": "center", "style": "none" },
+    "win_workshop_wide": { "crop": "center", "style": "none" },
+    "win_terrace_wide": { "crop": "center", "style": "none" }
+  },
+  "new_sprites": {
+    "win_snowboard": "assets/sprites/win_snowboard.png",
+    "win_sled": "assets/sprites/win_sled.png",
+    "win_firewood": "assets/sprites/win_firewood.png",
+    "win_wreath": "assets/sprites/win_wreath.png",
+    "win_pinecone": "assets/sprites/win_pinecone.png",
+    "win_ice_skates": "assets/sprites/win_ice_skates.png",
+    "win_earmuffs_pink": "assets/sprites/win_earmuffs_pink.png",
+    "win_snowman": "assets/sprites/win_snowman.png",
+    "win_mittens_red": "assets/sprites/win_mittens_red.png",
+    "win_hot_cocoa": "assets/sprites/win_hot_cocoa.png",
+    "win_gingerbread": "assets/sprites/win_gingerbread.png",
+    "win_candle": "assets/sprites/win_candle.png"
+  },
+  "prebaked_variants": {
+    "win_snowboard_coral": {
+      "base": "win_snowboard",
+      "dst": "assets/sprites/win_snowboard_coral.png",
+      "hue_deg": 155,
+      "sat_scale": 1.05,
+      "val_scale": 1.0
+    },
+    "win_sled_pine": {
+      "base": "win_sled",
+      "dst": "assets/sprites/win_sled_pine.png",
+      "hue_deg": 115,
+      "sat_scale": 0.90,
+      "val_scale": 0.96
+    },
+    "win_pinecone_gold": {
+      "base": "win_pinecone",
+      "dst": "assets/sprites/win_pinecone_gold.png",
+      "hue_deg": 18,
+      "sat_scale": 1.15,
+      "val_scale": 1.18
+    },
+    "win_ice_skates_pink": {
+      "base": "win_ice_skates",
+      "dst": "assets/sprites/win_ice_skates_pink.png",
+      "hue_deg": 145,
+      "sat_scale": 1.05,
+      "val_scale": 1.0
+    },
+    "win_earmuffs_mint": {
+      "base": "win_earmuffs_pink",
+      "dst": "assets/sprites/win_earmuffs_mint.png",
+      "hue_deg": 170,
+      "sat_scale": 0.95,
+      "val_scale": 1.02
+    },
+    "win_mittens_blue": {
+      "base": "win_mittens_red",
+      "dst": "assets/sprites/win_mittens_blue.png",
+      "hue_deg": 205,
+      "sat_scale": 0.95,
+      "val_scale": 1.0
+    },
+    "win_candle_sage": {
+      "base": "win_candle",
+      "dst": "assets/sprites/win_candle_sage.png",
+      "hue_deg": 95,
+      "sat_scale": 0.90,
+      "val_scale": 0.98
+    },
+    "win_snowman_blue": {
+      "base": "win_snowman",
+      "dst": "assets/sprites/win_snowman_blue.png",
+      "hue_deg": 205,
+      "sat_scale": 0.95,
+      "val_scale": 1.0
+    }
+  },
+  "new_vocab": [
+    { "sprite": "win_snowboard", "cat": "snowboard", "w": 7.8, "zh": "冰蓝滑雪板", "en": "Snowboard", "ipa": "/ˈsnoʊ.bɔːrd/", "phrase_en": "carve down on a snowboard", "phrase_zh": "踩着单板滑下雪坡", "youdao_http": 200 },
+    { "sprite": "win_snowboard_coral", "cat": "snowboard", "w": 7.8, "zh": "珊瑚滑雪板", "en": "Snowboard", "ipa": "/ˈsnoʊ.bɔːrd/", "phrase_en": "carve down on a snowboard", "phrase_zh": "踩着单板滑下雪坡", "youdao_http": 200 },
+    { "sprite": "win_sled", "cat": "sled", "w": 7.6, "zh": "红木雪橇", "en": "Sled", "ipa": "/sled/", "phrase_en": "ride the wooden sled", "phrase_zh": "乘着木雪橇滑行", "youdao_http": 200 },
+    { "sprite": "win_sled_pine", "cat": "sled", "w": 7.6, "zh": "松绿雪橇", "en": "Sled", "ipa": "/sled/", "phrase_en": "ride the wooden sled", "phrase_zh": "乘着木雪橇滑行", "youdao_http": 200 },
+    { "sprite": "win_firewood", "cat": "firewood", "w": 6.0, "zh": "壁炉木柴", "en": "Firewood", "ipa": "/ˈfaɪr.wʊd/", "phrase_en": "stack the dry firewood", "phrase_zh": "码好干燥的木柴", "youdao_http": 200 },
+    { "sprite": "win_wreath", "cat": "wreath", "w": 5.6, "zh": "松枝花环", "en": "Wreath", "ipa": "/riːθ/", "phrase_en": "hang a pine wreath", "phrase_zh": "挂上松枝花环", "youdao_http": 200 },
+    { "sprite": "win_pinecone", "cat": "pinecone", "w": 3.6, "zh": "大松果", "en": "Pinecone", "ipa": "/ˈpaɪn.koʊn/", "phrase_en": "collect a brown pinecone", "phrase_zh": "捡起一颗大松果", "youdao_http": 200 },
+    { "sprite": "win_pinecone_gold", "cat": "pinecone", "w": 3.6, "zh": "霜金松果", "en": "Pinecone", "ipa": "/ˈpaɪn.koʊn/", "phrase_en": "collect a brown pinecone", "phrase_zh": "捡起一颗大松果", "youdao_http": 200 },
+    { "sprite": "win_ice_skates", "cat": "ice_skates", "w": 4.8, "zh": "冰蓝溜冰鞋", "en": "Ice Skates", "ipa": "/ˈaɪs skeɪts/", "phrase_en": "lace up your ice skates", "phrase_zh": "系紧溜冰鞋鞋带", "youdao_http": 200 },
+    { "sprite": "win_ice_skates_pink", "cat": "ice_skates", "w": 4.8, "zh": "粉彩溜冰鞋", "en": "Ice Skates", "ipa": "/ˈaɪs skeɪts/", "phrase_en": "lace up your ice skates", "phrase_zh": "系紧溜冰鞋鞋带", "youdao_http": 200 },
+    { "sprite": "win_earmuffs_pink", "cat": "earmuffs", "w": 4.2, "zh": "粉毛绒耳罩", "en": "Earmuffs", "ipa": "/ˈɪr.mʌfs/", "phrase_en": "wear soft fluffy earmuffs", "phrase_zh": "戴上软软的毛绒耳罩", "youdao_http": 200 },
+    { "sprite": "win_earmuffs_mint", "cat": "earmuffs", "w": 4.2, "zh": "薄荷耳罩", "en": "Earmuffs", "ipa": "/ˈɪr.mʌfs/", "phrase_en": "wear soft fluffy earmuffs", "phrase_zh": "戴上软软的毛绒耳罩", "youdao_http": 200 },
+    { "sprite": "win_snowman", "cat": "snowman", "w": 4.2, "zh": "红帽小雪人", "en": "Snowman", "ipa": "/ˈsnoʊ.mæn/", "phrase_en": "build a cute snowman", "phrase_zh": "堆一个可爱小雪人", "youdao_http": 200 },
+    { "sprite": "win_snowman_blue", "cat": "snowman", "w": 4.2, "zh": "冰蓝小雪人", "en": "Snowman", "ipa": "/ˈsnoʊ.mæn/", "phrase_en": "build a cute snowman", "phrase_zh": "堆一个可爱小雪人", "youdao_http": 200 },
+    { "sprite": "win_mittens_red", "cat": "mittens", "w": 4.0, "zh": "红棉手套", "en": "Mittens", "ipa": "/ˈmɪt.ənz/", "phrase_en": "put on warm mittens", "phrase_zh": "戴上暖暖的棉手套", "youdao_http": 200 },
+    { "sprite": "win_mittens_blue", "cat": "mittens", "w": 4.0, "zh": "蓝棉手套", "en": "Mittens", "ipa": "/ˈmɪt.ənz/", "phrase_en": "put on warm mittens", "phrase_zh": "戴上暖暖的棉手套", "youdao_http": 200 },
+    { "sprite": "win_hot_cocoa", "cat": "hot_cocoa", "w": 3.8, "zh": "热可可", "en": "Hot Cocoa", "ipa": "/ˌhɑːt ˈkoʊ.koʊ/", "phrase_en": "sip warm hot cocoa", "phrase_zh": "喝一口热乎乎的可可", "youdao_http": 200 },
+    { "sprite": "win_gingerbread", "cat": "gingerbread", "w": 3.8, "zh": "姜饼人", "en": "Gingerbread", "ipa": "/ˈdʒɪn.dʒər.bred/", "phrase_en": "bake crisp gingerbread", "phrase_zh": "烤一块酥脆姜饼人", "youdao_http": 200 },
+    { "sprite": "win_candle", "cat": "candle", "w": 3.4, "zh": "琥珀香薰烛", "en": "Candle", "ipa": "/ˈkæn.dəl/", "phrase_en": "light a cozy candle", "phrase_zh": "点亮温馨香薰蜡烛", "youdao_http": 200 },
+    { "sprite": "win_candle_sage", "cat": "candle", "w": 3.4, "zh": "松绿香薰烛", "en": "Candle", "ipa": "/ˈkæn.dəl/", "phrase_en": "light a cozy candle", "phrase_zh": "点亮温馨香薰蜡烛", "youdao_http": 200 }
+  ],
+  "new_categories": {
+    "snowboard": { "name": "滑雪板", "label": "Snowboard", "ipa": "/ˈsnoʊ.bɔːrd/", "audio": "snowboard", "icon": "win_snowboard" },
+    "sled": { "name": "木质雪橇", "label": "Sled", "ipa": "/sled/", "audio": "sled", "icon": "win_sled" },
+    "firewood": { "name": "壁炉木柴", "label": "Firewood", "ipa": "/ˈfaɪr.wʊd/", "audio": "firewood", "icon": "win_firewood" },
+    "wreath": { "name": "松枝花环", "label": "Wreath", "ipa": "/riːθ/", "audio": "wreath", "icon": "win_wreath" },
+    "pinecone": { "name": "大松果", "label": "Pinecone", "ipa": "/ˈpaɪn.koʊn/", "audio": "pinecone", "icon": "win_pinecone" },
+    "ice_skates": { "name": "溜冰鞋", "label": "Ice Skates", "ipa": "/ˈaɪs skeɪts/", "audio": "ice skates", "icon": "win_ice_skates" },
+    "earmuffs": { "name": "毛绒耳罩", "label": "Earmuffs", "ipa": "/ˈɪr.mʌfs/", "audio": "earmuffs", "icon": "win_earmuffs_pink" },
+    "snowman": { "name": "雪人摆件", "label": "Snowman", "ipa": "/ˈsnoʊ.mæn/", "audio": "snowman", "icon": "win_snowman" },
+    "mittens": { "name": "连指棉手套", "label": "Mittens", "ipa": "/ˈmɪt.ənz/", "audio": "mittens", "icon": "win_mittens_red" },
+    "hot_cocoa": { "name": "热可可", "label": "Hot Cocoa", "ipa": "/ˌhɑːt ˈkoʊ.koʊ/", "audio": "hot cocoa", "icon": "win_hot_cocoa" },
+    "gingerbread": { "name": "姜饼点心", "label": "Gingerbread", "ipa": "/ˈdʒɪn.dʒər.bred/", "audio": "gingerbread", "icon": "win_gingerbread" },
+    "candle": { "name": "香薰蜡烛", "label": "Candle", "ipa": "/ˈkæn.dəl/", "audio": "candle", "icon": "win_candle" }
+  },
+  "gate2_rules_note": "Keep COLOR_VARIANTS = {}. Every reused sprite MUST keep its canonical category, standard w%, and Gate 2E unique box icon from L1-L54. Naked food/hot cocoa strictly on elevated zones only.",
+  "levels": [
+    {
+      "id": 55,
+      "title": "壁炉暖冬木屋",
+      "bg": "win_cabin_wide",
+      "target_stars": "2★",
+      "target_items": 92,
+      "xl_l_anchors": ["toy_giftbox_xl (XL 7.4%)", "cloth_1* (L 6.4%)", "kg_blanket* (L 6.2%)", "win_firewood (L 6.0%)"],
+      "hero_sprites": [
+        { "img": "win_firewood", "cat": "firewood", "w": 6.0 },
+        { "img": "win_pinecone", "cat": "pinecone", "w": 3.6 },
+        { "img": "win_pinecone_gold", "cat": "pinecone", "w": 3.6 },
+        { "img": "win_candle", "cat": "candle", "w": 3.4 },
+        { "img": "win_candle_sage", "cat": "candle", "w": 3.4 }
+      ],
+      "reuse_sprites": [
+        { "img": "kg_blanket", "cat": "blanket", "w": 6.2 },
+        { "img": "kg_blanket_pink", "cat": "blanket", "w": 6.2 },
+        { "img": "cloth_1", "cat": "cloth", "w": 6.4 },
+        { "img": "cloth_1_coral", "cat": "cloth", "w": 6.4 },
+        { "img": "cloth_1_mint", "cat": "cloth", "w": 6.4 },
+        { "img": "snow_vest", "cat": "cloth", "w": 6.3 },
+        { "img": "sock_red", "cat": "sock", "w": 3.6 },
+        { "img": "sock_green", "cat": "sock", "w": 3.6 },
+        { "img": "sock_blue", "cat": "sock", "w": 3.6 },
+        { "img": "thermos", "cat": "thermos", "w": 2.8 },
+        { "img": "thermos_red", "cat": "thermos", "w": 2.8 },
+        { "img": "plush_bear", "cat": "plush", "w": 5.2 },
+        { "img": "plush_bear_pink", "cat": "plush", "w": 5.2 },
+        { "img": "plush_bunny", "cat": "plush", "w": 4.1 },
+        { "img": "toy_giftbox_xl", "cat": "toy_gift", "w": 7.4 },
+        { "img": "toy_giftbox_open", "cat": "toy_gift", "w": 7.6 },
+        { "img": "book_open_blue", "cat": "book", "w": 5.12 },
+        { "img": "book_open_green", "cat": "book", "w": 5.12 }
+      ]
+    },
+    {
+      "id": 56,
+      "title": "雪山滑雪装备屋",
+      "bg": "win_ski_wide",
+      "target_stars": "3★",
+      "target_items": 112,
+      "xl_l_anchors": ["win_snowboard* (XL 7.8%)", "win_sled* (XL 7.6%)", "cardboard_box (XL 6.76%)", "snow_vest* (L 6.3%)"],
+      "hero_sprites": [
+        { "img": "win_snowboard", "cat": "snowboard", "w": 7.8 },
+        { "img": "win_snowboard_coral", "cat": "snowboard", "w": 7.8 },
+        { "img": "win_sled", "cat": "sled", "w": 7.6 },
+        { "img": "win_sled_pine", "cat": "sled", "w": 7.6 },
+        { "img": "win_mittens_red", "cat": "mittens", "w": 4.0 },
+        { "img": "win_mittens_blue", "cat": "mittens", "w": 4.0 },
+        { "img": "win_earmuffs_pink", "cat": "earmuffs", "w": 4.2 },
+        { "img": "win_earmuffs_mint", "cat": "earmuffs", "w": 4.2 }
+      ],
+      "reuse_sprites": [
+        { "img": "snow_goggles_orange", "cat": "goggles", "w": 4.4 },
+        { "img": "snow_goggles_blue", "cat": "goggles", "w": 4.4 },
+        { "img": "snow_boots_brown", "cat": "snow_boots", "w": 5.2 },
+        { "img": "snow_boots_white", "cat": "snow_boots", "w": 5.2 },
+        { "img": "snow_vest", "cat": "cloth", "w": 6.3 },
+        { "img": "snow_vest_coral", "cat": "cloth", "w": 6.3 },
+        { "img": "snow_vest_mustard", "cat": "cloth", "w": 6.3 },
+        { "img": "snow_vest_navy", "cat": "cloth", "w": 6.3 },
+        { "img": "snow_beanie", "cat": "hat", "w": 4.6 },
+        { "img": "camp_backpack", "cat": "backpack", "w": 5.8 },
+        { "img": "camp_backpack_blue", "cat": "backpack", "w": 5.8 },
+        { "img": "camp_backpack_red", "cat": "backpack", "w": 5.8 },
+        { "img": "thermos", "cat": "thermos", "w": 2.8 },
+        { "img": "thermos_red", "cat": "thermos", "w": 2.8 },
+        { "img": "cardboard_box", "cat": "box", "w": 6.76 },
+        { "img": "cardboard_box_open", "cat": "box", "w": 6.4 }
+      ]
+    },
+    {
+      "id": 57,
+      "title": "星光露天溜冰场",
+      "bg": "win_rink_wide",
+      "target_stars": "4★",
+      "target_items": 126,
+      "xl_l_anchors": ["win_sled* (XL 7.6%)", "cloth_1*/cloth_2 (L 6.4%)", "kg_blanket* (L 6.2%)"],
+      "hero_sprites": [
+        { "img": "win_ice_skates", "cat": "ice_skates", "w": 4.8 },
+        { "img": "win_ice_skates_pink", "cat": "ice_skates", "w": 4.8 },
+        { "img": "win_sled", "cat": "sled", "w": 7.6 },
+        { "img": "win_sled_pine", "cat": "sled", "w": 7.6 },
+        { "img": "win_earmuffs_pink", "cat": "earmuffs", "w": 4.2 },
+        { "img": "win_earmuffs_mint", "cat": "earmuffs", "w": 4.2 },
+        { "img": "win_mittens_red", "cat": "mittens", "w": 4.0 },
+        { "img": "win_mittens_blue", "cat": "mittens", "w": 4.0 },
+        { "img": "win_snowman", "cat": "snowman", "w": 4.2 },
+        { "img": "win_snowman_blue", "cat": "snowman", "w": 4.2 }
+      ],
+      "reuse_sprites": [
+        { "img": "cloth_1", "cat": "cloth", "w": 6.4 },
+        { "img": "cloth_1_coral", "cat": "cloth", "w": 6.4 },
+        { "img": "cloth_2", "cat": "cloth", "w": 6.4 },
+        { "img": "snow_beanie", "cat": "hat", "w": 4.6 },
+        { "img": "kg_blanket", "cat": "blanket", "w": 6.2 },
+        { "img": "kg_blanket_pink", "cat": "blanket", "w": 6.2 },
+        { "img": "adv_lantern", "cat": "adv_lantern_cat", "w": 3.5 },
+        { "img": "adv_lantern_teal", "cat": "adv_lantern_cat", "w": 3.5 },
+        { "img": "park_camera", "cat": "camera", "w": 3.8 },
+        { "img": "snack_cookie", "cat": "snack", "w": 4.1 },
+        { "img": "snack_choco", "cat": "snack", "w": 4.1 },
+        { "img": "snack_nuts", "cat": "snack", "w": 4.3 },
+        { "img": "park_snow_globe", "cat": "souvenir", "w": 3.7 },
+        { "img": "thermos", "cat": "thermos", "w": 2.8 },
+        { "img": "thermos_red", "cat": "thermos", "w": 2.8 }
+      ]
+    },
+    {
+      "id": 58,
+      "title": "暖冬热可可吧",
+      "bg": "win_cocoa_wide",
+      "target_stars": "2★",
+      "target_items": 92,
+      "xl_l_anchors": ["cardboard_box (XL 6.76%)", "win_firewood (L 6.0%)", "mkt_bread (L 6.0%)", "kg_apron* (L 5.4-5.6%)"],
+      "hero_sprites": [
+        { "img": "win_hot_cocoa", "cat": "hot_cocoa", "w": 3.8 },
+        { "img": "win_gingerbread", "cat": "gingerbread", "w": 3.8 },
+        { "img": "win_firewood", "cat": "firewood", "w": 6.0 }
+      ],
+      "reuse_sprites": [
+        { "img": "mkt_cake", "cat": "bakery", "w": 4.4 },
+        { "img": "mkt_bread", "cat": "bakery", "w": 6.0 },
+        { "img": "mkt_honey", "cat": "honey", "w": 3.8 },
+        { "img": "snack_cookie", "cat": "snack", "w": 4.1 },
+        { "img": "snack_choco", "cat": "snack", "w": 4.1 },
+        { "img": "snack_nuts", "cat": "snack", "w": 4.3 },
+        { "img": "kit_teapot", "cat": "kitchenware", "w": 4.7 },
+        { "img": "kit_bowl", "cat": "kitchenware", "w": 4.4 },
+        { "img": "kg_apron", "cat": "apron", "w": 5.6 },
+        { "img": "kg_apron_pink", "cat": "apron", "w": 5.4 },
+        { "img": "kg_apron_mint", "cat": "apron", "w": 5.4 },
+        { "img": "cardboard_box", "cat": "box", "w": 6.76 },
+        { "img": "cardboard_box_open", "cat": "box", "w": 6.4 },
+        { "img": "paper_bag", "cat": "paper_bag", "w": 4.1 }
+      ]
+    },
+    {
+      "id": 59,
+      "title": "雪镇礼物手作坊",
+      "bg": "win_workshop_wide",
+      "target_stars": "3★",
+      "target_items": 112,
+      "xl_l_anchors": ["toy_giftbox_xl* (XL 7.4%)", "mkt_package (XL 7.2%)", "cardboard_box (XL 6.76%)", "win_wreath (L 5.6%)"],
+      "hero_sprites": [
+        { "img": "win_wreath", "cat": "wreath", "w": 5.6 },
+        { "img": "win_pinecone", "cat": "pinecone", "w": 3.6 },
+        { "img": "win_pinecone_gold", "cat": "pinecone", "w": 3.6 },
+        { "img": "win_candle", "cat": "candle", "w": 3.4 },
+        { "img": "win_candle_sage", "cat": "candle", "w": 3.4 },
+        { "img": "win_snowman", "cat": "snowman", "w": 4.2 },
+        { "img": "win_snowman_blue", "cat": "snowman", "w": 4.2 }
+      ],
+      "reuse_sprites": [
+        { "img": "toy_giftbox_xl", "cat": "toy_gift", "w": 7.4 },
+        { "img": "toy_giftbox_xl_mint", "cat": "toy_gift", "w": 7.4 },
+        { "img": "toy_giftbox_open", "cat": "toy_gift", "w": 7.6 },
+        { "img": "toy_giftbox_open_mint", "cat": "toy_gift", "w": 7.6 },
+        { "img": "mkt_package", "cat": "package", "w": 7.2 },
+        { "img": "mkt_package_flat", "cat": "package", "w": 6.4 },
+        { "img": "mkt_letter", "cat": "letter", "w": 4.4 },
+        { "img": "mkt_letter_open", "cat": "letter", "w": 4.0 },
+        { "img": "kg_scissors", "cat": "art", "w": 3.6 },
+        { "img": "kg_colored_paper", "cat": "art", "w": 5.0 },
+        { "img": "kg_glue_stick", "cat": "art", "w": 3.1 },
+        { "img": "plush_bear", "cat": "plush", "w": 5.2 },
+        { "img": "plush_bear_mint", "cat": "plush", "w": 5.2 },
+        { "img": "plush_bunny", "cat": "plush", "w": 4.1 },
+        { "img": "cardboard_box", "cat": "box", "w": 6.76 },
+        { "img": "cardboard_box_open", "cat": "box", "w": 6.4 },
+        { "img": "mkt_lamp", "cat": "lamp", "w": 6.4 },
+        { "img": "mkt_lamp_green", "cat": "lamp", "w": 4.1 }
+      ]
+    },
+    {
+      "id": 60,
+      "title": "跨年烟火雪景露台",
+      "bg": "win_terrace_wide",
+      "target_stars": "4★",
+      "target_items": 126,
+      "xl_l_anchors": ["guitar* (XL 7.8%)", "win_snowboard* (XL 7.8%)", "toy_giftbox_xl* (XL 7.4%)", "kg_blanket* (L 6.2%)"],
+      "hero_sprites": [
+        { "img": "win_snowboard", "cat": "snowboard", "w": 7.8 },
+        { "img": "win_snowboard_coral", "cat": "snowboard", "w": 7.8 },
+        { "img": "win_wreath", "cat": "wreath", "w": 5.6 },
+        { "img": "win_hot_cocoa", "cat": "hot_cocoa", "w": 3.8 },
+        { "img": "win_gingerbread", "cat": "gingerbread", "w": 3.8 },
+        { "img": "win_candle", "cat": "candle", "w": 3.4 },
+        { "img": "win_candle_sage", "cat": "candle", "w": 3.4 },
+        { "img": "win_pinecone", "cat": "pinecone", "w": 3.6 },
+        { "img": "win_pinecone_gold", "cat": "pinecone", "w": 3.6 },
+        { "img": "win_snowman", "cat": "snowman", "w": 4.2 },
+        { "img": "win_snowman_blue", "cat": "snowman", "w": 4.2 }
+      ],
+      "reuse_sprites": [
+        { "img": "toy_giftbox_xl", "cat": "toy_gift", "w": 7.4 },
+        { "img": "toy_giftbox_xl_mint", "cat": "toy_gift", "w": 7.4 },
+        { "img": "kg_blanket", "cat": "blanket", "w": 6.2 },
+        { "img": "kg_blanket_pink", "cat": "blanket", "w": 6.2 },
+        { "img": "guitar", "cat": "inst", "w": 7.8 },
+        { "img": "guitar_dark", "cat": "inst", "w": 7.8 },
+        { "img": "inst_ukulele", "cat": "inst", "w": 5.8 },
+        { "img": "adv_lantern", "cat": "adv_lantern_cat", "w": 3.5 },
+        { "img": "adv_lantern_teal", "cat": "adv_lantern_cat", "w": 3.5 },
+        { "img": "rv_cooler_blue", "cat": "coolers", "w": 6.1 },
+        { "img": "rv_cooler_red", "cat": "coolers", "w": 6.1 },
+        { "img": "drink_tea", "cat": "can", "w": 2.7 },
+        { "img": "drink_water", "cat": "can", "w": 2.7 }
+      ]
+    }
+  ]
+}
