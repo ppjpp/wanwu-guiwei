@@ -13,7 +13,12 @@ description: >-
 
 ---
 
-## 阶段一：复用盘点与 Spec 预审（写代码前先对齐红线）
+## 阶段一：方案自查、复用盘点与 Spec 预审（写代码前先对齐红线）
+0. **发文字方案前必过 4 步自查（不先纸上谈兵）**：
+   - ① **复用先查真名**：严禁凭记忆猜旧图键名，先用 `--catalog` 确认现存贴图名、标准分类与 `std_w`；
+   - ② **新词先测读音与重名**：美式词优先 1–2 词、不与现有词库重名，且必须实测有道 `type=2` 可清晰出声；
+   - ③ **底图先避 3 雷区**：严禁汉字/招牌文字；夜景深色仅放顶角 `≤ 25%`，下方 `≥ 72%` 承载面保持亮色（`72%–79%`）；禁用密格多宝阁与多级窄台阶；
+   - ④ **比例与食物先定妥**：可拾取物保持合理手持/桌面尺度（巨型物体画进底图当地标），每关配足原生 `XL (6.8%–8.8%)`；敞口热食只上桌（按桌台面积合理配比防叠杯）、带盖封闭容器可落地；剩余 ZIP 预算 `< 1.5 MiB` 时总新增 PNG 控在 `≤ 24` 张。
 1. **盘点可复用精灵与当前包体预算**：
    ```bash
    python3 scripts/prep_theme_assets.py --catalog --query <关键词...>
@@ -26,11 +31,11 @@ description: >-
      - 独立品类数：**`2★ ≥ 9`、`3★ ≥ 10`、`4★ ≥ 11`**，硬上限 **`≤ 15` 类**；
      - 禁止复合类（`A 与 B`）、抽象兜底类（`大件摆件 / 时尚配饰 / 复古玩具 / 小物件`）与同关近亲冲突（`plush×toy_dino`、`can×tropical_drink`、`snack×park_snack`、`cups×mug`、`book×pic_book` 等）；辨识度高的单品（如香水/皮带/猫爬架等）直接**单品直呼其名**，不引入冷僻词；
      - 每词条必须为**纯美式英语首字母大写（Title Case）+ General American IPA**（零英式拼写/RP 音标）并确保 **100% 有道 `type=2` 发音覆盖**。
-3. **跑零代码 Spec 预检**：
+3. **跑零代码 Spec 预检（自动联网实测有道发音）**：
    ```bash
    python3 scripts/prep_theme_assets.py --verify-spec scripts/themeN_<key>_spec.json
    ```
-   - 确认 `0` 处 Gate 2B 串类、Gate 2C 近亲冲突、Gate 2D 下限/上限违规、Gate 5 英式用词/RP 音标/Title Case 异常及体积超标。
+   - 自动阻断 `COLOR_VARIANTS`（Gate 1B）、Gate 2B 串类、Gate 2C 近亲冲突、Gate 2D 品类下限/上限、Gate 2E 盒子图标冲突/变形图、Gate 8C 基准宽漂移 `>8%` 与缺少原生 XL、Gate 5 英式用词/RP 音标/Title Case 异常、**有道美音不可用词**及 10 MiB 体积超标，并提醒重名与 `>2` 词偏长词条（仅无网环境传 `--skip-tts`）。
 
 ---
 
@@ -58,8 +63,8 @@ python3 scripts/prep_theme_assets.py --spec scripts/themeN_<key>_spec.json \
 ## 阶段四：写入 `index.html` 与 2.5D 承重面校准
 1. 在 `index.html` 注册 `ASSETS_SRC`（带当前版本 `?v=X.Y.Z`，保持 `COLOR_VARIANTS = {}`）、`ITEM_EN_MAP / ITEM_IPA_MAP / ITEM_PHRASE_MAP`、`CAT_EN_MAP`、`LEVEL_LIST_META` 与 6 关 `LEVELS` 数据：
    - **宽幅关必配开关**：显式写 `allowPan: true, allowPinchZoom: true, worldWidthRatio: 1.9`；
-   - **尺寸与混排**：保留每关 2–3 类 `XL/L` 底层大件（`5.2%–8.8%`、8–14 件、低 `z` 露头 `≥ 45%`），细长竖图 `w ≤ 3.2%`，站姿 `_stand` 与躺姿 `_lying` 按 400×540 对角线体长比 `≤ 1.35x` 对齐；同一精灵有兄弟/双态变体且单关 `≥ 4` 件时 **50/50 混排**；
-   - **摆放常识与 4 层景深**：无包装/裸露食物**严禁落地**（仅限 `elevated_zones`）；直立件角度 `±5°` 内，扁平/手持件 **`±15°–55°` 宽角度散落 + 50% `flipX` 镜像**，严守 `墙面挂件(z=5) < 90°搭挂(z=16-18) < 台面静物(z=20-24) < 前景地面`。
+   - **尺寸与混排（Gate 8C）**：保留每关 2–3 类 `XL/L` 底层大件（`5.2%–8.8%`、8–14 件、低 `z` 露头 `≥ 45%`），缺 `XL` 时必须选用贴合场景的原生 `XL` 品类，**严禁强拉老素材 `w%`（漂移 >8% 直接阻断）**；细长竖图 `w ≤ 3.2%`，站姿 `_stand` 与躺姿 `_lying` 按 400×540 对角线体长比 `≤ 1.35x` 对齐；同一精灵有兄弟/双态变体且单关 `≥ 4` 件时 **50/50 混排**；
+   - **摆放常识与 4 层景深（Gate 9B / 7D）**：无包装/裸露食物与敞口饮品**严禁落地**（仅限 `elevated_zones`），台面拥挤时调整食物品类占比与交错排布、禁止挪到地面；直立件角度 `±5°` 内，扁平/手持件 **`±15°–55°` 宽角度散落 + 50% `flipX` 镜像**，严守 `墙面/挂架挂件 (z≤8) < 90°搭挂 (z=16-18) < 重叠桌面静物 (z>18, 常规20-24) < 前景地面`。
 2. 参考 `wanwu-surface-grounding` 技能配置 `scripts/level_surfaces.json`，运行：
    ```bash
    python3 scripts/surface_grounding.py fix --levels <id1 id2 ...> --rebalance-z
@@ -76,11 +81,12 @@ python3 scripts/prep_theme_assets.py --spec scripts/themeN_<key>_spec.json \
    ```bash
    python3 scripts/gen_sprite_masks.py
    ```
-3. **双视图与 4× 锚点验收**：
+3. **交付前自审三件套（双视图 + 4× 锚点 + GDD 目检，全部过关再交差）**：
    ```bash
    python3 scripts/surface_grounding.py render --levels <id1 id2 ...> --overlay --out /tmp/sg
    ```
-   若本主题新增或修改了 `draped_edge_*` 90° 边缘搭挂件，必须同步运行 `python3 scripts/audit_anchors.py` 检查 `/tmp/audit_edges_empty_4x.jpg`。
+   - 凡动过挂件或 `draped_edge_*` 90° 边缘搭挂件，必须加跑 `python3 scripts/audit_anchors.py` 并目视检查 `/tmp/audit_edges_empty_4x.jpg` 红十字折痕锚点；
+   - 必须**逐张人工目检每关渲染图**，自查并消除：高大件上半身戳进桌底/火坑/柱子、`floor` 吞进护栏或木台侧面、同品竖直“叠罗汉”或机械等距直排、左右/前后冷热极度不均。
 
 ---
 

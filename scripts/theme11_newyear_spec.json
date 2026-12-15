@@ -1,0 +1,1116 @@
+{
+  "theme": {
+    "key": "newyear",
+    "name": "烟火年市",
+    "icon": "🏮",
+    "levels": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66
+    ],
+    "showcase_level": 62
+  },
+  "sprite_sheet": {
+    "raw_file": "raw_theme11/ny_sprites_sheet.png",
+    "cols": 4,
+    "rows": 4,
+    "order": [
+      "ny_steamer",
+      "ny_kite",
+      "ny_umbrella",
+      "ny_red_lantern",
+      "ny_chopsticks",
+      "ny_knot",
+      "ny_fan",
+      "ny_mask",
+      "ny_rattle",
+      "ny_koi",
+      "ny_firecracker",
+      "ny_dumpling",
+      "ny_noodles",
+      "ny_tanghulu",
+      "ny_red_envelope",
+      "ny_candy"
+    ]
+  },
+  "hollow_hole_items": [
+    "ny_knot",
+    "ny_red_lantern",
+    "ny_chopsticks",
+    "ny_firecracker",
+    "ny_rattle",
+    "ny_steamer"
+  ],
+  "new_bgs": {
+    "ny_gate_wide": "assets/bg/ny_gate_wide.jpg",
+    "ny_night_street_wide": "assets/bg/ny_night_street_wide.jpg",
+    "ny_stage_wide": "assets/bg/ny_stage_wide.jpg",
+    "ny_teahouse_wide": "assets/bg/ny_teahouse_wide.jpg",
+    "ny_craft_wide": "assets/bg/ny_craft_wide.jpg",
+    "ny_courtyard_wide": "assets/bg/ny_courtyard_wide.jpg"
+  },
+  "bg_options": {
+    "ny_gate_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "傍晚金霞室外青石板广场+无字朱红古牌坊与灯笼门楼，严禁任何文字，下方承重面亮度72%-79%"
+    },
+    "ny_night_street_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "顶部<=25%黛蓝夜空+自然青瓦飞檐与立体云纹霓虹灯箱、灯笼阵列；下方>=72%明亮暖光石板街面与宽敞热食木吧台/餐车（亮度72%-79%，严禁任何汉字）"
+    },
+    "ny_stage_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "朱红金漆飞檐戏楼一角，单级大戏台平面+宽敞红毯平地（无多级窄台阶），背景立巨型舞狮与大鼓地标（不可拾取），严禁文字"
+    },
+    "ny_teahouse_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "青绿淡雅换气关：江南临水白墙木廊、青瓦花窗、水波倒影与宽大竹编茶台，明亮柔和，严禁文字"
+    },
+    "ny_craft_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "暖木室内手作坊：透光无字剪纸窗花 + 2层大净高(>=18%)开放红木博古架 + 宽敞雕花红木长案（避开密格多宝阁，严禁文字）"
+    },
+    "ny_courtyard_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "顶部<=25%深蓝烟花夜空；下方>=72%明亮暖灯青砖四合院、八仙除夕大长桌、无字雕花朱红照壁与院中大年桔树地标（亮度72%-79%，严禁汉字）"
+    }
+  },
+  "new_sprites": {
+    "ny_steamer": "assets/sprites/ny_steamer.png",
+    "ny_kite": "assets/sprites/ny_kite.png",
+    "ny_umbrella": "assets/sprites/ny_umbrella.png",
+    "ny_red_lantern": "assets/sprites/ny_red_lantern.png",
+    "ny_chopsticks": "assets/sprites/ny_chopsticks.png",
+    "ny_knot": "assets/sprites/ny_knot.png",
+    "ny_fan": "assets/sprites/ny_fan.png",
+    "ny_mask": "assets/sprites/ny_mask.png",
+    "ny_rattle": "assets/sprites/ny_rattle.png",
+    "ny_koi": "assets/sprites/ny_koi.png",
+    "ny_firecracker": "assets/sprites/ny_firecracker.png",
+    "ny_dumpling": "assets/sprites/ny_dumpling.png",
+    "ny_noodles": "assets/sprites/ny_noodles.png",
+    "ny_tanghulu": "assets/sprites/ny_tanghulu.png",
+    "ny_red_envelope": "assets/sprites/ny_red_envelope.png",
+    "ny_candy": "assets/sprites/ny_candy.png"
+  },
+  "prebaked_variants": {
+    "ny_red_lantern_gold": {
+      "base": "ny_red_lantern",
+      "dst": "assets/sprites/ny_red_lantern_gold.png",
+      "hue_deg": 25,
+      "sat_scale": 1.05,
+      "val_scale": 1.08
+    },
+    "ny_fan_teal": {
+      "base": "ny_fan",
+      "dst": "assets/sprites/ny_fan_teal.png",
+      "hue_deg": 175,
+      "sat_scale": 0.92,
+      "val_scale": 0.98
+    },
+    "ny_mask_gold": {
+      "base": "ny_mask",
+      "dst": "assets/sprites/ny_mask_gold.png",
+      "hue_deg": 26,
+      "sat_scale": 1.05,
+      "val_scale": 1.08
+    },
+    "ny_koi_gold": {
+      "base": "ny_koi",
+      "dst": "assets/sprites/ny_koi_gold.png",
+      "hue_deg": 24,
+      "sat_scale": 1.08,
+      "val_scale": 1.06
+    },
+    "ny_apron_red": {
+      "base": "kg_apron",
+      "dst": "assets/sprites/ny_apron_red.png",
+      "hue_deg": 162,
+      "sat_scale": 1.35,
+      "val_scale": 0.9
+    },
+    "ny_teapot_red": {
+      "base": "kit_teapot",
+      "dst": "assets/sprites/ny_teapot_red.png",
+      "hue_deg": 150,
+      "sat_scale": 2.4,
+      "val_scale": 0.85
+    }
+  },
+  "new_vocab": [
+    {
+      "sprite": "ny_steamer",
+      "cat": "ny_steamer",
+      "w": 7.4,
+      "zh": "竹蒸笼",
+      "en": "Steamer",
+      "ipa": "/ˈstiː.mər/",
+      "phrase_en": "lift the bamboo steamer",
+      "phrase_zh": "揭开多层竹蒸笼",
+      "youdao_http": 200,
+      "note": "闭合带盖形态，可安全落地"
+    },
+    {
+      "sprite": "ny_kite",
+      "cat": "ny_kite",
+      "w": 7.4,
+      "zh": "彩绘纸风筝",
+      "en": "Kite",
+      "ipa": "/kaɪt/",
+      "phrase_en": "fly a colorful kite",
+      "phrase_zh": "放飞一只彩绘纸风筝",
+      "youdao_http": 200,
+      "note": "约40cm传统沙燕/祥云彩绘小风筝"
+    },
+    {
+      "sprite": "ny_umbrella",
+      "cat": "ny_umbrella",
+      "w": 7.4,
+      "zh": "桃花油纸伞",
+      "en": "Umbrella",
+      "ipa": "/ʌmˈbrel.ə/",
+      "phrase_en": "open a pretty umbrella",
+      "phrase_zh": "撑开一把桃花油纸伞",
+      "youdao_http": 200,
+      "note": "约40cm精致半开/收拢桃花油纸伞"
+    },
+    {
+      "sprite": "ny_red_lantern",
+      "cat": "red_lantern",
+      "w": 5.4,
+      "zh": "大红灯笼",
+      "en": "Red Lantern",
+      "ipa": "/ˌred ˈlæn.tərn/",
+      "phrase_en": "hang a bright red lantern",
+      "phrase_zh": "挂起喜庆大红灯笼",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ny_red_lantern_gold",
+      "cat": "red_lantern",
+      "w": 5.4,
+      "zh": "鎏金宫灯",
+      "en": "Red Lantern",
+      "ipa": "/ˌred ˈlæn.tərn/",
+      "phrase_en": "hang a bright red lantern",
+      "phrase_zh": "挂起喜庆大红灯笼",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ny_chopsticks",
+      "cat": "ny_chopsticks",
+      "w": 4.2,
+      "zh": "红漆筷子",
+      "en": "Chopsticks",
+      "ipa": "/ˈtʃɑːp.stɪks/",
+      "phrase_en": "pick up the red chopsticks",
+      "phrase_zh": "拿起一双红漆筷子",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ny_knot",
+      "cat": "ny_knot",
+      "w": 4.8,
+      "zh": "中国结",
+      "en": "Knot",
+      "ipa": "/nɑːt/",
+      "phrase_en": "hang a red lucky knot",
+      "phrase_zh": "挂上吉祥中国结",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ny_fan",
+      "cat": "ny_fan",
+      "w": 5.0,
+      "zh": "红金折扇",
+      "en": "Fan",
+      "ipa": "/fæn/",
+      "phrase_en": "open the folding fan",
+      "phrase_zh": "打开红金国潮折扇",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ny_fan_teal",
+      "cat": "ny_fan",
+      "w": 5.0,
+      "zh": "青花折扇",
+      "en": "Fan",
+      "ipa": "/fæn/",
+      "phrase_en": "open the folding fan",
+      "phrase_zh": "打开雅致青花折扇",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ny_mask",
+      "cat": "ny_mask",
+      "w": 4.8,
+      "zh": "醒狮面具",
+      "en": "Mask",
+      "ipa": "/mæsk/",
+      "phrase_en": "paint a festive mask",
+      "phrase_zh": "手绘喜庆醒狮面具",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ny_mask_gold",
+      "cat": "ny_mask",
+      "w": 4.8,
+      "zh": "金狮面具",
+      "en": "Mask",
+      "ipa": "/mæsk/",
+      "phrase_en": "paint a festive mask",
+      "phrase_zh": "手绘金色醒狮面具",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ny_rattle",
+      "cat": "ny_rattle",
+      "w": 4.2,
+      "zh": "拨浪鼓",
+      "en": "Rattle",
+      "ipa": "/ˈræt.əl/",
+      "phrase_en": "spin the wooden rattle",
+      "phrase_zh": "摇响欢快拨浪鼓",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ny_koi",
+      "cat": "ny_koi",
+      "w": 5.6,
+      "zh": "红锦鲤灯",
+      "en": "Koi",
+      "ipa": "/kɔɪ/",
+      "phrase_en": "glow like a bright koi",
+      "phrase_zh": "点亮灵动锦鲤小灯",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ny_koi_gold",
+      "cat": "ny_koi",
+      "w": 5.6,
+      "zh": "金锦鲤灯",
+      "en": "Koi",
+      "ipa": "/kɔɪ/",
+      "phrase_en": "glow like a bright koi",
+      "phrase_zh": "点亮金色锦鲤小灯",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ny_firecracker",
+      "cat": "firecracker",
+      "w": 4.4,
+      "zh": "红鞭炮串",
+      "en": "Firecracker",
+      "ipa": "/ˈfaɪr.kræk.ər/",
+      "phrase_en": "string up a red firecracker",
+      "phrase_zh": "挂起喜庆红鞭炮串",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ny_dumpling",
+      "cat": "ny_dumpling",
+      "w": 4.2,
+      "zh": "热饺子盘",
+      "en": "Dumpling",
+      "ipa": "/ˈdʌmp.lɪŋ/",
+      "phrase_en": "share a warm dumpling",
+      "phrase_zh": "夹起一颗热腾腾饺子",
+      "youdao_http": 200,
+      "note": "敞口热食，Gate 9B 严禁落地，仅上桌台"
+    },
+    {
+      "sprite": "ny_noodles",
+      "cat": "ny_noodles",
+      "w": 4.4,
+      "zh": "热汤面碗",
+      "en": "Noodles",
+      "ipa": "/ˈnuː.dəlz/",
+      "phrase_en": "slurp hot soup noodles",
+      "phrase_zh": "吃一碗暖胃热汤面",
+      "youdao_http": 200,
+      "note": "敞口热食，Gate 9B 严禁落地，仅上桌台"
+    },
+    {
+      "sprite": "ny_tanghulu",
+      "cat": "tanghulu",
+      "w": 3.4,
+      "zh": "冰糖葫芦",
+      "en": "Tanghulu",
+      "ipa": "/ˌtɑːŋ.huːˈluː/",
+      "phrase_en": "bite a sweet tanghulu",
+      "phrase_zh": "咬一口脆甜冰糖葫芦",
+      "youdao_http": 200,
+      "note": "敞口现做小食，Gate 9B 严禁落地，仅上桌台"
+    },
+    {
+      "sprite": "ny_red_envelope",
+      "cat": "red_envelope",
+      "w": 3.4,
+      "zh": "压岁红包",
+      "en": "Red Envelope",
+      "ipa": "/ˌred ˈen.və.loʊp/",
+      "phrase_en": "gift a lucky red envelope",
+      "phrase_zh": "递出一个压岁红包",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ny_candy",
+      "cat": "ny_candy",
+      "w": 4.8,
+      "zh": "年味糖果盒",
+      "en": "Candy",
+      "ipa": "/ˈkæn.di/",
+      "phrase_en": "share sweet New Year candy",
+      "phrase_zh": "分享甜蜜年味喜糖",
+      "youdao_http": 200,
+      "note": "带盖封闭糖罐，可安全落地"
+    },
+    {
+      "sprite": "ny_teapot_red",
+      "cat": "kitchenware",
+      "w": 4.7,
+      "zh": "朱红茶壶",
+      "en": "Red Teapot",
+      "ipa": "/ˌred ˈtiː.pɑːt/",
+      "phrase_en": "pour tea from the red teapot",
+      "phrase_zh": "用朱红茶壶沏热茶",
+      "youdao_http": 200
+    }
+  ],
+  "new_categories": {
+    "ny_steamer": {
+      "name": "竹编蒸笼",
+      "label": "Steamer",
+      "ipa": "/ˈstiː.mər/",
+      "audio": "steamer",
+      "icon": "ny_steamer"
+    },
+    "ny_kite": {
+      "name": "彩绘风筝",
+      "label": "Kite",
+      "ipa": "/kaɪt/",
+      "audio": "kite",
+      "icon": "ny_kite"
+    },
+    "ny_umbrella": {
+      "name": "油纸伞",
+      "label": "Umbrella",
+      "ipa": "/ʌmˈbrel.ə/",
+      "audio": "umbrella",
+      "icon": "ny_umbrella"
+    },
+    "red_lantern": {
+      "name": "中式灯笼",
+      "label": "Red Lantern",
+      "ipa": "/ˌred ˈlæn.tərn/",
+      "audio": "red lantern",
+      "icon": "ny_red_lantern"
+    },
+    "ny_chopsticks": {
+      "name": "红漆筷子",
+      "label": "Chopsticks",
+      "ipa": "/ˈtʃɑːp.stɪks/",
+      "audio": "chopsticks",
+      "icon": "ny_chopsticks"
+    },
+    "ny_knot": {
+      "name": "中国结",
+      "label": "Knot",
+      "ipa": "/nɑːt/",
+      "audio": "knot",
+      "icon": "ny_knot"
+    },
+    "ny_fan": {
+      "name": "国潮折扇",
+      "label": "Fan",
+      "ipa": "/fæn/",
+      "audio": "fan",
+      "icon": "ny_fan"
+    },
+    "ny_mask": {
+      "name": "醒狮面具",
+      "label": "Mask",
+      "ipa": "/mæsk/",
+      "audio": "mask",
+      "icon": "ny_mask"
+    },
+    "ny_rattle": {
+      "name": "拨浪鼓",
+      "label": "Rattle",
+      "ipa": "/ˈræt.əl/",
+      "audio": "rattle",
+      "icon": "ny_rattle"
+    },
+    "ny_koi": {
+      "name": "锦鲤小灯",
+      "label": "Koi",
+      "ipa": "/kɔɪ/",
+      "audio": "koi",
+      "icon": "ny_koi"
+    },
+    "firecracker": {
+      "name": "鞭炮挂饰",
+      "label": "Firecracker",
+      "ipa": "/ˈfaɪr.kræk.ər/",
+      "audio": "firecracker",
+      "icon": "ny_firecracker"
+    },
+    "ny_dumpling": {
+      "name": "新春饺子",
+      "label": "Dumpling",
+      "ipa": "/ˈdʌmp.lɪŋ/",
+      "audio": "dumpling",
+      "icon": "ny_dumpling"
+    },
+    "ny_noodles": {
+      "name": "热汤面",
+      "label": "Noodles",
+      "ipa": "/ˈnuː.dəlz/",
+      "audio": "noodles",
+      "icon": "ny_noodles"
+    },
+    "tanghulu": {
+      "name": "冰糖葫芦",
+      "label": "Tanghulu",
+      "ipa": "/ˌtɑːŋ.huːˈluː/",
+      "audio": "tanghulu",
+      "icon": "ny_tanghulu"
+    },
+    "red_envelope": {
+      "name": "压岁红包",
+      "label": "Red Envelope",
+      "ipa": "/ˌred ˈen.və.loʊp/",
+      "audio": "red envelope",
+      "icon": "ny_red_envelope"
+    },
+    "ny_candy": {
+      "name": "年味喜糖",
+      "label": "Candy",
+      "ipa": "/ˈkæn.di/",
+      "audio": "candy",
+      "icon": "ny_candy"
+    }
+  },
+  "gate2_rules_note": "Keep COLOR_VARIANTS = {}. Total new PNGs = 22 (16 original + 6 offline prebaked). All items 8-40cm handheld/tabletop scale. Gate 9B: open food (ny_dumpling, ny_noodles, ny_tanghulu) strictly elevated; closed containers/crafts (ny_steamer, ny_candy, ny_kite, ny_umbrella, toy_giftbox_xl) floor-safe. Gate 8C-XL: every level has >= 2 XL classes (w>=6.8%) and >= 3 L+XL classes. Gate 2E: ny_apron_red stays in apron and ny_teapot_red stays in kitchenware without altering legacy box icons.",
+  "levels": [
+    {
+      "id": 61,
+      "title": "城门年货大集",
+      "bg": "ny_gate_wide",
+      "target_stars": "2★",
+      "target_items": 92,
+      "xl_l_anchors": [
+        "toy_giftbox_xl (XL 7.4%)",
+        "ny_kite (XL 7.4%)",
+        "mkt_package (XL 7.2%)",
+        "ny_red_lantern* (L 5.4%)"
+      ],
+      "hero_sprites": [
+        {
+          "img": "ny_red_lantern",
+          "cat": "red_lantern",
+          "w": 5.4
+        },
+        {
+          "img": "ny_red_lantern_gold",
+          "cat": "red_lantern",
+          "w": 5.4
+        },
+        {
+          "img": "ny_red_envelope",
+          "cat": "red_envelope",
+          "w": 3.4
+        },
+        {
+          "img": "ny_knot",
+          "cat": "ny_knot",
+          "w": 4.8
+        },
+        {
+          "img": "ny_candy",
+          "cat": "ny_candy",
+          "w": 4.8
+        },
+        {
+          "img": "ny_kite",
+          "cat": "ny_kite",
+          "w": 7.4
+        },
+        {
+          "img": "ny_firecracker",
+          "cat": "firecracker",
+          "w": 4.4
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "toy_giftbox_xl",
+          "cat": "toy_gift",
+          "w": 7.4
+        },
+        {
+          "img": "toy_giftbox_open",
+          "cat": "toy_gift",
+          "w": 7.6
+        },
+        {
+          "img": "mkt_package",
+          "cat": "package",
+          "w": 7.2
+        },
+        {
+          "img": "mkt_package_flat",
+          "cat": "package",
+          "w": 6.4
+        },
+        {
+          "img": "snack_nuts",
+          "cat": "snack",
+          "w": 4.3
+        },
+        {
+          "img": "snack_cookie",
+          "cat": "snack",
+          "w": 4.1
+        },
+        {
+          "img": "paper_bag",
+          "cat": "paper_bag",
+          "w": 4.1
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "title": "霓虹深夜食街",
+      "bg": "ny_night_street_wide",
+      "target_stars": "3★",
+      "target_items": 112,
+      "xl_l_anchors": [
+        "ny_steamer (XL 7.4%)",
+        "ny_umbrella (XL 7.4%)",
+        "cardboard_box (XL 6.76%)",
+        "ny_apron_red (L 5.6%)",
+        "ny_red_lantern* (L 5.4%)"
+      ],
+      "hero_sprites": [
+        {
+          "img": "ny_steamer",
+          "cat": "ny_steamer",
+          "w": 7.4
+        },
+        {
+          "img": "ny_umbrella",
+          "cat": "ny_umbrella",
+          "w": 7.4
+        },
+        {
+          "img": "ny_dumpling",
+          "cat": "ny_dumpling",
+          "w": 4.2
+        },
+        {
+          "img": "ny_noodles",
+          "cat": "ny_noodles",
+          "w": 4.4
+        },
+        {
+          "img": "ny_tanghulu",
+          "cat": "tanghulu",
+          "w": 3.4
+        },
+        {
+          "img": "ny_chopsticks",
+          "cat": "ny_chopsticks",
+          "w": 4.2
+        },
+        {
+          "img": "ny_red_lantern",
+          "cat": "red_lantern",
+          "w": 5.4
+        },
+        {
+          "img": "ny_red_lantern_gold",
+          "cat": "red_lantern",
+          "w": 5.4
+        },
+        {
+          "img": "ny_apron_red",
+          "cat": "apron",
+          "w": 5.6
+        },
+        {
+          "img": "ny_teapot_red",
+          "cat": "kitchenware",
+          "w": 4.7
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "kg_apron",
+          "cat": "apron",
+          "w": 5.6
+        },
+        {
+          "img": "kit_bowl",
+          "cat": "kitchenware",
+          "w": 4.4
+        },
+        {
+          "img": "drink_tea",
+          "cat": "can",
+          "w": 2.7
+        },
+        {
+          "img": "soda_can",
+          "cat": "can",
+          "w": 2.6
+        },
+        {
+          "img": "cardboard_box",
+          "cat": "box",
+          "w": 6.76
+        },
+        {
+          "img": "cardboard_box_open",
+          "cat": "box",
+          "w": 6.4
+        },
+        {
+          "img": "paper_bag",
+          "cat": "paper_bag",
+          "w": 4.1
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "title": "庙会戏台游艺巷",
+      "bg": "ny_stage_wide",
+      "target_stars": "4★",
+      "target_items": 126,
+      "xl_l_anchors": [
+        "toy_giftbox_xl (XL 7.4%)",
+        "ny_kite (XL 7.4%)",
+        "kg_blanket* (L 6.2%)",
+        "ny_koi* (L 5.6%)",
+        "ny_red_lantern* (L 5.4%)"
+      ],
+      "hero_sprites": [
+        {
+          "img": "ny_mask",
+          "cat": "ny_mask",
+          "w": 4.8
+        },
+        {
+          "img": "ny_mask_gold",
+          "cat": "ny_mask",
+          "w": 4.8
+        },
+        {
+          "img": "ny_rattle",
+          "cat": "ny_rattle",
+          "w": 4.2
+        },
+        {
+          "img": "ny_fan",
+          "cat": "ny_fan",
+          "w": 5.0
+        },
+        {
+          "img": "ny_fan_teal",
+          "cat": "ny_fan",
+          "w": 5.0
+        },
+        {
+          "img": "ny_koi",
+          "cat": "ny_koi",
+          "w": 5.6
+        },
+        {
+          "img": "ny_koi_gold",
+          "cat": "ny_koi",
+          "w": 5.6
+        },
+        {
+          "img": "ny_red_lantern",
+          "cat": "red_lantern",
+          "w": 5.4
+        },
+        {
+          "img": "ny_red_lantern_gold",
+          "cat": "red_lantern",
+          "w": 5.4
+        },
+        {
+          "img": "ny_knot",
+          "cat": "ny_knot",
+          "w": 4.8
+        },
+        {
+          "img": "ny_firecracker",
+          "cat": "firecracker",
+          "w": 4.4
+        },
+        {
+          "img": "ny_tanghulu",
+          "cat": "tanghulu",
+          "w": 3.4
+        },
+        {
+          "img": "ny_kite",
+          "cat": "ny_kite",
+          "w": 7.4
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "toy_giftbox_xl",
+          "cat": "toy_gift",
+          "w": 7.4
+        },
+        {
+          "img": "kg_blanket_pink",
+          "cat": "blanket",
+          "w": 6.2
+        },
+        {
+          "img": "draped_edge_blanket_pink",
+          "cat": "blanket",
+          "w": 6.0
+        },
+        {
+          "img": "plush_bear",
+          "cat": "plush",
+          "w": 5.2
+        },
+        {
+          "img": "plush_bunny",
+          "cat": "plush",
+          "w": 5.2
+        },
+        {
+          "img": "park_camera",
+          "cat": "camera",
+          "w": 3.8
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "title": "江南水乡茶肆",
+      "bg": "ny_teahouse_wide",
+      "target_stars": "2★",
+      "target_items": 92,
+      "xl_l_anchors": [
+        "ny_umbrella (XL 7.4%)",
+        "ny_kite (XL 7.4%)",
+        "kg_blanket* (L 6.2%)"
+      ],
+      "hero_sprites": [
+        {
+          "img": "ny_umbrella",
+          "cat": "ny_umbrella",
+          "w": 7.4
+        },
+        {
+          "img": "ny_kite",
+          "cat": "ny_kite",
+          "w": 7.4
+        },
+        {
+          "img": "ny_candy",
+          "cat": "ny_candy",
+          "w": 4.8
+        },
+        {
+          "img": "ny_fan",
+          "cat": "ny_fan",
+          "w": 5.0
+        },
+        {
+          "img": "ny_fan_teal",
+          "cat": "ny_fan",
+          "w": 5.0
+        },
+        {
+          "img": "ny_chopsticks",
+          "cat": "ny_chopsticks",
+          "w": 4.2
+        },
+        {
+          "img": "ny_teapot_red",
+          "cat": "kitchenware",
+          "w": 4.7
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "kit_teapot",
+          "cat": "kitchenware",
+          "w": 4.7
+        },
+        {
+          "img": "kit_bowl",
+          "cat": "kitchenware",
+          "w": 4.4
+        },
+        {
+          "img": "kg_blanket",
+          "cat": "blanket",
+          "w": 6.2
+        },
+        {
+          "img": "draped_edge_blanket_clean",
+          "cat": "blanket",
+          "w": 6.0
+        },
+        {
+          "img": "adv_pottery_vase_blue",
+          "cat": "adv_pottery",
+          "w": 4.5
+        },
+        {
+          "img": "mkt_honey",
+          "cat": "honey",
+          "w": 3.8
+        },
+        {
+          "img": "mkt_plant",
+          "cat": "floral",
+          "w": 4.4
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "title": "非遗红墙手作坊",
+      "bg": "ny_craft_wide",
+      "target_stars": "3★",
+      "target_items": 112,
+      "xl_l_anchors": [
+        "toy_giftbox_xl (XL 7.4%)",
+        "ny_umbrella (XL 7.4%)",
+        "ny_kite (XL 7.4%)",
+        "mkt_package (XL 7.2%)",
+        "ny_koi* (L 5.6%)"
+      ],
+      "hero_sprites": [
+        {
+          "img": "ny_koi",
+          "cat": "ny_koi",
+          "w": 5.6
+        },
+        {
+          "img": "ny_koi_gold",
+          "cat": "ny_koi",
+          "w": 5.6
+        },
+        {
+          "img": "ny_chopsticks",
+          "cat": "ny_chopsticks",
+          "w": 4.2
+        },
+        {
+          "img": "ny_knot",
+          "cat": "ny_knot",
+          "w": 4.8
+        },
+        {
+          "img": "ny_mask",
+          "cat": "ny_mask",
+          "w": 4.8
+        },
+        {
+          "img": "ny_mask_gold",
+          "cat": "ny_mask",
+          "w": 4.8
+        },
+        {
+          "img": "ny_fan",
+          "cat": "ny_fan",
+          "w": 5.0
+        },
+        {
+          "img": "ny_fan_teal",
+          "cat": "ny_fan",
+          "w": 5.0
+        },
+        {
+          "img": "ny_red_envelope",
+          "cat": "red_envelope",
+          "w": 3.4
+        },
+        {
+          "img": "ny_candy",
+          "cat": "ny_candy",
+          "w": 4.8
+        },
+        {
+          "img": "ny_umbrella",
+          "cat": "ny_umbrella",
+          "w": 7.4
+        },
+        {
+          "img": "ny_kite",
+          "cat": "ny_kite",
+          "w": 7.4
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "kg_colored_paper",
+          "cat": "art",
+          "w": 5.0
+        },
+        {
+          "img": "kg_paintbrush",
+          "cat": "art",
+          "w": 3.1
+        },
+        {
+          "img": "kg_scissors",
+          "cat": "art",
+          "w": 3.6
+        },
+        {
+          "img": "toy_giftbox_xl",
+          "cat": "toy_gift",
+          "w": 7.4
+        },
+        {
+          "img": "mkt_package",
+          "cat": "package",
+          "w": 7.2
+        },
+        {
+          "img": "kg_blanket_pink",
+          "cat": "blanket",
+          "w": 6.2
+        },
+        {
+          "img": "draped_edge_blanket_pink",
+          "cat": "blanket",
+          "w": 6.0
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "title": "烟火四合院夜宴",
+      "bg": "ny_courtyard_wide",
+      "target_stars": "4★",
+      "target_items": 126,
+      "xl_l_anchors": [
+        "ny_steamer (XL 7.4%)",
+        "toy_giftbox_xl (XL 7.4%)",
+        "ny_umbrella (XL 7.4%)",
+        "ny_kite (XL 7.4%)",
+        "kg_blanket* (L 6.2%)"
+      ],
+      "hero_sprites": [
+        {
+          "img": "ny_steamer",
+          "cat": "ny_steamer",
+          "w": 7.4
+        },
+        {
+          "img": "ny_umbrella",
+          "cat": "ny_umbrella",
+          "w": 7.4
+        },
+        {
+          "img": "ny_kite",
+          "cat": "ny_kite",
+          "w": 7.4
+        },
+        {
+          "img": "ny_dumpling",
+          "cat": "ny_dumpling",
+          "w": 4.2
+        },
+        {
+          "img": "ny_noodles",
+          "cat": "ny_noodles",
+          "w": 4.4
+        },
+        {
+          "img": "ny_chopsticks",
+          "cat": "ny_chopsticks",
+          "w": 4.2
+        },
+        {
+          "img": "ny_red_lantern",
+          "cat": "red_lantern",
+          "w": 5.4
+        },
+        {
+          "img": "ny_red_lantern_gold",
+          "cat": "red_lantern",
+          "w": 5.4
+        },
+        {
+          "img": "ny_red_envelope",
+          "cat": "red_envelope",
+          "w": 3.4
+        },
+        {
+          "img": "ny_firecracker",
+          "cat": "firecracker",
+          "w": 4.4
+        },
+        {
+          "img": "ny_candy",
+          "cat": "ny_candy",
+          "w": 4.8
+        },
+        {
+          "img": "ny_teapot_red",
+          "cat": "kitchenware",
+          "w": 4.7
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "toy_giftbox_xl",
+          "cat": "toy_gift",
+          "w": 7.4
+        },
+        {
+          "img": "kit_bowl",
+          "cat": "kitchenware",
+          "w": 4.4
+        },
+        {
+          "img": "kg_blanket_pink",
+          "cat": "blanket",
+          "w": 6.2
+        },
+        {
+          "img": "draped_edge_blanket_pink",
+          "cat": "blanket",
+          "w": 6.0
+        },
+        {
+          "img": "win_candle",
+          "cat": "candle",
+          "w": 3.9
+        },
+        {
+          "img": "drink_tea",
+          "cat": "can",
+          "w": 2.7
+        }
+      ]
+    }
+  ]
+}

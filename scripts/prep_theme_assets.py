@@ -23,6 +23,9 @@ import os
 import re
 import statistics
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from collections import Counter, defaultdict, deque
 from PIL import Image, ImageDraw
 
@@ -182,6 +185,19 @@ def cmd_catalog(args):
         print(f"\n[预算] 当前 wanwu-guiwei-minitool.zip = {cur_mib:.2f} MiB / 10.00 MiB（剩余可用约 {rem_mib:.2f} MiB）")
 
 
+def check_youdao_tts(word):
+    url = f"https://dict.youdao.com/dictvoice?audio={urllib.parse.quote(word.strip().lower())}&type=2"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            body = resp.read()
+            return ("ok", len(body))
+    except urllib.error.HTTPError as e:
+        return ("http_err", e.code)
+    except Exception as e:
+        return ("net_err", str(e))
+
+
 def cmd_verify_spec(args):
     spec = json.load(open(args.verify_spec, encoding="utf-8"))
     data = load_game_data()
@@ -222,7 +238,28 @@ def cmd_verify_spec(args):
 
     cv_keys = set(color_variants.keys()) if isinstance(color_variants, dict) else set(color_variants)
     if cv_keys:
-        warnings.append(f"Spec 使用了 {len(cv_keys)} 个运行时 color_variants，建议按 GDD 第六章改用 prebaked_variants 离线预烘焙为独立 PNG（保持 COLOR_VARIANTS = {{}}）")
+        errors.append(f"Gate 1B 违规: Spec 严禁使用 {len(cv_keys)} 个运行时 color_variants，请改为 prebaked_variants 离线预烘焙 PNG（保持 COLOR_VARIANTS = {{}}）")
+
+    # Collect existing vocab & box icons outside spec_lids to catch collisions upfront
+    levels_all = data["LEVELS"]
+    item_en_map = data["ITEM_EN_MAP"]
+    existing_labels = {
+        it["label"]
+        for lid_s, lv_d in levels_all.items()
+        if int(lid_s) not in spec_lids
+        for it in lv_d["items"]
+    }
+    existing_en_by_lower = {}
+    for lbl in existing_labels:
+        en_existing = item_en_map.get(lbl)
+        if en_existing:
+            existing_en_by_lower.setdefault(en_existing.strip().lower(), lbl)
+    existing_cat_icons = {
+        c["icon"]: c["id"]
+        for lid_s, lv_d in levels_all.items()
+        if int(lid_s) not in spec_lids
+        for c in lv_d["categories"]
+    }
 
     for vk, vcfg in pb_map.items():
         base_k = vcfg.get("base") if isinstance(vcfg, dict) else None
@@ -251,6 +288,11 @@ def cmd_verify_spec(args):
                     bad_tc = True
             if bad_tc:
                 errors.append(f"Gate 5B Title Case 违规: {v.get('sprite')} en='{en_val}'（实词须首字母大写）")
+            if len(words) > 2:
+                warnings.append(f"英文词建议 ≤ 2 词以方便记忆与有道发音: {v.get('sprite')} en='{en_val}'")
+            en_l = en_val.lower()
+            if en_l in existing_en_by_lower and v.get("sprite") not in catalog and v.get("zh") != existing_en_by_lower[en_l]:
+                warnings.append(f"英文重名提醒: {v.get('sprite')} en='{en_val}' 已被现有词条 '{existing_en_by_lower[en_l]}' 占用，建议换更具体词避免混淆")
         en_text = f"{en_val} {v.get('phrase_en', '')}"
         for pat in vl.BRITISH_VOCAB_BLACKLIST:
             if re.search(pat, en_text, re.I):
@@ -267,6 +309,33 @@ def cmd_verify_spec(args):
     for sp_k in new_sprites:
         if sp_k not in vocab_by_sp and sp_k not in catalog:
             errors.append(f"new_sprites '{sp_k}' 缺少对应 new_vocab 词条定义")
+
+    # Gate 2E box-icon uniqueness & anti-draped check for new_categories
+    for cid, cinfo in (new_cats.items() if isinstance(new_cats, dict) else ()):
+        if not isinstance(cinfo, dict):
+            continue
+        icon_k = cinfo.get("icon", "")
+        if icon_k.startswith(("draped_", "l6_chair_", "l6_rack_")) or "_hung" in icon_k:
+            errors.append(f"Gate 2E 禁止用挂放/搭边变形图作盒子图标: {cid} -> icon='{icon_k}'")
+        elif icon_k and icon_k in existing_cat_icons and existing_cat_icons[icon_k] != cid:
+            errors.append(f"Gate 2E 盒子图标冲突: '{cid}' 拟用 '{icon_k}' 已被分类 '{existing_cat_icons[icon_k]}' 占用")
+
+    # Live Youdao type=2 TTS pronunciation audit
+    if not getattr(args, "skip_tts", False):
+        tts_words = []
+        seen_tts = set()
+        for v in new_vocab:
+            ew = (v.get("en") or "").strip()
+            if ew and ew.lower() not in seen_tts:
+                seen_tts.add(ew.lower())
+                tts_words.append(ew)
+        for ew in tts_words:
+            st, info = check_youdao_tts(ew)
+            if st == "http_err" or (st == "ok" and info < 500):
+                errors.append(f"Gate 5 有道发音不可用: '{ew}' 无法清晰播报 ({st}={info})，请替换为有道可清晰发音的词")
+            elif st == "net_err":
+                warnings.append(f"跳过有道在线发音检查（当前网络不可用: {info}，离线调试可传 --skip-tts）")
+                break
 
     # Validate each level definition in spec
     ladder = ["2★", "3★", "4★"]
@@ -296,10 +365,38 @@ def cmd_verify_spec(args):
                 std_w = catalog[ik]["std_w"]
                 if std_w is not None and sp.get("w") is not None:
                     diff_w = abs(float(sp["w"]) - std_w)
-                    if diff_w > 0.30:
+                    rel_diff = diff_w / max(0.1, std_w)
+                    if rel_diff > 0.08:
+                        msg_w = f"L{lid} Gate 8C 跨关基准宽漂移 >8%: '{ik}' 写成 {sp['w']}% (库中标准 {std_w:.2f}%, 偏离 {rel_diff*100:.1f}%)"
+                        if isinstance(lid, int) and lid >= 61:
+                            errors.append(msg_w)
+                        else:
+                            warnings.append(msg_w)
+                    elif diff_w > 0.30:
                         warnings.append(f"L{lid} Gate 8C w% 偏离: '{ik}' 写成 {sp['w']}% (库中标准 {std_w:.2f}%, 差 {diff_w:.2f}%)")
             elif ik not in new_sprites and ik not in pb_map and ik not in cv_keys and ik not in vocab_by_sp:
                 errors.append(f"L{lid} 精灵 '{ik}' 既不在现有资源库中，也不在 new_sprites / prebaked_variants 中")
+
+        all_sp = lv.get("hero_sprites", []) + lv.get("reuse_sprites", [])
+        xl_cnt = 0
+        l_xl_cats = set()
+        for sp in all_sp:
+            ik = sp.get("img", "")
+            w_eff = sp.get("w")
+            if w_eff is None:
+                w_eff = vocab_by_sp.get(ik, {}).get("w") or (catalog[ik]["std_w"] if ik in catalog else None)
+            if w_eff is not None:
+                wv = float(w_eff)
+                if wv >= 6.8:
+                    xl_cnt += 1
+                if wv >= 5.2 and sp.get("cat"):
+                    l_xl_cats.add(sp["cat"])
+        if xl_cnt < 1 or len(l_xl_cats) < 3:
+            msg_xl = f"L{lid} Gate 8C-XL 原生大件不足 (XL={xl_cnt}种<1 或 L+XL={len(l_xl_cats)}类<3)"
+            if isinstance(lid, int) and lid >= 61:
+                errors.append(msg_xl)
+            else:
+                warnings.append(msg_xl)
 
         for a, b, label in CONFLICTING_CAT_PAIRS:
             if a in cats_in_lv and b in cats_in_lv:
@@ -331,7 +428,7 @@ def cmd_verify_spec(args):
         if proj_mib > 9.90:
             errors.append(msg + " -> 超出小红书 10 MiB 硬红线！")
         elif proj_mib > 9.30:
-            warnings.append(msg + " -> 接近 10 MiB 红线，建议减少新增图或改用 COLOR_VARIANTS")
+            warnings.append(msg + " -> 接近 10 MiB 红线，建议精简新增图量（原创 ≤ 16 + 离线换色 ≤ 8，总新增 PNG ≤ 24）并优先复用老图")
         else:
             print(msg + " (安全充裕)")
 
@@ -671,7 +768,8 @@ def main():
     ap.add_argument("--query", nargs="*", help="按关键词筛选（中文名/英文/img/分类）")
     ap.add_argument("--cat", default="", help="按规范分类 ID 精确筛选")
     ap.add_argument("--limit", type=int, default=40, help="catalog 最大输出行数（默认 40）")
-    ap.add_argument("--verify-spec", default="", help="预检主题 spec JSON（校验 Gate 2B/2C/2D/5 与 10 MiB 体积预算）")
+    ap.add_argument("--verify-spec", default="", help="预检主题 spec JSON（校验 Gate 1B/2B/2C/2D/2E/8C/Gate 5 含实测有道发音与 10 MiB 预算）")
+    ap.add_argument("--skip-tts", action="store_true", help="跳过有道在线发音实测（仅离线环境使用）")
     ap.add_argument("--spec", default="", help="按 spec JSON 批量裁切/调色底图并切分去底新精灵")
     ap.add_argument("--raw-dir", default="", help="生图原图目录（可选，覆盖 spec 内相对路径目录）")
     ap.add_argument("--style", choices=["none", "l25", "l37"], default="none", help="默认底图调色预设")

@@ -594,6 +594,14 @@ def main():
     else:
         print(f"[PASS] Gate 1 · 全部 {len(assets_src)} 个注册资源文件均存在于磁盘")
 
+    # Gate 1B: Lock COLOR_VARIANTS = {} (all color variants must be offline pre-baked PNGs)
+    m_cv = re.search(r"const COLOR_VARIANTS\s*=\s*\{(.*?)\};", script_code, re.S)
+    cv_raw = re.sub(r"//[^\n]*|/\*.*?\*/", "", m_cv.group(1) if m_cv else "", flags=re.S).strip()
+    if not m_cv or cv_raw:
+        errors.append("Gate 1 · 严禁使用运行时 COLOR_VARIANTS 变色（须改为离线预烘焙 PNG）")
+    else:
+        print("[PASS] Gate 1 · 离线预烘焙变体锁死校验通过 (COLOR_VARIANTS = {})")
+
     # Gate 2: Box-to-item accounting + category purity + cross-level naming consistency
     cat_name_history = defaultdict(set)
     for lid in target_ids:
@@ -650,13 +658,13 @@ def main():
     cat_icon_history = defaultdict(set)
     icon_to_cat_ids = defaultdict(set)
     draped_box_icons = []
-    DRAPED_ICON_TOKENS = ("draped", "chair", "rack", "hook", "sofa")
+    DRAPED_ICON_RE = re.compile(r"(?:^|_)(?:draped|chair|rack|hook|sofa)(?:_|$)")
     for lid in target_ids:
         for c in levels[str(lid)]["categories"]:
             cid, ic = c["id"], c["icon"]
             cat_icon_history[cid].add(ic)
             icon_to_cat_ids[ic].add(cid)
-            if any(tok in ic for tok in DRAPED_ICON_TOKENS) or ic.endswith("_hung"):
+            if DRAPED_ICON_RE.search(ic) or ic.endswith("_hung"):
                 draped_box_icons.append(f"L{lid}:{cid}({ic})")
     multi_icon_cats = [f"{cid}:{sorted(ics)}" for cid, ics in sorted(cat_icon_history.items()) if len(ics) > 1]
     shared_cat_icons = [f"{ic}:{sorted(cids)}" for ic, cids in sorted(icon_to_cat_ids.items()) if len(cids) > 1]
@@ -711,9 +719,13 @@ def main():
     g2d_compound = []
     g2d_share = []
     g2d_adj = []
+    g2d_box_over = []
     for lid in check_ids:
         lvl = levels[str(lid)]
         cats_seq = [c["id"] for c in lvl["categories"]]
+        for c in lvl["categories"]:
+            if int(c.get("total", 0)) > 6:
+                g2d_box_over.append(f"L{lid}:{c['id']}({c['total']}>6)")
         ucats = set(cats_seq)
         for a, b, label in CONFLICTING_CAT_PAIRS:
             if a in ucats and b in ucats:
@@ -747,6 +759,10 @@ def main():
         errors.append(f"Gate 2D · 箱队列存在静态相邻同品类 ({len(g2d_adj)}关): {', '.join(g2d_adj)}")
     else:
         print("[PASS] Gate 2D · 全部宽幅关箱队列零静态相邻同品类校验通过")
+    if g2d_box_over:
+        errors.append(f"Gate 2D · 单箱件数超 6 件上限 ({len(g2d_box_over)}处): {', '.join(g2d_box_over[:8])}")
+    else:
+        print("[PASS] Gate 2D · 全关单箱上限 <= 6 校验通过")
 
     # Shared 18×18 pixel mask cache + anchor tables (used by both Gate 4 and Gate 8D)
     from PIL import Image as _PilImage
@@ -790,6 +806,7 @@ def main():
     print("-" * 88)
 
     wide_benchmark_px = defaultdict(dict)  # sprite_key -> {lid: avg_px}
+    wide_pan_errors = []
 
     for lid in check_ids:
         lvl = levels[str(lid)]
@@ -799,6 +816,11 @@ def main():
         bg_sz = asset_sizes.get(lvl["bg"], (1376, 768))
         bg_w, bg_h = bg_sz
         aspect = bg_w / bg_h
+        if aspect >= 1.75:
+            if not lvl.get("allowPan"):
+                wide_pan_errors.append(f"L{lid}(缺allowPan)")
+            if lid >= 49 and (not lvl.get("allowPinchZoom") or float(lvl.get("worldWidthRatio", 1.0)) < 1.8):
+                wide_pan_errors.append(f"L{lid}(AR={aspect:.2f}缺allowPinchZoom或worldWidthRatio<1.8)")
         dw = VIEWPORT_H * aspect if (VIEWPORT_W / VIEWPORT_H) <= aspect else VIEWPORT_W
 
         non_draped_w = [it["w"] for it in items if not is_draped_sprite(it["img"])]
@@ -856,6 +878,11 @@ def main():
             f"{sim['exp_win5']:>6.0f}% {sim['exp_win7']:>6.0f}% {sim['norm_win5']:>6.0f}% "
             f"{sim['norm_win7']:>6.0f}% {sim['nov_win7']:>6.0f}% {stars:>3}★"
         )
+
+    if wide_pan_errors:
+        errors.append(f"Gate 3 · 宽幅底图(AR>=1.75)漏配横移/缩放开关 ({len(wide_pan_errors)}处): {', '.join(wide_pan_errors[:8])}")
+    else:
+        print("[PASS] Gate 3 · 宽幅底图横移/缩放开关配置校验通过")
 
     # Print cross-level reused item pixel width comparison
     wide_ids = [lid for lid in check_ids if levels[str(lid)].get("allowPan")]
@@ -1035,15 +1062,23 @@ print(issues.joined(separator: ", "))
     finally:
         os.unlink(tmp_sw)
 
-    # Check hookX/hookY items have HANG_ANCHORS registered
+    # Check hookX/hookY items have HANG_ANCHORS registered & enforce Gate 7D hook z-layer (1-8) for L55+
     hang_keys = set(re.findall(r"([a-zA-Z0-9_]+)\s*:\s*\[\s*[\d.]+\s*,\s*[\d.]+\s*\]", script_code))
     missing_hang = []
+    hook_z_errors = []
     for lid in target_ids:
         for it in levels[str(lid)]["items"]:
-            if it.get("hookX") is not None and it["img"] not in hang_keys:
-                missing_hang.append(f"L{lid}:{it['id']}({it['img']})")
+            if it.get("hookX") is not None:
+                if it["img"] not in hang_keys:
+                    missing_hang.append(f"L{lid}:{it['id']}({it['img']})")
+                if lid >= 55 and lid in check_ids:
+                    z_val = float(it.get("z", 0))
+                    if not (1 <= z_val <= 8):
+                        hook_z_errors.append(f"L{lid}:{it['id']}({it['img']},z={int(z_val)})")
     if missing_hang:
         errors.append(f"Gate 7 · 使用 hookX/hookY 的挂件未在 HANG_ANCHORS 注册: {missing_hang[:6]}")
+    if hook_z_errors:
+        errors.append(f"Gate 7D · 后墙/挂架挂件 z 层级违规 (L55+ 要求 1<=z<=8): {hook_z_errors[:6]}")
 
     # Check all draped_edge_* items declare edgeX/edgeY/edgeDir, register in EDGE_ANCHORS, and match flipX
     edge_map = {}
@@ -1062,10 +1097,14 @@ print(issues.joined(separator: ", "))
                     expected_flip = (it["edgeDir"] != edge_map[img_k])
                     if bool(it.get("flipX", False)) != expected_flip:
                         edge_errors.append(f"L{lid}:{it['id']}(edgeDir={it['edgeDir']}要求flipX={expected_flip})")
+                if lid >= 55:
+                    z_val = float(it.get("z", 0))
+                    if not (16 <= z_val <= 18):
+                        edge_errors.append(f"L{lid}:{it['id']}(90°搭挂件z={int(z_val)}违反4层景深z=16-18)")
     if edge_errors:
-        errors.append(f"Gate 7 · 90°边缘搭放件锚点或朝向违规: {edge_errors[:6]}")
+        errors.append(f"Gate 7 · 90°边缘搭放件锚点/朝向/景深违规: {edge_errors[:6]}")
     else:
-        print("[PASS] Gate 7 · 全部 90° 边缘搭放件折痕锚点与 flipX 朝向校验通过")
+        print("[PASS] Gate 7 · 全部 90° 边缘搭放件折痕锚点、flipX 朝向与 4 层景深校验通过")
 
     # Gate 7C: Offline sprite_masks.js 1:1 coverage check
     masks_js_path = os.path.join(ROOT_DIR, "assets", "sprite_masks.js")
@@ -1194,6 +1233,93 @@ print(issues.joined(separator: ", "))
     if pose_warns:
         warnings.append(f"Gate 8C · 同角色站/躺双姿态体长对角线失衡 (>1.35x): {', '.join(pose_warns[:8])}")
 
+    # 8C-Cross: Cross-level real visual size (w * bg_ar * sy) & sy inheritance lock (blocking for L55+ new themes)
+    legacy_spec_counts = defaultdict(Counter)
+    for lid in target_ids:
+        if not (3 <= lid <= 54):
+            continue
+        lv = levels[str(lid)]
+        if float(lv.get("worldWidthRatio", 1)) < 1.8:
+            continue
+        lbw, lbh = asset_sizes.get(lv["bg"], (1376, 688))
+        lar = round(lbw / max(1.0, float(lbh)), 2)
+        for it in lv["items"]:
+            if it.get("hookX") is not None or it.get("edgeX") is not None or is_draped_sprite(it["img"]):
+                continue
+            ik = it["img"]
+            w_r = round(float(it.get("w", 4.0)), 2)
+            sy_r = 1.0 if SPHERICAL_SPRITE_RE.search(ik) else round(float(it.get("sy", 1.0)), 2)
+            legacy_spec_counts[ik][(w_r, sy_r, lar)] += 1
+    baseline_spec_map = {ik: cnts.most_common(1)[0][0] for ik, cnts in legacy_spec_counts.items()}
+    new_theme_spec_first = {}
+    cross_size_errors = []
+    cross_sy_errors = []
+    seen_cross_err = set()
+    for lid in check_ids:
+        if lid < 55:
+            continue
+        lv = levels[str(lid)]
+        if float(lv.get("worldWidthRatio", 1)) < 1.8:
+            continue
+        cbw, cbh = asset_sizes.get(lv["bg"], (1376, 688))
+        car = round(cbw / max(1.0, float(cbh)), 2)
+        for it in lv["items"]:
+            if it.get("hookX") is not None or it.get("edgeX") is not None or is_draped_sprite(it["img"]):
+                continue
+            ik = it["img"]
+            w_val = round(float(it.get("w", 4.0)), 2)
+            sy_val = 1.0 if SPHERICAL_SPRITE_RE.search(ik) else round(float(it.get("sy", 1.0)), 2)
+            ref = baseline_spec_map.get(ik, new_theme_spec_first.get(ik))
+            if ref is None:
+                new_theme_spec_first[ik] = (w_val, sy_val, car)
+                continue
+            ref_w, ref_sy, ref_ar = ref
+            # 1. sy inheritance lock for reused sprites that carry vertical foreshortening
+            if ref_sy <= 0.97 and abs(sy_val - ref_sy) > 0.04:
+                msg_sy = f"L{lid}:{ik}(sy={sy_val} vs 基准{ref_sy})"
+                if msg_sy not in seen_cross_err:
+                    seen_cross_err.add(msg_sy)
+                    cross_sy_errors.append(msg_sy)
+            # 2. Real visual width & height normalized by background aspect ratio (<= 12%)
+            ref_vw = ref_w * ref_ar
+            cur_vw = w_val * car
+            ref_vh = ref_vw * ref_sy
+            cur_vh = cur_vw * sy_val
+            dw_pct = abs(cur_vw - ref_vw) / max(0.1, ref_vw)
+            dh_pct = abs(cur_vh - ref_vh) / max(0.1, ref_vh)
+            if dw_pct > 0.12 or dh_pct > 0.12:
+                msg_sz = f"L{lid}:{ik}(实测高{(cur_vh/ref_vh - 1)*100:+.1f}%, w={w_val}%/sy={sy_val} vs 基准w={ref_w}%/sy={ref_sy}/AR{ref_ar})"
+                if msg_sz not in seen_cross_err:
+                    seen_cross_err.add(msg_sz)
+                    cross_size_errors.append(msg_sz)
+    if cross_sy_errors:
+        errors.append(f"Gate 8C · 跨关复用漏写或偏离老关 sy 缩放 ({len(cross_sy_errors)}处): {', '.join(cross_sy_errors[:8])}")
+    if cross_size_errors:
+        errors.append(f"Gate 8C · 跨关真实视觉尺寸漂移违规 (>12%, {len(cross_size_errors)}处): {', '.join(cross_size_errors[:8])}")
+    if not cross_sy_errors and not cross_size_errors:
+        print("[PASS] Gate 8C · 新主题跨关真实视觉尺寸与 sy 继承锁死校验通过")
+
+    # 8C-XL: Native L/XL anchor proportion guard for L55+ new themes
+    xl_errors = []
+    for lid in check_ids:
+        if lid < 55:
+            continue
+        lv = levels[str(lid)]
+        if float(lv.get("worldWidthRatio", 1)) < 1.8:
+            continue
+        non_draped_items = [
+            it for it in lv["items"]
+            if it.get("hookX") is None and it.get("edgeX") is None and not is_draped_sprite(it["img"])
+        ]
+        xl_cnt = sum(1 for it in non_draped_items if float(it.get("w", 0)) >= 6.8)
+        l_xl_cats = {it["cat"] for it in non_draped_items if float(it.get("w", 0)) >= 5.2}
+        if xl_cnt < 6 or xl_cnt > 33 or len(l_xl_cats) < 3:
+            xl_errors.append(f"L{lid}(XL={xl_cnt}件, L+XL={len(l_xl_cats)}类)")
+    if xl_errors:
+        errors.append(f"Gate 8C · 新主题每关原生 L/XL 大件配比违规 (要求 XL 6–33件且 L+XL≥3类): {', '.join(xl_errors)}")
+    else:
+        print("[PASS] Gate 8C · 新主题每关原生 L/XL 大件配比校验通过 (XL 6–33件, L+XL≥3类)")
+
     # 8D: Anti-Micro-Overlap Guard (reuses shared 18×18 pixel mask cache from Gate 4)
     _spherical_re = SPHERICAL_SPRITE_RE
 
@@ -1291,17 +1417,86 @@ print(issues.joined(separator: ", "))
         if configured_in_scope:
             needed_sp = {it["img"] for lid in configured_in_scope for it in levels[str(lid)]["items"]}
             fp_map = sg.ensure_footprints(assets_src, needed_sp)
+            UNWRAPPED_FOOD_SPRITES = {
+                "win_hot_cocoa", "win_gingerbread", "mkt_cake", "mkt_bread",
+                "mkt_croissant", "mkt_cupcake", "mkt_coffee", "kit_toast",
+                "park_corndog", "park_pretzel", "park_ice_cream", "park_cotton_candy",
+                "park_popcorn", "park_lollipop", "kg_sandwich", "water_coconut",
+                "wp_popsicle", "wp_shaved_ice",
+            }
+            SEALED_FOOD_EXEMPT_RE = re.compile(r"^(snack_|drink_|soda_|thermos|kg_milk_box)")
+            UNWRAPPED_FOOD_CATS = {
+                "hot_cocoa", "gingerbread", "bakery", "coffee", "ice_treat",
+                "park_snack", "sweet", "dessert", "pastry", "cake", "bread",
+                "ice_cream", "boba", "breakfast", "dumpling", "noodles",
+                "hot_pot", "tanghulu", "rice_cake",
+            }
+            UNWRAPPED_FOOD_NAME_RE = re.compile(
+                r"(hot_cocoa|gingerbread|cake|bread|croissant|cupcake|toast|sandwich|"
+                r"corndog|hotdog|pretzel|popcorn|ice_cream|popsicle|shaved_ice|"
+                r"cotton_candy|lollipop|coffee|latte|boba|donut|pastry|waffle|"
+                r"pancake|muffin|ramen|sushi|pizza|burger|dumpling|noodle|hot_pot|"
+                r"tanghulu|candy_stick)"
+            )
+
+            def _item_bbox_1000(it_obj, dw_val, dh_val=1000.0):
+                ik_obj = it_obj["img"]
+                _ensure_sp_mask(ik_obj)
+                wi_o, hi_o = _sp_dims[ik_obj]
+                pw_o = (float(it_obj["w"]) / 100.0) * dw_val
+                ph_o = pw_o * (hi_o / max(1, wi_o))
+                sy_o = 1.0 if _spherical_re.search(ik_obj) else float(it_obj.get("sy", 1.0))
+                if it_obj.get("edgeX") is not None and it_obj.get("edgeY") is not None:
+                    ex_o, ey_o, ndir_o = _edge_anch.get(ik_obj, (0.54, 0.37, "/"))
+                    eff_flip_o = (it_obj.get("edgeDir") != ndir_o) if it_obj.get("edgeDir") else bool(it_obj.get("flipX"))
+                    ax_o = (1.0 - ex_o) if eff_flip_o else ex_o
+                    cx_o = (float(it_obj["edgeX"]) / 100.0) * dw_val + (0.5 - ax_o) * pw_o
+                    cy_o = (float(it_obj["edgeY"]) / 100.0) * dh_val + (0.5 - ey_o) * ph_o * sy_o
+                else:
+                    cx_o = (float(it_obj["x"]) / 100.0) * dw_val
+                    cy_o = (float(it_obj["y"]) / 100.0) * dh_val
+                return (cx_o - pw_o * 0.5, cy_o - ph_o * 0.5 * sy_o, cx_o + pw_o * 0.5, cy_o + ph_o * 0.5 * sy_o)
+
             g9_fails = []
+            g9_food_floor = []
+            g7d_table_errors = []
             for lid in configured_in_scope:
                 lvl = levels[str(lid)]
                 bw, bh = asset_sizes.get(lvl["bg"], (1376, 688))
+                dw_lv = 1000.0 * (bw / max(1.0, float(bh)))
                 cfg = surfaces[str(lid)]
+                floor_names = {s["name"] for s in cfg.get("floor", [])}
+                elev_names = {s["name"] for s in cfg.get("elevated", [])}
+                edge_boxes = []
+                if lid >= 55:
+                    for eit in lvl["items"]:
+                        if eit.get("edgeX") is not None and eit["img"].startswith("draped_edge_"):
+                            edge_boxes.append((eit["id"], float(eit.get("z", 0)), _item_bbox_1000(eit, dw_lv)))
                 bad_cnt = 0
                 c_counts = Counter()
                 for it in lvl["items"]:
                     ok_pos, reason, _ = sg.check_item_pos(it, cfg, fp_map, bw, bh, container_counts=c_counts)
                     if ok_pos:
                         c_counts[reason] += 1
+                        ik_cur = it["img"]
+                        if lid >= 55 and reason in floor_names and not SEALED_FOOD_EXEMPT_RE.search(ik_cur):
+                            is_unwrapped = (
+                                ik_cur in UNWRAPPED_FOOD_SPRITES
+                                or it.get("cat") in UNWRAPPED_FOOD_CATS
+                                or bool(UNWRAPPED_FOOD_NAME_RE.search(ik_cur))
+                            )
+                            if is_unwrapped:
+                                g9_food_floor.append(f"L{lid}:{it['id']}({ik_cur})")
+                        if lid >= 55 and edge_boxes and reason in elev_names and it.get("hookX") is None and it.get("edgeX") is None:
+                            ib = _item_bbox_1000(it, dw_lv)
+                            iz = float(it.get("z", 0))
+                            for e_id, e_z, eb in edge_boxes:
+                                if iz <= e_z:
+                                    ix = min(ib[2], eb[2]) - max(ib[0], eb[0])
+                                    iy = min(ib[3], eb[3]) - max(ib[1], eb[1])
+                                    if ix > 0 and iy > 0:
+                                        g7d_table_errors.append(f"L{lid}:{it['id']}({ik_cur},z={int(iz)})<=搭挂{e_id}(z={int(e_z)})")
+                                        break
                     else:
                         bad_cnt += 1
                 if bad_cnt > 0:
@@ -1310,6 +1505,14 @@ print(issues.joined(separator: ", "))
                 errors.append(f"Gate 9 · 承重面精准落位违规 ({len(g9_fails)}关): {', '.join(g9_fails)}")
             else:
                 print(f"[PASS] Gate 9 · 已配置 {len(configured_in_scope)} 关承重面精准落位零违规")
+            if g9_food_floor:
+                errors.append(f"Gate 9B · 无包装/裸露食物违规落地 ({len(g9_food_floor)}处): {', '.join(g9_food_floor[:10])}")
+            else:
+                print("[PASS] Gate 9B · 无包装/裸露食物严禁落地校验通过")
+            if g7d_table_errors:
+                errors.append(f"Gate 7D · 桌面/高台静物被同家具 90°搭挂件反遮挡 (要求 z > 搭挂件z, {len(g7d_table_errors)}处): {', '.join(g7d_table_errors[:8])}")
+            elif any(lid >= 55 for lid in configured_in_scope) and not hook_z_errors and not edge_errors:
+                print("[PASS] Gate 7D · 新主题 4 层景深校验通过（墙面挂件 ≤ 8 < 90°搭挂 16–18 < 重叠桌面静物）")
         if unconfigured_in_scope:
             warnings.append(f"Gate 9 · 尚有 {len(unconfigured_in_scope)}/{len(check_ids)} 关未配置承重面多边形 (待后续分批补齐)")
 
