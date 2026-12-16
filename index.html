@@ -899,7 +899,7 @@
           <div class="text-[32px] leading-tight font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
           <div class="text-[11px] font-extrabold text-[#7a5a3a] mt-0.5 flex items-center justify-center gap-1">
             <span>手绘收纳解压 · 顺便记 320 美式词</span>
-            <span id="lobby-title-version" class="inline-block px-1.5 py-0.2 rounded-full text-[10px] text-[#8c6d4f]/80 cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.9.2</span>
+            <span id="lobby-title-version" class="inline-block px-1.5 py-0.2 rounded-full text-[10px] text-[#8c6d4f]/80 cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.9.4</span>
           </div>
         </div>
 
@@ -975,7 +975,7 @@
           </div>
         </div>
         <div class="mt-0.5 text-center">
-          <span id="lobby-version-tag" class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-extrabold text-[#4a3525]/65 bg-white/35 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.9.2</span>
+          <span id="lobby-version-tag" class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-extrabold text-[#4a3525]/65 bg-white/35 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.9.4</span>
         </div>
       </div>
     </div>
@@ -1479,7 +1479,7 @@
   <script src="assets/sprite_masks.js"></script>
   <script>
     (() => {
-      const APP_VERSION = 'v5.9.2';
+      const APP_VERSION = 'v5.9.4';
       // iOS Safari viewport lock: block browser-level pinch-zoom & page drag outside #scene-canvas
       if (typeof document !== 'undefined') {
         ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => {
@@ -2071,10 +2071,9 @@
         ny_fan_teal: 'assets/sprites/ny_fan_teal.png',
         ny_mask_gold: 'assets/sprites/ny_mask_gold.png',
         ny_koi_gold: 'assets/sprites/ny_koi_gold.png',
-        ny_apron_red: 'assets/sprites/ny_apron_red.png',
         ny_teapot_red: 'assets/sprites/ny_teapot_red.png',
       };
-      const ASSET_VER = '5.9.2';
+      const ASSET_VER = '5.9.4';
       Object.keys(ASSETS_SRC).forEach(k => { if (!ASSETS_SRC[k].includes('?')) ASSETS_SRC[k] += `?v=${ASSET_VER}`; });
 
       const LEVELS = {
@@ -10723,58 +10722,58 @@
           worldWidthRatio: 1.9,
           bgAligned: true,
           categories: [
-            { id: 'ny_knot', name: '中国结', icon: 'ny_knot', total: 5 },
-            { id: 'paper_bag', name: '纸袋', icon: 'paper_bag', total: 4 },
+            { id: 'red_envelope', name: '压岁红包', icon: 'ny_red_envelope', total: 5 },
             { id: 'snack', name: '零食', icon: 'snack_1', total: 4 },
-            { id: 'firecracker', name: '鞭炮挂饰', icon: 'ny_firecracker', total: 5 },
-            { id: 'ny_candy', name: '年味喜糖', icon: 'ny_candy', total: 5 },
             { id: 'ny_kite', name: '彩绘风筝', icon: 'ny_kite', total: 5 },
+            { id: 'ny_candy', name: '年味喜糖', icon: 'ny_candy', total: 5 },
+            { id: 'snack', name: '零食', icon: 'snack_1', total: 4 },
             { id: 'toy_gift', name: '礼盒', icon: 'toy_giftbox_xl', total: 4 },
-            { id: 'red_envelope', name: '压岁红包', icon: 'ny_red_envelope', total: 5 },
-            { id: 'ny_koi', name: '锦鲤小灯', icon: 'ny_koi', total: 5 },
-            { id: 'ny_kite', name: '彩绘风筝', icon: 'ny_kite', total: 5 },
-            { id: 'package', name: '邮包', icon: 'mkt_package', total: 4 },
-            { id: 'snack', name: '零食', icon: 'snack_1', total: 4 },
+            { id: 'paper_bag', name: '纸袋', icon: 'paper_bag', total: 4 },
             { id: 'firecracker', name: '鞭炮挂饰', icon: 'ny_firecracker', total: 5 },
-            { id: 'red_envelope', name: '压岁红包', icon: 'ny_red_envelope', total: 5 },
+            { id: 'ny_koi', name: '锦鲤小灯', icon: 'ny_koi', total: 5 },
+            { id: 'package', name: '邮包', icon: 'mkt_package', total: 4 },
+            { id: 'firecracker', name: '鞭炮挂饰', icon: 'ny_firecracker', total: 5 },
+            { id: 'ny_kite', name: '彩绘风筝', icon: 'ny_kite', total: 5 },
             { id: 'ny_candy', name: '年味喜糖', icon: 'ny_candy', total: 5 },
             { id: 'ny_knot', name: '中国结', icon: 'ny_knot', total: 5 },
+            { id: 'red_envelope', name: '压岁红包', icon: 'ny_red_envelope', total: 5 },
+            { id: 'ny_knot', name: '中国结', icon: 'ny_knot', total: 5 },
+            { id: 'ny_koi', name: '锦鲤小灯', icon: 'ny_koi', total: 5 },
             { id: 'package', name: '邮包', icon: 'mkt_package', total: 4 },
             { id: 'paper_bag', name: '纸袋', icon: 'paper_bag', total: 4 },
-            { id: 'ny_koi', name: '锦鲤小灯', icon: 'ny_koi', total: 5 },
             { id: 'toy_gift', name: '礼盒', icon: 'toy_giftbox_xl', total: 4 },
           ],
           items: [
-            { id: 'l61_1', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 52.10, y: 37.91, w: 3.0, rot: 0, z: 17, flipX: true, bgAligned: true },
+            { id: 'l61_1', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 51.73, y: 38.39, w: 3.0, rot: 0, z: 17, flipX: true, bgAligned: true },
             { id: 'l61_2', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 16.50, y: 77.51, w: 3.0, rot: -3, z: 31, flipX: true, bgAligned: true },
             { id: 'l61_3', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 70.29, y: 90.95, w: 3.0, rot: 0, z: 41, flipX: true, bgAligned: true },
-            { id: 'l61_4', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 69.00, y: 39.61, w: 3.0, rot: 8, z: 14, flipX: true, bgAligned: true },
-            { id: 'l61_5', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 24.00, y: 31.51, w: 3.0, rot: -3, z: 22, flipX: false, bgAligned: true },
+            { id: 'l61_4', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 63.60, y: 44.80, w: 3.0, rot: 8, z: 14, flipX: true, bgAligned: true },
+            { id: 'l61_5', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 19.60, y: 42.40, w: 3.0, rot: -3, z: 22, flipX: false, bgAligned: true },
             { id: 'l61_6', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 61.20, y: 46.41, w: 3.0, rot: -8, z: 18, flipX: false, bgAligned: true },
             { id: 'l61_7', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 45.60, y: 31.71, w: 3.0, rot: 0, z: 11, flipX: true, bgAligned: true },
-            { id: 'l61_8', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 59.90, y: 34.51, w: 3.0, rot: 8, z: 15, flipX: false, bgAligned: true },
+            { id: 'l61_8', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 58.80, y: 34.40, w: 3.0, rot: 8, z: 15, flipX: false, bgAligned: true },
             { id: 'l61_9', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 42.00, y: 83.51, w: 3.0, rot: -5, z: 35, flipX: true, bgAligned: true },
             { id: 'l61_10', cat: 'red_envelope', label: '压岁红包', img: 'ny_red_envelope', x: 58.50, y: 71.51, w: 3.0, rot: 0, z: 40, flipX: true, bgAligned: true },
-            { id: 'l61_11', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 54.00, y: 26.40, w: 3.8, rot: -8, z: 12, flipX: false, bgAligned: true },
+            { id: 'l61_11', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 53.20, y: 28.00, w: 3.8, rot: -8, z: 12, flipX: false, bgAligned: true },
             { id: 'l61_12', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 49.20, y: 26.40, w: 3.8, rot: 8, z: 13, flipX: true, bgAligned: true },
-            { id: 'l61_13', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 65.20, y: 35.20, w: 3.8, rot: 0, z: 13, flipX: true, bgAligned: true },
+            { id: 'l61_13', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 60.40, y: 41.60, w: 3.8, rot: 0, z: 13, flipX: true, bgAligned: true },
             { id: 'l61_14', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 85.50, y: 88.42, w: 3.8, rot: 0, z: 47, flipX: false, bgAligned: true },
             { id: 'l61_15', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 32.66, y: 57.92, w: 3.8, rot: 0, z: 35, flipX: false, bgAligned: true },
-            { id: 'l61_16', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 13.50, y: 46.42, w: 3.8, rot: 8, z: 29, flipX: true, bgAligned: true },
+            { id: 'l61_16', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 14.41, y: 48.35, w: 3.8, rot: 8, z: 29, flipX: true, bgAligned: true },
             { id: 'l61_17', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 55.92, y: 38.81, w: 3.8, rot: -5, z: 13, flipX: true, bgAligned: true },
             { id: 'l61_18', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 25.50, y: 88.42, w: 3.8, rot: -8, z: 43, flipX: false, bgAligned: true },
             { id: 'l61_19', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 48.40, y: 55.97, w: 3.8, rot: 0, z: 34, flipX: true, bgAligned: true },
-            { id: 'l61_20', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 57.20, y: 29.60, w: 3.8, rot: 3, z: 21, flipX: true, bgAligned: true },
+            { id: 'l61_20', cat: 'firecracker', label: '红鞭炮串', img: 'ny_firecracker', x: 56.40, y: 30.40, w: 3.8, rot: 3, z: 21, flipX: true, bgAligned: true },
             { id: 'l61_21', cat: 'snack', label: '坚果袋', img: 'snack_nuts', x: 6.00, y: 79.72, w: 4.3, rot: 0, z: 45, flipX: false, bgAligned: true },
             { id: 'l61_22', cat: 'snack', label: '曲奇饼干', img: 'snack_cookie', x: 22.50, y: 57.66, w: 4.1, rot: 8, z: 33, flipX: false, bgAligned: true },
             { id: 'l61_23', cat: 'snack', label: '坚果袋', img: 'snack_nuts', x: 67.50, y: 71.72, w: 4.3, rot: -8, z: 32, flipX: false, bgAligned: true },
-            { id: 'l61_24', cat: 'snack', label: '曲奇饼干', img: 'snack_cookie', x: 65.10, y: 42.86, w: 4.1, rot: 3, z: 17, flipX: false, bgAligned: true },
+            { id: 'l61_24', cat: 'snack', label: '曲奇饼干', img: 'snack_cookie', x: 58.80, y: 39.20, w: 4.1, rot: 3, z: 17, flipX: false, bgAligned: true },
             { id: 'l61_25', cat: 'snack', label: '坚果袋', img: 'snack_nuts', x: 52.40, y: 89.13, w: 4.3, rot: 8, z: 39, flipX: false, bgAligned: true },
             { id: 'l61_26', cat: 'snack', label: '曲奇饼干', img: 'snack_cookie', x: 51.68, y: 30.54, w: 4.1, rot: 0, z: 17, flipX: false, bgAligned: true },
-            { id: 'l61_27', cat: 'snack', label: '坚果袋', img: 'snack_nuts', x: 62.50, y: 37.82, w: 4.3, rot: 0, z: 26, flipX: false, bgAligned: true },
+            { id: 'l61_27', cat: 'snack', label: '坚果袋', img: 'snack_nuts', x: 54.80, y: 34.40, w: 4.3, rot: 0, z: 26, flipX: false, bgAligned: true },
             { id: 'l61_28', cat: 'snack', label: '曲奇饼干', img: 'snack_cookie', x: 48.46, y: 32.12, w: 4.1, rot: 8, z: 12, flipX: true, bgAligned: true },
-            { id: 'l61_29', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 33.00, y: 32.60, w: 4.1, rot: -3, z: 10, flipX: false, bgAligned: true },
-            { id: 'l61_30', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 94.00, y: 59.20, w: 4.1, rot: 8, z: 27, flipX: false, bgAligned: true },
+            { id: 'l61_29', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 23.60, y: 40.00, w: 4.1, rot: -3, z: 10, flipX: false, bgAligned: true },
+            { id: 'l61_30', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 87.60, y: 57.60, w: 4.1, rot: 8, z: 27, flipX: false, bgAligned: true },
             { id: 'l61_31', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 39.90, y: 52.60, w: 4.1, rot: 5, z: 24, flipX: false, bgAligned: true },
             { id: 'l61_32', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 62.61, y: 89.05, w: 4.1, rot: 0, z: 44, flipX: true, bgAligned: true },
             { id: 'l61_33', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 76.50, y: 79.20, w: 4.1, rot: -5, z: 41, flipX: false, bgAligned: true },
@@ -10784,21 +10783,21 @@
             { id: 'l61_37', cat: 'ny_koi', label: '红锦鲤灯', img: 'ny_koi', x: 36.00, y: 84.53, w: 5.6, rot: -5, z: 48, flipX: false, bgAligned: true },
             { id: 'l61_38', cat: 'ny_koi', label: '金锦鲤灯', img: 'ny_koi_gold', x: 48.00, y: 77.13, w: 5.6, rot: 0, z: 37, flipX: false, bgAligned: true },
             { id: 'l61_39', cat: 'ny_koi', label: '红锦鲤灯', img: 'ny_koi', x: 74.35, y: 51.02, w: 5.6, rot: 3, z: 19, flipX: true, bgAligned: true },
-            { id: 'l61_40', cat: 'ny_koi', label: '金锦鲤灯', img: 'ny_koi_gold', x: 88.97, y: 57.35, w: 5.6, rot: 3, z: 28, flipX: true, bgAligned: true },
+            { id: 'l61_40', cat: 'ny_koi', label: '金锦鲤灯', img: 'ny_koi_gold', x: 84.40, y: 60.80, w: 5.6, rot: 3, z: 28, flipX: true, bgAligned: true },
             { id: 'l61_41', cat: 'ny_koi', label: '红锦鲤灯', img: 'ny_koi', x: 28.44, y: 66.73, w: 5.6, rot: 8, z: 26, flipX: false, bgAligned: true },
             { id: 'l61_42', cat: 'ny_koi', label: '金锦鲤灯', img: 'ny_koi_gold', x: 83.00, y: 55.73, w: 5.6, rot: 0, z: 27, flipX: false, bgAligned: true },
-            { id: 'l61_43', cat: 'ny_koi', label: '红锦鲤灯', img: 'ny_koi', x: 19.60, y: 31.20, w: 5.6, rot: 0, z: 18, flipX: false, bgAligned: true },
+            { id: 'l61_43', cat: 'ny_koi', label: '红锦鲤灯', img: 'ny_koi', x: 22.80, y: 45.60, w: 5.6, rot: 0, z: 18, flipX: false, bgAligned: true },
             { id: 'l61_44', cat: 'ny_koi', label: '金锦鲤灯', img: 'ny_koi_gold', x: 77.80, y: 54.03, w: 5.6, rot: -3, z: 26, flipX: true, bgAligned: true },
             { id: 'l61_45', cat: 'ny_koi', label: '红锦鲤灯', img: 'ny_koi', x: 40.50, y: 71.13, w: 5.6, rot: 0, z: 29, flipX: false, bgAligned: true },
             { id: 'l61_46', cat: 'ny_koi', label: '金锦鲤灯', img: 'ny_koi_gold', x: 15.92, y: 63.30, w: 5.6, rot: -8, z: 27, flipX: false, bgAligned: true },
             { id: 'l61_47', cat: 'ny_knot', label: '中国结', img: 'ny_knot', x: 86.90, y: 52.74, w: 3.6, rot: -5, z: 24, flipX: false, bgAligned: true },
-            { id: 'l61_48', cat: 'ny_knot', label: '中国结', img: 'ny_knot', x: 92.19, y: 63.53, w: 3.6, rot: 0, z: 31, flipX: false, bgAligned: true },
+            { id: 'l61_48', cat: 'ny_knot', label: '中国结', img: 'ny_knot', x: 88.40, y: 64.80, w: 3.6, rot: 0, z: 31, flipX: false, bgAligned: true },
             { id: 'l61_49', cat: 'ny_knot', label: '中国结', img: 'ny_knot', x: 10.80, y: 74.40, w: 3.6, rot: -5, z: 32, flipX: false, bgAligned: true },
             { id: 'l61_50', cat: 'ny_knot', label: '中国结', img: 'ny_knot', x: 54.22, y: 72.98, w: 3.6, rot: -8, z: 43, flipX: false, bgAligned: true },
             { id: 'l61_51', cat: 'ny_knot', label: '中国结', img: 'ny_knot', x: 54.80, y: 60.80, w: 3.6, rot: -5, z: 32, flipX: false, bgAligned: true },
             { id: 'l61_52', cat: 'ny_knot', label: '中国结', img: 'ny_knot', x: 63.00, y: 71.54, w: 3.6, rot: -5, z: 34, flipX: true, bgAligned: true },
             { id: 'l61_53', cat: 'ny_knot', label: '中国结', img: 'ny_knot', x: 20.97, y: 76.23, w: 3.6, rot: -8, z: 41, flipX: true, bgAligned: true },
-            { id: 'l61_54', cat: 'ny_knot', label: '中国结', img: 'ny_knot', x: 28.50, y: 31.54, w: 3.6, rot: 0, z: 23, flipX: true, bgAligned: true },
+            { id: 'l61_54', cat: 'ny_knot', label: '中国结', img: 'ny_knot', x: 18.00, y: 40.00, w: 3.6, rot: 0, z: 23, flipX: true, bgAligned: true },
             { id: 'l61_55', cat: 'ny_knot', label: '中国结', img: 'ny_knot', x: 72.13, y: 78.55, w: 3.6, rot: 5, z: 42, flipX: false, bgAligned: true },
             { id: 'l61_56', cat: 'ny_knot', label: '中国结', img: 'ny_knot', x: 58.50, y: 83.54, w: 3.6, rot: 0, z: 42, flipX: true, bgAligned: true },
             { id: 'l61_57', cat: 'ny_candy', label: '年味糖果盒', img: 'ny_candy', x: 24.00, y: 42.90, w: 3.8, rot: 3, z: 23, flipX: false, bgAligned: true },
@@ -10808,7 +10807,7 @@
             { id: 'l61_61', cat: 'ny_candy', label: '年味糖果盒', img: 'ny_candy', x: 16.50, y: 88.90, w: 3.8, rot: -8, z: 48, flipX: false, bgAligned: true },
             { id: 'l61_62', cat: 'ny_candy', label: '年味糖果盒', img: 'ny_candy', x: 28.40, y: 55.20, w: 3.8, rot: -8, z: 31, flipX: false, bgAligned: true },
             { id: 'l61_63', cat: 'ny_candy', label: '年味糖果盒', img: 'ny_candy', x: 81.00, y: 88.90, w: 3.8, rot: 0, z: 46, flipX: false, bgAligned: true },
-            { id: 'l61_64', cat: 'ny_candy', label: '年味糖果盒', img: 'ny_candy', x: 10.81, y: 58.39, w: 3.8, rot: 5, z: 22, flipX: true, bgAligned: true },
+            { id: 'l61_64', cat: 'ny_candy', label: '年味糖果盒', img: 'ny_candy', x: 12.40, y: 58.40, w: 3.8, rot: 5, z: 22, flipX: true, bgAligned: true },
             { id: 'l61_65', cat: 'ny_candy', label: '年味糖果盒', img: 'ny_candy', x: 18.00, y: 44.90, w: 3.8, rot: -3, z: 24, flipX: true, bgAligned: true },
             { id: 'l61_66', cat: 'ny_candy', label: '年味糖果盒', img: 'ny_candy', x: 46.50, y: 88.90, w: 3.8, rot: -5, z: 41, flipX: true, bgAligned: true },
             { id: 'l61_67', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 19.32, y: 54.01, w: 7.4, rot: -5, z: 30, flipX: false, bgAligned: true },
@@ -10819,7 +10818,7 @@
             { id: 'l61_72', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 7.50, y: 87.44, w: 7.4, rot: 3, z: 40, flipX: true, bgAligned: true },
             { id: 'l61_73', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 33.00, y: 75.44, w: 7.4, rot: 0, z: 36, flipX: false, bgAligned: true },
             { id: 'l61_74', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 13.27, y: 78.88, w: 7.4, rot: 0, z: 40, flipX: true, bgAligned: true },
-            { id: 'l61_75', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 22.50, y: 26.44, w: 7.4, rot: -8, z: 12, flipX: true, bgAligned: true },
+            { id: 'l61_75', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 21.20, y: 38.40, w: 7.4, rot: -8, z: 12, flipX: true, bgAligned: true },
             { id: 'l61_76', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 20.29, y: 86.73, w: 7.4, rot: -5, z: 36, flipX: false, bgAligned: true },
             { id: 'l61_77', cat: 'toy_gift', label: '丝带大礼盒', img: 'toy_giftbox_xl', x: 36.90, y: 66.48, w: 7.4, rot: 0, z: 39, flipX: false, bgAligned: true },
             { id: 'l61_78', cat: 'toy_gift', label: '敞开大礼盒', img: 'toy_giftbox_open', x: 75.00, y: 87.42, w: 7.6, rot: 0, z: 50, flipX: false, bgAligned: true },
@@ -10832,7 +10831,7 @@
             { id: 'l61_85', cat: 'package', label: '麻绳邮包', img: 'mkt_package', x: 37.50, y: 54.99, w: 7.2, rot: -8, z: 21, flipX: false, bgAligned: true },
             { id: 'l61_86', cat: 'package', label: '麻绳邮包', img: 'mkt_package_flat', x: 38.67, y: 80.40, w: 6.4, rot: -3, z: 36, flipX: true, bgAligned: true },
             { id: 'l61_87', cat: 'package', label: '麻绳邮包', img: 'mkt_package', x: 58.50, y: 63.49, w: 7.2, rot: 0, z: 28, flipX: false, bgAligned: true },
-            { id: 'l61_88', cat: 'package', label: '麻绳邮包', img: 'mkt_package_flat', x: 19.50, y: 37.90, w: 6.4, rot: 0, z: 13, flipX: false, bgAligned: true },
+            { id: 'l61_88', cat: 'package', label: '麻绳邮包', img: 'mkt_package_flat', x: 19.60, y: 48.80, w: 6.4, rot: 0, z: 13, flipX: false, bgAligned: true },
             { id: 'l61_89', cat: 'package', label: '麻绳邮包', img: 'mkt_package', x: 51.00, y: 80.99, w: 7.2, rot: 0, z: 47, flipX: true, bgAligned: true },
             { id: 'l61_90', cat: 'package', label: '麻绳邮包', img: 'mkt_package_flat', x: 60.00, y: 75.90, w: 6.4, rot: -8, z: 31, flipX: true, bgAligned: true },
             { id: 'l61_91', cat: 'package', label: '麻绳邮包', img: 'mkt_package', x: 61.50, y: 82.99, w: 7.2, rot: -3, z: 37, flipX: true, bgAligned: true },
@@ -10848,84 +10847,84 @@
           worldWidthRatio: 1.9,
           bgAligned: true,
           categories: [
-            { id: 'kitchenware', name: '厨具', icon: 'kit_teapot', total: 4 },
-            { id: 'box', name: '纸箱', icon: 'cardboard_box', total: 4 },
-            { id: 'apron', name: '围裙', icon: 'kg_apron_pink', total: 5 },
-            { id: 'ny_dumpling', name: '新春饺子', icon: 'ny_dumpling', total: 5 },
-            { id: 'ny_fan', name: '国潮折扇', icon: 'ny_fan', total: 5 },
             { id: 'ny_chopsticks', name: '红漆筷子', icon: 'ny_chopsticks', total: 5 },
+            { id: 'kitchenware', name: '厨具', icon: 'kit_teapot', total: 4 },
+            { id: 'fruits', name: '水果', icon: 'kg_apple', total: 5 },
+            { id: 'ny_dumpling', name: '新春饺子', icon: 'ny_dumpling', total: 5 },
             { id: 'ny_umbrella', name: '油纸伞', icon: 'ny_umbrella', total: 5 },
+            { id: 'paper_bag', name: '纸袋', icon: 'paper_bag', total: 4 },
+            { id: 'box', name: '纸箱', icon: 'cardboard_box', total: 4 },
             { id: 'tanghulu', name: '冰糖葫芦', icon: 'ny_tanghulu', total: 5 },
             { id: 'ny_noodles', name: '热汤面', icon: 'ny_noodles', total: 5 },
+            { id: 'ny_steamer', name: '竹编蒸笼', icon: 'ny_steamer', total: 5 },
             { id: 'can', name: '饮料', icon: 'soda_can', total: 4 },
-            { id: 'ny_steamer', name: '竹编蒸笼', icon: 'ny_steamer', total: 5 },
-            { id: 'ny_chopsticks', name: '红漆筷子', icon: 'ny_chopsticks', total: 5 },
-            { id: 'ny_noodles', name: '热汤面', icon: 'ny_noodles', total: 5 },
-            { id: 'apron', name: '围裙', icon: 'kg_apron_pink', total: 5 },
-            { id: 'paper_bag', name: '纸袋', icon: 'paper_bag', total: 4 },
-            { id: 'ny_umbrella', name: '油纸伞', icon: 'ny_umbrella', total: 5 },
-            { id: 'ny_steamer', name: '竹编蒸笼', icon: 'ny_steamer', total: 5 },
-            { id: 'tanghulu', name: '冰糖葫芦', icon: 'ny_tanghulu', total: 5 },
-            { id: 'ny_dumpling', name: '新春饺子', icon: 'ny_dumpling', total: 5 },
             { id: 'ny_fan', name: '国潮折扇', icon: 'ny_fan', total: 5 },
-            { id: 'paper_bag', name: '纸袋', icon: 'paper_bag', total: 4 },
+            { id: 'ny_chopsticks', name: '红漆筷子', icon: 'ny_chopsticks', total: 5 },
+            { id: 'fruits', name: '水果', icon: 'kg_apple', total: 5 },
+            { id: 'tanghulu', name: '冰糖葫芦', icon: 'ny_tanghulu', total: 5 },
             { id: 'kitchenware', name: '厨具', icon: 'kit_teapot', total: 4 },
+            { id: 'ny_umbrella', name: '油纸伞', icon: 'ny_umbrella', total: 5 },
+            { id: 'ny_dumpling', name: '新春饺子', icon: 'ny_dumpling', total: 5 },
+            { id: 'paper_bag', name: '纸袋', icon: 'paper_bag', total: 4 },
+            { id: 'ny_noodles', name: '热汤面', icon: 'ny_noodles', total: 5 },
+            { id: 'ny_fan', name: '国潮折扇', icon: 'ny_fan', total: 5 },
             { id: 'can', name: '饮料', icon: 'soda_can', total: 4 },
             { id: 'box', name: '纸箱', icon: 'cardboard_box', total: 4 },
+            { id: 'ny_steamer', name: '竹编蒸笼', icon: 'ny_steamer', total: 5 },
           ],
           items: [
-            { id: 'l62_1', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 10.20, y: 51.27, w: 4.2, rot: 0, z: 21, flipX: true, bgAligned: true },
-            { id: 'l62_2', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 21.90, y: 59.77, w: 4.2, rot: 2, z: 27, flipX: true, bgAligned: true },
-            { id: 'l62_3', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 15.40, y: 58.07, w: 4.2, rot: -2, z: 24, flipX: false, bgAligned: true },
-            { id: 'l62_4', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 11.50, y: 56.37, w: 4.2, rot: 0, z: 35, flipX: true, bgAligned: true },
+            { id: 'l62_1', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 11.60, y: 52.80, w: 4.2, rot: 0, z: 21, flipX: true, bgAligned: true },
+            { id: 'l62_2', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 17.20, y: 57.60, w: 4.2, rot: 2, z: 27, flipX: true, bgAligned: true },
+            { id: 'l62_3', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 14.80, y: 56.00, w: 4.2, rot: -2, z: 24, flipX: false, bgAligned: true },
+            { id: 'l62_4', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 12.40, y: 54.40, w: 4.2, rot: 0, z: 35, flipX: true, bgAligned: true },
             { id: 'l62_5', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 14.80, y: 53.60, w: 4.2, rot: 0, z: 29, flipX: false, bgAligned: true },
-            { id: 'l62_6', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 7.60, y: 52.00, w: 4.2, rot: 0, z: 21, flipX: true, bgAligned: true },
-            { id: 'l62_7', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 18.00, y: 61.47, w: 4.2, rot: 2, z: 29, flipX: true, bgAligned: true },
-            { id: 'l62_8', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 19.30, y: 56.37, w: 4.2, rot: 0, z: 33, flipX: true, bgAligned: true },
-            { id: 'l62_9', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 57.40, y: 40.07, w: 4.2, rot: 2, z: 17, flipX: false, bgAligned: true },
+            { id: 'l62_6', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 14.80, y: 54.50, w: 4.2, rot: 0, z: 21, flipX: true, bgAligned: true },
+            { id: 'l62_7', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 18.80, y: 60.00, w: 4.2, rot: 2, z: 29, flipX: true, bgAligned: true },
+            { id: 'l62_8', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 28.40, y: 60.00, w: 4.2, rot: 0, z: 33, flipX: true, bgAligned: true },
+            { id: 'l62_9', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 44.40, y: 49.60, w: 4.2, rot: 2, z: 17, flipX: false, bgAligned: true },
             { id: 'l62_10', cat: 'ny_dumpling', label: '热饺子盘', img: 'ny_dumpling', x: 40.50, y: 53.67, w: 4.2, rot: 0, z: 27, flipX: false, bgAligned: true },
             { id: 'l62_11', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 31.40, y: 57.94, w: 4.4, rot: 0, z: 22, flipX: false, bgAligned: true },
             { id: 'l62_12', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 48.30, y: 46.04, w: 4.4, rot: 0, z: 23, flipX: true, bgAligned: true },
-            { id: 'l62_13', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 52.40, y: 42.40, w: 4.4, rot: 0, z: 20, flipX: false, bgAligned: true },
-            { id: 'l62_14', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 26.20, y: 63.04, w: 4.4, rot: 2, z: 31, flipX: true, bgAligned: true },
+            { id: 'l62_13', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 52.13, y: 43.36, w: 4.4, rot: 0, z: 20, flipX: false, bgAligned: true },
+            { id: 'l62_14', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 31.50, y: 59.60, w: 4.4, rot: 2, z: 31, flipX: true, bgAligned: true },
             { id: 'l62_15', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 35.60, y: 53.60, w: 4.4, rot: 0, z: 27, flipX: true, bgAligned: true },
-            { id: 'l62_16', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 43.10, y: 47.74, w: 4.4, rot: 2, z: 28, flipX: false, bgAligned: true },
-            { id: 'l62_17', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 27.60, y: 59.20, w: 4.4, rot: 0, z: 22, flipX: false, bgAligned: true },
-            { id: 'l62_18', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 46.60, y: 30.40, w: 4.4, rot: 0, z: 9, flipX: false, bgAligned: true },
+            { id: 'l62_16', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 42.00, y: 51.20, w: 4.4, rot: 2, z: 28, flipX: false, bgAligned: true },
+            { id: 'l62_17', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 29.20, y: 63.20, w: 4.4, rot: 0, z: 22, flipX: false, bgAligned: true },
+            { id: 'l62_18', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 46.80, y: 32.80, w: 4.4, rot: 0, z: 9, flipX: false, bgAligned: true },
             { id: 'l62_19', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 35.30, y: 57.94, w: 4.4, rot: 0, z: 33, flipX: true, bgAligned: true },
-            { id: 'l62_20', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 50.80, y: 31.94, w: 4.4, rot: 0, z: 14, flipX: false, bgAligned: true },
+            { id: 'l62_20', cat: 'ny_noodles', label: '热汤面碗', img: 'ny_noodles', x: 51.60, y: 36.00, w: 4.4, rot: 0, z: 14, flipX: false, bgAligned: true },
             { id: 'l62_21', cat: 'tanghulu', label: '冰糖葫芦', img: 'ny_tanghulu', x: 12.80, y: 50.25, w: 3.4, rot: 0, z: 30, flipX: false, bgAligned: true },
             { id: 'l62_22', cat: 'tanghulu', label: '冰糖葫芦', img: 'ny_tanghulu', x: 46.30, y: 47.51, w: 3.4, rot: 0, z: 27, flipX: false, bgAligned: true },
-            { id: 'l62_23', cat: 'tanghulu', label: '冰糖葫芦', img: 'ny_tanghulu', x: 54.15, y: 35.42, w: 3.4, rot: -2, z: 13, flipX: false, bgAligned: true },
+            { id: 'l62_23', cat: 'tanghulu', label: '冰糖葫芦', img: 'ny_tanghulu', x: 54.00, y: 36.80, w: 3.4, rot: -2, z: 13, flipX: false, bgAligned: true },
             { id: 'l62_24', cat: 'tanghulu', label: '冰糖葫芦', img: 'ny_tanghulu', x: 38.80, y: 51.20, w: 3.4, rot: 0, z: 21, flipX: true, bgAligned: true },
             { id: 'l62_25', cat: 'tanghulu', label: '冰糖葫芦', img: 'ny_tanghulu', x: 49.20, y: 34.40, w: 3.4, rot: -2, z: 11, flipX: true, bgAligned: true },
-            { id: 'l62_26', cat: 'tanghulu', label: '冰糖葫芦', img: 'ny_tanghulu', x: 47.20, y: 28.35, w: 3.4, rot: 0, z: 19, flipX: true, bgAligned: true },
+            { id: 'l62_26', cat: 'tanghulu', label: '冰糖葫芦', img: 'ny_tanghulu', x: 44.40, y: 32.80, w: 3.4, rot: 0, z: 19, flipX: true, bgAligned: true },
             { id: 'l62_27', cat: 'tanghulu', label: '冰糖葫芦', img: 'ny_tanghulu', x: 88.70, y: 60.61, w: 3.4, rot: -2, z: 27, flipX: false, bgAligned: true },
             { id: 'l62_28', cat: 'tanghulu', label: '冰糖葫芦', img: 'ny_tanghulu', x: 37.90, y: 56.05, w: 3.4, rot: 0, z: 32, flipX: false, bgAligned: true },
             { id: 'l62_29', cat: 'tanghulu', label: '冰糖葫芦', img: 'ny_tanghulu', x: 68.60, y: 69.05, w: 3.4, rot: 2, z: 27, flipX: true, bgAligned: true },
             { id: 'l62_30', cat: 'tanghulu', label: '冰糖葫芦', img: 'ny_tanghulu', x: 79.00, y: 72.45, w: 3.4, rot: 2, z: 37, flipX: false, bgAligned: true },
             { id: 'l62_31', cat: 'kitchenware', label: '陶瓷汤碗', img: 'kit_bowl', x: 30.68, y: 61.81, w: 4.4, rot: -2, z: 30, flipX: false, bgAligned: true, sy: 0.94 },
             { id: 'l62_32', cat: 'kitchenware', label: '陶瓷汤碗', img: 'kit_bowl', x: 52.73, y: 44.33, w: 4.4, rot: 0, z: 25, flipX: true, bgAligned: true, sy: 0.94 },
-            { id: 'l62_33', cat: 'kitchenware', label: '陶瓷汤碗', img: 'kit_bowl', x: 78.80, y: 58.40, w: 4.4, rot: 0, z: 33, flipX: true, bgAligned: true, sy: 0.94 },
+            { id: 'l62_33', cat: 'kitchenware', label: '陶瓷汤碗', img: 'kit_bowl', x: 77.74, y: 59.46, w: 4.4, rot: 0, z: 33, flipX: true, bgAligned: true, sy: 0.94 },
             { id: 'l62_34', cat: 'kitchenware', label: '陶瓷汤碗', img: 'kit_bowl', x: 82.90, y: 54.57, w: 4.4, rot: 2, z: 23, flipX: false, bgAligned: true, sy: 0.94 },
             { id: 'l62_35', cat: 'ny_chopsticks', label: '红漆筷子', img: 'ny_chopsticks', x: 73.80, y: 68.69, w: 3.6, rot: 8, z: 29, flipX: false, bgAligned: true },
             { id: 'l62_36', cat: 'ny_chopsticks', label: '红漆筷子', img: 'ny_chopsticks', x: 82.90, y: 66.99, w: 3.6, rot: 8, z: 34, flipX: false, bgAligned: true },
             { id: 'l62_37', cat: 'ny_chopsticks', label: '红漆筷子', img: 'ny_chopsticks', x: 51.50, y: 80.49, w: 3.6, rot: 5, z: 44, flipX: false, bgAligned: true },
             { id: 'l62_38', cat: 'ny_chopsticks', label: '红漆筷子', img: 'ny_chopsticks', x: 77.70, y: 65.29, w: 3.6, rot: 0, z: 39, flipX: true, bgAligned: true },
             { id: 'l62_39', cat: 'ny_chopsticks', label: '红漆筷子', img: 'ny_chopsticks', x: 7.68, y: 83.98, w: 3.6, rot: -8, z: 48, flipX: true, bgAligned: true },
-            { id: 'l62_40', cat: 'ny_chopsticks', label: '红漆筷子', img: 'ny_chopsticks', x: 74.00, y: 28.49, w: 3.6, rot: 0, z: 22, flipX: true, bgAligned: true },
+            { id: 'l62_40', cat: 'ny_chopsticks', label: '红漆筷子', img: 'ny_chopsticks', x: 63.60, y: 44.00, w: 3.6, rot: 0, z: 22, flipX: true, bgAligned: true },
             { id: 'l62_41', cat: 'ny_chopsticks', label: '红漆筷子', img: 'ny_chopsticks', x: 62.00, y: 90.40, w: 3.6, rot: 0, z: 43, flipX: true, bgAligned: true },
             { id: 'l62_42', cat: 'ny_chopsticks', label: '红漆筷子', img: 'ny_chopsticks', x: 73.20, y: 64.00, w: 3.6, rot: 8, z: 37, flipX: false, bgAligned: true },
             { id: 'l62_43', cat: 'ny_chopsticks', label: '红漆筷子', img: 'ny_chopsticks', x: 84.20, y: 60.19, w: 3.6, rot: 8, z: 37, flipX: false, bgAligned: true },
             { id: 'l62_44', cat: 'ny_chopsticks', label: '红漆筷子', img: 'ny_chopsticks', x: 38.00, y: 88.49, w: 3.6, rot: 0, z: 38, flipX: false, bgAligned: true },
-            { id: 'l62_45', cat: 'can', label: '瓶装冰茶', img: 'drink_tea', x: 24.40, y: 60.80, w: 2.7, rot: -3, z: 31, flipX: false, bgAligned: true, sy: 0.95 },
+            { id: 'l62_45', cat: 'can', label: '瓶装冰茶', img: 'drink_tea', x: 46.80, y: 72.00, w: 2.7, rot: -3, z: 31, flipX: false, bgAligned: true, sy: 0.95 },
             { id: 'l62_46', cat: 'can', label: '红易拉罐', img: 'soda_can', x: 60.50, y: 62.17, w: 2.6, rot: 5, z: 30, flipX: false, bgAligned: true, sy: 0.96 },
             { id: 'l62_47', cat: 'can', label: '瓶装冰茶', img: 'drink_tea', x: 32.40, y: 54.40, w: 2.7, rot: 5, z: 22, flipX: false, bgAligned: true, sy: 0.95 },
             { id: 'l62_48', cat: 'can', label: '红易拉罐', img: 'soda_can', x: 18.50, y: 90.17, w: 2.6, rot: 0, z: 42, flipX: false, bgAligned: true, sy: 0.96 },
-            { id: 'l62_49', cat: 'can', label: '瓶装冰茶', img: 'drink_tea', x: 84.50, y: 31.08, w: 2.7, rot: 8, z: 19, flipX: false, bgAligned: true, sy: 0.95 },
-            { id: 'l62_50', cat: 'can', label: '红易拉罐', img: 'soda_can', x: 92.00, y: 36.17, w: 2.6, rot: -8, z: 12, flipX: false, bgAligned: true, sy: 0.96 },
+            { id: 'l62_49', cat: 'can', label: '瓶装冰茶', img: 'drink_tea', x: 74.80, y: 42.40, w: 2.7, rot: 8, z: 19, flipX: false, bgAligned: true, sy: 0.95 },
+            { id: 'l62_50', cat: 'can', label: '红易拉罐', img: 'soda_can', x: 81.20, y: 46.40, w: 2.6, rot: -8, z: 12, flipX: false, bgAligned: true, sy: 0.96 },
             { id: 'l62_51', cat: 'can', label: '瓶装冰茶', img: 'drink_tea', x: 80.30, y: 62.18, w: 2.7, rot: 8, z: 26, flipX: false, bgAligned: true, sy: 0.95 },
-            { id: 'l62_52', cat: 'can', label: '红易拉罐', img: 'soda_can', x: 64.40, y: 28.80, w: 2.6, rot: 3, z: 10, flipX: false, bgAligned: true, sy: 0.96 },
+            { id: 'l62_52', cat: 'can', label: '红易拉罐', img: 'soda_can', x: 66.00, y: 42.40, w: 2.6, rot: 3, z: 10, flipX: false, bgAligned: true, sy: 0.96 },
             { id: 'l62_53', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 30.50, y: 88.60, w: 4.1, rot: 8, z: 50, flipX: false, bgAligned: true },
             { id: 'l62_54', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 17.20, y: 54.40, w: 4.1, rot: -8, z: 25, flipX: true, bgAligned: true },
             { id: 'l62_55', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 78.50, y: 44.60, w: 4.1, rot: -3, z: 16, flipX: true, bgAligned: true },
@@ -10936,55 +10935,55 @@
             { id: 'l62_60', cat: 'paper_bag', label: '牛皮纸袋', img: 'paper_bag', x: 14.00, y: 80.60, w: 4.1, rot: -5, z: 42, flipX: false, bgAligned: true },
             { id: 'l62_61', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 72.50, y: 43.56, w: 7.4, rot: -3, z: 21, flipX: false, bgAligned: true },
             { id: 'l62_62', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 39.50, y: 77.56, w: 7.4, rot: -8, z: 44, flipX: false, bgAligned: true },
-            { id: 'l62_63', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 68.00, y: 25.56, w: 7.4, rot: 0, z: 10, flipX: true, bgAligned: true },
-            { id: 'l62_64', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 78.50, y: 29.56, w: 7.4, rot: 3, z: 15, flipX: true, bgAligned: true },
+            { id: 'l62_63', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 87.6, y: 56.8, w: 7.4, rot: 0, z: 10, flipX: true, bgAligned: true },
+            { id: 'l62_64', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 72.4, y: 40.8, w: 7.4, rot: 3, z: 15, flipX: true, bgAligned: true },
             { id: 'l62_65', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 48.50, y: 69.56, w: 7.4, rot: -5, z: 32, flipX: true, bgAligned: true },
             { id: 'l62_66', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 57.50, y: 87.56, w: 7.4, rot: 8, z: 38, flipX: false, bgAligned: true },
-            { id: 'l62_67', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 85.40, y: 43.56, w: 7.4, rot: 3, z: 29, flipX: false, bgAligned: true },
-            { id: 'l62_68', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 57.50, y: 73.56, w: 7.4, rot: 5, z: 39, flipX: false, bgAligned: true },
-            { id: 'l62_69', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 81.50, y: 37.56, w: 7.4, rot: 3, z: 17, flipX: false, bgAligned: true },
+            { id: 'l62_67', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 82.00, y: 52.00, w: 7.4, rot: 3, z: 29, flipX: false, bgAligned: true },
+            { id: 'l62_68', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 58.50, y: 74.16, w: 7.4, rot: 5, z: 39, flipX: false, bgAligned: true },
+            { id: 'l62_69', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 77.20, y: 42.40, w: 7.4, rot: 3, z: 17, flipX: false, bgAligned: true },
             { id: 'l62_70', cat: 'ny_steamer', label: '竹蒸笼', img: 'ny_steamer', x: 48.50, y: 87.56, w: 7.4, rot: 5, z: 45, flipX: true, bgAligned: true },
-            { id: 'l62_71', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 8.26, y: 74.84, w: 7.4, rot: 3, z: 31, flipX: false, bgAligned: true },
+            { id: 'l62_71', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 8.35, y: 74.25, w: 7.4, rot: 3, z: 31, flipX: false, bgAligned: true },
             { id: 'l62_72', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 53.00, y: 87.81, w: 7.4, rot: -3, z: 38, flipX: false, bgAligned: true },
             { id: 'l62_73', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 24.50, y: 87.81, w: 7.4, rot: 3, z: 48, flipX: true, bgAligned: true },
-            { id: 'l62_74', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 89.00, y: 35.81, w: 7.4, rot: 5, z: 17, flipX: false, bgAligned: true },
-            { id: 'l62_75', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 75.50, y: 35.81, w: 7.4, rot: 8, z: 24, flipX: true, bgAligned: true },
+            { id: 'l62_74', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 82.80, y: 43.20, w: 7.4, rot: 5, z: 17, flipX: false, bgAligned: true },
+            { id: 'l62_75', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 64.40, y: 40.00, w: 7.4, rot: 8, z: 24, flipX: true, bgAligned: true },
             { id: 'l62_76', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 86.80, y: 54.11, w: 7.4, rot: 8, z: 21, flipX: false, bgAligned: true },
             { id: 'l62_77', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 15.50, y: 87.81, w: 7.4, rot: -5, z: 50, flipX: true, bgAligned: true },
-            { id: 'l62_78', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 7.80, y: 47.20, w: 7.4, rot: 3, z: 24, flipX: true, bgAligned: true },
+            { id: 'l62_78', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 12.17, y: 51.77, w: 7.4, rot: 3, z: 24, flipX: true, bgAligned: true },
             { id: 'l62_79', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 48.50, y: 77.81, w: 7.4, rot: 0, z: 35, flipX: false, bgAligned: true },
             { id: 'l62_80', cat: 'ny_umbrella', label: '桃花油纸伞', img: 'ny_umbrella', x: 32.90, y: 83.81, w: 7.4, rot: 8, z: 44, flipX: false, bgAligned: true },
             { id: 'l62_81', cat: 'ny_fan', label: '红金折扇', img: 'ny_fan', x: 62.00, y: 69.13, w: 5.0, rot: 5, z: 34, flipX: true, bgAligned: true },
             { id: 'l62_82', cat: 'ny_fan', label: '青花折扇', img: 'ny_fan_teal', x: 5.00, y: 87.13, w: 5.0, rot: 0, z: 50, flipX: false, bgAligned: true },
             { id: 'l62_83', cat: 'ny_fan', label: '红金折扇', img: 'ny_fan', x: 19.60, y: 59.20, w: 5.0, rot: 0, z: 23, flipX: false, bgAligned: true },
             { id: 'l62_84', cat: 'ny_fan', label: '青花折扇', img: 'ny_fan_teal', x: 44.00, y: 87.13, w: 5.0, rot: 0, z: 39, flipX: false, bgAligned: true },
-            { id: 'l62_85', cat: 'ny_fan', label: '红金折扇', img: 'ny_fan', x: 95.00, y: 39.13, w: 5.0, rot: 0, z: 16, flipX: true, bgAligned: true },
+            { id: 'l62_85', cat: 'ny_fan', label: '红金折扇', img: 'ny_fan', x: 74.80, y: 47.20, w: 5.0, rot: 0, z: 16, flipX: true, bgAligned: true },
             { id: 'l62_86', cat: 'ny_fan', label: '青花折扇', img: 'ny_fan_teal', x: 90.80, y: 60.80, w: 5.0, rot: 0, z: 34, flipX: true, bgAligned: true },
             { id: 'l62_87', cat: 'ny_fan', label: '红金折扇', img: 'ny_fan', x: 74.71, y: 60.69, w: 5.0, rot: 0, z: 32, flipX: false, bgAligned: true },
-            { id: 'l62_88', cat: 'ny_fan', label: '青花折扇', img: 'ny_fan_teal', x: 65.20, y: 24.80, w: 5.0, rot: 0, z: 12, flipX: true, bgAligned: true },
-            { id: 'l62_89', cat: 'ny_fan', label: '红金折扇', img: 'ny_fan', x: 77.62, y: 46.78, w: 5.0, rot: 0, z: 28, flipX: true, bgAligned: true },
-            { id: 'l62_90', cat: 'ny_fan', label: '青花折扇', img: 'ny_fan_teal', x: 66.50, y: 37.13, w: 5.0, rot: 0, z: 15, flipX: true, bgAligned: true },
-            { id: 'l62_91', cat: 'apron', label: '围裙', img: 'ny_apron_red', x: 92.00, y: 43.30, w: 5.6, rot: 3, z: 29, flipX: true, bgAligned: true, sy: 0.94 },
-            { id: 'l62_92', cat: 'apron', label: '围裙', img: 'kg_apron', x: 76.40, y: 72.60, w: 5.6, rot: 0, z: 41, flipX: true, bgAligned: true, sy: 0.94 },
-            { id: 'l62_93', cat: 'apron', label: '围裙', img: 'ny_apron_red', x: 41.00, y: 87.30, w: 5.6, rot: -3, z: 40, flipX: true, bgAligned: true, sy: 0.94 },
-            { id: 'l62_94', cat: 'apron', label: '围裙', img: 'kg_apron', x: 71.20, y: 69.20, w: 5.6, rot: -8, z: 28, flipX: false, bgAligned: true, sy: 0.94 },
-            { id: 'l62_95', cat: 'apron', label: '围裙', img: 'ny_apron_red', x: 11.00, y: 83.30, w: 5.6, rot: 0, z: 42, flipX: false, bgAligned: true, sy: 0.94 },
-            { id: 'l62_96', cat: 'apron', label: '围裙', img: 'kg_apron', x: 69.50, y: 33.30, w: 5.6, rot: 0, z: 23, flipX: false, bgAligned: true, sy: 0.94 },
-            { id: 'l62_97', cat: 'apron', label: '围裙', img: 'ny_apron_red', x: 11.00, y: 89.30, w: 5.6, rot: 8, z: 49, flipX: false, bgAligned: true, sy: 0.94 },
-            { id: 'l62_98', cat: 'apron', label: '围裙', img: 'kg_apron', x: 69.50, y: 39.30, w: 5.6, rot: 5, z: 20, flipX: true, bgAligned: true, sy: 0.94 },
-            { id: 'l62_99', cat: 'apron', label: '围裙', img: 'ny_apron_red', x: 81.50, y: 45.30, w: 5.6, rot: 8, z: 29, flipX: true, bgAligned: true, sy: 0.94 },
-            { id: 'l62_100', cat: 'apron', label: '围裙', img: 'kg_apron', x: 54.50, y: 81.30, w: 5.6, rot: -8, z: 40, flipX: false, bgAligned: true, sy: 0.94 },
+            { id: 'l62_88', cat: 'ny_fan', label: '青花折扇', img: 'ny_fan_teal', x: 66.80, y: 47.20, w: 5.0, rot: 0, z: 12, flipX: true, bgAligned: true },
+            { id: 'l62_89', cat: 'ny_fan', label: '红金折扇', img: 'ny_fan', x: 78.33, y: 46.07, w: 5.0, rot: 0, z: 28, flipX: true, bgAligned: true },
+            { id: 'l62_90', cat: 'ny_fan', label: '青花折扇', img: 'ny_fan_teal', x: 70.80, y: 45.60, w: 5.0, rot: 0, z: 15, flipX: true, bgAligned: true },
+            { id: 'l62_91', cat: 'fruits', label: '橘子', img: 'kg_orange', x: 83.20, y: 62.00, w: 2.8, rot: 3, z: 29, flipX: true, bgAligned: true },
+            { id: 'l62_92', cat: 'fruits', label: '苹果', img: 'kg_apple', x: 76.40, y: 72.60, w: 2.8, rot: 0, z: 41, flipX: true, bgAligned: true },
+            { id: 'l62_93', cat: 'fruits', label: '香蕉', img: 'kg_banana', x: 73.50, y: 65.50, w: 3.5, rot: -3, z: 40, flipX: true, bgAligned: true, sy: 0.92 },
+            { id: 'l62_94', cat: 'fruits', label: '草莓', img: 'kg_strawberry', x: 70.78, y: 68.78, w: 2.6, rot: -8, z: 28, flipX: false, bgAligned: true },
+            { id: 'l62_95', cat: 'fruits', label: '橘子', img: 'kg_orange', x: 18.60, y: 57.52, w: 2.8, rot: 0, z: 42, flipX: false, bgAligned: true },
+            { id: 'l62_96', cat: 'fruits', label: '苹果', img: 'kg_apple', x: 54.80, y: 41.60, w: 2.8, rot: 0, z: 23, flipX: false, bgAligned: true },
+            { id: 'l62_97', cat: 'fruits', label: '橘子', img: 'kg_orange', x: 20.40, y: 57.60, w: 2.8, rot: 8, z: 49, flipX: false, bgAligned: true },
+            { id: 'l62_98', cat: 'fruits', label: '香蕉', img: 'kg_banana', x: 34.00, y: 58.40, w: 3.5, rot: 5, z: 20, flipX: true, bgAligned: true, sy: 0.92 },
+            { id: 'l62_99', cat: 'fruits', label: '苹果', img: 'kg_apple', x: 43.60, y: 48.80, w: 2.8, rot: 8, z: 29, flipX: true, bgAligned: true },
+            { id: 'l62_100', cat: 'fruits', label: '草莓', img: 'kg_strawberry', x: 49.20, y: 36.80, w: 2.6, rot: -8, z: 40, flipX: false, bgAligned: true },
             { id: 'l62_101', cat: 'kitchenware', label: '朱红茶壶', img: 'ny_teapot_red', x: 21.50, y: 90.95, w: 4.7, rot: 0, z: 50, flipX: true, bgAligned: true, sy: 0.95 },
             { id: 'l62_102', cat: 'kitchenware', label: '朱红茶壶', img: 'ny_teapot_red', x: 62.00, y: 84.95, w: 4.7, rot: 5, z: 36, flipX: true, bgAligned: true, sy: 0.95 },
             { id: 'l62_103', cat: 'kitchenware', label: '朱红茶壶', img: 'ny_teapot_red', x: 84.96, y: 66.01, w: 4.7, rot: -5, z: 27, flipX: true, bgAligned: true, sy: 0.95 },
             { id: 'l62_104', cat: 'kitchenware', label: '朱红茶壶', img: 'ny_teapot_red', x: 80.30, y: 69.15, w: 4.7, rot: 8, z: 31, flipX: true, bgAligned: true, sy: 0.95 },
             { id: 'l62_105', cat: 'box', label: '纸箱', img: 'cardboard_box', x: 59.00, y: 79.99, w: 6.76, rot: -3, z: 33, flipX: false, bgAligned: true },
-            { id: 'l62_106', cat: 'box', label: '纸箱', img: 'cardboard_box_open', x: 70.00, y: 64.80, w: 6.4, rot: 0, z: 37, flipX: false, bgAligned: true },
+            { id: 'l62_106', cat: 'box', label: '纸箱', img: 'cardboard_box_open', x: 59.50, y: 64.50, w: 6.4, rot: 0, z: 37, flipX: false, bgAligned: true },
             { id: 'l62_107', cat: 'box', label: '纸箱', img: 'cardboard_box', x: 38.00, y: 83.99, w: 6.76, rot: 5, z: 38, flipX: false, bgAligned: true },
-            { id: 'l62_108', cat: 'box', label: '纸箱', img: 'cardboard_box_open', x: 30.00, y: 56.00, w: 6.4, rot: 0, z: 27, flipX: false, bgAligned: true },
+            { id: 'l62_108', cat: 'box', label: '纸箱', img: 'cardboard_box_open', x: 62.00, y: 59.20, w: 6.4, rot: 0, z: 27, flipX: false, bgAligned: true },
             { id: 'l62_109', cat: 'box', label: '纸箱', img: 'cardboard_box', x: 51.50, y: 73.99, w: 6.76, rot: 5, z: 42, flipX: false, bgAligned: true },
-            { id: 'l62_110', cat: 'box', label: '纸箱', img: 'cardboard_box_open', x: 49.60, y: 41.75, w: 6.4, rot: -3, z: 24, flipX: true, bgAligned: true },
-            { id: 'l62_111', cat: 'box', label: '纸箱', img: 'cardboard_box', x: 72.50, y: 37.99, w: 6.76, rot: 0, z: 14, flipX: false, bgAligned: true },
+            { id: 'l62_110', cat: 'box', label: '纸箱', img: 'cardboard_box_open', x: 32.50, y: 86.00, w: 6.4, rot: -3, z: 24, flipX: true, bgAligned: true },
+            { id: 'l62_111', cat: 'box', label: '纸箱', img: 'cardboard_box', x: 70.00, y: 42.40, w: 6.76, rot: 0, z: 14, flipX: false, bgAligned: true },
             { id: 'l62_112', cat: 'box', label: '纸箱', img: 'cardboard_box_open', x: 81.60, y: 58.15, w: 6.4, rot: -8, z: 22, flipX: false, bgAligned: true },
           ]
         },
@@ -10997,32 +10996,32 @@
           worldWidthRatio: 1.9,
           bgAligned: true,
           categories: [
-            { id: 'ny_koi', name: '锦鲤小灯', icon: 'ny_koi', total: 5 },
             { id: 'ny_knot', name: '中国结', icon: 'ny_knot', total: 5 },
-            { id: 'camera', name: '相机', icon: 'park_camera', total: 4 },
+            { id: 'plush', name: '毛绒玩偶', icon: 'plush_bear', total: 4 },
             { id: 'blanket', name: '毛毯', icon: 'kg_blanket_pink', total: 5 },
             { id: 'ny_rattle', name: '拨浪鼓', icon: 'ny_rattle', total: 5 },
+            { id: 'firecracker', name: '鞭炮挂饰', icon: 'ny_firecracker', total: 5 },
+            { id: 'ny_koi', name: '锦鲤小灯', icon: 'ny_koi', total: 5 },
             { id: 'toy_gift', name: '礼盒', icon: 'toy_giftbox_xl', total: 5 },
             { id: 'ny_rattle', name: '拨浪鼓', icon: 'ny_rattle', total: 5 },
-            { id: 'ny_mask', name: '醒狮面具', icon: 'ny_mask', total: 5 },
-            { id: 'firecracker', name: '鞭炮挂饰', icon: 'ny_firecracker', total: 5 },
+            { id: 'tanghulu', name: '冰糖葫芦', icon: 'ny_tanghulu', total: 5 },
             { id: 'ny_fan', name: '国潮折扇', icon: 'ny_fan', total: 5 },
             { id: 'ny_kite', name: '彩绘风筝', icon: 'ny_kite', total: 5 },
             { id: 'ny_koi', name: '锦鲤小灯', icon: 'ny_koi', total: 5 },
-            { id: 'ny_candy', name: '年味喜糖', icon: 'ny_candy', total: 5 },
+            { id: 'camera', name: '相机', icon: 'park_camera', total: 4 },
             { id: 'ny_knot', name: '中国结', icon: 'ny_knot', total: 5 },
-            { id: 'plush', name: '毛绒玩偶', icon: 'plush_bear', total: 4 },
+            { id: 'ny_candy', name: '年味喜糖', icon: 'ny_candy', total: 5 },
             { id: 'ny_fan', name: '国潮折扇', icon: 'ny_fan', total: 5 },
             { id: 'firecracker', name: '鞭炮挂饰', icon: 'ny_firecracker', total: 5 },
-            { id: 'tanghulu', name: '冰糖葫芦', icon: 'ny_tanghulu', total: 5 },
+            { id: 'ny_mask', name: '醒狮面具', icon: 'ny_mask', total: 5 },
             { id: 'camera', name: '相机', icon: 'park_camera', total: 4 },
-            { id: 'toy_gift', name: '礼盒', icon: 'toy_giftbox_xl', total: 5 },
             { id: 'tanghulu', name: '冰糖葫芦', icon: 'ny_tanghulu', total: 5 },
+            { id: 'toy_gift', name: '礼盒', icon: 'toy_giftbox_xl', total: 5 },
             { id: 'ny_candy', name: '年味喜糖', icon: 'ny_candy', total: 5 },
             { id: 'ny_kite', name: '彩绘风筝', icon: 'ny_kite', total: 5 },
-            { id: 'plush', name: '毛绒玩偶', icon: 'plush_bear', total: 4 },
-            { id: 'ny_mask', name: '醒狮面具', icon: 'ny_mask', total: 5 },
             { id: 'blanket', name: '毛毯', icon: 'kg_blanket_pink', total: 5 },
+            { id: 'ny_mask', name: '醒狮面具', icon: 'ny_mask', total: 5 },
+            { id: 'plush', name: '毛绒玩偶', icon: 'plush_bear', total: 4 },
           ],
           items: [
             { id: 'l63_1', cat: 'tanghulu', label: '冰糖葫芦', img: 'ny_tanghulu', x: 22.40, y: 50.15, w: 3.4, rot: 2, z: 22, flipX: true, bgAligned: true },
@@ -11068,7 +11067,7 @@
             { id: 'l63_41', cat: 'ny_mask', label: '醒狮面具', img: 'ny_mask', x: 59.60, y: 64.62, w: 4.8, rot: 0, z: 28, flipX: false, bgAligned: true },
             { id: 'l63_42', cat: 'ny_mask', label: '金狮面具', img: 'ny_mask_gold', x: 16.40, y: 90.12, w: 4.8, rot: 5, z: 44, flipX: true, bgAligned: true },
             { id: 'l63_43', cat: 'ny_mask', label: '醒狮面具', img: 'ny_mask', x: 74.00, y: 84.12, w: 4.8, rot: 3, z: 37, flipX: true, bgAligned: true },
-            { id: 'l63_44', cat: 'ny_mask', label: '金狮面具', img: 'ny_mask_gold', x: 66.80, y: 22.62, w: 4.8, rot: 0, z: 11, flipX: false, bgAligned: true },
+            { id: 'l63_44', cat: 'ny_mask', label: '金狮面具', img: 'ny_mask_gold', x: 78.0, y: 42.4, w: 4.8, rot: 0, z: 11, flipX: false, bgAligned: true },
             { id: 'l63_45', cat: 'ny_mask', label: '醒狮面具', img: 'ny_mask', x: 73.80, y: 44.32, w: 4.8, rot: 0, z: 21, flipX: true, bgAligned: true },
             { id: 'l63_46', cat: 'ny_mask', label: '金狮面具', img: 'ny_mask_gold', x: 51.20, y: 72.12, w: 4.8, rot: 0, z: 32, flipX: true, bgAligned: true },
             { id: 'l63_47', cat: 'ny_mask', label: '醒狮面具', img: 'ny_mask', x: 50.00, y: 37.60, w: 4.8, rot: 8, z: 18, flipX: false, bgAligned: true },
@@ -11115,7 +11114,7 @@
             { id: 'l63_88', cat: 'ny_knot', label: '中国结', img: 'ny_knot', x: 34.40, y: 86.44, w: 3.6, rot: -3, z: 38, flipX: true, bgAligned: true },
             { id: 'l63_89', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 59.60, y: 87.84, w: 7.4, rot: -3, z: 42, flipX: false, bgAligned: true },
             { id: 'l63_90', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 88.40, y: 87.84, w: 7.4, rot: 0, z: 35, flipX: true, bgAligned: true },
-            { id: 'l63_91', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 67.53, y: 16.60, w: 7.4, rot: 5, z: 6, flipX: false, bgAligned: true },
+            { id: 'l63_91', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 67.6, y: 35.2, w: 7.4, rot: 5, z: 6, flipX: false, bgAligned: true },
             { id: 'l63_92', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 33.20, y: 87.24, w: 7.4, rot: -8, z: 42, flipX: true, bgAligned: true },
             { id: 'l63_93', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 72.20, y: 65.34, w: 7.4, rot: 5, z: 32, flipX: true, bgAligned: true },
             { id: 'l63_94', cat: 'ny_kite', label: '彩绘纸风筝', img: 'ny_kite', x: 46.40, y: 66.84, w: 7.4, rot: 0, z: 32, flipX: false, bgAligned: true },
@@ -11134,7 +11133,7 @@
             { id: 'l63_107', cat: 'toy_gift', label: '丝带大礼盒', img: 'toy_giftbox_xl', x: 26.00, y: 81.50, w: 7.4, rot: -8, z: 41, flipX: false, bgAligned: true },
             { id: 'l63_108', cat: 'toy_gift', label: '丝带大礼盒', img: 'toy_giftbox_xl', x: 25.70, y: 60.40, w: 7.4, rot: 0, z: 27, flipX: true, bgAligned: true },
             { id: 'l63_109', cat: 'blanket', label: '小毛毯', img: 'kg_blanket_pink', x: 90.30, y: 60.45, w: 6.2, rot: 0, z: 32, flipX: false, bgAligned: true, sy: 0.9 },
-            { id: 'l63_110', cat: 'blanket', label: '小毛毯', img: 'kg_blanket_pink', x: 66.80, y: 30.85, w: 6.2, rot: -5, z: 11, flipX: false, bgAligned: true, sy: 0.9 },
+            { id: 'l63_110', cat: 'blanket', label: '小毛毯', img: 'kg_blanket_pink', x: 66.0, y: 37.6, w: 6.2, rot: -5, z: 11, flipX: false, bgAligned: true, sy: 0.9 },
             { id: 'l63_111', cat: 'blanket', label: '小毛毯', img: 'kg_blanket_pink', x: 78.20, y: 47.85, w: 6.2, rot: 3, z: 17, flipX: false, bgAligned: true, sy: 0.9 },
             { id: 'l63_112', cat: 'blanket', label: '小毛毯', img: 'kg_blanket_pink', x: 64.40, y: 72.85, w: 6.2, rot: 3, z: 34, flipX: false, bgAligned: true, sy: 0.9 },
             { id: 'l63_113', cat: 'blanket', label: '小毛毯', img: 'kg_blanket_pink', x: 34.65, y: 54.95, w: 6.2, rot: -8, z: 21, flipX: false, bgAligned: true, sy: 0.9 },
@@ -13789,6 +13788,10 @@
           this._audioUnlocked = false;
           this._youdaoFailedAt = new Map();
           this._youdaoCooldownMs = 45000;
+          this._offlineBuffers = {};
+          this._offlineDecoding = {};
+          this._offlineOrder = [];
+          this._offlineSource = null;
           if (typeof document !== 'undefined') {
             const unlockOnce = () => this._unlockAudioElement();
             document.addEventListener('pointerdown', unlockOnce, { once: true, capture: true });
@@ -13855,6 +13858,14 @@
           }
         }
         _disposeAudio() {
+          if (this._offlineSource) {
+            try {
+              this._offlineSource.onended = null;
+              this._offlineSource.stop();
+              this._offlineSource.disconnect();
+            } catch (_) {}
+            this._offlineSource = null;
+          }
           if (!this.audio) return;
           try {
             this.audio.onplaying = null;
@@ -13954,6 +13965,16 @@
           const offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
           const q = word.trim().toLowerCase();
           const isPhrase = (opts && opts.localOnly) || q.split(/\s+/).length >= 4;
+          const offlinePack = (typeof window !== 'undefined') ? window.OFFLINE_VOICE_PACK : null;
+          if (!isPhrase && offlinePack && offlinePack.map) {
+            const offEntry = offlinePack.map[q];
+            if (offEntry) {
+              this._playOfflinePack(offEntry, word, seq);
+            } else {
+              this._speakLocal(word, seq);
+            }
+            return;
+          }
           if (!this._youdaoFailedAt) this._youdaoFailedAt = new Map();
           const failedAt = this._youdaoFailedAt.get(q);
           const inCooldown = failedAt && (Date.now() - failedAt < (this._youdaoCooldownMs || 45000));
@@ -14025,6 +14046,107 @@
           } catch (_) {
             triggerFallback();
           }
+        }
+        _getOfflineCtx() {
+          if (this.sfx) {
+            if (!this.sfx.ctx) {
+              try { this.sfx.init(); } catch (_) {}
+            }
+            if (this.sfx.ctx) {
+              if (this.sfx.ctx.state === 'suspended') {
+                try { this.sfx.ctx.resume().catch(() => {}); } catch (_) {}
+              }
+              return this.sfx.ctx;
+            }
+          }
+          if (!this._fallbackCtx && typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext)) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            this._fallbackCtx = new AC();
+          }
+          if (this._fallbackCtx && this._fallbackCtx.state === 'suspended') {
+            try { this._fallbackCtx.resume().catch(() => {}); } catch (_) {}
+          }
+          return this._fallbackCtx || null;
+        }
+        _decodeOfflineChunk(idx, ctx) {
+          if (this._offlineBuffers[idx]) {
+            this._offlineOrder = this._offlineOrder.filter(i => i !== idx);
+            this._offlineOrder.push(idx);
+            return Promise.resolve(this._offlineBuffers[idx]);
+          }
+          if (this._offlineDecoding[idx]) return this._offlineDecoding[idx];
+          const pack = (typeof window !== 'undefined') ? window.OFFLINE_VOICE_PACK : null;
+          const b64 = pack && pack.chunks && pack.chunks[idx];
+          if (!b64 || !ctx) return Promise.reject(new Error('missing_chunk'));
+          const p = new Promise((resolve, reject) => {
+            try {
+              const bin = atob(b64);
+              const bytes = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+              ctx.decodeAudioData(bytes.buffer, (decoded) => {
+                this._offlineBuffers[idx] = decoded;
+                this._offlineOrder = this._offlineOrder.filter(i => i !== idx);
+                this._offlineOrder.push(idx);
+                while (this._offlineOrder.length > 4) {
+                  const dropIdx = this._offlineOrder.shift();
+                  if (dropIdx !== idx) delete this._offlineBuffers[dropIdx];
+                }
+                delete this._offlineDecoding[idx];
+                resolve(decoded);
+              }, (err) => {
+                delete this._offlineDecoding[idx];
+                reject(err || new Error('decodeAudioData_failed'));
+              });
+            } catch (err) {
+              delete this._offlineDecoding[idx];
+              reject(err);
+            }
+          });
+          this._offlineDecoding[idx] = p;
+          return p;
+        }
+        _playOfflinePack(entry, word, seq) {
+          if (seq !== this.seq || !this.enabled) return;
+          const ctx = this._getOfflineCtx();
+          if (!ctx || !Array.isArray(entry) || entry.length < 3) {
+            this._speakLocal(word, seq);
+            return;
+          }
+          const chunkIdx = entry[0], startSec = entry[1], durSec = entry[2];
+          this._decodeOfflineChunk(chunkIdx, ctx).then((buffer) => {
+            if (seq !== this.seq || !this.enabled) return;
+            const playClip = () => {
+              if (seq !== this.seq || !this.enabled) return;
+              const src = ctx.createBufferSource();
+              const gain = ctx.createGain();
+              const vol = this.sfx ? Math.min(1, Math.max(0.2, this.sfx.sfxVol)) : 0.85;
+              gain.gain.setValueAtTime(vol, ctx.currentTime);
+              src.buffer = buffer;
+              src.connect(gain);
+              gain.connect(ctx.destination);
+              this._offlineSource = src;
+              const finishGuard = setTimeout(() => {
+                if (seq === this.seq && this.isSpeaking) {
+                  if (this._offlineSource === src) this._offlineSource = null;
+                  this._onSpeechFinish(seq);
+                }
+              }, Math.ceil((durSec + 0.5) * 1000));
+              src.onended = () => {
+                clearTimeout(finishGuard);
+                if (this._offlineSource === src) this._offlineSource = null;
+                this._onSpeechFinish(seq);
+              };
+              const safeDur = Math.max(0.05, Math.min(durSec + 0.04, Math.max(0.05, buffer.duration - startSec)));
+              src.start(0, startSec, safeDur);
+            };
+            if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+              ctx.resume().then(playClip).catch(() => this._speakLocal(word, seq));
+            } else {
+              playClip();
+            }
+          }).catch(() => {
+            if (seq === this.seq) this._speakLocal(word, seq);
+          });
         }
         _speakLocal(word, seq) {
           if (seq !== this.seq || !this.enabled) return;

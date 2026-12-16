@@ -295,7 +295,6 @@ window.SPRITE_MASKS = {
   "mkt_record": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/P9/AP7//wP+//8H/v//D/7//x/+//8//v//P/7//z/+//9//v//f/7//3/+//9//v//P/7//z/+//8//v//H/7//w/+//8H/v//A/z/fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
   "mkt_record_sleeve": "AAD+BwCA/w8AwP8fAPD/PwD4/38A/P//AP///4D////A////8P////j////8/////v///////////////////////3/+//8//P//P/z//x/4//8P8P//D+D//wPg//8BwP//AID/PwAA/x8AAP8PAAD+AwAA/AEAAPgAAAB4AAA=",
   "mkt_sneakers_retro": "AEB8AADgfwAA8H8AAP5/AAD+fwAA/v94AP//fAD///8A////gP///8D////g////8P////j////8/////v////7///////////////////////9/////P////x////8P/v3/Bzj+/wcA/v8DAP7/AQD+/wEA/H8AAPw/AAD4HwA=",
-  "ny_apron_red": "AADADwAA8D8AAPg/AAD8fwAAfHgAAD58AAA/fAAA/z8AgP8/AMD/HwDw/x+A//8P4P//D+D//w/w//8P8P//D/j//x/4//8/////f////3////////////j///f8///3/P//f/j//z/A//8fgP//HwD+/x4A8P8eAAB8HgAAIBw=",
   "ny_candy": "AIABAADgBwAA4AcAAP5/AID//wHg//8H4P//B+D//wfg//8H4P//B/j//x/8//8//v//f/7//3/+//9////////////////////////////+//9//v//f/z//z/8//8/+P//H/j//x/w//8P4P//B8D//wPA//8DAP//AAD4HwA=",
   "ny_chopsticks": "AAAADAAAAB4AAAB/AACA/wAAwP8AAOB/AADwPwAA+B8AAPwPAAD+BwBw/gMA+P8BAPj/AAD4fwAA+D8AAP9/AAD/fwAA/z8AAP4/AAD/BwCA/wcAgH8HAMA/BwDgHwIA8A8AAPgHAAD8AQAA/gAAAH8AAAA/AAAAHgAAAAwAAAA=",
   "ny_dumpling": "AAAMAACAHwAA/P8AAP//AMD//wPg//8H8P//D/j//x/8//8//P//P/7//3/+//9//v//f//////////////////////////////////////+//9//v//f/7//3/8//8//P//P/j//x/w//8P4P//B8D//wMA//8AAPw/AADABwA=",
