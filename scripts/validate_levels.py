@@ -56,6 +56,28 @@ CROSS_LEVEL_BENCHMARKS = [
     ("plush_bear", "泰迪熊"),
     ("snack_cookie", "曲奇饼干"),
 ]
+GATE2F_GENERIC_ICON_CATS = {"cloth"}
+COLOR_SUFFIX_RE = re.compile(
+    r"_(?:red|blue|green|pink|yellow|orange|purple|violet|mint|coral|sage|navy|"
+    r"teal|gold|silver|white|black|brown|gray|grey|beige|cream|ivory|cyan|lime|"
+    r"peach|rose|amber|indigo|maroon|olive|tan|khaki|lavender|mustard|crimson|"
+    r"emerald|turquoise|plum|berry|sky|warm|cool|dark|light|pastel|vivid|bright|deep)$",
+    re.I,
+)
+
+
+def sprite_color_stem(img_key, base_map=None):
+    """Strip trailing color-variant suffixes (or resolve explicit base) so recolors
+    of the same physical item map to one canonical item stem."""
+    if base_map and img_key in base_map and base_map[img_key]:
+        img_key = base_map[img_key]
+    stem = img_key
+    while True:
+        nxt = COLOR_SUFFIX_RE.sub("", stem)
+        if nxt == stem or not nxt:
+            break
+        stem = nxt
+    return stem
 
 
 def find_jsc():
@@ -676,6 +698,38 @@ def main():
         errors.append(f"Gate 2E · 禁止使用挂放/搭边变形图作盒子图标 ({len(draped_box_icons)}处): {', '.join(draped_box_icons[:6])}")
     if not name_inconsistent and not multi_icon_cats and not shared_cat_icons and not draped_box_icons:
         print(f"[PASS] Gate 2E · 全关命名与盒子图标「一类一图」校验通过（{len(cat_icon_history)} 分类 = {len(icon_to_cat_ids)} 唯一图标）")
+
+    # Gate 2F: Flag wide-level categories whose box icon sprite (including same-item recolors)
+    # has 0 items when <=2 distinct labels exist. Blocking for L67+, advisory WARN for L4-L66.
+    missing_icon_warn = []
+    missing_icon_blocking = []
+    for lid in check_ids:
+        if lid <= 3:
+            continue
+        lvl_obj = levels[str(lid)]
+        seen_cids = set()
+        for c in lvl_obj["categories"]:
+            cid, ic = c["id"], c["icon"]
+            if cid in seen_cids or cid in GATE2F_GENERIC_ICON_CATS:
+                continue
+            seen_cids.add(cid)
+            c_items = [it for it in lvl_obj["items"] if it["cat"] == cid]
+            imgs_here = {it["img"] for it in c_items}
+            labels_here = {it["label"] for it in c_items}
+            icon_stem = sprite_color_stem(ic)
+            stems_here = {sprite_color_stem(img) for img in imgs_here}
+            if len(labels_here) <= 2 and ic not in imgs_here and icon_stem not in stems_here:
+                entry = f"L{lid}:{cid}(icon={ic}, only={'+'.join(sorted(labels_here))})"
+                if lid >= 67:
+                    missing_icon_blocking.append(entry)
+                else:
+                    missing_icon_warn.append(entry)
+    if missing_icon_blocking:
+        errors.append(f"Gate 2F · 新主题单/双物品分类缺少盒子图标实物 ({len(missing_icon_blocking)}处): {', '.join(missing_icon_blocking[:12])}")
+    if missing_icon_warn:
+        warnings.append(f"Gate 2F · 宽幅关单/双物品分类缺少盒子图标实物 ({len(missing_icon_warn)}处): {', '.join(missing_icon_warn[:20])}")
+    if not missing_icon_blocking and not missing_icon_warn:
+        print("[PASS] Gate 2F · 宽幅关单/双物品分类盒子图标实物可见性校验通过")
 
     # Gate 2B: Reverse uniqueness check (1 sprite img = 1 canonical category across all levels)
     LEGACY_ITEM_CAT_ALLOWLIST = {

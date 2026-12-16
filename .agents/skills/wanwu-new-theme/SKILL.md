@@ -30,12 +30,13 @@ description: >-
    - **品类与词库红线（Gate 2C/2D + Gate 5）**：
      - 独立品类数：**`2★ ≥ 9`、`3★ ≥ 10`、`4★ ≥ 11`**，硬上限 **`≤ 15` 类**；
      - 禁止复合类（`A 与 B`）、抽象兜底类（`大件摆件 / 时尚配饰 / 复古玩具 / 小物件`）与同关近亲冲突（`plush×toy_dino`、`can×tropical_drink`、`snack×park_snack`、`cups×mug`、`book×pic_book` 等）；辨识度高的单品（如香水/皮带/猫爬架等）直接**单品直呼其名**，不引入冷僻词；
+     - **盒子图标实物可见（Gate 2E / 2F）**：全游戏保持一类一图，且宽幅关中若某分类仅含 1–2 种物品，必须投放该分类盒子图标对应的实物（或混排 ≥ 2 件），严禁“盒子画 A、关里全是 B”造成图文脱节；
      - 每词条必须为**纯美式英语首字母大写（Title Case）+ General American IPA**（零英式拼写/RP 音标）并确保 **100% 有道 `type=2` 发音覆盖**。
 3. **跑零代码 Spec 预检（自动联网实测有道发音）**：
    ```bash
    python3 scripts/prep_theme_assets.py --verify-spec scripts/themeN_<key>_spec.json
    ```
-   - 自动阻断 `COLOR_VARIANTS`（Gate 1B）、Gate 2B 串类、Gate 2C 近亲冲突、Gate 2D 品类下限/上限、Gate 2E 盒子图标冲突/变形图、Gate 8C 基准宽漂移 `>8%` 与缺少原生 XL、Gate 5 英式用词/RP 音标/Title Case 异常、**有道美音不可用词**及 10 MiB 体积超标，并提醒重名与 `>2` 词偏长词条（仅无网环境传 `--skip-tts`）。
+   - 自动阻断 `COLOR_VARIANTS`（Gate 1B）、Gate 2B 串类、Gate 2C 近亲冲突、Gate 2D 品类下限/上限、Gate 2E/2F 盒子图标冲突/变形图/单双品图文脱节、Gate 8C 基准宽漂移 `>8%` 与缺少原生 XL、Gate 5 英式用词/RP 音标/Title Case 异常、**有道美音不可用词**及 10 MiB 体积超标，并提醒重名与 `>2` 词偏长词条（仅无网环境传 `--skip-tts`）。
 
 ---
 

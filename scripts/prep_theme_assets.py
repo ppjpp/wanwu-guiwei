@@ -260,6 +260,19 @@ def cmd_verify_spec(args):
         if int(lid_s) not in spec_lids
         for c in lv_d["categories"]
     }
+    cat_to_icon = {}
+    for lv_d in levels_all.values():
+        for c in lv_d.get("categories", []):
+            if c.get("id") and c.get("icon"):
+                cat_to_icon[c["id"]] = c["icon"]
+    for cid, cinfo in (new_cats.items() if isinstance(new_cats, dict) else ()):
+        if isinstance(cinfo, dict) and cinfo.get("icon"):
+            cat_to_icon[cid] = cinfo["icon"]
+    pb_base_map = {
+        vk: vcfg.get("base")
+        for vk, vcfg in pb_map.items()
+        if isinstance(vcfg, dict) and vcfg.get("base")
+    }
 
     for vk, vcfg in pb_map.items():
         base_k = vcfg.get("base") if isinstance(vcfg, dict) else None
@@ -397,6 +410,31 @@ def cmd_verify_spec(args):
                 errors.append(msg_xl)
             else:
                 warnings.append(msg_xl)
+
+        # Gate 2F: Single/dual-item category must include its box icon sprite (or same-item recolor)
+        sp_by_cat = defaultdict(list)
+        for sp in all_sp:
+            if sp.get("cat") and sp.get("img"):
+                sp_by_cat[sp["cat"]].append(sp["img"])
+        for cid, sp_imgs in sorted(sp_by_cat.items()):
+            if cid in vl.GATE2F_GENERIC_ICON_CATS:
+                continue
+            ic = cat_to_icon.get(cid)
+            if not ic:
+                continue
+            imgs_set = set(sp_imgs)
+            icon_stem = vl.sprite_color_stem(ic, pb_base_map)
+            stems_set = {vl.sprite_color_stem(ik, pb_base_map) for ik in imgs_set}
+            distinct_types = {
+                (vocab_by_sp.get(ik, {}).get("zh") or (catalog[ik]["zh"] if ik in catalog else "") or vl.sprite_color_stem(ik, pb_base_map))
+                for ik in imgs_set
+            }
+            if len(distinct_types) <= 2 and ic not in imgs_set and icon_stem not in stems_set:
+                msg_2f = f"L{lid} Gate 2F 单/双物品分类 '{cid}' 缺少盒子图标实物 '{ic}' (仅含: {'+'.join(sorted(distinct_types))})"
+                if isinstance(lid, int) and lid >= 67:
+                    errors.append(msg_2f)
+                else:
+                    warnings.append(msg_2f)
 
         for a, b, label in CONFLICTING_CAT_PAIRS:
             if a in cats_in_lv and b in cats_in_lv:
