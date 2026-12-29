@@ -18,12 +18,13 @@ description: >-
    - ① **复用先查真名**：严禁凭记忆猜旧图键名，先用 `--catalog` 确认现存贴图名、标准分类与 `std_w`；
    - ② **新词先测读音与重名**：美式词优先 1–2 词、不与现有词库重名，且必须实测有道 `type=2` 可清晰出声；
    - ③ **底图先避 3 雷区**：严禁汉字/招牌文字；夜景深色仅放顶角 `≤ 25%`，下方 `≥ 72%` 承载面保持亮色（`72%–79%`）；禁用密格多宝阁与多级窄台阶；
-   - ④ **比例与食物先定妥**：同尺度选品并控制跨度在 **`3×–4×`** 内——小食物优先画**一碟/一盒/一叠装**（抬至 ~20cm，避免单颗 10cm 零食配 45cm 大烤盘），大器具往**家用迷你款**收敛（约 12–40cm，如家用 25cm 小方烤盘、15cm 伺服电机、35cm 折叠太阳能板），巨型物体画进底图当地标；按「零食/小零件 ＜ 手持工具/单杯 ＜ 包袋/餐具 ＜ 器具/收纳箱」自查顺序；每关配足原生 `XL (6.8%–8.8%)`；敞口热食只上桌（按桌台面积合理配比防叠杯）、带盖封闭容器可落地；剩余 ZIP 预算 `< 1.5 MiB` 时总新增 PNG 控在 `≤ 24` 张。
+   - ④ **比例与食物先定妥（`10–42cm` 硬门禁）**：每件新精灵必须在 Spec 中声明真实物理长度 **`real_cm`（严格限定 `10–42cm`，由 `prep_theme_assets.py --verify-spec` 自动阻断）**——`<10cm` 小食物/小零件严禁单颗绘制（改为一碟/一盒/一板/一叠成组造型抬至 `≥10cm`），`>42cm` 巨型物体改为桌面迷你/折叠款（`≤42cm`）或画进底图地标；同关物理跨度控在 **`3×–4×`** 内；每关配足原生 `XL (6.8%–8.8%)`；敞口热食只上桌（按桌台面积合理配比防叠杯）、带盖封闭容器可落地；剩余 ZIP 预算 `< 1.5 MiB` 时总新增 PNG 控在 `≤ 24` 张。
 1. **盘点可复用精灵与当前包体预算**：
    ```bash
    python3 scripts/prep_theme_assets.py --catalog --query <关键词...>
    ```
    - 优先复用现有 470+ 精灵（必须沿用原规范分类与宽幅关基准 `w%`）；控制每章全新手绘原图 **≤ 20 张**，`wanwu-guiwei-minitool.zip` 必须 `≤ 10.00 MiB`。
+   - **老图比例分流（`L79+` 按需准入，不动老关）**：① `--catalog` 标 `[新主题禁用]`（`retire_for_new_themes: true`）的失调老图禁用于新主题；② 画风可用但老关 `w%` 偏歪的老图，在 `sprite_scale_registry.json` 标 `recalibrated: true` 后改按 `scale_tool.py` 新算 `w%`（豁免 `L3–L54` 旧基准、只锁 `L79+` 统一）；③ 复用未登记 `real_cm` 的老图会被 `--verify-spec` 拦下，用一批清一批。
    - **变体预烘焙铁律（严禁使用 `COLOR_VARIANTS` 运行时变色）**：保持 `const COLOR_VARIANTS = {};`，同款换色变体必须在 Spec 的 `prebaked_variants` 中声明，构建前由工具**离线预烘焙为独立透明 PNG**（每张在 160px 图集中仅约 `6.5 KB`）。
 2. **编写 `scripts/themeN_<key>_spec.json`**（格式参考 `scripts/theme9_market_spec.json`）：
    - 支持 `sprite_sheet` / `sprite_sheets`、`bg_options`、`hollow_hole_items`、`prebaked_variants`、`new_vocab`、`levels`。
@@ -60,6 +61,11 @@ python3 scripts/prep_theme_assets.py --spec scripts/themeN_<key>_spec.json \
 ```
 - 自动完成 `1376×688` 裁切调色与亮度/饱和度统计、5% 坐标网格出图、纯白泛洪去底 + 内孔去白 + 连通域碎点清理（Gate 7）、**切片 MD5 重复图检测**、`prebaked_variants` 离线预烘焙独立 PNG 变体生成，以及透明棋盘格拼版预览。
 - 查看 `/tmp/sg/themeN_sheet.jpg` 确认零白洞、零白边、无重复切片、无断臂碎点。
+- **自动反算推荐 `w%`（严禁凭手感估尺寸）**：把新精灵基键与 `real_cm` 写入 `scripts/sprite_scale_registry.json`，随后运行：
+  ```bash
+  python3 scripts/scale_tool.py calc-spec scripts/themeN_<key>_spec.json
+  ```
+  工具按统一物理曲线（`10 × cm^0.70`）自动扣除 `256×256` 透明留白并给出精确 `w%`，阶段四直接照填。
 
 ---
 
@@ -89,7 +95,12 @@ python3 scripts/prep_theme_assets.py --spec scripts/themeN_<key>_spec.json \
    python3 scripts/surface_grounding.py render --levels <id1 id2 ...> --overlay --out /tmp/sg
    ```
    - 凡动过挂件或 `draped_edge_*` 90° 边缘搭挂件，必须加跑 `python3 scripts/audit_anchors.py` 并目视检查 `/tmp/audit_edges_empty_4x.jpg` 红十字折痕锚点；
-   - 必须运行 `python3 scripts/validate_levels.py --levels <id1 id2 ...>` 核看输出的**「真实像素尺寸天梯」**，确认不存在“烤盘 < 蛋糕、电子秤 < 蜂蜜罐”等生活比例倒挂；
+   - 必须运行 `python3 scripts/validate_levels.py --levels <id1 id2 ...>` 确认 **`Gate 8C-Phys`**（物理曲线贴合与零大小倒挂）全绿；
+   - 必须生成并目检 **1:1 排排站尺子图**：
+     ```bash
+     python3 scripts/scale_tool.py lineup --levels <id1 id2 ...> --out /tmp/scale_lineups
+     ```
+     在一条基准线上 3 秒扫视所有道具真实高低胖瘦，确认无比例倒挂与明显违和后再进下一阶段；
    - 必须**逐张人工目检每关渲染图**，自查并消除：高大件上半身戳进桌底/火坑/柱子、`floor` 吞进护栏或木台侧面、同品竖直“叠罗汉”或机械等距直排、左右/前后冷热极度不均。
 
 ---

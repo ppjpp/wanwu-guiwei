@@ -1359,6 +1359,8 @@ print(issues.joined(separator: ", "))
             w_r = round(float(it.get("w", 4.0)), 2)
             sy_r = 1.0 if SPHERICAL_SPRITE_RE.search(ik) else round(float(it.get("sy", 1.0)), 2)
             legacy_spec_counts[ik][(w_r, sy_r, lar)] += 1
+    import scale_tool as _st_cross
+    _scale_reg_cross = _st_cross.load_scale_registry()
     baseline_spec_map = {ik: cnts.most_common(1)[0][0] for ik, cnts in legacy_spec_counts.items()}
     new_theme_spec_first = {}
     cross_size_errors = []
@@ -1378,7 +1380,8 @@ print(issues.joined(separator: ", "))
             ik = it["img"]
             w_val = round(float(it.get("w", 4.0)), 2)
             sy_val = 1.0 if SPHERICAL_SPRITE_RE.search(ik) else round(float(it.get("sy", 1.0)), 2)
-            ref = baseline_spec_map.get(ik, new_theme_spec_first.get(ik))
+            is_recal = (lid >= 79) and _st_cross.resolve_sprite_meta(ik, _scale_reg_cross)["recalibrated"]
+            ref = new_theme_spec_first.get(ik) if is_recal else baseline_spec_map.get(ik, new_theme_spec_first.get(ik))
             if ref is None:
                 new_theme_spec_first[ik] = (w_val, sy_val, car)
                 continue
@@ -1494,6 +1497,37 @@ print(issues.joined(separator: ", "))
         errors.append(f"Gate 8C · 新主题单关真实视觉跨度超标 (>4.5x): {', '.join(vis_span_errors[:8])}")
     else:
         print("[PASS] Gate 8C · 新主题单关真实视觉跨度校验通过 (<= 4.5x)")
+
+    # 8C-Phys: Real-world physical size (real_cm) curve adherence & zero size inversions (L67+)
+    import scale_tool as _st
+    _scale_reg = _st.load_scale_registry()
+    _phys_miss_err, _phys_miss_warn, _phys_inv_err, _phys_curve_err, _phys_retire_err = [], [], [], [], []
+    for lid in check_ids:
+        if lid < 67:
+            continue
+        _rows, _miss, _inv, _curve = _st.analyze_level_scale(levels[str(lid)], assets_src, _scale_reg)
+        if _miss:
+            if lid >= 79:
+                _phys_miss_err.append(f"L{lid}:{','.join(_miss[:6])}")
+            else:
+                _phys_miss_warn.append(f"L{lid}:{','.join(_miss[:6])}")
+        if lid >= 79:
+            _phys_retire_err.extend(_st.check_retired_in_level(levels[str(lid)], _scale_reg))
+        _phys_inv_err.extend(_inv)
+        _phys_curve_err.extend(_curve)
+    if _phys_miss_warn:
+        warnings.append(f"Gate 8C-Phys · 存量关缺少 real_cm 登记 ({len(_phys_miss_warn)}关): {', '.join(_phys_miss_warn[:4])}")
+    if _phys_miss_err:
+        errors.append(f"Gate 8C-Phys · 新主题精灵缺少 sprite_scale_registry.json 物理尺寸登记: {', '.join(_phys_miss_err[:8])}")
+    if _phys_retire_err:
+        errors.append(f"Gate 8C-Phys · 新主题违规复用已淘汰比例失调老图 ({len(_phys_retire_err)}处): {', '.join(_phys_retire_err[:8])}")
+    if _phys_inv_err:
+        errors.append(f"Gate 8C-Phys · 同关存在真实物理大小倒挂 (A>=1.35x B 但画面A<=B, {len(_phys_inv_err)}处): {', '.join(_phys_inv_err[:8])}")
+    if _phys_curve_err:
+        errors.append(f"Gate 8C-Phys · 渲染尺寸偏离物理曲线 (10*cm^0.70, {len(_phys_curve_err)}处): {', '.join(_phys_curve_err[:8])}")
+    if not (_phys_miss_err or _phys_retire_err or _phys_inv_err or _phys_curve_err):
+        if any(lid >= 67 for lid in check_ids):
+            print("[PASS] Gate 8C-Phys · 真实物理尺度(cm)曲线贴合与零大小倒挂校验通过")
 
     # 8D: Anti-Micro-Overlap Guard (reuses shared 18×18 pixel mask cache from Gate 4)
     _spherical_re = SPHERICAL_SPRITE_RE

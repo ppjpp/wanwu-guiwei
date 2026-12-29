@@ -169,12 +169,22 @@ def cmd_catalog(args):
 
     matches.sort(key=lambda r: (r["cat"], -r["uses"], r["img"]))
     shown = matches[: args.limit]
+    import scale_tool as st
+    scale_reg = st.load_scale_registry()
     print(f"=== 《万物归位》精灵复用目录 (命中 {len(matches)} / 共 {len(catalog)} 个精灵与变色件) ===")
     print(f"{'精灵 Key':26} {'规范类':16} {'标准w%':>7} {'次数':>4} {'中文名':12} {'美式英文'}")
     print("-" * 88)
     for r in shown:
         w_str = f"{r['std_w']:.2f}%" if r["std_w"] is not None else "  --  "
         tag = f" [CV->{r['base']}]" if r["base"] else ""
+        sm = st.resolve_sprite_meta(r["img"], scale_reg)
+        if sm["retire_for_new_themes"]:
+            tag += f" [新主题禁用: {sm['retire_reason']}]"
+        else:
+            if sm["real_cm"] is not None:
+                tag += f" [{sm['real_cm']:.0f}cm]"
+            if sm["recalibrated"]:
+                tag += " [已校正]"
         print(f"{r['img']:26} {r['cat']:16} {w_str:>7} {r['uses']:4d} {r['zh']:12} {r['en']}{tag}")
     if len(matches) > len(shown):
         print(f"... 另有 {len(matches) - len(shown)} 条，可用 --limit {len(matches)} 或缩小 --query 查看")
@@ -376,7 +386,14 @@ def cmd_verify_spec(args):
                 if ck not in allowed:
                     errors.append(f"L{lid} Gate 2B 串类冲突: '{ik}' 现有规范类为 {sorted(allowed)}，spec 写成 '{ck}'")
                 std_w = catalog[ik]["std_w"]
-                if std_w is not None and sp.get("w") is not None:
+                sm_reuse = _st_ver.resolve_sprite_meta(ik, _scale_reg_ver)
+                is_new_era = isinstance(lid, int) and lid >= 79
+                if is_new_era:
+                    if sm_reuse["retire_for_new_themes"]:
+                        errors.append(f"L{lid} Gate 8C-Phys(预检) · 老图 '{ik}' 已标记新主题禁用: {sm_reuse['retire_reason']}")
+                    elif sm_reuse["real_cm"] is None:
+                        errors.append(f"L{lid} Gate 8C-Phys(预检) · 复用老图 '{ik}' 尚未登记 real_cm，请先评估并登记（直接复用 / 标 recalibrated / 标 retire_for_new_themes）")
+                if std_w is not None and sp.get("w") is not None and not (is_new_era and sm_reuse["recalibrated"]):
                     diff_w = abs(float(sp["w"]) - std_w)
                     rel_diff = diff_w / max(0.1, std_w)
                     if rel_diff > 0.08:
@@ -449,6 +466,50 @@ def cmd_verify_spec(args):
                 warnings.append(msg_floor + " (历史草案待补)")
             else:
                 errors.append(msg_floor)
+
+    # Pre-draw physical scale check (10-42cm real-world handheld/tabletop rule + span <= 4.2x)
+    import scale_tool as st
+    scale_reg = st.load_scale_registry()
+    s_meta = scale_reg["_meta"]
+    sprite_scales = spec.get("sprite_scales", {})
+    max_spec_lid = max((int(lv.get("id", 0)) for lv in levels_spec if str(lv.get("id", "")).isdigit()), default=0)
+
+    def _declared_cm(sp_key):
+        if sp_key in sprite_scales:
+            sv = sprite_scales[sp_key]
+            return float(sv["real_cm"] if isinstance(sv, dict) else sv)
+        ve = vocab_by_sp.get(sp_key, {})
+        if isinstance(ve, dict) and ve.get("real_cm") is not None:
+            return float(ve["real_cm"])
+        cm_val, _ = st.resolve_real_cm(sp_key, scale_reg)
+        return cm_val
+
+    for sp_k in new_sprites:
+        cm_val = _declared_cm(sp_k)
+        if cm_val is None:
+            if max_spec_lid >= 79 or sprite_scales:
+                errors.append(f"Gate 8C-Phys(预检) · 新精灵 '{sp_k}' 缺少 real_cm 物理尺寸声明（须写入 sprite_scales 或 new_vocab.real_cm）")
+        elif cm_val < float(s_meta["min_cm"]):
+            errors.append(f"Gate 8C-Phys(预检) · '{sp_k}' real_cm={cm_val:g}cm < {s_meta['min_cm']:.0f}cm，禁止单颗绘制小零食/小零件，请改画一碟/一盒/一板/一叠成组造型 ≥10cm")
+        elif cm_val > float(s_meta["max_cm"]):
+            errors.append(f"Gate 8C-Phys(预检) · '{sp_k}' real_cm={cm_val:g}cm > {s_meta['max_cm']:.0f}cm，巨型物体禁止直接做可拾取物，请改为桌面迷你/折叠款 ≤42cm 或画进底图地标")
+    import scale_tool as _st_ver
+    _scale_reg_ver = _st_ver.load_scale_registry()
+
+    for lv in levels_spec:
+        lid = lv.get("id")
+        cms_in_lv = []
+        for sp in lv.get("sprites", []):
+            ik = sp.get("img")
+            if not ik:
+                continue
+            cm_val = _declared_cm(ik)
+            if cm_val is not None:
+                cms_in_lv.append(cm_val)
+        if len(cms_in_lv) >= 2 and min(cms_in_lv) > 0:
+            cm_span = max(cms_in_lv) / min(cms_in_lv)
+            if cm_span > 4.2:
+                warnings.append(f"L{lid} Gate 8C-Phys(预检) · 同关真实物理尺度跨度 {cm_span:.2f}x > 4.2x（建议控制在 3×–4× 内）")
 
     # Estimate ZIP size impact
     zb = zip_budget_info()
