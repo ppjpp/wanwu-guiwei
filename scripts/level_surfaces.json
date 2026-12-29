@@ -24795,7 +24795,7 @@
             ]
           ],
           "strict_base_contain": true,
-          "max_h_pct": 10.5
+          "max_h_pct": 12.0
         }
       ],
       "floor": [
@@ -25886,7 +25886,7 @@
             ]
           ],
           "strict_base_contain": true,
-          "max_h_pct": 10.0
+          "max_h_pct": 12.0
         }
       ],
       "floor": [

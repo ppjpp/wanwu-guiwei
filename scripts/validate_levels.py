@@ -731,6 +731,58 @@ def main():
     if not missing_icon_blocking and not missing_icon_warn:
         print("[PASS] Gate 2F · 宽幅关单/双物品分类盒子图标实物可见性校验通过")
 
+    # Gate 2G: Multi-variant 50/50 mixing check (existing sibling variants L67+, high-frequency mono sprites L79+)
+    _g2g_color_suffixes = {
+        "red", "blue", "green", "yellow", "orange", "teal", "pink", "purple", "amber", "berry",
+        "copper", "walnut", "gold", "warm", "brown", "navy", "olive", "tan", "white", "black",
+        "sage", "silver", "cream", "mint", "coral", "grey", "gray", "cyan", "rose", "indigo"
+    }
+    _g2g_mono_allow = {
+        "paper_bag", "win_firewood", "mkt_honey", "win_gingerbread", "ws_flour_bag", "ws_wood_board", "ws_light_bulb"
+    }
+    _g2g_groups = defaultdict(set)
+    for _sk in assets_src:
+        if assets_src[_sk].split("?")[0].startswith("assets/bg/") or _sk.startswith("draped_edge_") or "_hung" in _sk:
+            continue
+        _base = _sk
+        _parts = _sk.split("_")
+        if len(_parts) >= 2 and _parts[-1] in _g2g_color_suffixes:
+            _cand = "_".join(_parts[:-1])
+            if _cand in assets_src:
+                _base = _cand
+        _g2g_groups[_base].add(_sk)
+    _g2g_unmixed = []
+    _g2g_mono_err = []
+    for lid in check_ids:
+        if lid < 67:
+            continue
+        lv = levels[str(lid)]
+        by_cat = defaultdict(Counter)
+        for it in lv["items"]:
+            if it.get("hookX") is not None or it.get("edgeX") is not None or it["img"].startswith("draped_edge_"):
+                continue
+            by_cat[it["cat"]][it["img"]] += 1
+        for cid, cnts in sorted(by_cat.items()):
+            tot = sum(cnts.values())
+            if len(cnts) == 1:
+                only_img = next(iter(cnts))
+                # Check if sibling color variant exists in assets_src
+                sib_grp = None
+                for _b, _gs in _g2g_groups.items():
+                    if only_img in _gs and len(_gs) >= 2:
+                        sib_grp = _gs
+                        break
+                if sib_grp and tot >= 4:
+                    _g2g_unmixed.append(f"L{lid}:{cid}({only_img}×{tot}, 库中有{sorted(sib_grp - {only_img})})")
+                elif lid >= 79 and tot >= 8 and only_img not in _g2g_mono_allow:
+                    _g2g_mono_err.append(f"L{lid}:{cid}({only_img}×{tot})")
+    if _g2g_unmixed:
+        errors.append(f"Gate 2G · 库中已有同款换色变体却未在单关内 50/50 混排 ({len(_g2g_unmixed)}处): {', '.join(_g2g_unmixed[:8])}")
+    if _g2g_mono_err:
+        errors.append(f"Gate 2G · 新主题单关高频分类 (≥8件) 仅用单张贴图，须增配离线换色变体 50/50 混排 ({len(_g2g_mono_err)}处): {', '.join(_g2g_mono_err[:8])}")
+    if not _g2g_unmixed and not _g2g_mono_err:
+        print("[PASS] Gate 2G · 高频单品多色变体混排校验通过")
+
     # Gate 2B: Reverse uniqueness check (1 sprite img = 1 canonical category across all levels)
     LEGACY_ITEM_CAT_ALLOWLIST = {
         "cloth_1": {"cloth", "top"},
@@ -1377,6 +1429,72 @@ print(issues.joined(separator: ", "))
     else:
         print("[PASS] Gate 8C · 新主题每关原生 L/XL 大件配比校验通过 (XL 6–33件, L+XL≥3类)")
 
+    # 8C-Vis: Real alpha-bbox visual dimensions (1376px ref) guard for L73+ & size ladder printout on targeted runs
+    _sp_alpha_fill = {}
+    def _get_alpha_fill(ik):
+        if ik in _sp_alpha_fill:
+            return _sp_alpha_fill[ik]
+        _rel = assets_src.get(ik, "").split("?")[0]
+        _fp = os.path.join(ROOT_DIR, _rel) if _rel else ""
+        if _fp and os.path.exists(_fp):
+            try:
+                with _PilImage.open(_fp) as _im:
+                    _rgba = _im.convert("RGBA")
+                    _tw, _th = _rgba.size
+                    _bb = _rgba.getbbox()
+                    if _bb and _tw > 0 and _th > 0:
+                        _res = ((_bb[2] - _bb[0]) / float(_tw), (_bb[3] - _bb[1]) / float(_th), _tw, _th)
+                    else:
+                        _res = (1.0, 1.0, max(1, _tw), max(1, _th))
+            except Exception:
+                _res = (1.0, 1.0, 256, 256)
+        else:
+            _res = (1.0, 1.0, 256, 256)
+        _sp_alpha_fill[ik] = _res
+        return _res
+
+    vis_small_errors = []
+    vis_span_errors = []
+    for lid in check_ids:
+        lv = levels[str(lid)]
+        if float(lv.get("worldWidthRatio", 1)) < 1.8:
+            continue
+        by_sp = {}
+        for it in lv["items"]:
+            if it.get("hookX") is not None or it.get("edgeX") is not None or is_draped_sprite(it["img"]):
+                continue
+            ik = it["img"]
+            w_val = float(it.get("w", 0))
+            sy_val = float(it.get("sy", 1.0))
+            fw, fh, sw, sh = _get_alpha_fill(ik)
+            vis_w = (w_val / 100.0) * 1376.0 * fw
+            vis_h = (w_val / 100.0) * 1376.0 * (sh / max(1.0, float(sw))) * sy_val * fh
+            vis_diag = (vis_w * vis_w + vis_h * vis_h) ** 0.5
+            cur = by_sp.get(ik)
+            if cur is None or vis_diag < cur[0]:
+                by_sp[ik] = (vis_diag, vis_w, vis_h, w_val, fw, fh, it.get("label", ik))
+            if lid >= 67 and min(vis_w, vis_h) < 25.0:
+                vis_small_errors.append(f"L{lid}:{it.get('label', ik)}({ik}, {vis_w:.1f}×{vis_h:.1f}px, w={w_val}%)")
+        if lid >= 67 and by_sp:
+            _diags = [v[0] for v in by_sp.values()]
+            _span = max(_diags) / max(1.0, min(_diags))
+            if _span > 4.5:
+                vis_span_errors.append(f"L{lid}({_span:.2f}x > 4.5x)")
+        if len(check_ids) <= 12 and by_sp:
+            ladder = sorted(by_sp.items(), key=lambda kv: -kv[1][0])
+            print(f"\n  [尺寸天梯] L{lid} {lv.get('name', '')} (1376px 扣透明留白真实尺寸, 从大到小):")
+            for _ik, (_d, _vw, _vh, _wv, _fw, _fh, _lbl) in ladder:
+                print(f"    {_lbl:<10} {_ik:<22} w={_wv:4.2f}% fill={_fw:.2f}x{_fh:.2f} -> {_vw:4.1f}×{_vh:4.1f}px (diag={_d:5.1f}px)")
+    if vis_small_errors:
+        _dedup = list(dict.fromkeys(vis_small_errors))
+        errors.append(f"Gate 8C · 新主题存在真实视觉过细/过小物品 (短边 < 25px, 须按 256² 留白补偿 w%): {', '.join(_dedup[:10])}")
+    else:
+        print("[PASS] Gate 8C · 新主题真实视觉最小可点击尺寸校验通过 (短边 >= 25px)")
+    if vis_span_errors:
+        errors.append(f"Gate 8C · 新主题单关真实视觉跨度超标 (>4.5x): {', '.join(vis_span_errors[:8])}")
+    else:
+        print("[PASS] Gate 8C · 新主题单关真实视觉跨度校验通过 (<= 4.5x)")
+
     # 8D: Anti-Micro-Overlap Guard (reuses shared 18×18 pixel mask cache from Gate 4)
     _spherical_re = SPHERICAL_SPRITE_RE
 
@@ -1634,6 +1752,84 @@ print(issues.joined(separator: ", "))
                 print("[PASS] Gate 7D · 新主题 4 层景深、挂钩真挂环与坐具底层校验通过")
         if unconfigured_in_scope:
             warnings.append(f"Gate 9 · 尚有 {len(unconfigured_in_scope)}/{len(check_ids)} 关未配置承重面多边形 (待后续分批补齐)")
+
+    # Gate 1C-BG: Full-bleed zero white-margin & playable-area brightness floor (L67+)
+    g1c_bg_err = []
+    for lid in check_ids:
+        if lid < 67:
+            continue
+        lv = levels[str(lid)]
+        bg_rel = assets_src.get(lv["bg"], "").split("?")[0]
+        bg_fp = os.path.join(ROOT_DIR, bg_rel) if bg_rel else ""
+        if not (bg_fp and os.path.exists(bg_fp)):
+            continue
+        with _PilImage.open(bg_fp) as _bim:
+            _rgb = _bim.convert("RGB")
+            _bw, _bh = _rgb.size
+            _epx = []
+            for _x in range(0, _bw, 8):
+                _epx.append(_rgb.getpixel((_x, 2)))
+                _epx.append(_rgb.getpixel((_x, _bh - 3)))
+            for _y in range(0, _bh, 8):
+                _epx.append(_rgb.getpixel((2, _y)))
+                _epx.append(_rgb.getpixel((_bw - 3, _y)))
+            _w_pct = sum(1 for _r, _g, _b in _epx if _r > 246 and _g > 246 and _b > 246) / max(1, len(_epx)) * 100.0
+            _crop = _rgb.crop((0, int(_bh * 0.25), _bw, _bh)).resize((120, 60))
+            _luma = sum((0.299 * _r + 0.587 * _g + 0.114 * _b) / 255.0 * 100.0 for _r, _g, _b in _crop.getdata()) / (120 * 60)
+            if _w_pct > 8.0:
+                g1c_bg_err.append(f"L{lid}({lv['bg']} 白边{_w_pct:.1f}%>8%)")
+            if _luma < 40.0:
+                g1c_bg_err.append(f"L{lid}({lv['bg']} 亮度{_luma:.1f}%<40%)")
+    if g1c_bg_err:
+        errors.append(f"Gate 1C · 新主题满铺底图白边/过暗违规: {', '.join(g1c_bg_err[:8])}")
+    else:
+        print("[PASS] Gate 1C · 新主题满铺底图零白边与亮度校验通过")
+
+    # Gate 7D-XL: General XL bottom-layer z ratio (L67+ excl. L71 multi-tier racks)
+    g7d_xl_err = []
+    for lid in check_ids:
+        if lid < 67 or lid == 71:
+            continue
+        lv = levels[str(lid)]
+        xl_its = [
+            it for it in lv["items"]
+            if float(it.get("w", 0)) >= 6.8 and it.get("hookX") is None and it.get("edgeX") is None and not is_draped_sprite(it["img"])
+        ]
+        if not xl_its:
+            continue
+        low_cnt = sum(1 for it in xl_its if int(it.get("z", 0)) <= 28)
+        ratio = low_cnt / len(xl_its)
+        req = 0.60 if lid >= 79 else 0.45
+        if ratio < req:
+            g7d_xl_err.append(f"L{lid}({low_cnt}/{len(xl_its)}={ratio*100:.0f}%<{req*100:.0f}%)")
+    if g7d_xl_err:
+        errors.append(f"Gate 7D · 新主题 XL 大件压底层比例不足 (z<=28): {', '.join(g7d_xl_err[:8])}")
+    else:
+        print("[PASS] Gate 7D · 新主题 XL 大件压底层校验通过")
+
+    # Gate 7E-Scatter: flipX mirror & natural rotation diversity (L67+)
+    g7e_err = []
+    for lid in check_ids:
+        if lid < 67:
+            continue
+        lv = levels[str(lid)]
+        nd = [
+            it for it in lv["items"]
+            if it.get("hookX") is None and it.get("edgeX") is None and not is_draped_sprite(it["img"])
+        ]
+        if not nd:
+            continue
+        flip_r = sum(1 for it in nd if it.get("flipX")) / len(nd)
+        rot_r = sum(1 for it in nd if abs(float(it.get("rot", 0))) >= 10.0) / len(nd)
+        req_rot = 0.15 if lid >= 79 else 0.05
+        if flip_r < 0.25:
+            g7e_err.append(f"L{lid}(flipX={flip_r*100:.0f}%<25%)")
+        if rot_r < req_rot:
+            g7e_err.append(f"L{lid}(|rot|>=10°={rot_r*100:.0f}%<{req_rot*100:.0f}%)")
+    if g7e_err:
+        errors.append(f"Gate 7E · 新主题自然散落角度或镜像多样性不足: {', '.join(g7e_err[:8])}")
+    else:
+        print("[PASS] Gate 7E · 新主题自然散落角度与镜像多样性校验通过")
 
     # Summary
     print("\n" + "=" * 68)
