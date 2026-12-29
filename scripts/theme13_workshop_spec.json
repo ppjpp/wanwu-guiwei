@@ -1,0 +1,1378 @@
+{
+  "theme": {
+    "key": "workshop",
+    "name": "匠心工坊",
+    "icon": "🪚",
+    "levels": [
+      73,
+      74,
+      75,
+      76,
+      77,
+      78
+    ],
+    "showcase_level": 78
+  },
+  "sprite_sheets": [
+    {
+      "raw_file": "raw_theme13/ws_sprites_sheet_1.jpg",
+      "cols": 4,
+      "rows": 3,
+      "order": [
+        "ws_stool",
+        "ws_birdhouse",
+        "ws_wood_board",
+        "ws_wood_glue",
+        "ws_flour_bag",
+        "ws_bread_basket",
+        "ws_baking_tray",
+        "ws_kitchen_scale",
+        "ws_flower_pot",
+        "ws_paint_can",
+        "ws_easel",
+        "ws_canvas"
+      ]
+    },
+    {
+      "raw_file": "raw_theme13/ws_sprites_sheet_2.jpg",
+      "cols": 4,
+      "rows": 2,
+      "order": [
+        "ws_frame",
+        "ws_palette",
+        "ws_paint_tube",
+        "ws_candy_jar",
+        "ws_ribbon",
+        "ws_mirror",
+        "ws_glass_jar",
+        "ws_light_bulb"
+      ]
+    }
+  ],
+  "hollow_hole_items": [
+    "ws_stool",
+    "ws_easel",
+    "ws_frame",
+    "ws_palette",
+    "ws_ribbon",
+    "ws_mirror"
+  ],
+  "new_bgs": {
+    "ws_wood_wide": "assets/bg/ws_wood_wide.jpg",
+    "ws_bread_wide": "assets/bg/ws_bread_wide.jpg",
+    "ws_pottery_wide": "assets/bg/ws_pottery_wide.jpg",
+    "ws_art_wide": "assets/bg/ws_art_wide.jpg",
+    "ws_candy_wide": "assets/bg/ws_candy_wide.jpg",
+    "ws_glass_wide": "assets/bg/ws_glass_wide.jpg"
+  },
+  "bg_options": {
+    "ws_wood_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "半户外暖阳木工坊：木梁凉棚与花园绿树、双台钳实木岛台、左侧3层料架、右侧4层开放架与工具柜"
+    },
+    "ws_bread_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "半户外窑烤面包小院：户外圆顶石砌面包窑与爬藤花架、3层不锈钢冷却架、揉面岛台、双层长台与4层木架"
+    },
+    "ws_pottery_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "陶艺泥塑坊：2台标志性电动拉坯机、后角砖砌陶窑、左右双侧4层晾坯架、揉泥大桌与釉料台"
+    },
+    "ws_art_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "阳光油画室：挑高斜顶天窗与奶蓝暖白墙面、后墙2台空画架、中央双层浅橡木画桌、左右宽敞3层开放画材架与2层矮柜"
+    },
+    "ws_candy_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "糖果巧克力坊：粉蓝条纹墙与格子砖、白大理石调温岛台、薄荷绿展架与手推车、右侧打包台与3层木架"
+    },
+    "ws_glass_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "彩绘玻璃工坊：发光磨砂玻璃切割透光台、青石板黄铜角焊接台、竖格玻璃插槽柜顶面、对称3层铁艺架与彩玻光斑"
+    }
+  },
+  "new_sprites": {
+    "ws_stool": "assets/sprites/ws_stool.png",
+    "ws_birdhouse": "assets/sprites/ws_birdhouse.png",
+    "ws_wood_board": "assets/sprites/ws_wood_board.png",
+    "ws_wood_glue": "assets/sprites/ws_wood_glue.png",
+    "ws_flour_bag": "assets/sprites/ws_flour_bag.png",
+    "ws_bread_basket": "assets/sprites/ws_bread_basket.png",
+    "ws_baking_tray": "assets/sprites/ws_baking_tray.png",
+    "ws_kitchen_scale": "assets/sprites/ws_kitchen_scale.png",
+    "ws_flower_pot": "assets/sprites/ws_flower_pot.png",
+    "ws_paint_can": "assets/sprites/ws_paint_can.png",
+    "ws_candy_jar": "assets/sprites/ws_candy_jar.png",
+    "ws_ribbon": "assets/sprites/ws_ribbon.png",
+    "ws_mirror": "assets/sprites/ws_mirror.png",
+    "ws_glass_jar": "assets/sprites/ws_glass_jar.png",
+    "ws_light_bulb": "assets/sprites/ws_light_bulb.png",
+    "ws_easel": "assets/sprites/ws_easel.png",
+    "ws_canvas": "assets/sprites/ws_canvas.png",
+    "ws_frame": "assets/sprites/ws_frame.png",
+    "ws_palette": "assets/sprites/ws_palette.png",
+    "ws_paint_tube": "assets/sprites/ws_paint_tube.png"
+  },
+  "prebaked_variants": {
+    "ws_birdhouse_red": {
+      "base": "ws_birdhouse",
+      "dst": "assets/sprites/ws_birdhouse_red.png",
+      "hue_deg": 155,
+      "sat_scale": 1.15,
+      "val_scale": 1.0
+    },
+    "ws_flower_pot_blue": {
+      "base": "ws_flower_pot",
+      "dst": "assets/sprites/ws_flower_pot_blue.png",
+      "hue_deg": 185,
+      "sat_scale": 0.95,
+      "val_scale": 1.02
+    },
+    "ws_paint_can_yellow": {
+      "base": "ws_paint_can",
+      "dst": "assets/sprites/ws_paint_can_yellow.png",
+      "hue_deg": -155,
+      "sat_scale": 1.15,
+      "val_scale": 1.05
+    },
+    "ws_ribbon_blue": {
+      "base": "ws_ribbon",
+      "dst": "assets/sprites/ws_ribbon_blue.png",
+      "hue_deg": -135,
+      "sat_scale": 1.05,
+      "val_scale": 1.0
+    },
+    "ws_glass_jar_amber": {
+      "base": "ws_glass_jar",
+      "dst": "assets/sprites/ws_glass_jar_amber.png",
+      "hue_deg": -175,
+      "sat_scale": 1.15,
+      "val_scale": 1.04
+    },
+    "ws_easel_walnut": {
+      "base": "ws_easel",
+      "dst": "assets/sprites/ws_easel_walnut.png",
+      "hue_deg": -15,
+      "sat_scale": 0.9,
+      "val_scale": 0.72
+    },
+    "ws_canvas_sunflower": {
+      "base": "ws_canvas",
+      "dst": "assets/sprites/ws_canvas_sunflower.png",
+      "hue_deg": 145,
+      "sat_scale": 1.1,
+      "val_scale": 1.02
+    },
+    "ws_frame_gold": {
+      "base": "ws_frame",
+      "dst": "assets/sprites/ws_frame_gold.png",
+      "hue_deg": 22,
+      "sat_scale": 1.25,
+      "val_scale": 1.08
+    },
+    "ws_palette_warm": {
+      "base": "ws_palette",
+      "dst": "assets/sprites/ws_palette_warm.png",
+      "hue_deg": -25,
+      "sat_scale": 1.1,
+      "val_scale": 0.96
+    },
+    "ws_paint_tube_blue": {
+      "base": "ws_paint_tube",
+      "dst": "assets/sprites/ws_paint_tube_blue.png",
+      "hue_deg": 205,
+      "sat_scale": 1.05,
+      "val_scale": 1.0
+    }
+  },
+  "new_vocab": [
+    {
+      "sprite": "ws_stool",
+      "cat": "ws_stool",
+      "w": 6.8,
+      "zh": "小木凳",
+      "en": "Stool",
+      "ipa": "/stuːl/",
+      "phrase_en": "sit on the wooden stool",
+      "phrase_zh": "坐在小木凳上",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_birdhouse",
+      "cat": "ws_birdhouse",
+      "w": 7.0,
+      "zh": "蓝顶鸟屋",
+      "en": "Birdhouse",
+      "ipa": "/ˈbɜːrd.haʊs/",
+      "phrase_en": "build a cozy birdhouse",
+      "phrase_zh": "亲手做一个木鸟屋",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_birdhouse_red",
+      "cat": "ws_birdhouse",
+      "w": 7.0,
+      "zh": "红顶鸟屋",
+      "en": "Birdhouse",
+      "ipa": "/ˈbɜːrd.haʊs/",
+      "phrase_en": "build a cozy birdhouse",
+      "phrase_zh": "亲手做一个木鸟屋",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_wood_board",
+      "cat": "ws_wood_board",
+      "w": 5.6,
+      "zh": "原木板",
+      "en": "Wood Board",
+      "ipa": "/wʊd bɔːrd/",
+      "phrase_en": "sand the smooth wood board",
+      "phrase_zh": "打磨平整的原木板",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_wood_glue",
+      "cat": "ws_wood_glue",
+      "w": 3.4,
+      "zh": "木工胶",
+      "en": "Wood Glue",
+      "ipa": "/wʊd ɡluː/",
+      "phrase_en": "apply a little wood glue",
+      "phrase_zh": "涂上一点木工胶",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_flour_bag",
+      "cat": "ws_flour_bag",
+      "w": 6.8,
+      "zh": "面粉袋",
+      "en": "Flour Bag",
+      "ipa": "/ˈflaʊ.ər bæɡ/",
+      "phrase_en": "open the fresh flour bag",
+      "phrase_zh": "打开一袋新鲜面粉",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_bread_basket",
+      "cat": "ws_bread_basket",
+      "w": 5.6,
+      "zh": "面包篮",
+      "en": "Bread Basket",
+      "ipa": "/bred ˈbæs.kət/",
+      "phrase_en": "fill the warm bread basket",
+      "phrase_zh": "装满热乎乎的面包篮",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_baking_tray",
+      "cat": "ws_baking_tray",
+      "w": 5.4,
+      "zh": "烤盘",
+      "en": "Baking Tray",
+      "ipa": "/ˈbeɪ.kɪŋ treɪ/",
+      "phrase_en": "slide out the baking tray",
+      "phrase_zh": "端出刚烤好的烤盘",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_kitchen_scale",
+      "cat": "ws_kitchen_scale",
+      "w": 4.8,
+      "zh": "厨房秤",
+      "en": "Kitchen Scale",
+      "ipa": "/ˈkɪtʃ.ən skeɪl/",
+      "phrase_en": "weigh flour on the kitchen scale",
+      "phrase_zh": "用厨房秤称面粉",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_flower_pot",
+      "cat": "ws_flower_pot",
+      "w": 5.4,
+      "zh": "红陶花盆",
+      "en": "Flower Pot",
+      "ipa": "/ˈflaʊ.ər pɑːt/",
+      "phrase_en": "shape a clay flower pot",
+      "phrase_zh": "拉出一个红陶花盆",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_flower_pot_blue",
+      "cat": "ws_flower_pot",
+      "w": 5.4,
+      "zh": "青釉花盆",
+      "en": "Flower Pot",
+      "ipa": "/ˈflaʊ.ər pɑːt/",
+      "phrase_en": "shape a clay flower pot",
+      "phrase_zh": "拉出一个青釉花盆",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_paint_can",
+      "cat": "ws_paint_can",
+      "w": 4.6,
+      "zh": "蓝色颜料罐",
+      "en": "Paint Can",
+      "ipa": "/peɪnt kæn/",
+      "phrase_en": "stir the bright paint can",
+      "phrase_zh": "搅拌颜料罐里的色彩",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_paint_can_yellow",
+      "cat": "ws_paint_can",
+      "w": 4.6,
+      "zh": "黄色颜料罐",
+      "en": "Paint Can",
+      "ipa": "/peɪnt kæn/",
+      "phrase_en": "stir the bright paint can",
+      "phrase_zh": "搅拌颜料罐里的色彩",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_candy_jar",
+      "cat": "ws_candy_jar",
+      "w": 5.2,
+      "zh": "糖果罐",
+      "en": "Candy Jar",
+      "ipa": "/ˈkæn.di dʒɑːr/",
+      "phrase_en": "fill up the candy jar",
+      "phrase_zh": "装满彩虹糖果罐",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_ribbon",
+      "cat": "ws_ribbon",
+      "w": 3.5,
+      "zh": "粉色丝带卷",
+      "en": "Ribbon",
+      "ipa": "/ˈrɪb.ən/",
+      "phrase_en": "tie a pretty silk ribbon",
+      "phrase_zh": "系上漂亮的礼盒丝带",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_ribbon_blue",
+      "cat": "ws_ribbon",
+      "w": 3.5,
+      "zh": "蓝色丝带卷",
+      "en": "Ribbon",
+      "ipa": "/ˈrɪb.ən/",
+      "phrase_en": "tie a pretty silk ribbon",
+      "phrase_zh": "系上漂亮的礼盒丝带",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_mirror",
+      "cat": "ws_mirror",
+      "w": 5.4,
+      "zh": "复古镜子",
+      "en": "Mirror",
+      "ipa": "/ˈmɪr.ər/",
+      "phrase_en": "polish the brass mirror",
+      "phrase_zh": "擦亮复古黄铜镜子",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_glass_jar",
+      "cat": "ws_glass_jar",
+      "w": 4.4,
+      "zh": "蓝彩玻璃罐",
+      "en": "Glass Jar",
+      "ipa": "/ɡlæs dʒɑːr/",
+      "phrase_en": "hold up the glass jar",
+      "phrase_zh": "举起透亮的彩绘玻璃罐",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_glass_jar_amber",
+      "cat": "ws_glass_jar",
+      "w": 4.4,
+      "zh": "琥珀玻璃罐",
+      "en": "Glass Jar",
+      "ipa": "/ɡlæs dʒɑːr/",
+      "phrase_en": "hold up the glass jar",
+      "phrase_zh": "举起透亮的琥珀玻璃罐",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_light_bulb",
+      "cat": "ws_light_bulb",
+      "w": 3.4,
+      "zh": "复古灯泡",
+      "en": "Light Bulb",
+      "ipa": "/laɪt bʌlb/",
+      "phrase_en": "screw in the light bulb",
+      "phrase_zh": "拧上暖光复古灯泡",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_easel",
+      "cat": "ws_easel",
+      "w": 6.8,
+      "zh": "原木画架",
+      "en": "Easel",
+      "ipa": "/ˈiː.zəl/",
+      "phrase_en": "set up the wooden easel",
+      "phrase_zh": "支起原木桌面画架",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_easel_walnut",
+      "cat": "ws_easel",
+      "w": 6.8,
+      "zh": "胡桃木画架",
+      "en": "Easel",
+      "ipa": "/ˈiː.zəl/",
+      "phrase_en": "set up the wooden easel",
+      "phrase_zh": "支起胡桃木桌面画架",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_canvas",
+      "cat": "ws_canvas",
+      "w": 5.8,
+      "zh": "风景油画布",
+      "en": "Canvas",
+      "ipa": "/ˈkæn.vəs/",
+      "phrase_en": "paint on a bright canvas",
+      "phrase_zh": "在油画布上挥洒色彩",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_canvas_sunflower",
+      "cat": "ws_canvas",
+      "w": 5.8,
+      "zh": "暖阳油画布",
+      "en": "Canvas",
+      "ipa": "/ˈkæn.vəs/",
+      "phrase_en": "paint on a bright canvas",
+      "phrase_zh": "在油画布上挥洒色彩",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_frame",
+      "cat": "ws_frame",
+      "w": 5.6,
+      "zh": "原木画框",
+      "en": "Picture Frame",
+      "ipa": "/ˈpɪk.tʃər freɪm/",
+      "phrase_en": "hang up the picture frame",
+      "phrase_zh": "装裱一个复古画框",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_frame_gold",
+      "cat": "ws_frame",
+      "w": 5.6,
+      "zh": "金边画框",
+      "en": "Picture Frame",
+      "ipa": "/ˈpɪk.tʃər freɪm/",
+      "phrase_en": "hang up the picture frame",
+      "phrase_zh": "装裱一个金边画框",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_palette",
+      "cat": "ws_palette",
+      "w": 4.6,
+      "zh": "木质调色盘",
+      "en": "Palette",
+      "ipa": "/ˈpæl.ət/",
+      "phrase_en": "mix colors on the palette",
+      "phrase_zh": "在调色盘上调出色彩",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_palette_warm",
+      "cat": "ws_palette",
+      "w": 4.6,
+      "zh": "彩点调色盘",
+      "en": "Palette",
+      "ipa": "/ˈpæl.ət/",
+      "phrase_en": "mix colors on the palette",
+      "phrase_zh": "在调色盘上调出色彩",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_paint_tube",
+      "cat": "ws_paint_tube",
+      "w": 3.4,
+      "zh": "红色颜料管",
+      "en": "Paint Tube",
+      "ipa": "/peɪnt tuːb/",
+      "phrase_en": "squeeze out the paint tube",
+      "phrase_zh": "挤出一点油画颜料管",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "ws_paint_tube_blue",
+      "cat": "ws_paint_tube",
+      "w": 3.4,
+      "zh": "蓝色颜料管",
+      "en": "Paint Tube",
+      "ipa": "/peɪnt tuːb/",
+      "phrase_en": "squeeze out the paint tube",
+      "phrase_zh": "挤出一点蓝色颜料管",
+      "youdao_http": 200
+    }
+  ],
+  "new_categories": {
+    "ws_stool": {
+      "name": "小木凳",
+      "label": "Stool",
+      "ipa": "/stuːl/",
+      "audio": "stool",
+      "icon": "ws_stool"
+    },
+    "ws_birdhouse": {
+      "name": "木鸟屋",
+      "label": "Birdhouse",
+      "ipa": "/ˈbɜːrd.haʊs/",
+      "audio": "birdhouse",
+      "icon": "ws_birdhouse"
+    },
+    "ws_wood_board": {
+      "name": "原木板",
+      "label": "Wood Board",
+      "ipa": "/wʊd bɔːrd/",
+      "audio": "wood board",
+      "icon": "ws_wood_board"
+    },
+    "ws_wood_glue": {
+      "name": "木工胶",
+      "label": "Wood Glue",
+      "ipa": "/wʊd ɡluː/",
+      "audio": "wood glue",
+      "icon": "ws_wood_glue"
+    },
+    "ws_flour_bag": {
+      "name": "面粉袋",
+      "label": "Flour Bag",
+      "ipa": "/ˈflaʊ.ər bæɡ/",
+      "audio": "flour bag",
+      "icon": "ws_flour_bag"
+    },
+    "ws_bread_basket": {
+      "name": "面包篮",
+      "label": "Bread Basket",
+      "ipa": "/bred ˈbæs.kət/",
+      "audio": "bread basket",
+      "icon": "ws_bread_basket"
+    },
+    "ws_baking_tray": {
+      "name": "烤盘",
+      "label": "Baking Tray",
+      "ipa": "/ˈbeɪ.kɪŋ treɪ/",
+      "audio": "baking tray",
+      "icon": "ws_baking_tray"
+    },
+    "ws_kitchen_scale": {
+      "name": "厨房秤",
+      "label": "Kitchen Scale",
+      "ipa": "/ˈkɪtʃ.ən skeɪl/",
+      "audio": "kitchen scale",
+      "icon": "ws_kitchen_scale"
+    },
+    "ws_flower_pot": {
+      "name": "花盆",
+      "label": "Flower Pot",
+      "ipa": "/ˈflaʊ.ər pɑːt/",
+      "audio": "flower pot",
+      "icon": "ws_flower_pot"
+    },
+    "ws_paint_can": {
+      "name": "颜料罐",
+      "label": "Paint Can",
+      "ipa": "/peɪnt kæn/",
+      "audio": "paint can",
+      "icon": "ws_paint_can"
+    },
+    "ws_candy_jar": {
+      "name": "糖果罐",
+      "label": "Candy Jar",
+      "ipa": "/ˈkæn.di dʒɑːr/",
+      "audio": "candy jar",
+      "icon": "ws_candy_jar"
+    },
+    "ws_ribbon": {
+      "name": "丝带卷",
+      "label": "Ribbon",
+      "ipa": "/ˈrɪb.ən/",
+      "audio": "ribbon",
+      "icon": "ws_ribbon"
+    },
+    "ws_mirror": {
+      "name": "镜子",
+      "label": "Mirror",
+      "ipa": "/ˈmɪr.ər/",
+      "audio": "mirror",
+      "icon": "ws_mirror"
+    },
+    "ws_glass_jar": {
+      "name": "玻璃罐",
+      "label": "Glass Jar",
+      "ipa": "/ɡlæs dʒɑːr/",
+      "audio": "glass jar",
+      "icon": "ws_glass_jar"
+    },
+    "ws_light_bulb": {
+      "name": "灯泡",
+      "label": "Light Bulb",
+      "ipa": "/laɪt bʌlb/",
+      "audio": "light bulb",
+      "icon": "ws_light_bulb"
+    },
+    "ws_easel": {
+      "name": "画架",
+      "label": "Easel",
+      "ipa": "/ˈiː.zəl/",
+      "audio": "easel",
+      "icon": "ws_easel"
+    },
+    "ws_canvas": {
+      "name": "油画布",
+      "label": "Canvas",
+      "ipa": "/ˈkæn.vəs/",
+      "audio": "canvas",
+      "icon": "ws_canvas"
+    },
+    "ws_frame": {
+      "name": "画框",
+      "label": "Picture Frame",
+      "ipa": "/ˈpɪk.tʃər freɪm/",
+      "audio": "picture frame",
+      "icon": "ws_frame"
+    },
+    "ws_palette": {
+      "name": "调色盘",
+      "label": "Palette",
+      "ipa": "/ˈpæl.ət/",
+      "audio": "palette",
+      "icon": "ws_palette"
+    },
+    "ws_paint_tube": {
+      "name": "颜料管",
+      "label": "Paint Tube",
+      "ipa": "/peɪnt tuːb/",
+      "audio": "paint tube",
+      "icon": "ws_paint_tube"
+    }
+  },
+  "gate2_rules_note": "20新类100%一类一图，全A1-A2日常美语词，零重名、零Gate 2C近亲互斥、L74/L77敞口食物严禁落地(Gate 9B)。",
+  "levels": [
+    {
+      "id": 73,
+      "title": "暖阳木工坊",
+      "bg": "ws_wood_wide",
+      "target_stars": "2★",
+      "target_items": 92,
+      "xl_l_anchors": [
+        "ws_birdhouse (XL 7.0%)",
+        "ws_stool (XL 6.8%)",
+        "win_firewood (XL 6.6%)",
+        "ws_wood_board (L 5.6%)"
+      ],
+      "hero_sprites": [
+        {
+          "img": "ws_stool",
+          "cat": "ws_stool",
+          "w": 6.8
+        },
+        {
+          "img": "ws_birdhouse",
+          "cat": "ws_birdhouse",
+          "w": 7.0
+        },
+        {
+          "img": "ws_birdhouse_red",
+          "cat": "ws_birdhouse",
+          "w": 7.0
+        },
+        {
+          "img": "ws_wood_board",
+          "cat": "ws_wood_board",
+          "w": 5.6
+        },
+        {
+          "img": "ws_wood_glue",
+          "cat": "ws_wood_glue",
+          "w": 3.4
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "rv_wrench",
+          "cat": "tools",
+          "w": 4.4
+        },
+        {
+          "img": "gar_hand_saw",
+          "cat": "tools",
+          "w": 4.6
+        },
+        {
+          "img": "gar_hammer",
+          "cat": "tools",
+          "w": 3.8
+        },
+        {
+          "img": "gar_c_clamp",
+          "cat": "tools",
+          "w": 3.4
+        },
+        {
+          "img": "gar_drill",
+          "cat": "tools",
+          "w": 4.0
+        },
+        {
+          "img": "gar_toolbox",
+          "cat": "tools",
+          "w": 5.6
+        },
+        {
+          "img": "gar_hard_hat",
+          "cat": "safety_gear",
+          "w": 4.4
+        },
+        {
+          "img": "gar_safety_goggles",
+          "cat": "safety_gear",
+          "w": 3.4
+        },
+        {
+          "img": "gloves_work",
+          "cat": "gloves",
+          "w": 4.2
+        },
+        {
+          "img": "gloves_work_blue",
+          "cat": "gloves",
+          "w": 4.2
+        },
+        {
+          "img": "win_firewood",
+          "cat": "firewood",
+          "w": 6.6
+        },
+        {
+          "img": "kg_apron_pink",
+          "cat": "apron",
+          "w": 5.4
+        },
+        {
+          "img": "kg_apron",
+          "cat": "apron",
+          "w": 5.6
+        },
+        {
+          "img": "paper_bag",
+          "cat": "paper_bag",
+          "w": 4.1
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "title": "窑烤面包小院",
+      "bg": "ws_bread_wide",
+      "target_stars": "3★",
+      "target_items": 112,
+      "xl_l_anchors": [
+        "ws_flour_bag (XL 6.8%)",
+        "win_firewood (XL 6.6%)",
+        "mkt_bread (L 6.0%)",
+        "ws_bread_basket (L 5.6%)"
+      ],
+      "hero_sprites": [
+        {
+          "img": "ws_flour_bag",
+          "cat": "ws_flour_bag",
+          "w": 6.8
+        },
+        {
+          "img": "ws_bread_basket",
+          "cat": "ws_bread_basket",
+          "w": 5.6
+        },
+        {
+          "img": "ws_baking_tray",
+          "cat": "ws_baking_tray",
+          "w": 5.4
+        },
+        {
+          "img": "ws_kitchen_scale",
+          "cat": "ws_kitchen_scale",
+          "w": 4.8
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "mkt_cake",
+          "cat": "bakery",
+          "w": 4.4
+        },
+        {
+          "img": "mkt_bread",
+          "cat": "bakery",
+          "w": 6.0
+        },
+        {
+          "img": "kit_whisk",
+          "cat": "kitchenware",
+          "w": 3.8
+        },
+        {
+          "img": "kit_rolling_pin",
+          "cat": "kitchenware",
+          "w": 4.6
+        },
+        {
+          "img": "kit_oven_mitt",
+          "cat": "kitchenware",
+          "w": 4.2
+        },
+        {
+          "img": "kit_cutting_board",
+          "cat": "kitchenware",
+          "w": 4.0
+        },
+        {
+          "img": "kg_apron_pink",
+          "cat": "apron",
+          "w": 5.4
+        },
+        {
+          "img": "kg_apron_yellow",
+          "cat": "apron",
+          "w": 5.6
+        },
+        {
+          "img": "paper_bag",
+          "cat": "paper_bag",
+          "w": 4.1
+        },
+        {
+          "img": "mkt_honey",
+          "cat": "honey",
+          "w": 3.8
+        },
+        {
+          "img": "win_gingerbread",
+          "cat": "gingerbread",
+          "w": 3.8
+        },
+        {
+          "img": "win_firewood",
+          "cat": "firewood",
+          "w": 6.6
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "title": "陶艺泥塑坊",
+      "bg": "ws_pottery_wide",
+      "target_stars": "4★",
+      "target_items": 126,
+      "xl_l_anchors": [
+        "toy_giftbox_xl (XL 7.4%)",
+        "ws_stool (XL 6.8%)",
+        "ws_flower_pot (L 5.4%)",
+        "kg_apron_pink (L 5.4%)"
+      ],
+      "hero_sprites": [
+        {
+          "img": "ws_flower_pot",
+          "cat": "ws_flower_pot",
+          "w": 5.4
+        },
+        {
+          "img": "ws_flower_pot_blue",
+          "cat": "ws_flower_pot",
+          "w": 5.4
+        },
+        {
+          "img": "ws_paint_can",
+          "cat": "ws_paint_can",
+          "w": 4.6
+        },
+        {
+          "img": "ws_paint_can_yellow",
+          "cat": "ws_paint_can",
+          "w": 4.6
+        },
+        {
+          "img": "ws_stool",
+          "cat": "ws_stool",
+          "w": 6.8
+        },
+        {
+          "img": "ws_glass_jar",
+          "cat": "ws_glass_jar",
+          "w": 4.4
+        },
+        {
+          "img": "ws_glass_jar_amber",
+          "cat": "ws_glass_jar",
+          "w": 4.4
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "adv_pottery_vase",
+          "cat": "adv_pottery",
+          "w": 4.5
+        },
+        {
+          "img": "adv_pottery_vase_blue",
+          "cat": "adv_pottery",
+          "w": 4.5
+        },
+        {
+          "img": "kit_teapot",
+          "cat": "teapot",
+          "w": 4.7
+        },
+        {
+          "img": "ny_teapot_red",
+          "cat": "teapot",
+          "w": 4.7
+        },
+        {
+          "img": "camping_mug",
+          "cat": "mug",
+          "w": 3.2
+        },
+        {
+          "img": "camping_mug_blue",
+          "cat": "mug",
+          "w": 3.2
+        },
+        {
+          "img": "kg_watercolor",
+          "cat": "art",
+          "w": 4.9
+        },
+        {
+          "img": "kg_paintbrush",
+          "cat": "art",
+          "w": 3.1
+        },
+        {
+          "img": "kg_clay",
+          "cat": "art",
+          "w": 3.8
+        },
+        {
+          "img": "kg_clay_blue",
+          "cat": "art",
+          "w": 3.8
+        },
+        {
+          "img": "kg_apron_pink",
+          "cat": "apron",
+          "w": 5.4
+        },
+        {
+          "img": "kg_apron_mint",
+          "cat": "apron",
+          "w": 5.4
+        },
+        {
+          "img": "gloves_work",
+          "cat": "gloves",
+          "w": 4.2
+        },
+        {
+          "img": "gloves_work_blue",
+          "cat": "gloves",
+          "w": 4.2
+        },
+        {
+          "img": "kit_whisk",
+          "cat": "kitchenware",
+          "w": 3.8
+        },
+        {
+          "img": "kit_bowl",
+          "cat": "kitchenware",
+          "w": 4.4
+        },
+        {
+          "img": "toy_giftbox_xl",
+          "cat": "toy_gift",
+          "w": 7.4
+        },
+        {
+          "img": "toy_giftbox_xl_mint",
+          "cat": "toy_gift",
+          "w": 7.4
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "title": "阳光油画室",
+      "bg": "ws_art_wide",
+      "target_stars": "2★",
+      "target_items": 92,
+      "xl_l_anchors": [
+        "ws_easel (XL 6.8%)",
+        "ws_stool (XL 6.8%)",
+        "mkt_lamp (L 6.4%)",
+        "ws_canvas (L 5.8%)"
+      ],
+      "hero_sprites": [
+        {
+          "img": "ws_easel",
+          "cat": "ws_easel",
+          "w": 6.8
+        },
+        {
+          "img": "ws_easel_walnut",
+          "cat": "ws_easel",
+          "w": 6.8
+        },
+        {
+          "img": "ws_canvas",
+          "cat": "ws_canvas",
+          "w": 5.8
+        },
+        {
+          "img": "ws_canvas_sunflower",
+          "cat": "ws_canvas",
+          "w": 5.8
+        },
+        {
+          "img": "ws_frame",
+          "cat": "ws_frame",
+          "w": 5.6
+        },
+        {
+          "img": "ws_frame_gold",
+          "cat": "ws_frame",
+          "w": 5.6
+        },
+        {
+          "img": "ws_palette",
+          "cat": "ws_palette",
+          "w": 4.6
+        },
+        {
+          "img": "ws_palette_warm",
+          "cat": "ws_palette",
+          "w": 4.6
+        },
+        {
+          "img": "ws_paint_tube",
+          "cat": "ws_paint_tube",
+          "w": 3.4
+        },
+        {
+          "img": "ws_paint_tube_blue",
+          "cat": "ws_paint_tube",
+          "w": 3.4
+        },
+        {
+          "img": "ws_stool",
+          "cat": "ws_stool",
+          "w": 6.8
+        },
+        {
+          "img": "ws_paint_can",
+          "cat": "ws_paint_can",
+          "w": 4.6
+        },
+        {
+          "img": "ws_paint_can_yellow",
+          "cat": "ws_paint_can",
+          "w": 4.6
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "kg_watercolor",
+          "cat": "art",
+          "w": 4.9
+        },
+        {
+          "img": "kg_paintbrush",
+          "cat": "art",
+          "w": 3.1
+        },
+        {
+          "img": "kg_crayon",
+          "cat": "art",
+          "w": 3.2
+        },
+        {
+          "img": "kg_colored_paper",
+          "cat": "art",
+          "w": 5.0
+        },
+        {
+          "img": "kg_apron_pink",
+          "cat": "apron",
+          "w": 5.4
+        },
+        {
+          "img": "kg_apron_yellow",
+          "cat": "apron",
+          "w": 5.6
+        },
+        {
+          "img": "mkt_lamp",
+          "cat": "lamp",
+          "w": 6.4
+        },
+        {
+          "img": "mkt_lamp_green",
+          "cat": "lamp",
+          "w": 4.1
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "title": "糖果巧克力坊",
+      "bg": "ws_candy_wide",
+      "target_stars": "3★",
+      "target_items": 112,
+      "xl_l_anchors": [
+        "toy_giftbox_xl (XL 7.4%)",
+        "mkt_bread (L 6.0%)",
+        "ws_baking_tray (L 5.4%)",
+        "ws_candy_jar (L 5.2%)"
+      ],
+      "hero_sprites": [
+        {
+          "img": "ws_candy_jar",
+          "cat": "ws_candy_jar",
+          "w": 5.2
+        },
+        {
+          "img": "ws_ribbon",
+          "cat": "ws_ribbon",
+          "w": 3.5
+        },
+        {
+          "img": "ws_ribbon_blue",
+          "cat": "ws_ribbon",
+          "w": 3.5
+        },
+        {
+          "img": "ws_kitchen_scale",
+          "cat": "ws_kitchen_scale",
+          "w": 4.8
+        },
+        {
+          "img": "ws_baking_tray",
+          "cat": "ws_baking_tray",
+          "w": 5.4
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "park_ice_cream",
+          "cat": "sweet",
+          "w": 2.8
+        },
+        {
+          "img": "park_lollipop",
+          "cat": "sweet",
+          "w": 3.2
+        },
+        {
+          "img": "park_cotton_candy",
+          "cat": "sweet",
+          "w": 3.5
+        },
+        {
+          "img": "snack_1",
+          "cat": "snack",
+          "w": 4.2
+        },
+        {
+          "img": "snack_choco",
+          "cat": "snack",
+          "w": 4.1
+        },
+        {
+          "img": "snack_cookie",
+          "cat": "snack",
+          "w": 4.1
+        },
+        {
+          "img": "mkt_cake",
+          "cat": "bakery",
+          "w": 4.4
+        },
+        {
+          "img": "mkt_bread",
+          "cat": "bakery",
+          "w": 6.0
+        },
+        {
+          "img": "win_gingerbread",
+          "cat": "gingerbread",
+          "w": 3.8
+        },
+        {
+          "img": "mkt_honey",
+          "cat": "honey",
+          "w": 3.8
+        },
+        {
+          "img": "toy_giftbox_xl",
+          "cat": "toy_gift",
+          "w": 7.4
+        },
+        {
+          "img": "toy_giftbox_xl_mint",
+          "cat": "toy_gift",
+          "w": 7.4
+        },
+        {
+          "img": "paper_bag",
+          "cat": "paper_bag",
+          "w": 4.1
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "title": "彩绘玻璃工坊",
+      "bg": "ws_glass_wide",
+      "target_stars": "4★",
+      "target_items": 126,
+      "xl_l_anchors": [
+        "toy_giftbox_xl (XL 7.4%)",
+        "ws_stool (XL 6.8%)",
+        "mkt_lamp (L 6.4%)",
+        "ws_mirror (L 5.4%)"
+      ],
+      "hero_sprites": [
+        {
+          "img": "ws_mirror",
+          "cat": "ws_mirror",
+          "w": 5.4
+        },
+        {
+          "img": "ws_glass_jar",
+          "cat": "ws_glass_jar",
+          "w": 4.4
+        },
+        {
+          "img": "ws_glass_jar_amber",
+          "cat": "ws_glass_jar",
+          "w": 4.4
+        },
+        {
+          "img": "ws_light_bulb",
+          "cat": "ws_light_bulb",
+          "w": 3.4
+        },
+        {
+          "img": "ws_paint_can",
+          "cat": "ws_paint_can",
+          "w": 4.6
+        },
+        {
+          "img": "ws_paint_can_yellow",
+          "cat": "ws_paint_can",
+          "w": 4.6
+        },
+        {
+          "img": "ws_stool",
+          "cat": "ws_stool",
+          "w": 6.8
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "mkt_lamp",
+          "cat": "lamp",
+          "w": 6.4
+        },
+        {
+          "img": "mkt_lamp_green",
+          "cat": "lamp",
+          "w": 4.1
+        },
+        {
+          "img": "adv_lantern",
+          "cat": "adv_lantern_cat",
+          "w": 3.5
+        },
+        {
+          "img": "adv_lantern_teal",
+          "cat": "adv_lantern_cat",
+          "w": 3.5
+        },
+        {
+          "img": "win_candle",
+          "cat": "candle",
+          "w": 3.9
+        },
+        {
+          "img": "win_candle_sage",
+          "cat": "candle",
+          "w": 3.9
+        },
+        {
+          "img": "mkt_perfume",
+          "cat": "perfume",
+          "w": 4.6
+        },
+        {
+          "img": "gar_hard_hat",
+          "cat": "safety_gear",
+          "w": 4.4
+        },
+        {
+          "img": "gar_safety_goggles",
+          "cat": "safety_gear",
+          "w": 3.4
+        },
+        {
+          "img": "rv_wrench",
+          "cat": "tools",
+          "w": 4.4
+        },
+        {
+          "img": "gar_c_clamp",
+          "cat": "tools",
+          "w": 3.4
+        },
+        {
+          "img": "gar_caliper",
+          "cat": "tools",
+          "w": 3.8
+        },
+        {
+          "img": "gar_toolbox",
+          "cat": "tools",
+          "w": 5.6
+        },
+        {
+          "img": "toy_giftbox_xl",
+          "cat": "toy_gift",
+          "w": 7.4
+        },
+        {
+          "img": "toy_giftbox_xl_mint",
+          "cat": "toy_gift",
+          "w": 7.4
+        }
+      ]
+    }
+  ]
+}

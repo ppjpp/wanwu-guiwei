@@ -33,5 +33,13 @@ description: >-
    `python3 scripts/surface_grounding.py audit --levels <ids...> -v`
 4. 双视图与 `4×` 锚点目检（交付前自查：用 `--roi` 对照黑线/绿脚印/橙顶边线/粉禁区，逐张排查穿模、叠罗汉、机械等距排排站与构图冷热失衡；凡改过挂件或 `draped_edge_*` 90° 搭挂件必跑 `python3 scripts/audit_anchors.py`）：
    `python3 scripts/surface_grounding.py render --levels <id> --overlay --roi x0,y0,x1,y1 --out <scratch_dir>`
-5. 最终一键全量只读门禁确认（含 Gate 8D / 7D / 8C / 9B）：
+5. 最终一键全量只读门禁确认（含 Gate 8D / 7D / 8C / 9B / 9C）：
    `python3 scripts/release_prep.py --verify-only`
+
+## 4. 货架丰满度、挂钩真挂环与底图防撞车硬规范
+1. **宽桌与窄货架分治**：开放宽桌面启用 `strict_base_contain: true`；多层斜向窄货架（均纵深 `≤ 2.60%`）严禁开启 `strict_base_contain` 或盲目 `0.88` 缩边，改按每格隔板中轴线精排 `2–3` 件（大件置顶层、中小件排中下层）。
+2. **防洗空自检**：运行 `surface_grounding.py fix` 后核对 `ejected_to_floor` 数量（单次 `≥ 8` 件触发 `[ANTI-WASHOUT]` 告警时立即停手排查配置）；目检整关渲染图确认多格货架饱满、地面过道无堆山（Gate 9C 自动拦 `>40%` 空格）。
+3. **挂钩区真挂环对齐**：墙面挂杆/S 钩区（非洞洞板）仅放带挂环的挂式精灵，必配 `hookX`/`hookY` + `HANG_ANCHORS` + 同步渲染中心 `x`/`y` + `z=5`（Gate 7D 自动拦无锚点静物），并出 `--roi` 放大图目检挂环贴紧钩底；挂钩正下方有搁板时留空防穿板。
+4. **底图已绘家具防撞车**：新关/改关前先对照裸底图清单，凡底图已画出的家具/地标（如木凳、桌椅、大型机械臂）严禁设为同类可拾取物品。
+5. **独立大桌防爬墙与禁假底层隔板**：独立中心大桌桌面必配 `contain_top: true` + `inset_check: true`，**必须同时配整块桌体的 `wall_barriers`（`applies_to: "floor"`）** 防止地面件上半身爬上桌腿/侧板，且严禁在厚桌板下方窄缝硬配 `max_h_pct ≥ 8%` 的假底层搁板（Gate 9C 自动阻断）。
+6. **坐具统一压最底层防漂浮**：木凳等可拾取坐具（`ws_stool`）须按纵深排序压在地面最底层 `z=10–15`（高于墙钩 `z=5`、严格低于普通道具 `z≥25`，Gate 7D 自动校验），严禁高 `z` 悬压在杂物上。

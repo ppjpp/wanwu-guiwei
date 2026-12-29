@@ -275,9 +275,11 @@ atlas_intercept = """        if (ATLAS_MAP[key]) {
 assert 'const src = ASSETS_SRC[key];' in app_js, "loadAsset anchor not found"
 app_js = app_js.replace('        const src = ASSETS_SRC[key];', atlas_intercept, 1)
 
+assert 'window.onload = () => {' in app_js, "window.onload anchor not found for warmAllAtlases()"
 app_js = app_js.replace(
-    "window.onload = () => switchScreen('lobby');",
-    "window.onload = () => { warmAllAtlases(); switchScreen('lobby'); };"
+    'window.onload = () => {',
+    'window.onload = () => {\n        warmAllAtlases();',
+    1
 )
 
 app_js_path = os.path.join(DIST_DIR, 'assets', 'app.js')

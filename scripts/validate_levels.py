@@ -763,9 +763,12 @@ def main():
         ("can", "tropical_drink", "饮料×热带特饮"),
         ("ice_treat", "sweet", "冰棒冷饮×甜点糖果"),
         ("auto_part", "mech_part", "汽车部件×机械零件"),
+        ("towel", "blanket", "浴巾浴袍×毛毯"),
         ("snack", "park_snack", "零食×游园小食"),
         ("cups", "mug", "水杯×马克杯"),
         ("book", "pic_book", "书籍×绘本图书"),
+        ("bakery", "breakfast", "烘焙点心×早餐"),
+        ("hat", "safety_gear", "帽子×安全防护"),
     ]
     IMPLICIT_COMPOUND_OR_MATERIAL_CATS = {"toy_doll", "toy_spin", "toy_wood"}
     g2c_hits = []
@@ -1511,9 +1514,23 @@ print(issues.joined(separator: ", "))
                     cy_o = (float(it_obj["y"]) / 100.0) * dh_val
                 return (cx_o - pw_o * 0.5, cy_o - ph_o * 0.5 * sy_o, cx_o + pw_o * 0.5, cy_o + ph_o * 0.5 * sy_o)
 
+            def _poly_mean_y_depth(shape):
+                if shape.get("type") != "poly" or not shape.get("pts") or len(shape["pts"]) < 3:
+                    return 99.0
+                pts = shape["pts"]
+                area = 0.5 * abs(sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts))))
+                span_x = max(p[0] for p in pts) - min(p[0] for p in pts)
+                return (area / span_x) if span_x > 0 else 99.0
+
             g9_fails = []
             g9_food_floor = []
+            g9c_narrow_strict = []
+            g9c_empty_shelf = []
+            g9c_fake_low = []
+            g9c_table_guard = []
             g7d_table_errors = []
+            g7d_unhooked_rail = []
+            g7d_stool_z = []
             for lid in configured_in_scope:
                 lvl = levels[str(lid)]
                 bw, bh = asset_sizes.get(lvl["bg"], (1376, 688))
@@ -1521,6 +1538,34 @@ print(issues.joined(separator: ", "))
                 cfg = surfaces[str(lid)]
                 floor_names = {s["name"] for s in cfg.get("floor", [])}
                 elev_names = {s["name"] for s in cfg.get("elevated", [])}
+                if lid >= 55:
+                    floor_wbs = [wb for wb in cfg.get("wall_barriers", []) if wb.get("applies_to", "floor") == "floor"]
+                    for es in cfg.get("elevated", []):
+                        es_name = es.get("name", "")
+                        if es.get("type") == "poly" and es.get("strict_base_contain"):
+                            my_d = _poly_mean_y_depth(es)
+                            if my_d <= 2.60:
+                                g9c_narrow_strict.append(f"L{lid}:{es_name}(纵深{my_d:.2f}%)")
+                        if lid >= 67 and "center" in es_name and "low" in es_name and float(es.get("max_h_pct", 99)) >= 8.0:
+                            g9c_fake_low.append(f"L{lid}:{es_name}(max_h={es.get('max_h_pct')})")
+                        if lid >= 73 and "center" in es_name and "top" in es_name:
+                            if not es.get("contain_top") or not floor_wbs:
+                                g9c_table_guard.append(f"L{lid}:{es_name}")
+                    for sit in lvl["items"]:
+                        sik = sit["img"]
+                        if sik == "ws_stool" or sik.endswith("_stool"):
+                            sz_v = float(sit.get("z", 0))
+                            if not (10 <= sz_v <= 18):
+                                g7d_stool_z.append(f"L{lid}:{sit['id']}({sik},z={int(sz_v)})")
+                    for hz in cfg.get("hang_zones", []):
+                        if hz.get("allow_unhooked") or "pegboard" in hz.get("name", "").lower():
+                            continue
+                        for hit in lvl["items"]:
+                            if hit.get("hookX") is not None:
+                                continue
+                            hx_p, hy_p = float(hit.get("x", -1)), float(hit.get("y", -1))
+                            if hz["x_min"] <= hx_p <= hz["x_max"] and hz["y_min"] <= hy_p <= hz["y_max"]:
+                                g7d_unhooked_rail.append(f"L{lid}:{hit['id']}({hit['img']}@{hz['name']})")
                 edge_boxes = []
                 if lid >= 55:
                     for eit in lvl["items"]:
@@ -1555,6 +1600,12 @@ print(issues.joined(separator: ", "))
                         bad_cnt += 1
                 if bad_cnt > 0:
                     g9_fails.append(f"L{lid}({bad_cnt}件)")
+                if lid >= 55:
+                    non_allow_empty = [s["name"] for s in cfg.get("elevated", []) if not s.get("allow_empty", False)]
+                    if len(non_allow_empty) >= 4:
+                        empty_shelves = [n for n in non_allow_empty if c_counts.get(n, 0) == 0]
+                        if len(empty_shelves) / len(non_allow_empty) > 0.40:
+                            g9c_empty_shelf.append(f"L{lid}({len(empty_shelves)}/{len(non_allow_empty)}格空置)")
             if g9_fails:
                 errors.append(f"Gate 9 · 承重面精准落位违规 ({len(g9_fails)}关): {', '.join(g9_fails)}")
             else:
@@ -1563,10 +1614,24 @@ print(issues.joined(separator: ", "))
                 errors.append(f"Gate 9B · 无包装/裸露食物违规落地 ({len(g9_food_floor)}处): {', '.join(g9_food_floor[:10])}")
             else:
                 print("[PASS] Gate 9B · 无包装/裸露食物严禁落地校验通过")
+            if g9c_narrow_strict:
+                errors.append(f"Gate 9C · 斜向窄货架误开 strict_base_contain 易导致物品被批量踢空 ({len(g9c_narrow_strict)}处): {', '.join(g9c_narrow_strict[:8])}")
+            if g9c_empty_shelf:
+                errors.append(f"Gate 9C · 多格货架/台面大面积空置 (>40%空置，防洗空护栏): {', '.join(g9c_empty_shelf[:8])}")
+            if g9c_fake_low:
+                errors.append(f"Gate 9C · 中心大桌厚桌板下误配高限高假底层搁板 (max_h>=8%, {len(g9c_fake_low)}处): {', '.join(g9c_fake_low[:8])}")
+            if g9c_table_guard:
+                errors.append(f"Gate 9C · 独立中心大桌缺少 contain_top 或整桌 floor wall_barriers ({len(g9c_table_guard)}处): {', '.join(g9c_table_guard[:8])}")
+            if any(lid >= 55 for lid in configured_in_scope) and not g9c_narrow_strict and not g9c_empty_shelf and not g9c_fake_low and not g9c_table_guard:
+                print("[PASS] Gate 9C · 新主题多格货架丰满度、窄层板与独立大桌防爬墙校验通过")
+            if g7d_unhooked_rail:
+                errors.append(f"Gate 7D · 挂钩/挂杆区物品未绑定 hookX/hookY 挂钩锚点 ({len(g7d_unhooked_rail)}处): {', '.join(g7d_unhooked_rail[:8])}")
+            if g7d_stool_z:
+                errors.append(f"Gate 7D · 木凳/坐具须压地面最底层防漂浮错觉 (要求 10<=z<=18, {len(g7d_stool_z)}处): {', '.join(g7d_stool_z[:8])}")
             if g7d_table_errors:
                 errors.append(f"Gate 7D · 桌面/高台静物被同家具 90°搭挂件反遮挡 (要求 z > 搭挂件z, {len(g7d_table_errors)}处): {', '.join(g7d_table_errors[:8])}")
-            elif any(lid >= 55 for lid in configured_in_scope) and not hook_z_errors and not edge_errors:
-                print("[PASS] Gate 7D · 新主题 4 层景深校验通过（墙面挂件 ≤ 8 < 90°搭挂 16–18 < 重叠桌面静物）")
+            elif any(lid >= 55 for lid in configured_in_scope) and not hook_z_errors and not edge_errors and not g7d_unhooked_rail and not g7d_stool_z:
+                print("[PASS] Gate 7D · 新主题 4 层景深、挂钩真挂环与坐具底层校验通过")
         if unconfigured_in_scope:
             warnings.append(f"Gate 9 · 尚有 {len(unconfigured_in_scope)}/{len(check_ids)} 关未配置承重面多边形 (待后续分批补齐)")
 

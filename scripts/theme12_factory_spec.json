@@ -1,0 +1,583 @@
+{
+  "theme": {
+    "key": "factory",
+    "name": "智造工厂",
+    "icon": "🤖",
+    "levels": [67, 68, 69, 70, 71, 72],
+    "showcase_level": 69
+  },
+  "sprite_sheet": {
+    "raw_file": "raw_theme12/fac_sprites_sheet.jpg",
+    "cols": 4,
+    "rows": 4,
+    "order": [
+      "fac_robot", "fac_drone", "fac_printer", "fac_monitor",
+      "fac_battery", "fac_solar", "fac_circuit", "fac_motor",
+      "fac_scanner", "fac_sensor", "fac_meter", "fac_reel",
+      "fac_chip", "fac_blueprint", "fac_badge", "fac_tape"
+    ]
+  },
+  "hollow_hole_items": [
+    "fac_drone",
+    "fac_battery",
+    "fac_solar",
+    "fac_reel"
+  ],
+  "new_bgs": {
+    "fac_rd_wide": "assets/bg/fac_rd_wide.jpg",
+    "fac_assembly_wide": "assets/bg/fac_assembly_wide.jpg",
+    "fac_robot_wide": "assets/bg/fac_robot_wide.jpg",
+    "fac_qa_wide": "assets/bg/fac_qa_wide.jpg",
+    "fac_agv_wide": "assets/bg/fac_agv_wide.jpg",
+    "fac_dispatch_wide": "assets/bg/fac_dispatch_wide.jpg"
+  },
+  "bg_options": {
+    "fac_rd_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "现代冷白LED研发设计工作室：无尘白色面板、L型极简工作台、中央研发岛台、双层金属展示架"
+    },
+    "fac_assembly_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "现代冷白LED电子装配流水线：中央自动传送带、左侧防静电工作台、右侧不锈钢物料推车"
+    },
+    "fac_robot_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "现代冷白LED协作机械臂工位：后角橙白六轴机械臂地标、左右不锈钢工作台、三层钢架与黄线安全环氧地坪"
+    },
+    "fac_qa_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "现代冷白LED精密质检实验室：三张宽敞不锈钢检测台、玻璃校准柜、后角光学检测仪与QA数据屏"
+    },
+    "fac_agv_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "现代冷白LED智能AGV仓储区：两侧多层敞开钢架、两台平整顶面AGV小车、中央分拣台与二维码导航地坪"
+    },
+    "fac_dispatch_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "现代冷白LED自动化包装发货台：滚筒传送带+扫码龙门、两张不锈钢打包台、前景金属托盘与卷帘发货门"
+    }
+  },
+  "new_sprites": {
+    "fac_robot": "assets/sprites/fac_robot.png",
+    "fac_drone": "assets/sprites/fac_drone.png",
+    "fac_printer": "assets/sprites/fac_printer.png",
+    "fac_monitor": "assets/sprites/fac_monitor.png",
+    "fac_battery": "assets/sprites/fac_battery.png",
+    "fac_solar": "assets/sprites/fac_solar.png",
+    "fac_circuit": "assets/sprites/fac_circuit.png",
+    "fac_motor": "assets/sprites/fac_motor.png",
+    "fac_scanner": "assets/sprites/fac_scanner.png",
+    "fac_sensor": "assets/sprites/fac_sensor.png",
+    "fac_meter": "assets/sprites/fac_meter.png",
+    "fac_reel": "assets/sprites/fac_reel.png",
+    "fac_chip": "assets/sprites/fac_chip.png",
+    "fac_blueprint": "assets/sprites/fac_blueprint.png",
+    "fac_badge": "assets/sprites/fac_badge.png",
+    "fac_tape": "assets/sprites/fac_tape.png"
+  },
+  "prebaked_variants": {
+    "fac_robot_orange": {
+      "base": "fac_robot",
+      "dst": "assets/sprites/fac_robot_orange.png",
+      "hue_deg": 180,
+      "sat_scale": 1.35,
+      "val_scale": 1.02
+    },
+    "fac_drone_teal": {
+      "base": "fac_drone",
+      "dst": "assets/sprites/fac_drone_teal.png",
+      "hue_deg": -35,
+      "sat_scale": 1.15,
+      "val_scale": 1.0
+    },
+    "fac_battery_blue": {
+      "base": "fac_battery",
+      "dst": "assets/sprites/fac_battery_blue.png",
+      "hue_deg": 95,
+      "sat_scale": 1.1,
+      "val_scale": 1.0
+    },
+    "fac_meter_blue": {
+      "base": "fac_meter",
+      "dst": "assets/sprites/fac_meter_blue.png",
+      "hue_deg": 165,
+      "sat_scale": 0.9,
+      "val_scale": 0.98
+    },
+    "fac_reel_blue": {
+      "base": "fac_reel",
+      "dst": "assets/sprites/fac_reel_blue.png",
+      "hue_deg": 185,
+      "sat_scale": 0.95,
+      "val_scale": 0.98
+    },
+    "fac_badge_teal": {
+      "base": "fac_badge",
+      "dst": "assets/sprites/fac_badge_teal.png",
+      "hue_deg": -45,
+      "sat_scale": 1.15,
+      "val_scale": 1.0
+    }
+  },
+  "new_vocab": [
+    {
+      "sprite": "fac_robot",
+      "cat": "fac_robot",
+      "w": 7.4,
+      "zh": "桌面机械臂",
+      "en": "Robot Arm",
+      "ipa": "/ˈroʊ.bɑːt ɑːrm/",
+      "phrase_en": "program the robot arm",
+      "phrase_zh": "给桌面机械臂编写程序",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_robot_orange",
+      "cat": "fac_robot",
+      "w": 7.4,
+      "zh": "橙色机械臂",
+      "en": "Robot Arm",
+      "ipa": "/ˈroʊ.bɑːt ɑːrm/",
+      "phrase_en": "program the robot arm",
+      "phrase_zh": "给桌面机械臂编写程序",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_drone",
+      "cat": "fac_drone",
+      "w": 7.2,
+      "zh": "巡检无人机",
+      "en": "Drone",
+      "ipa": "/droʊn/",
+      "phrase_en": "fly an inspection drone",
+      "phrase_zh": "起飞一台巡检无人机",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_drone_teal",
+      "cat": "fac_drone",
+      "w": 7.2,
+      "zh": "青色无人机",
+      "en": "Drone",
+      "ipa": "/droʊn/",
+      "phrase_en": "fly an inspection drone",
+      "phrase_zh": "起飞一台巡检无人机",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_printer",
+      "cat": "fac_printer",
+      "w": 7.4,
+      "zh": "3D打印机",
+      "en": "3D Printer",
+      "ipa": "/ˌθriːˈdiː ˈprɪn.tər/",
+      "phrase_en": "run the 3D printer",
+      "phrase_zh": "启动桌面3D打印机",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_monitor",
+      "cat": "fac_monitor",
+      "w": 6.0,
+      "zh": "控制终端",
+      "en": "Monitor",
+      "ipa": "/ˈmɑː.nə.tər/",
+      "phrase_en": "check the control monitor",
+      "phrase_zh": "查看工业控制终端",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_battery",
+      "cat": "fac_battery",
+      "w": 5.8,
+      "zh": "动力电池包",
+      "en": "Battery Pack",
+      "ipa": "/ˈbæt.ər.i pæk/",
+      "phrase_en": "charge the battery pack",
+      "phrase_zh": "给动力电池包充电",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_battery_blue",
+      "cat": "fac_battery",
+      "w": 5.8,
+      "zh": "蓝色电池包",
+      "en": "Battery Pack",
+      "ipa": "/ˈbæt.ər.i pæk/",
+      "phrase_en": "charge the battery pack",
+      "phrase_zh": "给动力电池包充电",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_solar",
+      "cat": "fac_solar",
+      "w": 7.2,
+      "zh": "太阳能板",
+      "en": "Solar Panel",
+      "ipa": "/ˈsoʊ.lər ˈpæn.əl/",
+      "phrase_en": "test the solar panel",
+      "phrase_zh": "测试太阳能电池板",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_circuit",
+      "cat": "fac_circuit",
+      "w": 4.4,
+      "zh": "电路主板",
+      "en": "Circuit Board",
+      "ipa": "/ˈsɜːr.kɪt bɔːrd/",
+      "phrase_en": "inspect the circuit board",
+      "phrase_zh": "检测绿色电路主板",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_motor",
+      "cat": "fac_motor",
+      "w": 5.0,
+      "zh": "伺服电机",
+      "en": "Electric Motor",
+      "ipa": "/ɪˈlek.trɪk ˈmoʊ.tər/",
+      "phrase_en": "mount the electric motor",
+      "phrase_zh": "安装工业伺服电机",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_scanner",
+      "cat": "fac_scanner",
+      "w": 4.2,
+      "zh": "扫码枪",
+      "en": "Barcode Scanner",
+      "ipa": "/ˈbɑːr.koʊd ˈskæn.ər/",
+      "phrase_en": "use the barcode scanner",
+      "phrase_zh": "用手持扫码枪扫描",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_sensor",
+      "cat": "fac_sensor",
+      "w": 4.2,
+      "zh": "光学传感器",
+      "en": "Sensor",
+      "ipa": "/ˈsen.sər/",
+      "phrase_en": "calibrate the optical sensor",
+      "phrase_zh": "校准光学传感器",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_meter",
+      "cat": "fac_meter",
+      "w": 4.2,
+      "zh": "数字万用表",
+      "en": "Multimeter",
+      "ipa": "/ˌmʌl.tɪˈmiː.tər/",
+      "phrase_en": "read the digital multimeter",
+      "phrase_zh": "读取数字万用表数值",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_meter_blue",
+      "cat": "fac_meter",
+      "w": 4.2,
+      "zh": "蓝色万用表",
+      "en": "Multimeter",
+      "ipa": "/ˌmʌl.tɪˈmiː.tər/",
+      "phrase_en": "read the digital multimeter",
+      "phrase_zh": "读取数字万用表数值",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_reel",
+      "cat": "fac_reel",
+      "w": 4.8,
+      "zh": "工业线轴",
+      "en": "Cable Reel",
+      "ipa": "/ˈkeɪ.bəl riːl/",
+      "phrase_en": "unwind the cable reel",
+      "phrase_zh": "拉出工业线轴电缆",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_reel_blue",
+      "cat": "fac_reel",
+      "w": 4.8,
+      "zh": "蓝色线轴",
+      "en": "Cable Reel",
+      "ipa": "/ˈkeɪ.bəl riːl/",
+      "phrase_en": "unwind the cable reel",
+      "phrase_zh": "拉出工业线轴电缆",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_chip",
+      "cat": "fac_chip",
+      "w": 3.4,
+      "zh": "微芯片",
+      "en": "Microchip",
+      "ipa": "/ˈmaɪ.kroʊ.tʃɪp/",
+      "phrase_en": "place the tiny microchip",
+      "phrase_zh": "放置精密微芯片",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_blueprint",
+      "cat": "fac_blueprint",
+      "w": 4.8,
+      "zh": "工程蓝图",
+      "en": "Blueprint",
+      "ipa": "/ˈbluː.prɪnt/",
+      "phrase_en": "unroll the factory blueprint",
+      "phrase_zh": "展开工厂工程蓝图",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_badge",
+      "cat": "fac_badge",
+      "w": 3.4,
+      "zh": "工牌门禁",
+      "en": "ID Badge",
+      "ipa": "/ˌaɪˈdiː bædʒ/",
+      "phrase_en": "scan your ID badge",
+      "phrase_zh": "刷工牌门禁进车间",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_badge_teal",
+      "cat": "fac_badge",
+      "w": 3.4,
+      "zh": "青色工牌",
+      "en": "ID Badge",
+      "ipa": "/ˌaɪˈdiː bædʒ/",
+      "phrase_en": "scan your ID badge",
+      "phrase_zh": "刷工牌门禁进车间",
+      "youdao_http": 200
+    },
+    {
+      "sprite": "fac_tape",
+      "cat": "fac_tape",
+      "w": 3.8,
+      "zh": "警示胶带",
+      "en": "Tape Roll",
+      "ipa": "/teɪp roʊl/",
+      "phrase_en": "mark lanes with tape roll",
+      "phrase_zh": "用警示胶带划安全线",
+      "youdao_http": 200
+    }
+  ],
+  "new_categories": {
+    "fac_robot": { "name": "机械臂", "label": "Robot Arm", "ipa": "/ˈroʊ.bɑːt ɑːrm/", "audio": "robot arm", "icon": "fac_robot" },
+    "fac_drone": { "name": "无人机", "label": "Drone", "ipa": "/droʊn/", "audio": "drone", "icon": "fac_drone" },
+    "fac_printer": { "name": "3D打印", "label": "3D Printer", "ipa": "/ˌθriːˈdiː ˈprɪn.tər/", "audio": "3D printer", "icon": "fac_printer" },
+    "fac_monitor": { "name": "控制终端", "label": "Monitor", "ipa": "/ˈmɑː.nə.tər/", "audio": "monitor", "icon": "fac_monitor" },
+    "fac_battery": { "name": "电池包", "label": "Battery Pack", "ipa": "/ˈbæt.ər.i pæk/", "audio": "battery pack", "icon": "fac_battery" },
+    "fac_solar": { "name": "太阳能板", "label": "Solar Panel", "ipa": "/ˈsoʊ.lər ˈpæn.əl/", "audio": "solar panel", "icon": "fac_solar" },
+    "fac_circuit": { "name": "电路主板", "label": "Circuit Board", "ipa": "/ˈsɜːr.kɪt bɔːrd/", "audio": "circuit board", "icon": "fac_circuit" },
+    "fac_motor": { "name": "伺服电机", "label": "Electric Motor", "ipa": "/ɪˈlek.trɪk ˈmoʊ.tər/", "audio": "electric motor", "icon": "fac_motor" },
+    "fac_scanner": { "name": "扫码枪", "label": "Barcode Scanner", "ipa": "/ˈbɑːr.koʊd ˈskæn.ər/", "audio": "barcode scanner", "icon": "fac_scanner" },
+    "fac_sensor": { "name": "传感器", "label": "Sensor", "ipa": "/ˈsen.sər/", "audio": "sensor", "icon": "fac_sensor" },
+    "fac_meter": { "name": "万用表", "label": "Multimeter", "ipa": "/ˌmʌl.tɪˈmiː.tər/", "audio": "multimeter", "icon": "fac_meter" },
+    "fac_reel": { "name": "工业线轴", "label": "Cable Reel", "ipa": "/ˈkeɪ.bəl riːl/", "audio": "cable reel", "icon": "fac_reel" },
+    "fac_chip": { "name": "微芯片", "label": "Microchip", "ipa": "/ˈmaɪ.kroʊ.tʃɪp/", "audio": "microchip", "icon": "fac_chip" },
+    "fac_blueprint": { "name": "工程蓝图", "label": "Blueprint", "ipa": "/ˈbluː.prɪnt/", "audio": "blueprint", "icon": "fac_blueprint" },
+    "fac_badge": { "name": "工牌门禁", "label": "ID Badge", "ipa": "/ˌaɪˈdiː bædʒ/", "audio": "ID badge", "icon": "fac_badge" },
+    "fac_tape": { "name": "警示胶带", "label": "Tape Roll", "ipa": "/teɪp roʊl/", "audio": "tape roll", "icon": "fac_tape" }
+  },
+  "gate2_rules_note": "16新类100%一类一图；零hat×safety_gear、零box×package、零adv_map×fac_blueprint、零auto_part×fac_battery冲突；全PET/KET美式词表。",
+  "levels": [
+    {
+      "id": 67,
+      "title": "研发设计工作室",
+      "bg": "fac_rd_wide",
+      "target_stars": "2★",
+      "target_items": 92,
+      "xl_l_anchors": ["fac_printer (XL 7.4%)", "fac_drone (XL 7.2%)", "keyboard (XL 7.38%)", "fac_monitor (L 6.0%)"],
+      "hero_sprites": [
+        { "img": "fac_printer", "cat": "fac_printer", "w": 7.4 },
+        { "img": "fac_drone", "cat": "fac_drone", "w": 7.2 },
+        { "img": "fac_drone_teal", "cat": "fac_drone", "w": 7.2 },
+        { "img": "fac_monitor", "cat": "fac_monitor", "w": 6.0 },
+        { "img": "fac_circuit", "cat": "fac_circuit", "w": 4.4 },
+        { "img": "fac_chip", "cat": "fac_chip", "w": 3.4 },
+        { "img": "fac_blueprint", "cat": "fac_blueprint", "w": 4.8 },
+        { "img": "fac_badge", "cat": "fac_badge", "w": 3.4 },
+        { "img": "fac_badge_teal", "cat": "fac_badge", "w": 3.4 }
+      ],
+      "reuse_sprites": [
+        { "img": "elec_1", "cat": "pc", "w": 3.89 },
+        { "img": "keyboard", "cat": "pc", "w": 7.38 },
+        { "img": "elec_3", "cat": "pc", "w": 2.67 },
+        { "img": "pc_usb", "cat": "pc", "w": 3.03 },
+        { "img": "rv_wrench", "cat": "tools", "w": 4.4 },
+        { "img": "gar_caliper", "cat": "tools", "w": 3.8 },
+        { "img": "gar_toolbox", "cat": "tools", "w": 5.6 },
+        { "img": "gloves_work", "cat": "gloves", "w": 4.2 },
+        { "img": "gloves_work_blue", "cat": "gloves", "w": 4.2 }
+      ]
+    },
+    {
+      "id": 68,
+      "title": "电子装配流水线",
+      "bg": "fac_assembly_wide",
+      "target_stars": "3★",
+      "target_items": 112,
+      "xl_l_anchors": ["fac_robot (XL 7.4%)", "fac_printer (XL 7.4%)", "keyboard (XL 7.38%)", "gar_toolbox (L 5.6%)"],
+      "hero_sprites": [
+        { "img": "fac_robot", "cat": "fac_robot", "w": 7.4 },
+        { "img": "fac_robot_orange", "cat": "fac_robot", "w": 7.4 },
+        { "img": "fac_printer", "cat": "fac_printer", "w": 7.4 },
+        { "img": "fac_circuit", "cat": "fac_circuit", "w": 4.4 },
+        { "img": "fac_chip", "cat": "fac_chip", "w": 3.4 },
+        { "img": "fac_motor", "cat": "fac_motor", "w": 5.0 },
+        { "img": "fac_sensor", "cat": "fac_sensor", "w": 4.2 },
+        { "img": "fac_reel", "cat": "fac_reel", "w": 4.8 },
+        { "img": "fac_reel_blue", "cat": "fac_reel", "w": 4.8 }
+      ],
+      "reuse_sprites": [
+        { "img": "rv_wrench", "cat": "tools", "w": 4.4 },
+        { "img": "gar_toolbox", "cat": "tools", "w": 5.6 },
+        { "img": "gar_drill", "cat": "tools", "w": 4.0 },
+        { "img": "gar_hard_hat", "cat": "safety_gear", "w": 4.4 },
+        { "img": "gar_hard_hat_blue", "cat": "safety_gear", "w": 4.6 },
+        { "img": "gar_safety_goggles", "cat": "safety_gear", "w": 3.4 },
+        { "img": "gloves_work", "cat": "gloves", "w": 4.2 },
+        { "img": "gloves_work_blue", "cat": "gloves", "w": 4.2 },
+        { "img": "elec_1", "cat": "pc", "w": 3.89 },
+        { "img": "keyboard", "cat": "pc", "w": 7.38 },
+        { "img": "pc_usb", "cat": "pc", "w": 3.03 }
+      ]
+    },
+    {
+      "id": 69,
+      "title": "协作机械臂工位",
+      "bg": "fac_robot_wide",
+      "target_stars": "4★",
+      "target_items": 126,
+      "xl_l_anchors": ["fac_robot (XL 7.4%)", "fac_monitor (L 6.0%)", "fac_battery (L 5.8%)", "gar_toolbox (L 5.6%)"],
+      "hero_sprites": [
+        { "img": "fac_robot", "cat": "fac_robot", "w": 7.4 },
+        { "img": "fac_robot_orange", "cat": "fac_robot", "w": 7.4 },
+        { "img": "fac_monitor", "cat": "fac_monitor", "w": 6.0 },
+        { "img": "fac_battery", "cat": "fac_battery", "w": 5.8 },
+        { "img": "fac_battery_blue", "cat": "fac_battery", "w": 5.8 },
+        { "img": "fac_motor", "cat": "fac_motor", "w": 5.0 },
+        { "img": "fac_sensor", "cat": "fac_sensor", "w": 4.2 },
+        { "img": "fac_meter", "cat": "fac_meter", "w": 4.2 },
+        { "img": "fac_meter_blue", "cat": "fac_meter", "w": 4.2 },
+        { "img": "fac_reel", "cat": "fac_reel", "w": 4.8 },
+        { "img": "fac_reel_blue", "cat": "fac_reel", "w": 4.8 },
+        { "img": "fac_tape", "cat": "fac_tape", "w": 3.8 }
+      ],
+      "reuse_sprites": [
+        { "img": "rv_wrench", "cat": "tools", "w": 4.4 },
+        { "img": "gar_toolbox", "cat": "tools", "w": 5.6 },
+        { "img": "gar_drill", "cat": "tools", "w": 4.0 },
+        { "img": "gar_caliper", "cat": "tools", "w": 3.8 },
+        { "img": "gar_hard_hat", "cat": "safety_gear", "w": 4.4 },
+        { "img": "gar_hard_hat_blue", "cat": "safety_gear", "w": 4.6 },
+        { "img": "gar_traffic_cone", "cat": "safety_gear", "w": 4.2 },
+        { "img": "gar_safety_goggles", "cat": "safety_gear", "w": 3.4 },
+        { "img": "gloves_work", "cat": "gloves", "w": 4.2 },
+        { "img": "gloves_work_blue", "cat": "gloves", "w": 4.2 },
+        { "img": "adv_walkie_talkie", "cat": "adv_walkie_cat", "w": 3.4 },
+        { "img": "adv_walkie_talkie_orange", "cat": "adv_walkie_cat", "w": 3.4 }
+      ]
+    },
+    {
+      "id": 70,
+      "title": "精密质检实验室",
+      "bg": "fac_qa_wide",
+      "target_stars": "2★",
+      "target_items": 92,
+      "xl_l_anchors": ["fac_solar (XL 7.2%)", "fac_monitor (L 6.0%)", "fac_battery (L 5.8%)", "gar_toolbox (L 5.6%)"],
+      "hero_sprites": [
+        { "img": "fac_monitor", "cat": "fac_monitor", "w": 6.0 },
+        { "img": "fac_solar", "cat": "fac_solar", "w": 7.2 },
+        { "img": "fac_battery", "cat": "fac_battery", "w": 5.8 },
+        { "img": "fac_battery_blue", "cat": "fac_battery", "w": 5.8 },
+        { "img": "fac_circuit", "cat": "fac_circuit", "w": 4.4 },
+        { "img": "fac_sensor", "cat": "fac_sensor", "w": 4.2 },
+        { "img": "fac_meter", "cat": "fac_meter", "w": 4.2 },
+        { "img": "fac_meter_blue", "cat": "fac_meter", "w": 4.2 },
+        { "img": "fac_badge", "cat": "fac_badge", "w": 3.4 },
+        { "img": "fac_badge_teal", "cat": "fac_badge", "w": 3.4 }
+      ],
+      "reuse_sprites": [
+        { "img": "rv_wrench", "cat": "tools", "w": 4.4 },
+        { "img": "gar_caliper", "cat": "tools", "w": 3.8 },
+        { "img": "gar_toolbox", "cat": "tools", "w": 5.6 },
+        { "img": "gloves_work", "cat": "gloves", "w": 4.2 },
+        { "img": "gloves_work_blue", "cat": "gloves", "w": 4.2 },
+        { "img": "gar_hard_hat", "cat": "safety_gear", "w": 4.4 },
+        { "img": "gar_safety_goggles", "cat": "safety_gear", "w": 3.4 }
+      ]
+    },
+    {
+      "id": 71,
+      "title": "智能AGV仓储区",
+      "bg": "fac_agv_wide",
+      "target_stars": "3★",
+      "target_items": 112,
+      "xl_l_anchors": ["fac_drone (XL 7.2%)", "cardboard_box (XL 6.76%)", "fac_solar (XL 7.2%)", "fac_battery (L 5.8%)"],
+      "hero_sprites": [
+        { "img": "fac_drone", "cat": "fac_drone", "w": 7.2 },
+        { "img": "fac_drone_teal", "cat": "fac_drone", "w": 7.2 },
+        { "img": "fac_battery", "cat": "fac_battery", "w": 5.8 },
+        { "img": "fac_battery_blue", "cat": "fac_battery", "w": 5.8 },
+        { "img": "fac_solar", "cat": "fac_solar", "w": 7.2 },
+        { "img": "fac_scanner", "cat": "fac_scanner", "w": 4.2 },
+        { "img": "fac_reel", "cat": "fac_reel", "w": 4.8 },
+        { "img": "fac_reel_blue", "cat": "fac_reel", "w": 4.8 },
+        { "img": "fac_tape", "cat": "fac_tape", "w": 3.8 },
+        { "img": "fac_badge", "cat": "fac_badge", "w": 3.4 },
+        { "img": "fac_badge_teal", "cat": "fac_badge", "w": 3.4 }
+      ],
+      "reuse_sprites": [
+        { "img": "cardboard_box", "cat": "box", "w": 6.76 },
+        { "img": "cardboard_box_open", "cat": "box", "w": 6.4 },
+        { "img": "gar_hard_hat", "cat": "safety_gear", "w": 4.4 },
+        { "img": "gar_hard_hat_white", "cat": "safety_gear", "w": 4.4 },
+        { "img": "gar_traffic_cone", "cat": "safety_gear", "w": 4.2 },
+        { "img": "adv_walkie_talkie", "cat": "adv_walkie_cat", "w": 3.4 },
+        { "img": "adv_walkie_talkie_orange", "cat": "adv_walkie_cat", "w": 3.4 },
+        { "img": "gar_padlock", "cat": "lock_chain", "w": 2.8 }
+      ]
+    },
+    {
+      "id": 72,
+      "title": "自动化包装发货台",
+      "bg": "fac_dispatch_wide",
+      "target_stars": "4★",
+      "target_items": 126,
+      "xl_l_anchors": ["fac_robot (XL 7.4%)", "fac_printer (XL 7.4%)", "fac_drone (XL 7.2%)", "cardboard_box (XL 6.76%)"],
+      "hero_sprites": [
+        { "img": "fac_robot", "cat": "fac_robot", "w": 7.4 },
+        { "img": "fac_robot_orange", "cat": "fac_robot", "w": 7.4 },
+        { "img": "fac_printer", "cat": "fac_printer", "w": 7.4 },
+        { "img": "fac_drone", "cat": "fac_drone", "w": 7.2 },
+        { "img": "fac_drone_teal", "cat": "fac_drone", "w": 7.2 },
+        { "img": "fac_monitor", "cat": "fac_monitor", "w": 6.0 },
+        { "img": "fac_scanner", "cat": "fac_scanner", "w": 4.2 },
+        { "img": "fac_blueprint", "cat": "fac_blueprint", "w": 4.8 },
+        { "img": "fac_tape", "cat": "fac_tape", "w": 3.8 },
+        { "img": "fac_badge", "cat": "fac_badge", "w": 3.4 },
+        { "img": "fac_badge_teal", "cat": "fac_badge", "w": 3.4 }
+      ],
+      "reuse_sprites": [
+        { "img": "cardboard_box", "cat": "box", "w": 6.76 },
+        { "img": "cardboard_box_open", "cat": "box", "w": 6.4 },
+        { "img": "gar_hard_hat", "cat": "safety_gear", "w": 4.4 },
+        { "img": "gar_hard_hat_blue", "cat": "safety_gear", "w": 4.6 },
+        { "img": "gar_traffic_cone", "cat": "safety_gear", "w": 4.2 },
+        { "img": "adv_walkie_talkie", "cat": "adv_walkie_cat", "w": 3.4 },
+        { "img": "adv_walkie_talkie_orange", "cat": "adv_walkie_cat", "w": 3.4 },
+        { "img": "gloves_work", "cat": "gloves", "w": 4.2 },
+        { "img": "gloves_work_blue", "cat": "gloves", "w": 4.2 }
+      ]
+    }
+  ]
+}

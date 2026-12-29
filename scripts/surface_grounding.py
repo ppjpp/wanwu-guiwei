@@ -625,6 +625,14 @@ def cmd_audit(args):
                 thin_wide_warnings.append(f"{s['name']}(宽{span_x:.0f}%×纵深{mid_h:.1f}%)")
         if args.verbose and thin_wide_warnings:
             print(f"    [WARN] L{lid} 长条薄隔板未按立板分仓或缺少 elevated wall_barriers: {', '.join(thin_wide_warnings)}")
+        for s in cfg.get("elevated", []):
+            if s.get("type") == "poly" and s.get("strict_base_contain") and len(s.get("pts", [])) >= 3:
+                pts = s["pts"]
+                area = 0.5 * abs(sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts))))
+                span_x = max(p[0] for p in pts) - min(p[0] for p in pts)
+                my_d = (area / span_x) if span_x > 0 else 99.0
+                if my_d <= 2.60:
+                    print(f"    [WARN] L{lid} 窄条隔板 {s['name']}(纵深{my_d:.2f}%) 开启 strict_base_contain 易把架上物品踢空")
         # Check stacked shelves headroom vs max_h_pct & parent_silhouette roof height
         elev_polys = [s for s in cfg.get("elevated", []) if s.get("type") == "poly"]
         for s in elev_polys:
@@ -668,6 +676,7 @@ def cmd_fix(args):
         cfg = surfaces[str(lid)]
         lvl = copy.deepcopy(levels[str(lid)])
         bw, bh = vl.get_image_size(clean_asset_path(assets[lvl["bg"]]))
+        floor_names = {s["name"] for s in cfg.get("floor", [])}
         placed, failing, special_pts = [], [], []
         container_counts = Counter()
         for it in lvl["items"]:
@@ -678,11 +687,12 @@ def cmd_fix(args):
                 placed.append((it["x"], it["y"]))
                 container_counts[reason] += 1
             else:
-                failing.append(it)
+                failing.append((it, reason))
 
         sL, eL = get_level_span(html, lid)
         blk = html[sL:eL]
-        for it in failing:
+        ejected_to_floor = 0
+        for it, fail_reason in failing:
             ox, oy = it["x"], it["y"]
             best, best_surf, best_score = None, None, 1e9
             for max_d in (26.0, 42.0):
@@ -725,9 +735,14 @@ def cmd_fix(args):
             placed.append((nx, ny))
             if best_surf:
                 container_counts[best_surf] += 1
+                if best_surf in floor_names and any(tag in fail_reason for tag in ("BACK_EDGE_OVERHANG", "SHELF_CEILING_BREACH", "CONTAINER_", "SHELF_ROOF_ESCAPE")):
+                    ejected_to_floor += 1
             blk = patch_item_in_block(blk, it["id"], x=nx, y=ny)
 
-        print(f"[FIXED] L{lid} {lvl.get('title','')}: grounded {len(failing)} items strictly inside LEVELS[{lid}]")
+        eject_note = f" (ejected_to_floor={ejected_to_floor})" if ejected_to_floor > 0 else ""
+        print(f"[FIXED] L{lid} {lvl.get('title','')}: grounded {len(failing)} items strictly inside LEVELS[{lid}]{eject_note}")
+        if ejected_to_floor >= 8:
+            print(f"    [WARN] [ANTI-WASHOUT] L{lid} 单次 fix 把 {ejected_to_floor} 件台面/货架物品踢到地面！请立即检查 strict_base_contain / max_h_pct / 多边形缩边，严禁静默接受洗空结果。")
 
         if args.rebalance_z and "target_stars" in cfg:
             t_stars = cfg["target_stars"]
