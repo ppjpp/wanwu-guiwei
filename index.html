@@ -899,7 +899,7 @@
           <div class="text-[32px] leading-tight font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
           <div class="text-[11px] font-extrabold text-[#7a5a3a] mt-0.5 flex items-center justify-center gap-1">
             <span>手绘收纳解压 · 顺便记 320 美式词</span>
-            <span id="lobby-title-version" class="inline-block px-1.5 py-0.2 rounded-full text-[10px] text-[#8c6d4f]/80 cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.12.18</span>
+            <span id="lobby-title-version" class="inline-block px-1.5 py-0.2 rounded-full text-[10px] text-[#8c6d4f]/80 cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.12.19</span>
           </div>
         </div>
 
@@ -975,7 +975,7 @@
           </div>
         </div>
         <div class="mt-0.5 text-center">
-          <span id="lobby-version-tag" class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-extrabold text-[#4a3525]/65 bg-white/35 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.12.18</span>
+          <span id="lobby-version-tag" class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-extrabold text-[#4a3525]/65 bg-white/35 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.12.19</span>
         </div>
       </div>
     </div>
@@ -1469,7 +1469,7 @@
   <script src="assets/sprite_masks.js"></script>
   <script>
     (() => {
-      const APP_VERSION = 'v5.12.18';
+      const APP_VERSION = 'v5.12.19';
       // iOS Safari viewport lock: block browser-level pinch-zoom & page drag outside #scene-canvas
       if (typeof document !== 'undefined') {
         ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => {
@@ -2124,6 +2124,7 @@
         ws_candy_jar_berry: 'assets/sprites/ws_candy_jar_berry.png',
         ws_ribbon: 'assets/sprites/ws_ribbon.png',
         ws_mirror: 'assets/sprites/ws_mirror.png',
+        ws_mirror_silver: 'assets/sprites/ws_mirror_silver.png',
         ws_glass_jar: 'assets/sprites/ws_glass_jar.png',
         ws_light_bulb: 'assets/sprites/ws_light_bulb.png',
         ws_easel: 'assets/sprites/ws_easel.png',
@@ -13247,41 +13248,41 @@
           worldWidthRatio: 2.0,
           allowPinchZoom: true,
           categories: [
-            { id: 'ws_mirror', name: '镜子', icon: 'ws_mirror', total: 6 },
+            { id: 'candle', name: '香薰蜡烛', icon: 'win_candle', total: 5 },
+            { id: 'ws_light_bulb', name: '灯泡', icon: 'ws_light_bulb', total: 5 },
+            { id: 'lamp', name: '台灯', icon: 'mkt_lamp', total: 5 },
             { id: 'ws_light_bulb', name: '灯泡', icon: 'ws_light_bulb', total: 6 },
-            { id: 'ws_glass_jar', name: '玻璃罐', icon: 'ws_glass_jar', total: 5 },
+            { id: 'ws_paint_can', name: '颜料罐', icon: 'ws_paint_can', total: 5 },
+            { id: 'ws_mirror', name: '镜子', icon: 'ws_mirror', total: 5 },
+            { id: 'ws_glass_jar', name: '玻璃罐', icon: 'ws_glass_jar', total: 6 },
             { id: 'ws_palette', name: '调色盘', icon: 'ws_palette', total: 5 },
+            { id: 'tools', name: '工具', icon: 'rv_wrench', total: 5 },
+            { id: 'adv_lantern_cat', name: '手提灯', icon: 'adv_lantern', total: 5 },
             { id: 'ws_frame', name: '画框', icon: 'ws_frame', total: 5 },
             { id: 'candle', name: '香薰蜡烛', icon: 'win_candle', total: 5 },
-            { id: 'ws_glass_jar', name: '玻璃罐', icon: 'ws_glass_jar', total: 6 },
+            { id: 'ws_glass_jar', name: '玻璃罐', icon: 'ws_glass_jar', total: 5 },
+            { id: 'ws_mirror', name: '镜子', icon: 'ws_mirror', total: 6 },
             { id: 'ws_paint_can', name: '颜料罐', icon: 'ws_paint_can', total: 6 },
-            { id: 'lamp', name: '台灯', icon: 'mkt_lamp', total: 6 },
-            { id: 'ws_mirror', name: '镜子', icon: 'ws_mirror', total: 5 },
-            { id: 'lamp', name: '台灯', icon: 'mkt_lamp', total: 5 },
-            { id: 'ws_light_bulb', name: '灯泡', icon: 'ws_light_bulb', total: 5 },
-            { id: 'candle', name: '香薰蜡烛', icon: 'win_candle', total: 5 },
             { id: 'adv_lantern_cat', name: '手提灯', icon: 'adv_lantern', total: 5 },
-            { id: 'tools', name: '工具', icon: 'rv_wrench', total: 5 },
-            { id: 'adv_lantern_cat', name: '手提灯', icon: 'adv_lantern', total: 5 },
+            { id: 'ws_stool', name: '小木凳', icon: 'ws_stool', total: 5 },
             { id: 'ws_palette', name: '调色盘', icon: 'ws_palette', total: 5 },
-            { id: 'gloves', name: '手套', icon: 'gloves_work', total: 5 },
             { id: 'tools', name: '工具', icon: 'rv_wrench', total: 5 },
-            { id: 'ws_paint_can', name: '颜料罐', icon: 'ws_paint_can', total: 5 },
+            { id: 'lamp', name: '台灯', icon: 'mkt_lamp', total: 6 },
+            { id: 'gloves', name: '手套', icon: 'gloves_work', total: 5 },
             { id: 'ws_stool', name: '小木凳', icon: 'ws_stool', total: 6 },
             { id: 'ws_frame', name: '画框', icon: 'ws_frame', total: 5 },
             { id: 'gloves', name: '手套', icon: 'gloves_work', total: 5 },
-            { id: 'ws_stool', name: '小木凳', icon: 'ws_stool', total: 5 },
           ],
           items: [
             { id: 'l78_1', img: 'gar_c_clamp', label: '金属G字夹', cat: 'tools', x: 46.58, y: 61.42, w: 3.4, rot: -15, z: 64, bgAligned: true, sy: 0.92 },
             { id: 'l78_2', img: 'mkt_lamp_green', label: '复古台灯', cat: 'lamp', x: 32.60, y: 63.42, w: 4.1, rot: 4, z: 80, bgAligned: true, flipX: true },
             { id: 'l78_3', img: 'ws_stool_walnut', label: '小木凳', cat: 'ws_stool', x: 73.97, y: 84.26, w: 7.4, rot: 0, z: 14, bgAligned: true },
-            { id: 'l78_4', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 35.50, y: 74.86, w: 6.0, rot: 3, z: 109, bgAligned: true, flipX: true },
+            { id: 'l78_4', img: 'ws_mirror_silver', label: '复古镜子', cat: 'ws_mirror', x: 35.50, y: 74.86, w: 6.8, rot: 3, z: 109, bgAligned: true, flipX: true },
             { id: 'l78_5', img: 'win_candle', label: '琥珀香薰烛', cat: 'candle', x: 60.40, y: 69.60, w: 3.9, rot: 3, z: 72, bgAligned: true },
             { id: 'l78_6', img: 'ws_glass_jar_amber', label: '琥珀玻璃罐', cat: 'ws_glass_jar', x: 81.20, y: 36.80, w: 4.4, rot: -4, z: 90, bgAligned: true },
             { id: 'l78_7', img: 'mkt_lamp_green', label: '复古台灯', cat: 'lamp', x: 37.70, y: 78.82, w: 4.1, rot: -3, z: 86, bgAligned: true },
             { id: 'l78_8', img: 'ws_frame', label: '原木画框', cat: 'ws_frame', x: 72.88, y: 74.56, w: 5.6, rot: 0, z: 55, bgAligned: true },
-            { id: 'l78_9', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 74.80, y: 68.00, w: 6.0, rot: -3, z: 105, bgAligned: true },
+            { id: 'l78_9', img: 'ws_mirror_silver', label: '复古镜子', cat: 'ws_mirror', x: 74.80, y: 68.00, w: 6.8, rot: -3, z: 105, bgAligned: true },
             { id: 'l78_10', img: 'ws_frame', label: '原木画框', cat: 'ws_frame', x: 49.19, y: 41.65, w: 5.6, rot: 0, z: 41, bgAligned: true, flipX: true },
             { id: 'l78_11', img: 'win_candle', label: '琥珀香薰烛', cat: 'candle', x: 86.00, y: 40.00, w: 3.9, rot: 1, z: 61, bgAligned: true },
             { id: 'l78_12', img: 'ws_glass_jar_amber', label: '琥珀玻璃罐', cat: 'ws_glass_jar', x: 92.40, y: 75.20, w: 4.4, rot: 1, z: 103, bgAligned: true },
@@ -13296,23 +13297,23 @@
             { id: 'l78_21', img: 'ws_paint_can', label: '蓝色颜料罐', cat: 'ws_paint_can', x: 36.07, y: 37.95, w: 4.6, rot: 1, z: 80, bgAligned: true },
             { id: 'l78_22', img: 'gloves_work', label: '橡胶手套', cat: 'gloves', x: 46.20, y: 50.80, w: 4.2, rot: 0, z: 54, bgAligned: true, sy: 0.92 },
             { id: 'l78_23', img: 'gloves_work', label: '橡胶手套', cat: 'gloves', x: 33.30, y: 69.94, w: 4.2, rot: 0, z: 62, bgAligned: true, sy: 0.92 },
-            { id: 'l78_24', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 62.80, y: 34.40, w: 6.0, rot: -3, z: 92, bgAligned: true },
+            { id: 'l78_24', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 64.40, y: 33.60, w: 6.8, rot: -3, z: 92, bgAligned: true },
             { id: 'l78_25', img: 'ws_light_bulb', label: '复古灯泡', cat: 'ws_light_bulb', x: 10.00, y: 80.80, w: 4.0, rot: -1, z: 102, bgAligned: true },
             { id: 'l78_26', img: 'ws_frame', label: '原木画框', cat: 'ws_frame', x: 38.00, y: 35.20, w: 5.6, rot: 0, z: 50, bgAligned: true, flipX: true },
             { id: 'l78_27', img: 'win_candle_sage', label: '松绿香薰烛', cat: 'candle', x: 82.20, y: 94.00, w: 3.9, rot: 0, z: 98, bgAligned: true },
             { id: 'l78_28', img: 'ws_frame', label: '原木画框', cat: 'ws_frame', x: 37.70, y: 88.36, w: 5.6, rot: 0, z: 60, bgAligned: true, flipX: true },
             { id: 'l78_29', img: 'gar_caliper', label: '游标卡尺', cat: 'tools', x: 43.80, y: 94.00, w: 3.8, rot: 25, z: 98, bgAligned: true, sy: 0.92 },
-            { id: 'l78_30', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 97.10, y: 90.26, w: 6.0, rot: 2, z: 116, bgAligned: true, flipX: true },
-            { id: 'l78_31', img: 'ws_glass_jar', label: '蓝彩玻璃罐', cat: 'ws_glass_jar', x: 91.20, y: 86.80, w: 4.4, rot: 0, z: 91, bgAligned: true },
+            { id: 'l78_30', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 95.20, y: 88.50, w: 6.8, rot: 2, z: 116, bgAligned: true, flipX: true },
+            { id: 'l78_31', img: 'ws_glass_jar', label: '蓝彩玻璃罐', cat: 'ws_glass_jar', x: 91.01, y: 86.23, w: 4.4, rot: 0, z: 91, bgAligned: true },
             { id: 'l78_32', img: 'win_candle_sage', label: '松绿香薰烛', cat: 'candle', x: 25.80, y: 89.20, w: 3.9, rot: 1, z: 93, bgAligned: true, flipX: true },
             { id: 'l78_33', img: 'ws_palette', label: '木质调色盘', cat: 'ws_palette', x: 18.00, y: 73.60, w: 4.6, rot: 0, z: 70, bgAligned: true, flipX: true },
             { id: 'l78_34', img: 'ws_palette', label: '木质调色盘', cat: 'ws_palette', x: 32.40, y: 42.40, w: 4.6, rot: 0, z: 57, bgAligned: true, flipX: true },
             { id: 'l78_35', img: 'ws_light_bulb', label: '复古灯泡', cat: 'ws_light_bulb', x: 68.40, y: 40.80, w: 4.0, rot: 3, z: 83, bgAligned: true, flipX: true },
             { id: 'l78_36', img: 'ws_light_bulb', label: '复古灯泡', cat: 'ws_light_bulb', x: 82.70, y: 53.94, w: 4.0, rot: -3, z: 91, bgAligned: true, flipX: true },
-            { id: 'l78_37', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 29.40, y: 85.60, w: 6.0, rot: -2, z: 90, bgAligned: true },
+            { id: 'l78_37', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 29.40, y: 85.60, w: 6.8, rot: -2, z: 90, bgAligned: true },
             { id: 'l78_38', img: 'win_candle_sage', label: '松绿香薰烛', cat: 'candle', x: 85.20, y: 55.20, w: 3.9, rot: 0, z: 65, bgAligned: true },
             { id: 'l78_39', img: 'ws_stool', label: '小木凳', cat: 'ws_stool', x: 92.40, y: 90.40, w: 7.4, rot: 0, z: 15, bgAligned: true },
-            { id: 'l78_40', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 39.00, y: 92.80, w: 6.0, rot: -1, z: 98, bgAligned: true, flipX: true },
+            { id: 'l78_40', img: 'ws_mirror_silver', label: '复古镜子', cat: 'ws_mirror', x: 39.00, y: 90.80, w: 6.8, rot: -1, z: 98, bgAligned: true, flipX: true },
             { id: 'l78_41', img: 'mkt_lamp_green', label: '复古台灯', cat: 'lamp', x: 37.70, y: 70.02, w: 4.1, rot: -1, z: 83, bgAligned: true, flipX: true },
             { id: 'l78_42', img: 'ws_glass_jar', label: '蓝彩玻璃罐', cat: 'ws_glass_jar', x: 51.00, y: 67.00, w: 4.4, rot: 2, z: 71, bgAligned: true },
             { id: 'l78_43', img: 'adv_lantern', label: '复古手提灯', cat: 'adv_lantern_cat', x: 72.90, y: 65.95, w: 3.5, rot: 2, z: 76, bgAligned: true },
@@ -13342,14 +13343,14 @@
             { id: 'l78_67', img: 'ws_light_bulb', label: '复古灯泡', cat: 'ws_light_bulb', x: 70.00, y: 71.20, w: 4.0, rot: -2, z: 98, bgAligned: true },
             { id: 'l78_68', img: 'ws_paint_can', label: '蓝色颜料罐', cat: 'ws_paint_can', x: 57.00, y: 65.00, w: 4.6, rot: 1, z: 69, bgAligned: true },
             { id: 'l78_69', img: 'mkt_lamp_green', label: '复古台灯', cat: 'lamp', x: 53.45, y: 47.53, w: 4.1, rot: -3, z: 74, bgAligned: true, flipX: true },
-            { id: 'l78_70', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 79.50, y: 74.86, w: 6.0, rot: 1, z: 109, bgAligned: true, flipX: true },
-            { id: 'l78_71', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 12.40, y: 66.40, w: 6.0, rot: 2, z: 106, bgAligned: true, flipX: true },
+            { id: 'l78_70', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 79.50, y: 74.86, w: 6.8, rot: 1, z: 109, bgAligned: true, flipX: true },
+            { id: 'l78_71', img: 'ws_mirror_silver', label: '复古镜子', cat: 'ws_mirror', x: 12.40, y: 66.40, w: 6.8, rot: 2, z: 106, bgAligned: true, flipX: true },
             { id: 'l78_72', img: 'mkt_lamp', label: '复古台灯', cat: 'lamp', x: 88.40, y: 56.00, w: 6.4, rot: 4, z: 78, bgAligned: true },
             { id: 'l78_73', img: 'ws_glass_jar', label: '蓝彩玻璃罐', cat: 'ws_glass_jar', x: 33.30, y: 86.70, w: 4.4, rot: 2, z: 109, bgAligned: true },
             { id: 'l78_74', img: 'mkt_lamp', label: '复古台灯', cat: 'lamp', x: 23.40, y: 66.40, w: 6.4, rot: -3, z: 72, bgAligned: true, flipX: true },
             { id: 'l78_75', img: 'rv_wrench', label: '扳手', cat: 'tools', x: 26.80, y: 79.20, w: 3.92, rot: -28, z: 63, bgAligned: true, sy: 0.92 },
             { id: 'l78_76', img: 'win_candle_sage', label: '松绿香薰烛', cat: 'candle', x: 29.40, y: 94.00, w: 3.9, rot: -1, z: 98, bgAligned: true },
-            { id: 'l78_77', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 82.00, y: 51.20, w: 6.0, rot: -4, z: 100, bgAligned: true },
+            { id: 'l78_77', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 78.80, y: 72.00, w: 6.8, rot: -4, z: 100, bgAligned: true },
             { id: 'l78_78', img: 'ws_palette_warm', label: '彩点调色盘', cat: 'ws_palette', x: 24.60, y: 76.00, w: 4.6, rot: 0, z: 79, bgAligned: true },
             { id: 'l78_79', img: 'ws_glass_jar_amber', label: '琥珀玻璃罐', cat: 'ws_glass_jar', x: 83.90, y: 86.70, w: 4.4, rot: -2, z: 109, bgAligned: true },
             { id: 'l78_80', img: 'ws_stool', label: '小木凳', cat: 'ws_stool', x: 70.60, y: 77.58, w: 7.4, rot: 0, z: 12, bgAligned: true },
@@ -13358,7 +13359,7 @@
             { id: 'l78_83', img: 'rv_wrench', label: '扳手', cat: 'tools', x: 7.84, y: 64.58, w: 3.92, rot: -27, z: 54, bgAligned: true, sy: 0.92, flipX: true },
             { id: 'l78_84', img: 'gar_c_clamp', label: '金属G字夹', cat: 'tools', x: 87.60, y: 42.40, w: 3.4, rot: 28, z: 44, bgAligned: true, sy: 0.92, flipX: true },
             { id: 'l78_85', img: 'ws_frame_gold', label: '金边画框', cat: 'ws_frame', x: 70.80, y: 40.80, w: 5.6, rot: 0, z: 49, bgAligned: true },
-            { id: 'l78_86', img: 'gar_caliper', label: '游标卡尺', cat: 'tools', x: 89.63, y: 71.57, w: 3.8, rot: -18, z: 61, bgAligned: true, sy: 0.92 },
+            { id: 'l78_86', img: 'gar_caliper', label: '游标卡尺', cat: 'tools', x: 89.03, y: 71.57, w: 3.8, rot: -18, z: 61, bgAligned: true, sy: 0.92 },
             { id: 'l78_87', img: 'ws_stool', label: '小木凳', cat: 'ws_stool', x: 48.40, y: 46.40, w: 7.4, rot: 0, z: 10, bgAligned: true },
             { id: 'l78_88', img: 'ws_frame_gold', label: '金边画框', cat: 'ws_frame', x: 67.60, y: 37.60, w: 5.6, rot: 0, z: 39, bgAligned: true },
             { id: 'l78_89', img: 'ws_palette_warm', label: '彩点调色盘', cat: 'ws_palette', x: 83.16, y: 77.93, w: 4.6, rot: 0, z: 71, bgAligned: true, flipX: true },
@@ -13379,19 +13380,19 @@
             { id: 'l78_104', img: 'gloves_work_blue', label: '橡胶手套', cat: 'gloves', x: 50.90, y: 61.14, w: 4.2, rot: 0, z: 59, bgAligned: true, sy: 0.92 },
             { id: 'l78_105', img: 'ws_paint_can', label: '蓝色颜料罐', cat: 'ws_paint_can', x: 33.30, y: 93.14, w: 4.6, rot: -2, z: 102, bgAligned: true },
             { id: 'l78_106', img: 'ws_palette_warm', label: '彩点调色盘', cat: 'ws_palette', x: 8.40, y: 78.40, w: 4.6, rot: 0, z: 70, bgAligned: true },
-            { id: 'l78_107', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 89.20, y: 80.80, w: 6.0, rot: 2, z: 109, bgAligned: true, flipX: true },
+            { id: 'l78_107', img: 'ws_mirror_silver', label: '复古镜子', cat: 'ws_mirror', x: 89.20, y: 80.80, w: 6.8, rot: 2, z: 109, bgAligned: true, flipX: true },
             { id: 'l78_108', img: 'adv_lantern', label: '复古手提灯', cat: 'adv_lantern_cat', x: 88.30, y: 92.35, w: 3.5, rot: -4, z: 86, bgAligned: true },
             { id: 'l78_109', img: 'adv_lantern_teal', label: '海蓝手提灯', cat: 'adv_lantern_cat', x: 70.53, y: 84.12, w: 3.5, rot: 3, z: 83, bgAligned: true },
             { id: 'l78_110', img: 'ws_glass_jar_amber', label: '琥珀玻璃罐', cat: 'ws_glass_jar', x: 69.00, y: 89.20, w: 4.4, rot: -1, z: 93, bgAligned: true, flipX: true },
             { id: 'l78_111', img: 'ws_stool_walnut', label: '小木凳', cat: 'ws_stool', x: 72.40, y: 69.60, w: 7.4, rot: 0, z: 11, bgAligned: true },
             { id: 'l78_112', img: 'ws_light_bulb', label: '复古灯泡', cat: 'ws_light_bulb', x: 39.60, y: 37.60, w: 4.0, rot: -1, z: 86, bgAligned: true, flipX: true },
-            { id: 'l78_113', img: 'adv_lantern_teal', label: '海蓝手提灯', cat: 'adv_lantern_cat', x: 76.20, y: 77.20, w: 3.5, rot: 4, z: 82, bgAligned: true },
+            { id: 'l78_113', img: 'adv_lantern_teal', label: '海蓝手提灯', cat: 'adv_lantern_cat', x: 77.20, y: 77.20, w: 3.5, rot: 4, z: 82, bgAligned: true },
             { id: 'l78_114', img: 'ws_light_bulb', label: '复古灯泡', cat: 'ws_light_bulb', x: 25.20, y: 45.60, w: 4.0, rot: -2, z: 88, bgAligned: true, flipX: true },
             { id: 'l78_115', img: 'adv_lantern', label: '复古手提灯', cat: 'adv_lantern_cat', x: 28.90, y: 65.95, w: 3.5, rot: -3, z: 76, bgAligned: true, flipX: true },
             { id: 'l78_116', img: 'ws_palette_warm', label: '彩点调色盘', cat: 'ws_palette', x: 16.10, y: 71.24, w: 4.6, rot: 0, z: 68, bgAligned: true, flipX: true },
             { id: 'l78_117', img: 'gloves_work_blue', label: '橡胶手套', cat: 'gloves', x: 72.90, y: 87.54, w: 4.2, rot: 0, z: 70, bgAligned: true, sy: 0.92 },
             { id: 'l78_118', img: 'adv_lantern', label: '复古手提灯', cat: 'adv_lantern_cat', x: 54.00, y: 65.60, w: 3.5, rot: -3, z: 72, bgAligned: true },
-            { id: 'l78_119', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 32.40, y: 39.20, w: 6.0, rot: 4, z: 98, bgAligned: true },
+            { id: 'l78_119', img: 'ws_mirror', label: '复古镜子', cat: 'ws_mirror', x: 32.40, y: 39.20, w: 6.8, rot: 4, z: 98, bgAligned: true },
             { id: 'l78_120', img: 'ws_light_bulb', label: '复古灯泡', cat: 'ws_light_bulb', x: 24.60, y: 94.00, w: 4.0, rot: 4, z: 97, bgAligned: true },
             { id: 'l78_121', img: 'adv_lantern_teal', label: '海蓝手提灯', cat: 'adv_lantern_cat', x: 82.00, y: 35.20, w: 3.5, rot: -2, z: 63, bgAligned: true },
             { id: 'l78_122', img: 'mkt_lamp', label: '复古台灯', cat: 'lamp', x: 66.00, y: 60.80, w: 6.4, rot: -3, z: 71, bgAligned: true },
