@@ -5,8 +5,13 @@
 与折痕红十字线，便于肉眼 1 秒核实每件 90° 裤子/毛毯是否严丝合缝压在家具前缘。
 用法：python3 scripts/audit_anchors.py   # 输出 /tmp/audit_edges_empty_4x.jpg
 """
-import os, re, subprocess, tempfile
+import argparse, os, re, subprocess, tempfile
 from pathlib import Path
+
+ap = argparse.ArgumentParser(description="《万物归位》空底 4× 折痕锚点巡检拼版生成器")
+ap.add_argument("--levels", type=int, nargs="*", default=[], help="仅渲染指定关卡的 90° 搭边件（默认全部）")
+ap.add_argument("--out", default="/tmp/audit_edges_empty_4x.jpg", help="输出拼版路径")
+cli_args = ap.parse_args()
 
 ROOT = Path(__file__).resolve().parent.parent
 JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc"
@@ -53,6 +58,9 @@ import ImageIO
 import UniformTypeIdentifiers
 
 let baseDir = CommandLine.arguments[1]
+let outPath = CommandLine.arguments[2]
+let filterCsv = CommandLine.arguments.count > 3 ? CommandLine.arguments[3] : ""
+let filterSet: Set<String> = filterCsv.isEmpty ? [] : Set(filterCsv.split(separator: ",").map(String.init))
 let cs = CGColorSpaceCreateDeviceRGB()
 let edata = try Data(contentsOf: URL(fileURLWithPath: "/tmp/edges_data.json"))
 let root = try JSONSerialization.jsonObject(with: edata) as! [String: Any]
@@ -70,6 +78,7 @@ func loadImg(_ key: String) -> CGImage? {
 struct EdgeItem { let lid: String; let bgKey: String; let it: [String: Any] }
 var list: [EdgeItem] = []
 for lid in levels.keys.sorted(by: { (Int($0) ?? 0) < (Int($1) ?? 0) }) {
+    if !filterSet.isEmpty && !filterSet.contains(lid) { continue }
     guard let lvl = levels[lid], let bgKey = lvl["bg"] as? String, let items = lvl["items"] as? [[String: Any]] else { continue }
     for it in items {
         if let k = it["img"] as? String, k.hasPrefix("draped_edge_") {
@@ -139,14 +148,15 @@ for (idx, e) in list.enumerated() {
     print("Panel \(idx+1): L\(e.lid) \(e.it["id"]!) edge=(\(exPct), \(eyPct)) dir=\(edgeDir)")
 }
 if let out = sheet.makeImage(),
-   let dest = CGImageDestinationCreateWithURL(URL(fileURLWithPath: "/tmp/audit_edges_empty_4x.jpg") as CFURL, UTType.jpeg.identifier as CFString, 1, nil) {
+   let dest = CGImageDestinationCreateWithURL(URL(fileURLWithPath: outPath) as CFURL, UTType.jpeg.identifier as CFString, 1, nil) {
     CGImageDestinationAddImage(dest, out, [kCGImageDestinationLossyCompressionQuality: 0.92] as CFDictionary)
     CGImageDestinationFinalize(dest)
-    print("Saved /tmp/audit_edges_empty_4x.jpg")
+    print("Saved \(outPath)")
 }
 '''
 with tempfile.NamedTemporaryFile("w", suffix=".swift", delete=False, encoding="utf-8") as sf:
     sf.write(swift_code)
     tmp_sw = sf.name
-subprocess.run(["swift", tmp_sw, str(ROOT)], check=True)
+filter_csv = ",".join(str(x) for x in cli_args.levels)
+subprocess.run(["swift", tmp_sw, str(ROOT), cli_args.out, filter_csv], check=True)
 os.unlink(tmp_sw)

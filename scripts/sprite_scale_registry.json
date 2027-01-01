@@ -16,100 +16,561 @@
       "retire_for_new_themes": "图本身先天比例失调(<10cm单颗或>42cm巨物)：老关保留不动，L79+新主题在--catalog标红、--verify-spec与Gate 8C-Phys硬阻断。"
     },
     "color_suffixes": [
-      "red", "blue", "green", "yellow", "orange", "teal", "pink", "purple",
-      "amber", "berry", "copper", "walnut", "gold", "warm", "brown", "navy",
-      "olive", "tan", "white", "black", "sage", "silver", "cream", "mint",
-      "coral", "grey", "gray", "cyan", "rose", "indigo", "choco", "sunflower", "pine"
+      "red",
+      "blue",
+      "green",
+      "yellow",
+      "orange",
+      "teal",
+      "pink",
+      "purple",
+      "amber",
+      "berry",
+      "copper",
+      "walnut",
+      "gold",
+      "warm",
+      "brown",
+      "navy",
+      "olive",
+      "tan",
+      "white",
+      "black",
+      "sage",
+      "silver",
+      "cream",
+      "mint",
+      "coral",
+      "grey",
+      "gray",
+      "cyan",
+      "rose",
+      "indigo",
+      "choco",
+      "sunflower",
+      "pine"
     ]
   },
   "sprites": {
-    "fac_robot": { "real_cm": 42, "form": "桌面协作机械臂" },
-    "ws_baking_tray": { "real_cm": 38, "form": "家用烤盘" },
-    "ws_kitchen_scale": { "real_cm": 35, "form": "台式复古厨房秤" },
-    "fac_printer": { "real_cm": 38, "form": "桌面3D打印机" },
-    "ws_oven": { "real_cm": 38, "form": "桌面迷你烤箱" },
-    "ws_stool": { "real_cm": 36, "form": "小矮木凳" },
-    "ws_flour_bag": { "real_cm": 34, "form": "大袋面粉" },
-    "cardboard_box_open": { "real_cm": 35, "form": "敞口纸箱" },
-    "ws_flower_pot": { "real_cm": 32, "form": "落地陶花盆" },
-    "adult_apron": { "real_cm": 34, "form": "折叠挂态围裙" },
-    "ws_easel": { "real_cm": 35, "form": "桌面木画架" },
-    "win_firewood": { "real_cm": 33, "form": "一捆壁炉木柴" },
-    "cardboard_box": { "real_cm": 32, "form": "封口纸箱" },
-    "fac_solar": { "real_cm": 32, "form": "便携折叠太阳能板" },
-    "ws_bread_basket": { "real_cm": 30, "form": "空藤编面包篮" },
-    "ws_wood_board": { "real_cm": 32, "form": "一叠原木板" },
-    "ws_birdhouse": { "real_cm": 28, "form": "手绘木鸟屋" },
-    "fac_drone": { "real_cm": 28, "form": "巡检无人机" },
-    "paper_bag": { "real_cm": 26, "form": "立式牛皮纸袋" },
-    "mkt_bread": { "real_cm": 28, "form": "法棍面包" },
-    "mkt_lamp": { "real_cm": 26, "form": "桌面复古台灯" },
-    "ws_mirror": { "real_cm": 28, "form": "桌面复古梳妆镜" },
-    "gar_toolbox": { "real_cm": 28, "form": "手提工具箱" },
-    "ws_canvas": { "real_cm": 26, "form": "画框油画布" },
-    "adv_pottery_vase": { "real_cm": 26, "form": "古陶罐" },
-    "kit_cutting_board": { "real_cm": 25, "form": "橡木砧板" },
-    "ws_frame": { "real_cm": 24, "form": "复古画框" },
-    "fac_monitor": { "real_cm": 24, "form": "便携控制终端" },
-    "gar_hand_saw": { "real_cm": 24, "form": "短款手锯" },
-    "kg_watercolor": { "real_cm": 22, "form": "盒装水彩盘" },
-    "keyboard": { "real_cm": 26, "form": "紧凑机械键盘" },
-    "fac_blueprint": { "real_cm": 23, "form": "工程蓝图卷" },
-    "adv_lantern": { "real_cm": 22, "form": "手提露营灯" },
-    "kit_rolling_pin": { "real_cm": 23, "form": "木质擀面杖" },
-    "kg_colored_paper": { "real_cm": 22, "form": "一叠彩纸" },
-    "fac_battery": { "real_cm": 22, "form": "动力电池包" },
-    "gar_traffic_cone": { "real_cm": 22, "form": "小型警示路锥" },
-    "kit_oven_mitt": { "real_cm": 21, "form": "隔热手套" },
-    "ws_dough": { "real_cm": 22, "form": "发酵碗装面团" },
-    "ws_candy_jar": { "real_cm": 20, "form": "彩虹糖果罐" },
-    "kit_teapot": { "real_cm": 20, "form": "陶瓷茶壶" },
-    "ny_teapot_red": { "real_cm": 20, "form": "朱红茶壶" },
-    "kg_clay": { "real_cm": 19, "form": "一盒橡皮泥" },
-    "ws_palette": { "real_cm": 20, "form": "木质调色盘" },
-    "gar_drill": { "real_cm": 21, "form": "迷你无线电钻" },
-    "ws_paint_can": { "real_cm": 19, "form": "小桶颜料罐" },
-    "fac_motor": { "real_cm": 18, "form": "桌面伺服电机" },
-    "ws_toast": { "real_cm": 20, "form": "半条切片吐司" },
-    "kit_whisk": { "real_cm": 19, "form": "手持打蛋器" },
-    "gar_hammer": { "real_cm": 20, "form": "羊角锤" },
-    "gar_hard_hat": { "real_cm": 22, "form": "安全帽" },
-    "gloves_work": { "real_cm": 19, "form": "一双工作手套" },
-    "rv_wrench": { "real_cm": 19, "form": "活动扳手" },
-    "fac_reel": { "real_cm": 19, "form": "桌面工业线轴" },
-    "ws_cheese": { "real_cm": 18, "form": "三角奶酪块" },
-    "mkt_cake": { "real_cm": 17, "form": "碟装切片蛋糕" },
-    "gar_caliper": { "real_cm": 18, "form": "游标卡尺" },
-    "adv_walkie_talkie": { "real_cm": 17, "form": "户外对讲机" },
-    "ws_donut": { "real_cm": 16, "form": "厚糖霜甜甜圈" },
-    "elec_1": { "real_cm": 18, "form": "头戴耳机" },
-    "park_ice_cream": { "real_cm": 16, "form": "甜筒冰淇淋" },
-    "park_cotton_candy": { "real_cm": 17, "form": "棉花糖" },
-    "park_lollipop": { "real_cm": 15, "form": "彩虹棒棒糖" },
-    "ws_glass_jar": { "real_cm": 15, "form": "软木塞玻璃罐" },
-    "ws_sugar": { "real_cm": 15, "form": "密封白糖罐" },
-    "ws_butter": { "real_cm": 15, "form": "碟装黄油块" },
-    "elec_3": { "real_cm": 13, "form": "无线鼠标" },
-    "mkt_honey": { "real_cm": 15, "form": "带勺蜂蜜罐" },
-    "win_candle": { "real_cm": 14, "form": "香薰蜡烛杯" },
-    "camping_mug": { "real_cm": 13, "form": "搪瓷马克杯" },
-    "fac_chip": { "real_cm": 15, "form": "一板防静电芯片" },
-    "ws_wood_glue": { "real_cm": 15, "form": "木工胶瓶" },
-    "gar_c_clamp": { "real_cm": 14, "form": "金属G字夹" },
-    "ws_paint_tube": { "real_cm": 13, "form": "油画颜料管" },
-    "ws_ribbon": { "real_cm": 13, "form": "礼盒丝带卷" },
-    "kg_crayon": { "real_cm": 12, "form": "单支蜡笔(历史遗留)", "retire_for_new_themes": true, "retire_reason": "单支蜡笔实物<10cm，新主题请改画盒装/一板蜡笔 ≥15cm" },
-    "win_gingerbread": { "real_cm": 12, "form": "姜饼人(历史遗留)", "retire_for_new_themes": true, "retire_reason": "单块姜饼人实物偏小，新主题请改画一碟/礼盒装姜饼 ≥18cm" },
-    "fac_circuit": { "real_cm": 14, "form": "电路主板" },
-    "ws_light_bulb": { "real_cm": 12, "form": "复古灯泡" },
-    "fac_meter": { "real_cm": 14, "form": "数字万用表" },
-    "kg_paintbrush": { "real_cm": 14, "form": "画笔" },
-    "fac_scanner": { "real_cm": 14, "form": "无线扫码枪" },
-    "gar_safety_goggles": { "real_cm": 13, "form": "防护眼镜" },
-    "fac_sensor": { "real_cm": 12, "form": "光学传感器" },
-    "fac_tape": { "real_cm": 12, "form": "警示胶带卷" },
-    "fac_badge": { "real_cm": 10, "form": "工牌门禁卡" },
-    "pc_usb": { "real_cm": 9, "form": "U盘(历史存量复用)", "retire_for_new_themes": true, "retire_reason": "单个U盘实物<10cm，新主题请改画收纳盒装或数码配件组 ≥14cm" },
-    "win_sled": { "real_cm": 90, "form": "大型木雪橇(历史遗留)", "retire_for_new_themes": true, "retire_reason": "实物>42cm巨型物件，新主题请画进底图或改迷你摆件" }
+    "fac_robot": {
+      "real_cm": 42,
+      "form": "桌面协作机械臂"
+    },
+    "ws_baking_tray": {
+      "real_cm": 30,
+      "form": "家用烤盘"
+    },
+    "ws_kitchen_scale": {
+      "real_cm": 24,
+      "form": "台式复古厨房秤"
+    },
+    "fac_printer": {
+      "real_cm": 38,
+      "form": "桌面3D打印机"
+    },
+    "ws_oven": {
+      "real_cm": 38,
+      "form": "桌面迷你烤箱"
+    },
+    "ws_stool": {
+      "real_cm": 36,
+      "form": "小矮木凳"
+    },
+    "ws_flour_bag": {
+      "real_cm": 26,
+      "form": "大袋面粉"
+    },
+    "cardboard_box_open": {
+      "real_cm": 35,
+      "form": "敞口纸箱"
+    },
+    "ws_flower_pot": {
+      "real_cm": 32,
+      "form": "落地陶花盆"
+    },
+    "adult_apron": {
+      "real_cm": 34,
+      "form": "折叠挂态围裙"
+    },
+    "ws_easel": {
+      "real_cm": 35,
+      "form": "桌面木画架"
+    },
+    "win_firewood": {
+      "real_cm": 33,
+      "form": "一捆壁炉木柴"
+    },
+    "cardboard_box": {
+      "real_cm": 32,
+      "form": "封口纸箱"
+    },
+    "fac_solar": {
+      "real_cm": 32,
+      "form": "便携折叠太阳能板"
+    },
+    "ws_bread_basket": {
+      "real_cm": 30,
+      "form": "空藤编面包篮"
+    },
+    "ws_wood_board": {
+      "real_cm": 32,
+      "form": "一叠原木板"
+    },
+    "ws_birdhouse": {
+      "real_cm": 28,
+      "form": "手绘木鸟屋"
+    },
+    "fac_drone": {
+      "real_cm": 28,
+      "form": "巡检无人机"
+    },
+    "paper_bag": {
+      "real_cm": 26,
+      "form": "立式牛皮纸袋"
+    },
+    "mkt_bread": {
+      "real_cm": 28,
+      "form": "法棍面包"
+    },
+    "mkt_lamp": {
+      "real_cm": 26,
+      "form": "桌面复古台灯"
+    },
+    "ws_mirror": {
+      "real_cm": 28,
+      "form": "桌面复古梳妆镜"
+    },
+    "gar_toolbox": {
+      "real_cm": 28,
+      "form": "手提工具箱"
+    },
+    "ws_canvas": {
+      "real_cm": 26,
+      "form": "画框油画布"
+    },
+    "adv_pottery_vase": {
+      "real_cm": 26,
+      "form": "古陶罐"
+    },
+    "kit_cutting_board": {
+      "real_cm": 25,
+      "form": "橡木砧板"
+    },
+    "ws_frame": {
+      "real_cm": 24,
+      "form": "复古画框"
+    },
+    "fac_monitor": {
+      "real_cm": 24,
+      "form": "便携控制终端"
+    },
+    "gar_hand_saw": {
+      "real_cm": 24,
+      "form": "短款手锯"
+    },
+    "kg_watercolor": {
+      "real_cm": 22,
+      "form": "盒装水彩盘"
+    },
+    "keyboard": {
+      "real_cm": 26,
+      "form": "紧凑机械键盘"
+    },
+    "fac_blueprint": {
+      "real_cm": 23,
+      "form": "工程蓝图卷"
+    },
+    "adv_lantern": {
+      "real_cm": 22,
+      "form": "手提露营灯"
+    },
+    "kit_rolling_pin": {
+      "real_cm": 23,
+      "form": "木质擀面杖"
+    },
+    "kg_colored_paper": {
+      "real_cm": 22,
+      "form": "一叠彩纸"
+    },
+    "fac_battery": {
+      "real_cm": 22,
+      "form": "动力电池包"
+    },
+    "gar_traffic_cone": {
+      "real_cm": 22,
+      "form": "小型警示路锥"
+    },
+    "kit_oven_mitt": {
+      "real_cm": 21,
+      "form": "隔热手套"
+    },
+    "ws_dough": {
+      "real_cm": 22,
+      "form": "发酵碗装面团"
+    },
+    "ws_candy_jar": {
+      "real_cm": 20,
+      "form": "彩虹糖果罐"
+    },
+    "kit_teapot": {
+      "real_cm": 20,
+      "form": "陶瓷茶壶"
+    },
+    "ny_teapot_red": {
+      "real_cm": 20,
+      "form": "朱红茶壶"
+    },
+    "kg_clay": {
+      "real_cm": 19,
+      "form": "一盒橡皮泥"
+    },
+    "ws_palette": {
+      "real_cm": 20,
+      "form": "木质调色盘"
+    },
+    "gar_drill": {
+      "real_cm": 21,
+      "form": "迷你无线电钻"
+    },
+    "ws_paint_can": {
+      "real_cm": 19,
+      "form": "小桶颜料罐"
+    },
+    "fac_motor": {
+      "real_cm": 18,
+      "form": "桌面伺服电机"
+    },
+    "ws_toast": {
+      "real_cm": 20,
+      "form": "半条切片吐司"
+    },
+    "kit_whisk": {
+      "real_cm": 19,
+      "form": "手持打蛋器"
+    },
+    "gar_hammer": {
+      "real_cm": 20,
+      "form": "羊角锤"
+    },
+    "gar_hard_hat": {
+      "real_cm": 22,
+      "form": "安全帽"
+    },
+    "gloves_work": {
+      "real_cm": 19,
+      "form": "一双工作手套"
+    },
+    "rv_wrench": {
+      "real_cm": 19,
+      "form": "活动扳手"
+    },
+    "fac_reel": {
+      "real_cm": 19,
+      "form": "桌面工业线轴"
+    },
+    "ws_cheese": {
+      "real_cm": 18,
+      "form": "三角奶酪块"
+    },
+    "mkt_cake": {
+      "real_cm": 17,
+      "form": "碟装切片蛋糕"
+    },
+    "gar_caliper": {
+      "real_cm": 18,
+      "form": "游标卡尺"
+    },
+    "adv_walkie_talkie": {
+      "real_cm": 17,
+      "form": "户外对讲机"
+    },
+    "ws_donut": {
+      "real_cm": 12,
+      "recalibrated": true
+    },
+    "elec_1": {
+      "real_cm": 18,
+      "form": "头戴耳机"
+    },
+    "park_ice_cream": {
+      "real_cm": 16,
+      "form": "甜筒冰淇淋"
+    },
+    "park_cotton_candy": {
+      "real_cm": 17,
+      "form": "棉花糖"
+    },
+    "park_lollipop": {
+      "real_cm": 15,
+      "form": "彩虹棒棒糖"
+    },
+    "ws_glass_jar": {
+      "real_cm": 15,
+      "form": "软木塞玻璃罐"
+    },
+    "ws_sugar": {
+      "real_cm": 15,
+      "form": "密封白糖罐"
+    },
+    "ws_butter": {
+      "real_cm": 15,
+      "form": "碟装黄油块"
+    },
+    "elec_3": {
+      "real_cm": 13,
+      "form": "无线鼠标"
+    },
+    "mkt_honey": {
+      "real_cm": 15,
+      "form": "带勺蜂蜜罐"
+    },
+    "win_candle": {
+      "real_cm": 14,
+      "form": "香薰蜡烛杯"
+    },
+    "camping_mug": {
+      "real_cm": 13,
+      "form": "搪瓷马克杯"
+    },
+    "fac_chip": {
+      "real_cm": 11,
+      "form": "一板防静电芯片"
+    },
+    "ws_wood_glue": {
+      "real_cm": 15,
+      "form": "木工胶瓶"
+    },
+    "gar_c_clamp": {
+      "real_cm": 14,
+      "form": "金属G字夹"
+    },
+    "ws_paint_tube": {
+      "real_cm": 13,
+      "form": "油画颜料管"
+    },
+    "ws_ribbon": {
+      "real_cm": 13,
+      "form": "礼盒丝带卷"
+    },
+    "kg_crayon": {
+      "real_cm": 12,
+      "form": "单支蜡笔(历史遗留)",
+      "retire_for_new_themes": true,
+      "retire_reason": "单支蜡笔实物<10cm，新主题请改画盒装/一板蜡笔 ≥15cm"
+    },
+    "win_gingerbread": {
+      "real_cm": 12,
+      "form": "姜饼人(历史遗留)",
+      "retire_for_new_themes": true,
+      "retire_reason": "单块姜饼人实物偏小，新主题请改画一碟/礼盒装姜饼 ≥18cm"
+    },
+    "fac_circuit": {
+      "real_cm": 18,
+      "form": "电路主板"
+    },
+    "ws_light_bulb": {
+      "real_cm": 12,
+      "form": "复古灯泡"
+    },
+    "fac_meter": {
+      "real_cm": 14,
+      "form": "数字万用表"
+    },
+    "kg_paintbrush": {
+      "real_cm": 14,
+      "form": "画笔"
+    },
+    "fac_scanner": {
+      "real_cm": 14,
+      "form": "无线扫码枪"
+    },
+    "gar_safety_goggles": {
+      "real_cm": 13,
+      "form": "防护眼镜"
+    },
+    "fac_sensor": {
+      "real_cm": 12,
+      "form": "光学传感器"
+    },
+    "fac_tape": {
+      "real_cm": 12,
+      "form": "警示胶带卷"
+    },
+    "fac_badge": {
+      "real_cm": 10,
+      "form": "工牌门禁卡"
+    },
+    "pc_usb": {
+      "real_cm": 9,
+      "form": "U盘(历史存量复用)",
+      "retire_for_new_themes": true,
+      "retire_reason": "单个U盘实物<10cm，新主题请改画收纳盒装或数码配件组 ≥14cm"
+    },
+    "win_sled": {
+      "real_cm": 90,
+      "form": "大型木雪橇(历史遗留)",
+      "retire_for_new_themes": true,
+      "retire_reason": "实物>42cm巨型物件，新主题请画进底图或改迷你摆件"
+    },
+    "sf_foam_roller": {
+      "real_cm": 36,
+      "form": "莫兰迪泡沫轴"
+    },
+    "sf_nail_lamp": {
+      "real_cm": 22,
+      "form": "拱形光疗美甲灯"
+    },
+    "sf_high_heels": {
+      "real_cm": 26,
+      "form": "一双低跟高跟鞋"
+    },
+    "sf_silk_scarf": {
+      "real_cm": 26,
+      "form": "叠放真丝方巾"
+    },
+    "sf_makeup_bag": {
+      "real_cm": 26,
+      "form": "菱格手提化妆包"
+    },
+    "sf_hair_dryer": {
+      "real_cm": 24,
+      "form": "复古吹风机"
+    },
+    "sf_jewelry_box": {
+      "real_cm": 24,
+      "form": "丝绒翻盖首饰盒"
+    },
+    "sf_yoga_block": {
+      "real_cm": 24,
+      "form": "圆角瑜伽砖"
+    },
+    "sf_diffuser": {
+      "real_cm": 18,
+      "form": "藤条扩香香薰瓶"
+    },
+    "sf_shampoo": {
+      "real_cm": 18,
+      "form": "复古泵头洗发水"
+    },
+    "sf_face_mask": {
+      "real_cm": 20,
+      "form": "5片装立式面膜礼盒"
+    },
+    "sf_macarons": {
+      "real_cm": 18,
+      "form": "6颗装马卡龙礼盒"
+    },
+    "sf_lipstick": {
+      "real_cm": 16,
+      "form": "3支装丝绒口红礼盒"
+    },
+    "sf_nail_polish": {
+      "real_cm": 16,
+      "form": "3瓶装糖果甲油礼盒"
+    },
+    "sf_face_cream": {
+      "real_cm": 12,
+      "form": "玻璃圆罐面霜"
+    },
+    "handbag": {
+      "real_cm": 30,
+      "form": "手提包"
+    },
+    "mkt_perfume": {
+      "real_cm": 15,
+      "form": "香水瓶"
+    },
+    "mkt_coffee": {
+      "real_cm": 14,
+      "form": "拿铁咖啡"
+    },
+    "mkt_flower": {
+      "real_cm": 28,
+      "form": "鲜花束"
+    },
+    "mkt_plant": {
+      "real_cm": 16,
+      "form": "多肉盆栽"
+    },
+    "wp_bathrobe": {
+      "real_cm": 34,
+      "form": "连帽浴袍"
+    },
+    "wp_beach_towel": {
+      "real_cm": 26,
+      "form": "条纹浴巾"
+    },
+    "hat_straw": {
+      "real_cm": 22,
+      "form": "草帽"
+    },
+    "hat_bucket_pink": {
+      "real_cm": 21,
+      "form": "渔夫帽"
+    },
+    "hat_blue": {
+      "real_cm": 21,
+      "form": "蓝遮阳帽"
+    },
+    "kg_blanket": {
+      "real_cm": 28,
+      "form": "折叠小毛毯"
+    },
+    "kg_pillow_cloud": {
+      "real_cm": 26,
+      "form": "云朵抱枕"
+    },
+    "kg_pillow_cat": {
+      "real_cm": 30,
+      "form": "猫咪抱枕"
+    },
+    "toy_giftbox_xl": {
+      "real_cm": 40,
+      "form": "丝带大礼盒"
+    },
+    "kg_sleep_mask": {
+      "real_cm": 15,
+      "form": "助眠眼罩"
+    },
+    "kg_nightlight": {
+      "real_cm": 18,
+      "form": "暖光小夜灯"
+    },
+    "book_open": {
+      "real_cm": 19,
+      "form": "精装书"
+    },
+    "mag_3": {
+      "real_cm": 24,
+      "form": "时尚杂志"
+    },
+    "camp_kettle": {
+      "real_cm": 20,
+      "form": "露营水壶",
+      "recalibrated": true
+    },
+    "kg_pillow_moon": {
+      "real_cm": 26,
+      "form": "月亮抱枕",
+      "recalibrated": true
+    },
+    "kg_pillow_heart": {
+      "real_cm": 26,
+      "form": "爱心抱枕"
+    },
+    "mag_1": {
+      "real_cm": 24,
+      "form": "时尚杂志"
+    },
+    "beach_sunglasses_black": {
+      "real_cm": 14,
+      "form": "黑墨镜(新关放大至短边>=25px)",
+      "recalibrated": true
+    },
+    "beach_sunglasses_coral": {
+      "real_cm": 14,
+      "form": "粉墨镜(新关放大至短边>=25px)",
+      "recalibrated": true
+    }
   }
 }

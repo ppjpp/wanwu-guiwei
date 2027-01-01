@@ -15,15 +15,18 @@
 """
 
 import argparse
+import hashlib
 import json
 import math
 import os
 import random
 import re
+import selectors
 import struct
 import subprocess
 import sys
 import tempfile
+import traceback
 from collections import Counter, defaultdict
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -166,7 +169,14 @@ def get_image_size(rel_path):
                 return (w, h)
         except Exception:
             pass
-    # Fallback to macOS built-in sips (for JPG/WebP/etc.)
+    # Fast lazy header read via PIL (zero pixel decode, replaces slow sips subprocess)
+    try:
+        from PIL import Image as _PilImgSz
+        with _PilImgSz.open(abs_path) as _im:
+            return _im.size
+    except Exception:
+        pass
+    # Ultimate fallback to macOS built-in sips
     res = subprocess.run(
         ["sips", "-g", "pixelWidth", "-g", "pixelHeight", abs_path],
         capture_output=True, text=True
@@ -183,10 +193,10 @@ def is_draped_sprite(img_key):
     return img_key.startswith(DRAPED_PREFIXES) or img_key.endswith("_v2") or img_key.endswith("_hung")
 
 
-SPHERICAL_SPRITE_RE = re.compile(
-    r"(?:soccer|basketball|beachball|volleyball|tennis_ball|baseball|bowling|yarn_ball|globe|marble|balloon|apple|orange|peach|tomato|pumpkin|gacha|ball\b)",
-    re.I,
-)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import item_geometry as ig
+
+SPHERICAL_SPRITE_RE = ig.SPHERICAL_SPRITE_RE
 
 
 def simulate_level_difficulty(
@@ -222,41 +232,28 @@ def simulate_level_difficulty(
         ik = it["img"]
         ensure_mask(ik)
         sw, sh = sp_dims[ik]
-        pw = (float(it["w"]) / 100.0) * dw
-        ph = pw * (sh / max(1, sw))
-        sy_eff = 1.0 if SPHERICAL_SPRITE_RE.search(ik) else float(it.get("sy", 1.0))
-        if it.get("hookX") is not None and it.get("hookY") is not None:
-            hx, hy = hang_anchors.get(ik, (0.5, 0.07))
-            ax = (1.0 - hx) if it.get("flipX") else hx
-            cx = (float(it["hookX"]) / 100.0) * dw + (0.5 - ax) * pw
-            cy = (float(it["hookY"]) / 100.0) * dh + (0.5 - hy) * ph * sy_eff
-        elif it.get("edgeX") is not None and it.get("edgeY") is not None:
-            ex, ey, ndir = edge_anchors.get(ik, (0.54, 0.37, "/"))
-            eff_flip = (it.get("edgeDir") != ndir) if it.get("edgeDir") else bool(it.get("flipX"))
-            ax = (1.0 - ex) if eff_flip else ex
-            cx = (float(it["edgeX"]) / 100.0) * dw + (0.5 - ax) * pw
-            cy = (float(it["edgeY"]) / 100.0) * dh + (0.5 - ey) * ph * sy_eff
-        else:
-            cx = (float(it["x"]) / 100.0) * dw
-            cy = (float(it["y"]) / 100.0) * dh
-        rad = math.radians(float(it.get("rot", 0.0)))
+        tr = ig.resolve_item_1000(
+            it, sw, sh, dw, dh,
+            hang_anchors=hang_anchors, edge_anchors=edge_anchors,
+        )
+        rad = math.radians(tr["rot"])
         metrics.append({
             "idx": idx,
             "id": it["id"],
             "cat": it["cat"],
             "img": ik,
-            "cx": cx,
-            "cy": cy,
-            "w": pw,
-            "h": ph,
-            "size": max(pw, ph),
+            "cx": tr["cx"],
+            "cy": tr["cy"],
+            "w": tr["w"],
+            "h": tr["h"],
+            "size": max(tr["w"], tr["h"]),
             "cos": math.cos(rad),
             "sin": math.sin(rad),
             "cos_n": math.cos(-rad),
             "sin_n": math.sin(-rad),
-            "fx": -1.0 if it.get("flipX") else 1.0,
-            "sy": sy_eff,
-            "z": float(it.get("z", 1.0)),
+            "fx": tr["fx"],
+            "sy": tr["sy"],
+            "z": tr["z"],
         })
 
     # Precompute exact per-point upper-item bitmasks for O(1)-fast dynamic multi-upper occlusion
@@ -322,7 +319,8 @@ def simulate_level_difficulty(
         return ov >= 4 and solid_cnt[i] > 0 and (ov / solid_cnt[i]) >= 0.045
 
     full_mask = (1 << n_items) - 1
-    init_occ_cnt = sum(1 for i in range(n_items) if is_occluded(i, full_mask))
+    init_occ_set = frozenset(i for i in range(n_items) if is_occluded(i, full_mask))
+    init_occ_cnt = len(init_occ_set)
 
     def run_once(rng, num_boxes, persona="expert"):
         """
@@ -333,6 +331,7 @@ def simulate_level_difficulty(
         """
         rem_mask = full_mask
         rem_set = set(range(n_items))
+        occ_now = set(init_occ_set)
         queue = [dict(c) for c in lvl["categories"]]
         boxes = [None] * num_boxes
 
@@ -399,7 +398,6 @@ def simulate_level_difficulty(
                                 break
 
         while rem_set:
-            occ_now = {i for i in rem_set if is_occluded(i, rem_mask)}
             avail = sorted(rem_set - occ_now)
             if not avail:
                 return 99  # deadlock
@@ -436,6 +434,9 @@ def simulate_level_difficulty(
             if pick_direct is not None:
                 rem_set.remove(pick_direct)
                 rem_mask ^= (1 << pick_direct)
+                for _low in touches_lower[pick_direct]:
+                    if _low in occ_now and not is_occluded(_low, rem_mask):
+                        occ_now.remove(_low)
                 cam_x = metrics[pick_direct]["cx"]
                 cat = cats[pick_direct]
                 for bi, b in enumerate(boxes):
@@ -500,6 +501,9 @@ def simulate_level_difficulty(
 
             rem_set.remove(pick)
             rem_mask ^= (1 << pick)
+            for _low in touches_lower[pick]:
+                if _low in occ_now and not is_occluded(_low, rem_mask):
+                    occ_now.remove(_low)
             cam_x = metrics[pick]["cx"]
             slots.append(cats[pick])
             peak = max(peak, len(slots))
@@ -547,10 +551,83 @@ def simulate_level_difficulty(
     }
 
 
+def _fork_parallel_sim(check_ids, levels, asset_sizes, sp_mask_cache, hang_anch, edge_anch, n_workers):
+    """Zero-semaphore fork+pipe worker pool (works in macOS sandbox where SemLock is blocked)."""
+    import pickle
+    chunks = [check_ids[i::n_workers] for i in range(n_workers)]
+    chunks = [c for c in chunks if c]
+    procs = []
+    for chunk in chunks:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            for _, _pr in procs:
+                try:
+                    os.close(_pr)
+                except OSError:
+                    pass
+            try:
+                out = {}
+                for lid in chunk:
+                    lvl = levels[str(lid)]
+                    bg_sz = asset_sizes.get(lvl["bg"], (1376, 768))
+                    out[lid] = simulate_level_difficulty(
+                        lvl, bg_sz, asset_sizes, sp_mask_cache, hang_anch, edge_anch
+                    )
+                payload = pickle.dumps(out, protocol=pickle.HIGHEST_PROTOCOL)
+                with os.fdopen(w_fd, "wb") as wf:
+                    wf.write(payload)
+                os._exit(0)
+            except Exception:
+                traceback.print_exc(file=sys.stderr)
+                sys.stderr.flush()
+                os._exit(1)
+        else:
+            os.close(w_fd)
+            procs.append((pid, r_fd))
+
+    # Concurrently drain all worker pipes via selectors to prevent >64KB pipe buffer deadlocks
+    sel = selectors.DefaultSelector()
+    bufs = {}
+    for pid, r_fd in procs:
+        os.set_blocking(r_fd, False)
+        bufs[r_fd] = bytearray()
+        sel.register(r_fd, selectors.EVENT_READ, pid)
+    try:
+        while sel.get_map():
+            for key, _ in sel.select():
+                fd = key.fd
+                try:
+                    chunk_b = os.read(fd, 65536)
+                except BlockingIOError:
+                    continue
+                if chunk_b:
+                    bufs[fd].extend(chunk_b)
+                else:
+                    sel.unregister(fd)
+                    os.close(fd)
+    finally:
+        sel.close()
+
+    results = {}
+    for pid, r_fd in procs:
+        _, status = os.waitpid(pid, 0)
+        data_bytes = bytes(bufs[r_fd])
+        if status != 0:
+            print(f"[WARN] _fork_parallel_sim worker pid={pid} 异常退出 (status={status})，受影响关卡将回退串行校验", file=sys.stderr)
+        elif data_bytes:
+            results.update(pickle.loads(data_bytes))
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description="《万物归位》关卡与工程规范自动门禁脚本")
     parser.add_argument("--levels", nargs="*", type=int, help="仅输出指定关卡详情（默认全部）")
+    parser.add_argument("--diagnose", action="store_true", help="输出 Gate 8D 遮挡源与 Gate 9 越界明细（传 --levels 时自动开启）")
+    parser.add_argument("--no-cache", action="store_true", help="忽略且不改写本地图片特征缓存，强制全量冷扫描")
     args = parser.parse_args()
+    diagnose_mode = bool(args.diagnose or args.levels)
 
     errors = []
     warnings = []
@@ -821,6 +898,20 @@ def main():
         ("book", "pic_book", "书籍×绘本图书"),
         ("bakery", "breakfast", "烘焙点心×早餐"),
         ("hat", "safety_gear", "帽子×安全防护"),
+        # 父子同台互斥红线 (v5.13.5)：禁止宽泛上位大类与同领域细分品类同关混排
+        ("art", "ws_paint_tube", "美工用品×颜料管"),
+        ("art", "ws_palette", "美工用品×调色盘"),
+        ("art", "ws_paint_can", "美工用品×颜料罐"),
+        ("art", "ws_canvas", "美工用品×油画布"),
+        ("art", "ws_easel", "美工用品×画架"),
+        ("bakery", "ws_toast", "烘焙点心×吐司"),
+        ("bakery", "ws_donut", "烘焙点心×甜甜圈"),
+        ("bakery", "gingerbread", "烘焙点心×姜饼人"),
+        ("kitchenware", "ws_baking_tray", "厨具×烤盘"),
+        ("kitchenware", "ws_kitchen_scale", "厨具×厨房秤"),
+        ("kitchenware", "ws_oven", "厨具×迷你烤箱"),
+        ("sweet", "ws_candy_jar", "甜点糖果×糖果罐"),
+        ("sweet", "gingerbread", "甜点糖果×姜饼人"),
     ]
     IMPLICIT_COMPOUND_OR_MATERIAL_CATS = {"toy_doll", "toy_spin", "toy_wood"}
     g2c_hits = []
@@ -875,16 +966,8 @@ def main():
 
     # Shared 18×18 pixel mask cache + anchor tables (used by both Gate 4 and Gate 8D)
     from PIL import Image as _PilImage
-    _hang_anch = {}
-    _m_ha = re.search(r"const HANG_ANCHORS\s*=\s*\{(.*?)\};", script_code, re.S)
-    if _m_ha:
-        for _mk in re.finditer(r"(\w+):\s*\[\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\]", _m_ha.group(1)):
-            _hang_anch[_mk.group(1)] = (float(_mk.group(2)), float(_mk.group(3)))
-    _edge_anch = {}
-    _m_ea = re.search(r"const EDGE_ANCHORS\s*=\s*\{(.*?)\};", script_code, re.S)
-    if _m_ea:
-        for _mk in re.finditer(r"(\w+):\s*\[\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*'([^']+)'\s*\]", _m_ea.group(1)):
-            _edge_anch[_mk.group(1)] = (float(_mk.group(2)), float(_mk.group(3)), _mk.group(4))
+    _hang_anch = ig.load_hang_anchors(script_code)
+    _edge_anch = ig.load_edge_anchors(script_code)
     _sp_alpha, _sp_dims, _sp_pts = {}, {}, {}
 
     def _ensure_sp_mask(ik):
@@ -916,6 +999,20 @@ def main():
 
     wide_benchmark_px = defaultdict(dict)  # sprite_key -> {lid: avg_px}
     wide_pan_errors = []
+
+    # Pre-warm 18x18 sprite masks once, then run Gate 4 simulations in parallel across levels (bit-for-bit identical)
+    for _lid in check_ids:
+        for _it in levels[str(_lid)]["items"]:
+            _ensure_sp_mask(_it["img"])
+    _sim_by_lid = {}
+    if len(check_ids) >= 4 and hasattr(os, "fork"):
+        try:
+            _n_workers = min(os.cpu_count() or 4, len(check_ids), 8)
+            _sim_by_lid = _fork_parallel_sim(
+                check_ids, levels, asset_sizes, _sp_mask_cache, _hang_anch, _edge_anch, _n_workers
+            )
+        except OSError:
+            _sim_by_lid = {}
 
     for lid in check_ids:
         lvl = levels[str(lid)]
@@ -958,7 +1055,7 @@ def main():
                     wide_benchmark_px[sp_key][lid] = sum(matched) / len(matched)
 
         # 3-persona real pixel-mask difficulty simulation
-        sim = simulate_level_difficulty(
+        sim = _sim_by_lid.get(lid) or simulate_level_difficulty(
             lvl, bg_sz, asset_sizes, _sp_mask_cache, _hang_anch, _edge_anch
         )
         stars = sim["stars"]
@@ -1098,25 +1195,25 @@ def main():
     if 'id="btn-back-to-result"' not in html_text or 'z-index: 46' not in html_text:
         errors.append("Gate 6 · #btn-back-to-result 缺失内联 z-index: 46 兜底")
 
-    # Gate 7: Sprite Hygiene (floating debris speckle scan via macOS Swift CoreGraphics) & Hook-Anchor check
-    swift_gate7 = r'''
+    # Gate 7: Sprite Hygiene (pure connected-component area cache + live threshold evaluation in Python)
+    swift_gate7_areas = r'''
 import Foundation
 import CoreGraphics
 import ImageIO
 
-let rootDir = CommandLine.arguments[1]
-let fm = FileManager.default
-let dir = rootDir + "/assets/sprites"
-guard let files = try? fm.contentsOfDirectory(atPath: dir) else { exit(0) }
-var issues: [String] = []
-for f in files.sorted() where f.hasSuffix(".png") {
-    let path = dir + "/" + f
+let inPath = CommandLine.arguments[1]
+let outPath = CommandLine.arguments[2]
+guard let data = try? Data(contentsOf: URL(fileURLWithPath: inPath)),
+      let pairs = try? JSONSerialization.jsonObject(with: data) as? [[String]] else { exit(1) }
+var result: [String: [Int]] = [:]
+let cs = CGColorSpaceCreateDeviceRGB()
+for pair in pairs {
+    let f = pair[0], path = pair[1]
     guard let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),
-          let cg = CGImageSourceCreateImageAtIndex(src, 0, nil) else { continue }
+          let cg = CGImageSourceCreateImageAtIndex(src, 0, nil) else { result[f] = [-1]; continue }
     let w = cg.width, h = cg.height
     var buf = [UInt8](repeating: 0, count: w * h * 4)
-    let cs = CGColorSpaceCreateDeviceRGB()
-    guard let ctx = CGContext(data: &buf, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { continue }
+    guard let ctx = CGContext(data: &buf, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { result[f] = [-1]; continue }
     ctx.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
     var mask = [Bool](repeating: false, count: w * h)
     for i in 0..<(w * h) { if buf[i * 4 + 3] > 20 { mask[i] = true } }
@@ -1148,28 +1245,124 @@ for f in files.sorted() where f.hasSuffix(".png") {
         areas.append(area)
     }
     areas.sort(by: >)
-    let mainArea = areas.first ?? 0
-    let thresh = max(1, Int(Double(mainArea) * 0.015))
-    let debris = areas.dropFirst().filter { $0 < thresh }
-    if !debris.isEmpty {
-        issues.append("\(f):\(debris.count)speckles(\(debris.reduce(0,+))px)")
-    }
+    result[f] = areas
 }
-print(issues.joined(separator: ", "))
+let outData = try JSONSerialization.data(withJSONObject: result)
+try outData.write(to: URL(fileURLWithPath: outPath))
 '''
-    with tempfile.NamedTemporaryFile("w", suffix=".swift", delete=False, encoding="utf-8") as sf:
-        sf.write(swift_gate7)
-        tmp_sw = sf.name
-    try:
-        g7_res = subprocess.run(["swift", tmp_sw, ROOT_DIR], capture_output=True, text=True)
-        debris_out = g7_res.stdout.strip()
-        if g7_res.returncode == 0:
-            if debris_out:
-                errors.append(f"Gate 7 · 贴图存在游离碎点/孤岛像素: {debris_out}")
+    G7_EXTRACTOR_VER = f"g7_cg_{hashlib.sha256(swift_gate7_areas.encode('utf-8')).hexdigest()[:10]}"
+    _g7_cache_dir = os.path.join(ROOT_DIR, "scripts", ".cache")
+    os.makedirs(_g7_cache_dir, exist_ok=True)
+    _g7_cache_path = os.path.join(_g7_cache_dir, "gate7_metrics_v1.json")
+    _g7_bin_path = os.path.join(_g7_cache_dir, f"gate7_speckle_{G7_EXTRACTOR_VER}")
+    _g7_sprites_dir = os.path.join(ROOT_DIR, "assets", "sprites")
+    _g7_pngs = sorted(f for f in os.listdir(_g7_sprites_dir) if f.endswith(".png")) if os.path.isdir(_g7_sprites_dir) else []
+
+    _g7_cache_files = {}
+    if not args.no_cache and os.path.exists(_g7_cache_path):
+        try:
+            _raw_c = json.load(open(_g7_cache_path, "r", encoding="utf-8"))
+            if _raw_c.get("extractor_ver") == G7_EXTRACTOR_VER:
+                _g7_cache_files = _raw_c.get("files", {})
+        except Exception:
+            _g7_cache_files = {}
+
+    _g7_stats = {}
+    _g7_dirty = []
+    for _fn in _g7_pngs:
+        _fp = os.path.join(_g7_sprites_dir, _fn)
+        _st_info = os.stat(_fp)
+        _g7_stats[_fn] = (_st_info.st_mtime_ns, _st_info.st_size)
+        _ce = _g7_cache_files.get(_fn)
+        if args.no_cache or not _ce or _ce.get("mtime_ns") != _st_info.st_mtime_ns or _ce.get("size") != _st_info.st_size:
+            _g7_dirty.append([_fn, _fp])
+
+    # Evict dirty entries before scanning so stale cached metrics can never survive a decode error
+    for _fn, _ in _g7_dirty:
+        _g7_cache_files.pop(_fn, None)
+
+    _g7_scan_ok = True
+    _g7_scan_err = ""
+    _g7_corrupt = []
+    if _g7_dirty:
+        with tempfile.TemporaryDirectory() as _td:
+            _in_json = os.path.join(_td, "in.json")
+            _out_json = os.path.join(_td, "out.json")
+            with open(_in_json, "w", encoding="utf-8") as _f:
+                json.dump(_g7_dirty, _f)
+            # Compile optimized native binary atomically; fall back to swift interpreter if swiftc fails
+            if not os.path.exists(_g7_bin_path):
+                _sw_src = os.path.join(_td, "g7.swift")
+                with open(_sw_src, "w", encoding="utf-8") as _sf:
+                    _sf.write(swift_gate7_areas)
+                _tmp_bin = f"{_g7_bin_path}.tmp.{os.getpid()}"
+                _cmp = subprocess.run(["swiftc", "-O", _sw_src, "-o", _tmp_bin], capture_output=True, text=True)
+                if _cmp.returncode == 0 and os.path.exists(_tmp_bin):
+                    os.replace(_tmp_bin, _g7_bin_path)
+                elif os.path.exists(_tmp_bin):
+                    try:
+                        os.unlink(_tmp_bin)
+                    except OSError:
+                        pass
+            if os.path.exists(_g7_bin_path):
+                _g7_res = subprocess.run([_g7_bin_path, _in_json, _out_json], capture_output=True, text=True)
             else:
-                print("[PASS] Gate 7 · 全部精灵贴图连通域洁净度校验通过（零游离碎点）")
-    finally:
-        os.unlink(tmp_sw)
+                _sw_src = os.path.join(_td, "g7.swift")
+                with open(_sw_src, "w", encoding="utf-8") as _sf:
+                    _sf.write(swift_gate7_areas)
+                _g7_res = subprocess.run(["swift", _sw_src, _in_json, _out_json], capture_output=True, text=True)
+            if _g7_res.returncode == 0 and os.path.exists(_out_json):
+                _scanned = json.load(open(_out_json, "r", encoding="utf-8"))
+                for _fn, _ in _g7_dirty:
+                    _areas = _scanned.get(_fn)
+                    if _areas is None or _areas == [-1]:
+                        _g7_corrupt.append(_fn)
+                    else:
+                        _mt, _sz = _g7_stats[_fn]
+                        _g7_cache_files[_fn] = {"mtime_ns": _mt, "size": _sz, "areas": _areas}
+            else:
+                _g7_scan_ok = False
+                _g7_scan_err = (_g7_res.stderr or _g7_res.stdout or "").strip()[:160]
+
+    if _g7_scan_ok:
+        _live_set = set(_g7_pngs)
+        _had_stale = any(k not in _live_set for k in _g7_cache_files)
+        if not args.no_cache and (_g7_dirty or _had_stale):
+            _g7_cache_files = {k: v for k, v in _g7_cache_files.items() if k in _live_set}
+            _tmp_cache = f"{_g7_cache_path}.tmp.{os.getpid()}"
+            try:
+                with open(_tmp_cache, "w", encoding="utf-8") as _cf:
+                    json.dump({"extractor_ver": G7_EXTRACTOR_VER, "files": _g7_cache_files}, _cf)
+                os.replace(_tmp_cache, _g7_cache_path)
+            except Exception:
+                if os.path.exists(_tmp_cache):
+                    try:
+                        os.unlink(_tmp_cache)
+                    except OSError:
+                        pass
+        _g7_issues = []
+        _corrupt_set = set(_g7_corrupt)
+        for _fn in _g7_pngs:
+            if _fn in _corrupt_set:
+                continue
+            _entry = _g7_cache_files.get(_fn)
+            if _entry is None:
+                _g7_corrupt.append(_fn)
+                continue
+            _areas = _entry.get("areas", [])
+            _main_area = _areas[0] if _areas else 0
+            _thresh = max(1, int(float(_main_area) * 0.015))
+            _debris = [a for a in _areas[1:] if a < _thresh]
+            if _debris:
+                _g7_issues.append(f"{_fn}:{len(_debris)}speckles({sum(_debris)}px)")
+        if _g7_corrupt:
+            errors.append(f"Gate 7 · 贴图损坏或无法解码 ({len(_g7_corrupt)}张): {', '.join(sorted(_g7_corrupt)[:8])}")
+        if _g7_issues:
+            errors.append(f"Gate 7 · 贴图存在游离碎点/孤岛像素: {', '.join(_g7_issues)}")
+        if not _g7_corrupt and not _g7_issues:
+            print("[PASS] Gate 7 · 全部精灵贴图连通域洁净度校验通过（零游离碎点）")
+    else:
+        errors.append(f"Gate 7 · 精灵碎点扫描执行失败（swift/二进制异常）{(': ' + _g7_scan_err) if _g7_scan_err else ''}")
 
     # Check hookX/hookY items have HANG_ANCHORS registered & enforce Gate 7D hook z-layer (1-8) for L55+
     hang_keys = set(re.findall(r"([a-zA-Z0-9_]+)\s*:\s*\[\s*[\d.]+\s*,\s*[\d.]+\s*\]", script_code))
@@ -1260,16 +1453,8 @@ print(issues.joined(separator: ", "))
     for lid in check_ids:
         lv = levels[str(lid)]
         is_wide = lv.get("worldWidthRatio", 1.0) > 1.2
-        bg_rel = assets_src.get(lv["bg"], "").split("?")[0]
-        bg_full = os.path.join(ROOT_DIR, bg_rel)
-        # Get bg dimensions via sips/header (reuse existing bg_dims if present, else fallback 1376x688)
-        bw, bh = 1376.0, 688.0
-        if os.path.exists(bg_full):
-            s_out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", bg_full], capture_output=True, text=True).stdout
-            mw = re.search(r"pixelWidth:\s*(\d+)", s_out)
-            mh = re.search(r"pixelHeight:\s*(\d+)", s_out)
-            if mw and mh:
-                bw, bh = float(mw.group(1)), float(mh.group(1))
+        _bg_sz = asset_sizes.get(lv["bg"], (1376, 688))
+        bw, bh = float(_bg_sz[0]), float(_bg_sz[1])
         for cat in lv["categories"]:
             if "与" in cat["name"] or "和" in cat["name"]:
                 compound_cat_warns.append(f"L{lid}:{cat['name']}")
@@ -1530,9 +1715,8 @@ print(issues.joined(separator: ", "))
             print("[PASS] Gate 8C-Phys · 真实物理尺度(cm)曲线贴合与零大小倒挂校验通过")
 
     # 8D: Anti-Micro-Overlap Guard (reuses shared 18×18 pixel mask cache from Gate 4)
-    _spherical_re = SPHERICAL_SPRITE_RE
-
     micro_ov_errors = []
+    micro_ov_diag = []
     for lid in check_ids:
         lv = levels[str(lid)]
         bw, bh = asset_sizes.get(lv["bg"], (1376, 688))
@@ -1544,33 +1728,18 @@ print(issues.joined(separator: ", "))
             ik = it["img"]
             _ensure_sp_mask(ik)
             wi, hi = _sp_dims[ik]
-            pw = (float(it["w"]) / 100.0) * dw
-            ph = pw * (hi / max(1, wi))
-            sy_eff = 1.0 if _spherical_re.search(ik) else float(it.get("sy", 1.0))
-            if it.get("hookX") is not None and it.get("hookY") is not None:
-                hx, hy = _hang_anch.get(ik, (0.5, 0.07))
-                ax = (1.0 - hx) if it.get("flipX") else hx
-                cx = (float(it["hookX"]) / 100.0) * dw + (0.5 - ax) * pw
-                cy = (float(it["hookY"]) / 100.0) * dh + (0.5 - hy) * ph * sy_eff
-                anch = True
-            elif it.get("edgeX") is not None and it.get("edgeY") is not None:
-                ex, ey, ndir = _edge_anch.get(ik, (0.54, 0.37, "/"))
-                eff_flip = (it.get("edgeDir") != ndir) if it.get("edgeDir") else bool(it.get("flipX"))
-                ax = (1.0 - ex) if eff_flip else ex
-                cx = (float(it["edgeX"]) / 100.0) * dw + (0.5 - ax) * pw
-                cy = (float(it["edgeY"]) / 100.0) * dh + (0.5 - ey) * ph * sy_eff
-                anch = True
-            else:
-                cx = (float(it["x"]) / 100.0) * dw
-                cy = (float(it["y"]) / 100.0) * dh
-                anch = False
-            rad = math.radians(float(it.get("rot", 0.0)))
+            tr = ig.resolve_item_1000(
+                it, wi, hi, dw, dh,
+                hang_anchors=_hang_anch, edge_anchors=_edge_anch,
+            )
+            rad = math.radians(tr["rot"])
             l_met.append({
-                "cx": cx, "cy": cy, "w": pw, "h": ph, "size": max(pw, ph),
+                "cx": tr["cx"], "cy": tr["cy"], "w": tr["w"], "h": tr["h"],
+                "size": max(tr["w"], tr["h"]),
                 "cos": math.cos(rad), "sin": math.sin(rad),
                 "cos_n": math.cos(-rad), "sin_n": math.sin(-rad),
-                "fx": -1.0 if it.get("flipX") else 1.0, "sy": sy_eff,
-                "z": float(it.get("z", 1.0)), "anch": anch, "img": ik,
+                "fx": tr["fx"], "sy": tr["sy"],
+                "z": tr["z"], "anch": tr["anch"], "img": ik, "id": it["id"],
             })
 
         for idx, it in enumerate(l_items):
@@ -1587,6 +1756,7 @@ print(issues.joined(separator: ", "))
                 continue
             ov = 0
             touch_anch = True
+            blocker_hits = Counter() if diagnose_mode else None
             for uo, vo in pts:
                 lx0 = uo * m["w"] * m["fx"]
                 ly0 = vo * m["h"] * m["sy"]
@@ -1604,15 +1774,30 @@ print(issues.joined(separator: ", "))
                         vo_px = int(((uy + om["h"] * 0.5) / om["h"]) * hi_o)
                         if 0 <= uo_px < wi_o and 0 <= vo_px < hi_o and _sp_alpha[om["img"]][vo_px * wi_o + uo_px] > 25:
                             ov += 1
+                            if blocker_hits is not None:
+                                blocker_hits[oi] += 1
                             if not om["anch"]:
                                 touch_anch = False
                             break
             ratio = ov / len(pts)
             if 0.005 < ratio < 0.090 and not (m["anch"] and touch_anch):
                 micro_ov_errors.append(f"L{lid}:{it['id']}({ratio*100:.1f}%)")
+                if blocker_hits:
+                    top_oi, _ = blocker_hits.most_common(1)[0]
+                    bm = l_met[top_oi]
+                    h_dir = "右" if m["cx"] >= bm["cx"] else "左"
+                    v_dir = "下" if m["cy"] >= bm["cy"] else "上"
+                    micro_ov_diag.append(
+                        f"L{lid}:{it['id']}({it['img']}, z={int(m['z'])}, {ratio*100:.1f}%) "
+                        f"<- 被 {bm['id']}({bm['img']}, z={int(bm['z'])}) 压住，建议往{h_dir}{v_dir}微移或调 z"
+                    )
 
     if micro_ov_errors:
         errors.append(f"Gate 8D · 存在临界微遮挡灰区物品 (0.5%-9.0%, {len(micro_ov_errors)}处): {', '.join(micro_ov_errors[:10])}")
+        if micro_ov_diag:
+            print("  [Gate 8D 诊断明细]")
+            for _dl in micro_ov_diag[:15]:
+                print(f"    - {_dl}")
     else:
         print(f"[PASS] Gate 8D · 全量临界微遮挡灰区 (0.5%-9.0%) 零残余校验通过")
 
@@ -1631,40 +1816,37 @@ print(issues.joined(separator: ", "))
                 "mkt_croissant", "mkt_cupcake", "mkt_coffee", "kit_toast",
                 "park_corndog", "park_pretzel", "park_ice_cream", "park_cotton_candy",
                 "park_popcorn", "park_lollipop", "kg_sandwich", "water_coconut",
-                "wp_popsicle", "wp_shaved_ice",
+                "wp_popsicle", "wp_shaved_ice", "sf_macarons", "sf_macarons_mint",
             }
             SEALED_FOOD_EXEMPT_RE = re.compile(r"^(snack_|drink_|soda_|thermos|kg_milk_box)")
             UNWRAPPED_FOOD_CATS = {
                 "hot_cocoa", "gingerbread", "bakery", "coffee", "ice_treat",
                 "park_snack", "sweet", "dessert", "pastry", "cake", "bread",
                 "ice_cream", "boba", "breakfast", "dumpling", "noodles",
-                "hot_pot", "tanghulu", "rice_cake",
+                "hot_pot", "tanghulu", "rice_cake", "sf_macarons",
             }
             UNWRAPPED_FOOD_NAME_RE = re.compile(
                 r"(hot_cocoa|gingerbread|cake|bread|croissant|cupcake|toast|sandwich|"
                 r"corndog|hotdog|pretzel|popcorn|ice_cream|popsicle|shaved_ice|"
                 r"cotton_candy|lollipop|coffee|latte|boba|donut|pastry|waffle|"
                 r"pancake|muffin|ramen|sushi|pizza|burger|dumpling|noodle|hot_pot|"
-                r"tanghulu|candy_stick)"
+                r"tanghulu|candy_stick|macaron)"
             )
 
             def _item_bbox_1000(it_obj, dw_val, dh_val=1000.0):
                 ik_obj = it_obj["img"]
                 _ensure_sp_mask(ik_obj)
                 wi_o, hi_o = _sp_dims[ik_obj]
-                pw_o = (float(it_obj["w"]) / 100.0) * dw_val
-                ph_o = pw_o * (hi_o / max(1, wi_o))
-                sy_o = 1.0 if _spherical_re.search(ik_obj) else float(it_obj.get("sy", 1.0))
-                if it_obj.get("edgeX") is not None and it_obj.get("edgeY") is not None:
-                    ex_o, ey_o, ndir_o = _edge_anch.get(ik_obj, (0.54, 0.37, "/"))
-                    eff_flip_o = (it_obj.get("edgeDir") != ndir_o) if it_obj.get("edgeDir") else bool(it_obj.get("flipX"))
-                    ax_o = (1.0 - ex_o) if eff_flip_o else ex_o
-                    cx_o = (float(it_obj["edgeX"]) / 100.0) * dw_val + (0.5 - ax_o) * pw_o
-                    cy_o = (float(it_obj["edgeY"]) / 100.0) * dh_val + (0.5 - ey_o) * ph_o * sy_o
-                else:
-                    cx_o = (float(it_obj["x"]) / 100.0) * dw_val
-                    cy_o = (float(it_obj["y"]) / 100.0) * dh_val
-                return (cx_o - pw_o * 0.5, cy_o - ph_o * 0.5 * sy_o, cx_o + pw_o * 0.5, cy_o + ph_o * 0.5 * sy_o)
+                tr_o = ig.resolve_item_1000(
+                    it_obj, wi_o, hi_o, dw_val, dh_val,
+                    hang_anchors=_hang_anch, edge_anchors=_edge_anch,
+                )
+                return (
+                    tr_o["cx"] - tr_o["w"] * 0.5,
+                    tr_o["cy"] - tr_o["h"] * 0.5 * tr_o["sy"],
+                    tr_o["cx"] + tr_o["w"] * 0.5,
+                    tr_o["cy"] + tr_o["h"] * 0.5 * tr_o["sy"],
+                )
 
             def _poly_mean_y_depth(shape):
                 if shape.get("type") != "poly" or not shape.get("pts") or len(shape["pts"]) < 3:
@@ -1675,6 +1857,7 @@ print(issues.joined(separator: ", "))
                 return (area / span_x) if span_x > 0 else 99.0
 
             g9_fails = []
+            g9_diag_details = []
             g9_food_floor = []
             g9c_narrow_strict = []
             g9c_empty_shelf = []
@@ -1726,7 +1909,7 @@ print(issues.joined(separator: ", "))
                 bad_cnt = 0
                 c_counts = Counter()
                 for it in lvl["items"]:
-                    ok_pos, reason, _ = sg.check_item_pos(it, cfg, fp_map, bw, bh, container_counts=c_counts)
+                    ok_pos, reason, _ = sg.check_item_pos(it, cfg, fp_map, bw, bh, container_counts=c_counts, hang_anchors=_hang_anch)
                     if ok_pos:
                         c_counts[reason] += 1
                         ik_cur = it["img"]
@@ -1750,6 +1933,8 @@ print(issues.joined(separator: ", "))
                                         break
                     else:
                         bad_cnt += 1
+                        if diagnose_mode:
+                            g9_diag_details.append(f"L{lid}:{it['id']}({it['img']} xy={it['x']},{it['y']}) -> {reason}")
                 if bad_cnt > 0:
                     g9_fails.append(f"L{lid}({bad_cnt}件)")
                 if lid >= 55:
@@ -1760,6 +1945,10 @@ print(issues.joined(separator: ", "))
                             g9c_empty_shelf.append(f"L{lid}({len(empty_shelves)}/{len(non_allow_empty)}格空置)")
             if g9_fails:
                 errors.append(f"Gate 9 · 承重面精准落位违规 ({len(g9_fails)}关): {', '.join(g9_fails)}")
+                if g9_diag_details:
+                    print("  [Gate 9 诊断明细]")
+                    for _dl in g9_diag_details[:20]:
+                        print(f"    - {_dl}")
             else:
                 print(f"[PASS] Gate 9 · 已配置 {len(configured_in_scope)} 关承重面精准落位零违规")
             if g9_food_floor:

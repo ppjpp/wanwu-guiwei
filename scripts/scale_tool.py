@@ -160,6 +160,14 @@ def recommend_w_pct(png_path, real_cm, sy=1.0, bg_w=1376.0, meta=None):
     unit_h = unit_w * (ih / max(1.0, float(iw))) * float(sy)
     diag_per_w = math.hypot(unit_w * fill_w, unit_h * fill_h)
     raw_w = target_diag / max(1e-6, diag_per_w)
+    # Slender-item guard: prevent tall/wide items (aspect > 1.65) from overshooting compact peers in max visual side
+    long_per_w = max(unit_w * fill_w, unit_h * fill_h)
+    short_per_w = min(unit_w * fill_w, unit_h * fill_h)
+    aspect = long_per_w / max(1e-6, short_per_w)
+    if aspect > 1.65:
+        cap_w = (target_diag * 0.80) / max(1e-6, long_per_w)
+        min_click_w = float(m["min_short_side_px"]) / max(1e-6, short_per_w)
+        raw_w = min(raw_w, max(cap_w, min_click_w))
     clamped_w = round(max(2.6, min(8.8, raw_w)), 1)
     vis_w = clamped_w * unit_w * fill_w
     vis_h = clamped_w * unit_h * fill_h
@@ -249,7 +257,7 @@ def analyze_level_scale(lv, assets_src, registry):
     rows = sorted(seen.values(), key=lambda r: -r["vis_diag"])
     missing = [r["img"] for r in rows if r["real_cm"] is None]
 
-    # Curve check
+    # Curve check (plus slender-item max-side guard for L79+)
     curve_errors = []
     for r in rows:
         if r["diff_pct"] is not None and abs(r["diff_pct"]) > tol * 100.0:
@@ -257,6 +265,16 @@ def analyze_level_scale(lv, assets_src, registry):
             curve_errors.append(
                 f"L{lid}:{r['img']}({r['label']},{r['real_cm']:.0f}cm,实测{r['vis_diag']:.0f}px vs 曲线{r['exp_diag']:.0f}px,{r['diff_pct']:+.1f}%)"
             )
+        elif lid >= 67 and r["exp_diag"] is not None:
+            _long = max(r["vis_w"], r["vis_h"])
+            _short = min(r["vis_w"], r["vis_h"])
+            _is_tall_slender = (r["vis_h"] / max(1.0, r["vis_w"])) > 1.65
+            _is_extreme_slender = (_long / max(1.0, _short)) > 2.15
+            if _short > 28.0 and (_is_tall_slender or _is_extreme_slender) and _long > r["exp_diag"] * 0.90:
+                r["flag"] = "SLENDER+"
+                curve_errors.append(
+                    f"L{lid}:{r['img']}({r['label']},{r['real_cm']:.0f}cm,细长件长边{_long:.0f}px > 曲线上限{r['exp_diag']*0.90:.0f}px)"
+                )
 
     # Inversion check: if real_cm(A) >= 1.35 * real_cm(B), require vis_diag(A) > vis_diag(B)
     inversions = []

@@ -113,14 +113,20 @@ for k, rel in sorted(bg_entries.items()):
     bg_webp_map[k] = dst_rel
 print(f"[BG] Encoded {len(bg_webp_map)} WebP BGs (940/540px, q=74): {bg_total_kb/1024:.2f} MiB (avg {bg_total_kb/len(bg_webp_map):.1f} KB)")
 
-# 5. Encode lobby preview images to 520px WebP (q=72)
+# 5. Encode only active lobby preview images referenced by LOBBY_SHOWCASE_PRESETS to 520px WebP (q=72)
+m_presets = re.search(r'const LOBBY_SHOWCASE_PRESETS\s*=\s*\[(.*?)\]', rest_html, re.S)
+active_preview_stems = {f'before_l{m}' for m in re.findall(r'\bid:\s*(\d+)', m_presets.group(1))} if m_presets else None
 preview_dir = os.path.join(ROOT, 'assets', 'preview')
 prev_total_kb = 0.0
 prev_cnt = 0
+prev_skipped = 0
 for fn in sorted(os.listdir(preview_dir)):
     if not fn.endswith('.jpg'):
         continue
     stem = os.path.splitext(fn)[0]
+    if active_preview_stems is not None and stem not in active_preview_stems:
+        prev_skipped += 1
+        continue
     dst_path = os.path.join(DIST_DIR, 'assets', 'preview', f'{stem}.webp')
     with Image.open(os.path.join(preview_dir, fn)) as im:
         im = im.convert('RGB')
@@ -130,10 +136,20 @@ for fn in sorted(os.listdir(preview_dir)):
         im.save(dst_path, format='WEBP', quality=72, method=6)
     prev_total_kb += os.path.getsize(dst_path) / 1024.0
     prev_cnt += 1
-print(f"[Preview] Encoded {prev_cnt} WebP previews (520px, q=72): {prev_total_kb/1024:.2f} MiB")
+print(f"[Preview] Encoded {prev_cnt} WebP previews (520px, q=72, skipped {prev_skipped}): {prev_total_kb/1024:.2f} MiB")
 
-# Copy offline pixel masks & optional offline voice pack
-shutil.copy2(os.path.join(ROOT, 'assets', 'sprite_masks.js'), os.path.join(DIST_DIR, 'assets', 'sprite_masks.js'))
+# Prune offline pixel masks to only the active packed sprites (1:1 aligned with atlases)
+src_masks_path = os.path.join(ROOT, 'assets', 'sprite_masks.js')
+dst_masks_path = os.path.join(DIST_DIR, 'assets', 'sprite_masks.js')
+masks_raw = open(src_masks_path, encoding='utf-8').read()
+m_masks = re.match(r'^(.*?window\.SPRITE_MASKS\s*=\s*)(\{.*\})(;?\s*)$', masks_raw, re.S)
+assert m_masks, "window.SPRITE_MASKS block not found in assets/sprite_masks.js"
+masks_obj = json.loads(m_masks.group(2))
+pruned_masks = {k: v for k, v in masks_obj.items() if k in sprite_entries}
+pruned_js = f"{m_masks.group(1)}{json.dumps(pruned_masks, ensure_ascii=False, separators=(',', ':'))};\n"
+with open(dst_masks_path, 'w', encoding='utf-8') as mf:
+    mf.write(pruned_js)
+print(f"[Masks] Pruned sprite_masks.js: {len(masks_obj)} -> {len(pruned_masks)} active masks ({len(pruned_js)/1024:.1f} KB)")
 voice_pack_src = os.path.join(ROOT, 'assets', 'voice_pack.js')
 voice_pack_dst = os.path.join(DIST_DIR, 'assets', 'voice_pack.js')
 has_voice_pack = os.path.exists(voice_pack_src)
@@ -282,12 +298,65 @@ app_js = app_js.replace(
     1
 )
 
+# 7B. Compliance fixes for Xiaohongshu MiniTool container (offline CSP, device-capabilities, ES2017/Chrome 61)
+# (1) Strip external Youdao TTS audio request inside VoiceEngine (offline voice_pack.js + speechSynthesis fallback only)
+youdao_pattern = r"          if \(!this\._youdaoFailedAt\) this\._youdaoFailedAt = new Map\(\);.*?          \} catch \(_\) \{\s*triggerFallback\(\);\s*\}"
+app_js, n_youdao = re.subn(youdao_pattern, "          this._speakLocal(word, seq);", app_js, count=1, flags=re.S)
+assert n_youdao == 1, f"Expected 1 Youdao TTS block in VoiceEngine, replaced {n_youdao}"
+
+# (2) Remove forbidden clipboard APIs (navigator.clipboard / document.execCommand('copy'))
+copy_author_pattern = r"function copyAuthorXhsId\(\) \{.*?\n      \}"
+app_js, n_copy1 = re.subn(
+    copy_author_pattern,
+    "function copyAuthorXhsId() {\n        showToast('当前环境不支持自动复制，请长按上方数字手动选中复制');\n      }",
+    app_js,
+    count=1,
+    flags=re.S,
+)
+assert n_copy1 == 1, f"Expected 1 copyAuthorXhsId(), replaced {n_copy1}"
+
+copy_text_pattern = r"function copyTextWithFallback\(text, okMsg, failMsg\) \{.*?\n      \}"
+app_js, n_copy2 = re.subn(
+    copy_text_pattern,
+    "function copyTextWithFallback(text, okMsg, failMsg) {\n        showToast(failMsg || '当前环境不支持自动复制，请手动复制');\n      }",
+    app_js,
+    count=1,
+    flags=re.S,
+)
+assert n_copy2 == 1, f"Expected 1 copyTextWithFallback(), replaced {n_copy2}"
+
+# (3) Transpile ES2018 object spread literals to ES2017 Object.assign for Chrome 61 baseline
+spread_replacements = [
+    ("{ ...item, pending: true }", "Object.assign({}, item, { pending: true })"),
+    ("({ ...x })", "(Object.assign({}, x))"),
+    ("({ ...c })", "(Object.assign({}, c))"),
+    ("{ ...b }", "Object.assign({}, b)"),
+    ("{ ...orig }", "Object.assign({}, orig)"),
+    ("{ ...defaults, ...parsed }", "Object.assign({}, defaults, parsed)"),
+]
+spread_total = 0
+for old_s, new_s in spread_replacements:
+    cnt = app_js.count(old_s)
+    assert cnt >= 1, f"Expected ES2018 spread snippet not found: {old_s}"
+    app_js = app_js.replace(old_s, new_s)
+    spread_total += cnt
+assert not re.search(r'\{\s*\.\.\.', app_js), "ES2018 object spread still remains in app_js!"
+print(f"[Compliance] Stripped Youdao TTS (1), replaced clipboard helpers (2), transpiled ES2018 object spread ({spread_total})")
+
+# Strip leading indentation & blank lines to keep app.js cleanly below the 2.00 MiB text-file warning threshold
+raw_before_kb = len(app_js.encode('utf-8')) / 1024.0
+app_js = '\n'.join(line.lstrip() for line in app_js.splitlines() if line.strip()) + '\n'
+raw_after_kb = len(app_js.encode('utf-8')) / 1024.0
+print(f"[JS] Compacted app.js whitespace: {raw_before_kb:.1f} KB -> {raw_after_kb:.1f} KB ({raw_after_kb/1024:.2f} MiB)")
+
 app_js_path = os.path.join(DIST_DIR, 'assets', 'app.js')
 with open(app_js_path, 'w', encoding='utf-8') as f:
     f.write(app_js)
 
 # 8. Build offline minitool_dist_atlas/index.html
 dist_html = html
+dist_html = re.sub(r'\s*<link rel="dns-prefetch" href="https://dict\.youdao\.com"[^>]*/?>', '', dist_html)
+dist_html = re.sub(r'\s*<link rel="preconnect" href="https://dict\.youdao\.com"[^>]*/?>', '', dist_html)
 dist_html = re.sub(r'\s*<script src="https://cdn\.tailwindcss\.com/[^"]+"></script>', '', dist_html)
 dist_html = re.sub(r"\s*@import url\('https://fonts\.googleapis\.com/[^']+'\);", '', dist_html)
 dist_html = dist_html.replace('<style>', f'<style>\n{offline_tw_css}\n</style>\n  <style>', 1)
@@ -331,9 +400,30 @@ zip_mib = os.path.getsize(ZIP_PATH) / (1024 * 1024)
 max_kb = max_file_bytes / 1024.0
 print(f"[ZIP] {ZIP_PATH}: {zip_mib:.2f} MiB (limit 10.00 MiB) | {file_count} files (< 200) | max file: {max_file_name} ({max_kb:.1f} KB)")
 
-# 10. Run official Xiaohongshu audit_artifact.py on BOTH directory and final ZIP + JS syntax check
+# 10. Run strict static compliance assertions + official Xiaohongshu audit_artifact.py on BOTH directory and final ZIP + JS syntax check
 assert '<script>' not in dist_html, "Inline <script> still present!"
 assert 'cdn.tailwindcss.com' not in dist_html and 'fonts.googleapis.com' not in dist_html, "External CDN still present!"
+forbidden_patterns = [
+    (r'https?://', 'external URL'),
+    (r'\bfetch\s*\(', 'fetch()'),
+    (r'\bXMLHttpRequest\b', 'XMLHttpRequest'),
+    (r'navigator\.clipboard', 'navigator.clipboard'),
+    (r"execCommand\s*\(\s*['\"]copy['\"]", "execCommand('copy')"),
+    (r'type=["\']module["\']', 'type="module"'),
+    (r'\beval\s*\(', 'eval()'),
+    (r'\bnew\s+Function\s*\(', 'new Function()'),
+    (r'<iframe\b', '<iframe>'),
+    (r'<object\b', '<object>'),
+    (r'\{\s*\.\.\.', 'ES2018 object spread'),
+]
+for label, content in (('dist_html', dist_html), ('app_js', app_js)):
+    for pat, desc in forbidden_patterns:
+        if label == 'dist_html' and desc == 'ES2018 object spread':
+            continue
+        m_bad = re.search(pat, content)
+        assert not m_bad, f"Compliance violation in {label}: {desc} near {m_bad.group(0)!r}"
+print("[Compliance] Static blacklist scan (URL/fetch/XHR/clipboard/module/eval/iframe/object/ES2018 spread): 0 hits!")
+subprocess.run(['python3', OFFICIAL_AUDIT, DIST_DIR], check=True)
 subprocess.run(['python3', OFFICIAL_AUDIT, ZIP_PATH], check=True)
 jsc = '/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
 jsc_checks = [app_js_path, os.path.join(DIST_DIR, 'assets', 'sprite_masks.js')]

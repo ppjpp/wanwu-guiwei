@@ -1,0 +1,911 @@
+{
+  "theme": {
+    "key": "selfcare",
+    "name": "悦己时光",
+    "icon": "💄",
+    "levels": [
+      79,
+      80,
+      81,
+      82,
+      83,
+      84
+    ],
+    "showcase_level": 84
+  },
+  "sprite_sheets": [
+    {
+      "raw_file": "raw_theme14/sf_sprites_sheet_1.jpg",
+      "cols": 4,
+      "rows": 2,
+      "order": [
+        "sf_foam_roller",
+        "sf_nail_lamp",
+        "sf_high_heels",
+        "sf_silk_scarf",
+        "sf_makeup_bag",
+        "sf_hair_dryer",
+        "sf_jewelry_box",
+        "sf_yoga_block"
+      ]
+    },
+    {
+      "raw_file": "raw_theme14/sf_sprites_sheet_2.jpg",
+      "cols": 4,
+      "rows": 2,
+      "order": [
+        "sf_diffuser",
+        "sf_shampoo",
+        "sf_face_mask",
+        "sf_face_cream",
+        "sf_macarons",
+        "sf_lipstick",
+        "sf_nail_polish"
+      ]
+    }
+  ],
+  "hollow_hole_items": [
+    "sf_nail_lamp",
+    "sf_makeup_bag",
+    "sf_hair_dryer"
+  ],
+  "new_bgs": {
+    "sf_vanity_wide": "assets/bg/sf_vanity_wide.jpg",
+    "sf_closet_wide": "assets/bg/sf_closet_wide.jpg",
+    "sf_bath_wide": "assets/bg/sf_bath_wide.jpg",
+    "sf_balcony_wide": "assets/bg/sf_balcony_wide.jpg",
+    "sf_yoga_wide": "assets/bg/sf_yoga_wide.jpg",
+    "sf_nail_wide": "assets/bg/sf_nail_wide.jpg"
+  },
+  "bg_options": {
+    "sf_vanity_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "L79 奶油妆台：拱形暖光大梳妆镜、白纱窗、琴叶榕、弧形妆台与双层美妆架"
+    },
+    "sf_closet_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "L80 法式衣橱：香槟金石膏线、远景玻璃衣柜、中央岛台与双层鞋包架"
+    },
+    "sf_bath_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "L81 玫瑰泡澡：靠墙猫脚浴缸(玫瑰花瓣)、双盆大理石洗漱台、白色大理石矮台与2层金框玻璃架"
+    },
+    "sf_balcony_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "L82 阳台早茶：薄荷绿铁艺栏杆、藤编圆桌、双层餐车与靠墙长凳"
+    },
+    "sf_yoga_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "L83 瑜伽丽人：雾感鼠尾草绿墙面、落地拱窗、无框舞镜与香槟金把杆、豆沙粉瑜伽垫与金框玻璃架"
+    },
+    "sf_nail_wide": {
+      "crop": "center",
+      "style": "none",
+      "scene_notes": "L84 精致美甲：柔粉法式石膏墙、大理石美甲桌与粉绒圆凳、2层金框大理石展架与淡粉长凳"
+    }
+  },
+  "new_sprites": {
+    "sf_foam_roller": "assets/sprites/sf_foam_roller.png",
+    "sf_nail_lamp": "assets/sprites/sf_nail_lamp.png",
+    "sf_high_heels": "assets/sprites/sf_high_heels.png",
+    "sf_silk_scarf": "assets/sprites/sf_silk_scarf.png",
+    "sf_makeup_bag": "assets/sprites/sf_makeup_bag.png",
+    "sf_hair_dryer": "assets/sprites/sf_hair_dryer.png",
+    "sf_jewelry_box": "assets/sprites/sf_jewelry_box.png",
+    "sf_yoga_block": "assets/sprites/sf_yoga_block.png",
+    "sf_diffuser": "assets/sprites/sf_diffuser.png",
+    "sf_shampoo": "assets/sprites/sf_shampoo.png",
+    "sf_face_mask": "assets/sprites/sf_face_mask.png",
+    "sf_face_cream": "assets/sprites/sf_face_cream.png",
+    "sf_macarons": "assets/sprites/sf_macarons.png",
+    "sf_lipstick": "assets/sprites/sf_lipstick.png",
+    "sf_nail_polish": "assets/sprites/sf_nail_polish.png"
+  },
+  "prebaked_variants": {
+    "sf_foam_roller_blue": {
+      "base": "sf_foam_roller"
+    },
+    "sf_nail_lamp_pink": {
+      "base": "sf_nail_lamp"
+    },
+    "sf_high_heels_red": {
+      "base": "sf_high_heels"
+    },
+    "sf_silk_scarf_blue": {
+      "base": "sf_silk_scarf"
+    },
+    "sf_makeup_bag_pink": {
+      "base": "sf_makeup_bag"
+    },
+    "sf_hair_dryer_pink": {
+      "base": "sf_hair_dryer"
+    },
+    "sf_jewelry_box_mint": {
+      "base": "sf_jewelry_box"
+    },
+    "sf_yoga_block_mint": {
+      "base": "sf_yoga_block"
+    },
+    "sf_diffuser_amber": {
+      "base": "sf_diffuser"
+    },
+    "sf_shampoo_green": {
+      "base": "sf_shampoo"
+    },
+    "sf_lipstick_coral": {
+      "base": "sf_lipstick"
+    },
+    "sf_nail_polish_mint": {
+      "base": "sf_nail_polish"
+    },
+    "sf_macarons_mint": {
+      "base": "sf_macarons"
+    },
+    "mkt_perfume_rose": {
+      "base": "mkt_perfume"
+    },
+    "handbag_cream": {
+      "base": "handbag"
+    },
+    "mkt_coffee_green": {
+      "base": "mkt_coffee"
+    }
+  },
+  "sprite_scales": {
+    "sf_foam_roller": {
+      "real_cm": 36,
+      "form": "莫兰迪泡沫轴"
+    },
+    "sf_nail_lamp": {
+      "real_cm": 28,
+      "form": "拱形光疗美甲灯"
+    },
+    "sf_high_heels": {
+      "real_cm": 26,
+      "form": "一双低跟高跟鞋"
+    },
+    "sf_silk_scarf": {
+      "real_cm": 26,
+      "form": "叠放真丝方巾"
+    },
+    "sf_makeup_bag": {
+      "real_cm": 26,
+      "form": "菱格手提化妆包"
+    },
+    "sf_hair_dryer": {
+      "real_cm": 24,
+      "form": "复古吹风机"
+    },
+    "sf_jewelry_box": {
+      "real_cm": 24,
+      "form": "丝绒翻盖首饰盒"
+    },
+    "sf_yoga_block": {
+      "real_cm": 24,
+      "form": "圆角瑜伽砖"
+    },
+    "sf_diffuser": {
+      "real_cm": 22,
+      "form": "藤条扩香香薰瓶"
+    },
+    "sf_shampoo": {
+      "real_cm": 22,
+      "form": "复古泵头洗发水"
+    },
+    "sf_face_mask": {
+      "real_cm": 20,
+      "form": "5片装立式面膜礼盒"
+    },
+    "sf_macarons": {
+      "real_cm": 18,
+      "form": "6颗装马卡龙礼盒"
+    },
+    "sf_lipstick": {
+      "real_cm": 16,
+      "form": "3支装丝绒口红礼盒"
+    },
+    "sf_nail_polish": {
+      "real_cm": 16,
+      "form": "3瓶装糖果甲油礼盒"
+    },
+    "sf_face_cream": {
+      "real_cm": 15,
+      "form": "玻璃圆罐面霜"
+    }
+  },
+  "new_cats": {
+    "sf_foam_roller": {
+      "name": "泡沫轴",
+      "icon": "sf_foam_roller",
+      "en": "Foam Roller",
+      "ipa": "/foʊm ˈroʊ.lər/",
+      "audio": "foam roller"
+    },
+    "sf_nail_lamp": {
+      "name": "美甲灯",
+      "icon": "sf_nail_lamp",
+      "en": "Nail Lamp",
+      "ipa": "/neɪl læmp/",
+      "audio": "nail lamp"
+    },
+    "sf_high_heels": {
+      "name": "高跟鞋",
+      "icon": "sf_high_heels",
+      "en": "High Heels",
+      "ipa": "/haɪ hiːlz/",
+      "audio": "high heels"
+    },
+    "sf_silk_scarf": {
+      "name": "丝巾",
+      "icon": "sf_silk_scarf",
+      "en": "Silk Scarf",
+      "ipa": "/sɪlk skɑːrf/",
+      "audio": "silk scarf"
+    },
+    "sf_makeup_bag": {
+      "name": "化妆包",
+      "icon": "sf_makeup_bag",
+      "en": "Makeup Bag",
+      "ipa": "/ˈmeɪk.ʌp bæɡ/",
+      "audio": "makeup bag"
+    },
+    "sf_hair_dryer": {
+      "name": "吹风机",
+      "icon": "sf_hair_dryer",
+      "en": "Hair Dryer",
+      "ipa": "/her ˈdraɪ.ər/",
+      "audio": "hair dryer"
+    },
+    "sf_jewelry_box": {
+      "name": "首饰盒",
+      "icon": "sf_jewelry_box",
+      "en": "Jewelry Box",
+      "ipa": "/ˈdʒuː.əl.ri bɑːks/",
+      "audio": "jewelry box"
+    },
+    "sf_yoga_block": {
+      "name": "瑜伽砖",
+      "icon": "sf_yoga_block",
+      "en": "Yoga Block",
+      "ipa": "/ˈjoʊ.ɡə blɑːk/",
+      "audio": "yoga block"
+    },
+    "sf_diffuser": {
+      "name": "香薰瓶",
+      "icon": "sf_diffuser",
+      "en": "Diffuser",
+      "ipa": "/dɪˈfjuː.zər/",
+      "audio": "diffuser"
+    },
+    "sf_shampoo": {
+      "name": "洗发水",
+      "icon": "sf_shampoo",
+      "en": "Shampoo",
+      "ipa": "/ʃæmˈpuː/",
+      "audio": "shampoo"
+    },
+    "sf_skincare": {
+      "name": "护肤品",
+      "icon": "sf_face_cream",
+      "en": "Skincare",
+      "ipa": "/ˈskɪn.ker/",
+      "audio": "skincare"
+    },
+    "sf_macarons": {
+      "name": "马卡龙",
+      "icon": "sf_macarons",
+      "en": "Macarons",
+      "ipa": "/ˌmæk.əˈrɑːnz/",
+      "audio": "macarons"
+    },
+    "sf_lipstick": {
+      "name": "口红盒",
+      "icon": "sf_lipstick",
+      "en": "Lipstick",
+      "ipa": "/ˈlɪp.stɪk/",
+      "audio": "lipstick"
+    },
+    "sf_nail_polish": {
+      "name": "甲油盒",
+      "icon": "sf_nail_polish",
+      "en": "Nail Polish",
+      "ipa": "/neɪl ˈpɑː.lɪʃ/",
+      "audio": "nail polish"
+    }
+  },
+  "new_vocab": [
+    {
+      "sprite": "sf_foam_roller",
+      "cat": "sf_foam_roller",
+      "zh": "泡沫轴",
+      "en": "Foam Roller",
+      "ipa": "/foʊm ˈroʊ.lər/",
+      "phrase_en": "roll out with a foam roller",
+      "phrase_zh": "用泡沫轴放松肌肉",
+      "real_cm": 36,
+      "w": 8.3
+    },
+    {
+      "sprite": "sf_nail_lamp",
+      "cat": "sf_nail_lamp",
+      "zh": "美甲灯",
+      "en": "Nail Lamp",
+      "ipa": "/neɪl læmp/",
+      "phrase_en": "cure nails in the nail lamp",
+      "phrase_zh": "用美甲灯照干指甲油",
+      "real_cm": 28,
+      "w": 6.9
+    },
+    {
+      "sprite": "sf_high_heels",
+      "cat": "sf_high_heels",
+      "zh": "高跟鞋",
+      "en": "High Heels",
+      "ipa": "/haɪ hiːlz/",
+      "phrase_en": "slip on the high heels",
+      "phrase_zh": "换上优雅的高跟鞋",
+      "real_cm": 26,
+      "w": 6.3
+    },
+    {
+      "sprite": "sf_silk_scarf",
+      "cat": "sf_silk_scarf",
+      "zh": "真丝方巾",
+      "en": "Silk Scarf",
+      "ipa": "/sɪlk skɑːrf/",
+      "phrase_en": "fold the soft silk scarf",
+      "phrase_zh": "叠好柔软的真丝方巾",
+      "real_cm": 26,
+      "w": 6.5
+    },
+    {
+      "sprite": "sf_makeup_bag",
+      "cat": "sf_makeup_bag",
+      "zh": "化妆包",
+      "en": "Makeup Bag",
+      "ipa": "/ˈmeɪk.ʌp bæɡ/",
+      "phrase_en": "zip up the makeup bag",
+      "phrase_zh": "拉好随身化妆包",
+      "real_cm": 26,
+      "w": 5.7
+    },
+    {
+      "sprite": "sf_hair_dryer",
+      "cat": "sf_hair_dryer",
+      "zh": "吹风机",
+      "en": "Hair Dryer",
+      "ipa": "/her ˈdraɪ.ər/",
+      "phrase_en": "dry hair with the hair dryer",
+      "phrase_zh": "用吹风机吹干头发",
+      "real_cm": 24,
+      "w": 5.4
+    },
+    {
+      "sprite": "sf_jewelry_box",
+      "cat": "sf_jewelry_box",
+      "zh": "首饰盒",
+      "en": "Jewelry Box",
+      "ipa": "/ˈdʒuː.əl.ri bɑːks/",
+      "phrase_en": "open the velvet jewelry box",
+      "phrase_zh": "打开丝绒首饰盒",
+      "real_cm": 24,
+      "w": 5.9
+    },
+    {
+      "sprite": "sf_yoga_block",
+      "cat": "sf_yoga_block",
+      "zh": "瑜伽砖",
+      "en": "Yoga Block",
+      "ipa": "/ˈjoʊ.ɡə blɑːk/",
+      "phrase_en": "stretch with a yoga block",
+      "phrase_zh": "用瑜伽砖辅助拉伸",
+      "real_cm": 24,
+      "w": 6.0
+    },
+    {
+      "sprite": "sf_diffuser",
+      "cat": "sf_diffuser",
+      "zh": "香薰瓶",
+      "en": "Diffuser",
+      "ipa": "/dɪˈfjuː.zər/",
+      "phrase_en": "place the reed diffuser",
+      "phrase_zh": "摆好藤条扩香香薰瓶",
+      "real_cm": 22,
+      "w": 6.4
+    },
+    {
+      "sprite": "sf_shampoo",
+      "cat": "sf_shampoo",
+      "zh": "洗发水",
+      "en": "Shampoo",
+      "ipa": "/ʃæmˈpuː/",
+      "phrase_en": "pump some gentle shampoo",
+      "phrase_zh": "按压一泵柔和洗发水",
+      "real_cm": 22,
+      "w": 6.4
+    },
+    {
+      "sprite": "sf_face_mask",
+      "cat": "sf_skincare",
+      "zh": "面膜盒",
+      "en": "Face Mask",
+      "ipa": "/feɪs mæsk/",
+      "phrase_en": "relax with a face mask",
+      "phrase_zh": "敷一片补水面膜放松",
+      "real_cm": 20,
+      "w": 5.2
+    },
+    {
+      "sprite": "sf_macarons",
+      "cat": "sf_macarons",
+      "zh": "马卡龙盒",
+      "en": "Macarons",
+      "ipa": "/ˌmæk.əˈrɑːnz/",
+      "phrase_en": "share sweet pastel macarons",
+      "phrase_zh": "分享甜美的马卡龙礼盒",
+      "real_cm": 18,
+      "w": 4.5
+    },
+    {
+      "sprite": "sf_lipstick",
+      "cat": "sf_lipstick",
+      "zh": "口红礼盒",
+      "en": "Lipstick",
+      "ipa": "/ˈlɪp.stɪk/",
+      "phrase_en": "pick a rosy lipstick",
+      "phrase_zh": "挑一支温柔色口红",
+      "real_cm": 16,
+      "w": 4.1
+    },
+    {
+      "sprite": "sf_nail_polish",
+      "cat": "sf_nail_polish",
+      "zh": "甲油礼盒",
+      "en": "Nail Polish",
+      "ipa": "/neɪl ˈpɑː.lɪʃ/",
+      "phrase_en": "paint with glossy nail polish",
+      "phrase_zh": "涂上亮泽糖果甲油",
+      "real_cm": 16,
+      "w": 4.1
+    },
+    {
+      "sprite": "sf_face_cream",
+      "cat": "sf_skincare",
+      "zh": "面霜罐",
+      "en": "Face Cream",
+      "ipa": "/feɪs kriːm/",
+      "phrase_en": "smooth on soft face cream",
+      "phrase_zh": "抹上滋润的玻璃罐面霜",
+      "real_cm": 15,
+      "w": 4.0
+    }
+  ],
+  "levels": [
+    {
+      "id": 79,
+      "title": "奶油妆台",
+      "bg": "sf_vanity_wide",
+      "target_stars": "2★",
+      "total_items": 92,
+      "hero_sprites": [
+        {
+          "img": "ws_mirror",
+          "cat": "ws_mirror",
+          "w": 6.8
+        },
+        {
+          "img": "toy_giftbox_xl",
+          "cat": "toy_gift",
+          "w": 7.4
+        },
+        {
+          "img": "sf_makeup_bag",
+          "cat": "sf_makeup_bag",
+          "w": 5.7
+        },
+        {
+          "img": "sf_hair_dryer",
+          "cat": "sf_hair_dryer",
+          "w": 5.4
+        },
+        {
+          "img": "sf_face_cream",
+          "cat": "sf_skincare",
+          "w": 4.0
+        },
+        {
+          "img": "sf_face_mask",
+          "cat": "sf_skincare",
+          "w": 5.2
+        },
+        {
+          "img": "sf_lipstick",
+          "cat": "sf_lipstick",
+          "w": 4.1
+        },
+        {
+          "img": "sf_jewelry_box",
+          "cat": "sf_jewelry_box",
+          "w": 5.9
+        },
+        {
+          "img": "sf_diffuser",
+          "cat": "sf_diffuser",
+          "w": 6.4
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "mkt_perfume",
+          "cat": "perfume",
+          "w": 4.6
+        },
+        {
+          "img": "win_candle",
+          "cat": "candle",
+          "w": 3.9
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "title": "法式衣橱",
+      "bg": "sf_closet_wide",
+      "target_stars": "3★",
+      "total_items": 112,
+      "hero_sprites": [
+        {
+          "img": "toy_giftbox_xl",
+          "cat": "toy_gift",
+          "w": 7.4
+        },
+        {
+          "img": "mkt_flower",
+          "cat": "floral",
+          "w": 6.8
+        },
+        {
+          "img": "sf_high_heels",
+          "cat": "sf_high_heels",
+          "w": 6.3
+        },
+        {
+          "img": "sf_silk_scarf",
+          "cat": "sf_silk_scarf",
+          "w": 6.5
+        },
+        {
+          "img": "sf_jewelry_box",
+          "cat": "sf_jewelry_box",
+          "w": 5.9
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "kg_blanket_pink",
+          "cat": "blanket",
+          "w": 6.2
+        },
+        {
+          "img": "handbag",
+          "cat": "bag",
+          "w": 5.53
+        },
+        {
+          "img": "hat_straw",
+          "cat": "hat",
+          "w": 5.6
+        },
+        {
+          "img": "hat_bucket_pink",
+          "cat": "hat",
+          "w": 5.4
+        },
+        {
+          "img": "hat_blue",
+          "cat": "hat",
+          "w": 5.4
+        },
+        {
+          "img": "beach_sunglasses_black",
+          "cat": "sunglasses",
+          "w": 4.4
+        },
+        {
+          "img": "ws_ribbon",
+          "cat": "ws_ribbon",
+          "w": 3.5
+        },
+        {
+          "img": "mkt_perfume",
+          "cat": "perfume",
+          "w": 4.6
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "title": "玫瑰泡澡",
+      "bg": "sf_bath_wide",
+      "target_stars": "4★",
+      "total_items": 126,
+      "hero_sprites": [
+        {
+          "img": "wp_bathrobe",
+          "cat": "towel",
+          "w": 6.6
+        },
+        {
+          "img": "ws_mirror",
+          "cat": "ws_mirror",
+          "w": 6.8
+        },
+        {
+          "img": "sf_shampoo",
+          "cat": "sf_shampoo",
+          "w": 6.4
+        },
+        {
+          "img": "sf_face_cream",
+          "cat": "sf_skincare",
+          "w": 4.0
+        },
+        {
+          "img": "sf_face_mask",
+          "cat": "sf_skincare",
+          "w": 5.2
+        },
+        {
+          "img": "sf_diffuser",
+          "cat": "sf_diffuser",
+          "w": 6.4
+        },
+        {
+          "img": "sf_hair_dryer",
+          "cat": "sf_hair_dryer",
+          "w": 5.4
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "mkt_flower",
+          "cat": "floral",
+          "w": 6.8
+        },
+        {
+          "img": "mkt_plant",
+          "cat": "floral",
+          "w": 4.4
+        },
+        {
+          "img": "win_candle",
+          "cat": "candle",
+          "w": 3.9
+        },
+        {
+          "img": "kg_sleep_mask",
+          "cat": "nap",
+          "w": 4.4
+        },
+        {
+          "img": "kg_nightlight",
+          "cat": "nap",
+          "w": 4.0
+        },
+        {
+          "img": "mkt_perfume",
+          "cat": "perfume",
+          "w": 4.6
+        },
+        {
+          "img": "mkt_lamp",
+          "cat": "lamp",
+          "w": 6.4
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "title": "阳台早茶",
+      "bg": "sf_balcony_wide",
+      "target_stars": "2★",
+      "total_items": 92,
+      "hero_sprites": [
+        {
+          "img": "ws_flower_pot",
+          "cat": "ws_flower_pot",
+          "w": 7.0
+        },
+        {
+          "img": "mkt_flower",
+          "cat": "floral",
+          "w": 6.8
+        },
+        {
+          "img": "sf_macarons",
+          "cat": "sf_macarons",
+          "w": 4.5
+        },
+        {
+          "img": "ws_donut",
+          "cat": "ws_donut",
+          "w": 4.4
+        },
+        {
+          "img": "mkt_coffee",
+          "cat": "coffee",
+          "w": 3.8
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "kg_blanket_pink",
+          "cat": "blanket",
+          "w": 6.2
+        },
+        {
+          "img": "kg_pillow_cloud",
+          "cat": "pillow",
+          "w": 6.0
+        },
+        {
+          "img": "kit_teapot",
+          "cat": "teapot",
+          "w": 4.7
+        },
+        {
+          "img": "book_open",
+          "cat": "book",
+          "w": 4.8
+        },
+        {
+          "img": "book_open_blue",
+          "cat": "book",
+          "w": 5.12
+        },
+        {
+          "img": "mkt_lamp",
+          "cat": "lamp",
+          "w": 6.4
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "title": "瑜伽丽人",
+      "bg": "sf_yoga_wide",
+      "target_stars": "3★",
+      "total_items": 112,
+      "hero_sprites": [
+        {
+          "img": "sf_foam_roller",
+          "cat": "sf_foam_roller",
+          "w": 8.3
+        },
+        {
+          "img": "wp_bathrobe",
+          "cat": "towel",
+          "w": 6.6
+        },
+        {
+          "img": "ws_flower_pot",
+          "cat": "ws_flower_pot",
+          "w": 7.0
+        },
+        {
+          "img": "sf_yoga_block",
+          "cat": "sf_yoga_block",
+          "w": 6.0
+        },
+        {
+          "img": "sf_diffuser",
+          "cat": "sf_diffuser",
+          "w": 6.4
+        },
+        {
+          "img": "sf_hair_dryer",
+          "cat": "sf_hair_dryer",
+          "w": 5.4
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "kg_pillow_cloud",
+          "cat": "pillow",
+          "w": 6.0
+        },
+        {
+          "img": "camp_kettle",
+          "cat": "kettle",
+          "w": 3.4
+        },
+        {
+          "img": "win_candle",
+          "cat": "candle",
+          "w": 3.9
+        },
+        {
+          "img": "book_open",
+          "cat": "book",
+          "w": 4.8
+        },
+        {
+          "img": "mkt_perfume",
+          "cat": "perfume",
+          "w": 4.6
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "title": "精致美甲",
+      "bg": "sf_nail_wide",
+      "target_stars": "4★",
+      "total_items": 126,
+      "hero_sprites": [
+        {
+          "img": "ws_mirror",
+          "cat": "ws_mirror",
+          "w": 6.8
+        },
+        {
+          "img": "toy_giftbox_xl",
+          "cat": "toy_gift",
+          "w": 7.4
+        },
+        {
+          "img": "sf_nail_lamp",
+          "cat": "sf_nail_lamp",
+          "w": 6.9
+        },
+        {
+          "img": "sf_nail_polish",
+          "cat": "sf_nail_polish",
+          "w": 4.1
+        },
+        {
+          "img": "sf_makeup_bag",
+          "cat": "sf_makeup_bag",
+          "w": 5.7
+        },
+        {
+          "img": "sf_jewelry_box",
+          "cat": "sf_jewelry_box",
+          "w": 5.9
+        },
+        {
+          "img": "sf_face_cream",
+          "cat": "sf_skincare",
+          "w": 4.0
+        },
+        {
+          "img": "sf_lipstick",
+          "cat": "sf_lipstick",
+          "w": 4.1
+        },
+        {
+          "img": "sf_macarons",
+          "cat": "sf_macarons",
+          "w": 4.5
+        }
+      ],
+      "reuse_sprites": [
+        {
+          "img": "mkt_perfume",
+          "cat": "perfume",
+          "w": 4.6
+        },
+        {
+          "img": "ws_ribbon",
+          "cat": "ws_ribbon",
+          "w": 3.5
+        }
+      ]
+    }
+  ]
+}

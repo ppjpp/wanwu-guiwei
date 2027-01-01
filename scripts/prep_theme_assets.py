@@ -361,6 +361,8 @@ def cmd_verify_spec(args):
                 break
 
     # Validate each level definition in spec
+    import scale_tool as _st_ver
+    _scale_reg_ver = _st_ver.load_scale_registry()
     ladder = ["2★", "3★", "4★"]
     cat_floor_by_star = {"2★": 9, "3★": 10, "4★": 11}
     for idx, lv in enumerate(levels_spec):
@@ -493,9 +495,6 @@ def cmd_verify_spec(args):
             errors.append(f"Gate 8C-Phys(预检) · '{sp_k}' real_cm={cm_val:g}cm < {s_meta['min_cm']:.0f}cm，禁止单颗绘制小零食/小零件，请改画一碟/一盒/一板/一叠成组造型 ≥10cm")
         elif cm_val > float(s_meta["max_cm"]):
             errors.append(f"Gate 8C-Phys(预检) · '{sp_k}' real_cm={cm_val:g}cm > {s_meta['max_cm']:.0f}cm，巨型物体禁止直接做可拾取物，请改为桌面迷你/折叠款 ≤42cm 或画进底图地标")
-    import scale_tool as _st_ver
-    _scale_reg_ver = _st_ver.load_scale_registry()
-
     for lv in levels_spec:
         lid = lv.get("id")
         cms_in_lv = []
@@ -861,6 +860,89 @@ def cmd_process_spec(args):
     print(f"\nDone: {bg_ok}/{len(new_bgs)} BGs, {len(exported) - pb_ok}/{len(new_sprites)} sprites, {pb_ok}/{len(pb_entries)} prebaked variants processed.")
 
 
+def _estimate_top_hook(im):
+    """Estimate top hook anchor [hx, hy] (normalized 0..1) from top opaque band."""
+    rgba = im.convert("RGBA")
+    w, h = rgba.size
+    px = rgba.load()
+    min_y, max_y = h, -1
+    for y in range(h):
+        for x in range(w):
+            if px[x, y][3] > 25:
+                if y < min_y:
+                    min_y = y
+                if y > max_y:
+                    max_y = y
+    if max_y < min_y:
+        return (0.50, 0.08)
+    vis_h = max(1, max_y - min_y + 1)
+    band_bot = min(max_y, min_y + max(3, int(vis_h * 0.06)))
+    xs = [x for y in range(min_y, band_bot + 1) for x in range(w) if px[x, y][3] > 25]
+    hx = (sum(xs) / len(xs)) / float(w) if xs else 0.50
+    hy = (min_y + max(1.0, vis_h * 0.025)) / float(h)
+    return (round(hx, 3), round(hy, 3))
+
+
+def cmd_ingest(args):
+    """Single-sprite closed-loop ingest: clean PNG -> scale_tool w% + real_cm -> optional hook -> sync masks."""
+    import subprocess
+    import scale_tool as st
+
+    raw_path = os.path.abspath(args.ingest)
+    if not os.path.exists(raw_path):
+        print(f"[FAIL] 找不到原图: {raw_path}", file=sys.stderr)
+        sys.exit(1)
+    key = (args.key or "").strip()
+    if not key:
+        key = os.path.splitext(os.path.basename(raw_path))[0]
+    dst_rel = f"assets/sprites/{key}.png"
+    dst_path = os.path.join(ROOT_DIR, dst_rel)
+
+    out_im = clean_sprite_image(Image.open(raw_path), dst_path, hollow_holes=bool(args.hollow), size=256)
+    kb = os.path.getsize(dst_path) / 1024.0
+    print(f"[INGEST] {key} -> {dst_rel} ({kb:.1f} KB, 256×256, hollow={bool(args.hollow)})")
+
+    rec_w = None
+    if args.cm is not None:
+        reg = st.load_scale_registry()
+        rec_w, vw, vh, vd, td, fw, fh, warns = st.recommend_w_pct(
+            dst_path, args.cm, 1.0, reg["_meta"]["ref_bg_w"], reg["_meta"]
+        )
+        print(f"[SCALE] real_cm={args.cm:g}cm -> 推荐 w={rec_w:.1f}% (1376px 实测 {vw:.1f}×{vh:.1f}px, diag={vd:.1f}px vs 目标 {td:.1f}px)")
+        for wn in warns:
+            print(f"  [WARN] {wn}")
+        if not args.no_register_cm:
+            cur = reg["sprites"].get(key)
+            if isinstance(cur, dict):
+                cur["real_cm"] = float(args.cm)
+            else:
+                reg["sprites"][key] = int(args.cm) if float(args.cm).is_integer() else float(args.cm)
+            with open(st.REGISTRY_PATH, "w", encoding="utf-8") as rf:
+                json.dump(reg, rf, ensure_ascii=False, indent=2)
+                rf.write("\n")
+            print(f"[REGISTRY] 已登记 {key}: {args.cm:g}cm -> scripts/sprite_scale_registry.json")
+    else:
+        print("[INFO] 未传 --cm；如用于 L79+ 新主题，请补充 --cm <真实厘米> 登记物理尺寸并反算推荐 w%。")
+
+    hook_est = None
+    if args.anchor == "hang":
+        hook_est = _estimate_top_hook(out_im)
+        print(f"[ANCHOR] top_hook 建议初值: {key}: [{hook_est[0]}, {hook_est[1]}]  (请在落位后用 --roi 局部图目检微调)")
+
+    data = load_game_data()
+    if key in data["ASSETS_SRC"]:
+        print(f"[MASK] '{key}' 已在 index.html ASSETS_SRC 中注册，自动同步 assets/sprite_masks.js ...")
+        subprocess.run([sys.executable, os.path.join(SCRIPT_DIR, "gen_sprite_masks.py")], check=True)
+    else:
+        print("\n[NEXT] 以下片段请确认后手动粘贴到 index.html（本工具不自动改写 index.html）：")
+        print(f"  ASSETS_SRC:   {key}: '{dst_rel}',")
+        if hook_est:
+            print(f"  HANG_ANCHORS: {key}: [{hook_est[0]}, {hook_est[1]}],")
+        if rec_w is not None:
+            print(f"  推荐宽度:      w: {rec_w:.1f}")
+        print("  粘贴后请运行:  python3 scripts/gen_sprite_masks.py")
+
+
 def main():
     ap = argparse.ArgumentParser(description="《万物归位》新主题复用盘点、Spec 预检与批量资产预处理工具")
     ap.add_argument("--catalog", action="store_true", help="查询已有精灵库/COLOR_VARIANTS 规范分类与标准宽度")
@@ -874,6 +956,12 @@ def main():
     ap.add_argument("--style", choices=["none", "l25", "l37"], default="none", help="默认底图调色预设")
     ap.add_argument("--grid-dir", default="", help="同步生成带 5%% 网格底图到指定目录")
     ap.add_argument("--contact-sheet", default="", help="生成透明棋盘格新精灵合辑拼版图用于质检")
+    ap.add_argument("--ingest", default="", help="单图闭环入库：去白抠图 + 登记 real_cm/反算 w%% + 可选挂钩初值 + 同步掩码（不改 index.html）")
+    ap.add_argument("--key", default="", help="配合 --ingest 使用的精灵 key（默认取原图文件名）")
+    ap.add_argument("--cm", type=float, default=None, help="配合 --ingest 使用的真实物理尺寸 (cm)")
+    ap.add_argument("--hollow", action="store_true", help="配合 --ingest 启用内孔去白 (如衣架洞/提手/眼镜框)")
+    ap.add_argument("--anchor", choices=["none", "hang"], default="none", help="配合 --ingest 计算挂钩 top_hook 建议初值 (EDGE_ANCHORS 请走 audit_anchors.py 目检)")
+    ap.add_argument("--no-register-cm", action="store_true", help="配合 --ingest 仅反算推荐 w%%，不写入 sprite_scale_registry.json")
     args = ap.parse_args()
 
     if args.catalog:
@@ -882,6 +970,8 @@ def main():
         cmd_verify_spec(args)
     elif args.spec:
         cmd_process_spec(args)
+    elif args.ingest:
+        cmd_ingest(args)
     else:
         ap.print_help()
 

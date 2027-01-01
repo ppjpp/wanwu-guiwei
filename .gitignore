@@ -7,6 +7,7 @@ minitool_dist/
 minitool_dist_atlas/
 *.zip
 scripts/.footprint_cache.json
+scripts/.cache/
 hammock_crop_empty.png
 image01.jpeg
 image02.jpeg

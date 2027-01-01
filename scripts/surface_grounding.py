@@ -27,6 +27,7 @@ SURFACES_JSON = os.path.join(SCRIPT_DIR, "level_surfaces.json")
 FOOTPRINT_CACHE = os.path.join(SCRIPT_DIR, ".footprint_cache.json")
 
 sys.path.insert(0, SCRIPT_DIR)
+import item_geometry as ig
 import validate_levels as vl
 
 
@@ -188,23 +189,36 @@ def is_exempt(it, cfg):
     return None
 
 
-def compute_footprint(it, fp_map, bg_w, bg_h, x=None, y=None):
-    x = it["x"] if x is None else x
-    y = it["y"] if y is None else y
+load_hang_anchors = ig.load_hang_anchors
+load_edge_anchors = ig.load_edge_anchors
+
+
+def compute_footprint(it, fp_map, bg_w, bg_h, x=None, y=None, hang_anchors=None):
     m = fp_map[it["img"]]
     w_pct = it["w"]
-    h_pct = w_pct * (m["h_px"] / m["w_px"]) * (bg_w / bg_h)
+    is_hung = (x is None and y is None and it.get("hookX") is not None and it.get("hookY") is not None)
+    if is_hung:
+        tr = ig.resolve_item_transform(it, m["w_px"], m["h_px"], bg_w, bg_h, hang_anchors=hang_anchors)
+        h_pct = tr["h_pct"] * tr["sy"]
+        x, y = tr["cx_pct"], tr["cy_pct"]
+    else:
+        h_pct = w_pct * (m["h_px"] / m["w_px"]) * (bg_w / bg_h)
+        x = it["x"] if x is None else x
+        y = it["y"] if y is None else y
     fl, fr = m["foot_left_frac"], m["foot_right_frac"]
+    lf, rf = m["left_frac"], m["right_frac"]
     if it.get("flipX"):
         fl, fr = 1.0 - fr, 1.0 - fl
+        if is_hung:
+            lf, rf = 1.0 - rf, 1.0 - lf
     foot_y = y + h_pct * (m["bot_frac"] - 0.5)
     foot_l = x + w_pct * (fl - 0.5)
     foot_r = x + w_pct * (fr - 0.5)
     foot_c = 0.5 * (foot_l + foot_r)
     half_span = 0.36 * (foot_r - foot_l)
     top_y = y - h_pct * (0.5 - m["top_frac"])
-    left_x = x - w_pct * (0.5 - m["left_frac"])
-    right_x = x + w_pct * (m["right_frac"] - 0.5)
+    left_x = x - w_pct * (0.5 - lf)
+    right_x = x + w_pct * (rf - 0.5)
     return foot_c, foot_y, half_span, top_y, left_x, right_x
 
 
@@ -226,10 +240,36 @@ def _check_wall_barriers(cfg, lx, top_y, rx, fy, scope):
     return None
 
 
-def check_item_pos(it, cfg, fp_map, bg_w, bg_h, x=None, y=None, is_autofix=False, container_counts=None):
-    fc, fy, hs, top_y, lx, rx = compute_footprint(it, fp_map, bg_w, bg_h, x, y)
+def _check_hang_bounds(it, cfg, lx, top_y, rx, fy):
+    bounds = cfg.get("hang_bounds", [])
+    if not bounds:
+        return True, None
+    vis_h = max(0.2, fy - top_y)
+    y_shoulder = top_y + 0.35 * vis_h
+    pts = [
+        (lx, y_shoulder),
+        (rx, y_shoulder),
+        (lx, fy),
+        (rx, fy),
+        (0.5 * (lx + rx), fy),
+    ]
+    if it.get("hookX") is not None and it.get("hookY") is not None:
+        pts.append((float(it["hookX"]), float(it["hookY"])))
+    for hb in bounds:
+        if all(point_in_shape(px, py, hb) for px, py in pts):
+            return True, hb.get("name", "hang_bound")
+    names = ",".join(hb.get("name", "hang_bound") for hb in bounds)
+    return False, f"HANG_BOUNDS_BREACH({names}:lx={lx:.1f},rx={rx:.1f},fy={fy:.1f})"
+
+
+def check_item_pos(it, cfg, fp_map, bg_w, bg_h, x=None, y=None, is_autofix=False, container_counts=None, hang_anchors=None):
+    fc, fy, hs, top_y, lx, rx = compute_footprint(it, fp_map, bg_w, bg_h, x, y, hang_anchors=hang_anchors)
     ex = is_exempt(it, cfg)
     if ex and x is None and y is None:
+        if (ex in ("hang_sprite", "hang_zone") or it.get("hookX") is not None) and cfg.get("hang_bounds"):
+            ok_hb, hb_info = _check_hang_bounds(it, cfg, lx, top_y, rx, fy)
+            if not ok_hb:
+                return False, hb_info, (fc, fy, hs)
         if ex != "hang_zone" and "hookX" not in it:
             wb_hit = _check_wall_barriers(cfg, lx, top_y, rx, fy, scope="draped")
             if wb_hit:
@@ -430,6 +470,7 @@ for job in jobs {
             let wPct = (it["w"] as? Double) ?? Double(it["w"] as! Int)
             let rot = (it["rot"] as? Double) ?? Double((it["rot"] as? Int) ?? 0)
             let flipX = (it["flipX"] as? Bool) ?? false
+            let sy = (it["sy"] as? Double) ?? 1.0
             let drawW = CGFloat(w) * CGFloat(wPct) / 100.0
             let drawH = drawW * CGFloat(sp.height) / max(CGFloat(sp.width), 1.0)
             let cx = CGFloat(w) * CGFloat(xPct) / 100.0
@@ -437,7 +478,7 @@ for job in jobs {
             ctx.saveGState()
             ctx.translateBy(x: cx, y: cy)
             ctx.rotate(by: -CGFloat(rot) * .pi / 180.0)
-            if flipX { ctx.scaleBy(x: -1, y: 1) }
+            ctx.scaleBy(x: flipX ? -1.0 : 1.0, y: CGFloat(sy))
             ctx.draw(sp, in: CGRect(x: -drawW/2, y: -drawH/2, width: drawW, height: drawH))
             ctx.restoreGState()
         }
@@ -475,6 +516,9 @@ for job in jobs {
             }
             if let el = overlay["elevated"] as? [[String: Any]] {
                 drawShapes(el, stroke: CGColor(red: 0, green: 0.8, blue: 1, alpha: 0.9), fill: CGColor(red: 0, green: 0.8, blue: 1, alpha: 0.14))
+            }
+            if let hb = overlay["hang_bounds"] as? [[String: Any]] {
+                drawShapes(hb, stroke: CGColor(red: 0.65, green: 0.30, blue: 1.0, alpha: 0.9), fill: CGColor(red: 0.65, green: 0.30, blue: 1.0, alpha: 0.10))
             }
             if let good = overlay["valid_footprints"] as? [[Double]] {
                 ctx.setStrokeColor(CGColor(red: 0.15, green: 0.95, blue: 0.35, alpha: 0.9)); ctx.setLineWidth(2.0)
@@ -575,7 +619,8 @@ def cmd_grid(args):
 
 
 def cmd_audit(args):
-    _, assets, levels = load_game_data()
+    html, assets, levels = load_game_data()
+    hang_anch = load_hang_anchors(html)
     surfaces = load_surfaces()
     lids = [int(k) for k in sorted(surfaces.keys(), key=int)] if args.all_configured else args.levels
     needed = set()
@@ -595,7 +640,7 @@ def cmd_audit(args):
         fails = []
         container_counts = Counter()
         for it in lvl["items"]:
-            ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts)
+            ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts, hang_anchors=hang_anch)
             if ok:
                 container_counts[reason] += 1
             else:
@@ -661,6 +706,7 @@ def cmd_audit(args):
 
 def cmd_fix(args):
     html, assets, levels = load_game_data()
+    hang_anch = ig.load_hang_anchors(html)
     surfaces = load_surfaces()
     needed = set()
     for lid in args.levels:
@@ -682,10 +728,12 @@ def cmd_fix(args):
         for it in lvl["items"]:
             if is_special_layered(it, cfg):
                 special_pts.append((it["x"], it["y"]))
-            ok, reason, _ = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts)
+            ok, reason, _ = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts, hang_anchors=hang_anch)
             if ok:
                 placed.append((it["x"], it["y"]))
                 container_counts[reason] += 1
+            elif reason.startswith("HANG_BOUNDS_BREACH"):
+                print(f"    [SKIP-HANG] L{lid} {it['id']} ({it['img']}): {reason} — 挂件请沿挂杆手动微调 hookX/hookY，不自动落地")
             else:
                 failing.append((it, reason))
 
@@ -898,11 +946,16 @@ def _write_zoom_sheet(cfg, bad_items, img_path, out_zoom_path):
 
 
 def cmd_render(args):
-    _, assets, levels = load_game_data()
+    html, assets, levels = load_game_data()
+    hang_anch = ig.load_hang_anchors(html)
+    edge_anch = ig.load_edge_anchors(html)
     surfaces = load_surfaces()
     os.makedirs(args.out, exist_ok=True)
     needed = {it["img"] for lid in args.levels for it in levels[str(lid)]["items"]}
     fp_map = ensure_footprints(assets, needed) if (args.overlay or args.zooms) else {}
+    sp_size_cache = {}
+    for ik in needed:
+        sp_size_cache[ik] = vl.get_image_size(clean_asset_path(assets[ik])) or (256, 256)
     jobs = []
     tag_part = f"_{args.tag}" if getattr(args, "tag", None) else ""
     roi = _parse_roi(args.roi) if getattr(args, "roi", None) else None
@@ -910,16 +963,23 @@ def cmd_render(args):
         lvl = levels[str(lid)]
         bg_p = clean_asset_path(assets[lvl["bg"]])
         bw, bh = vl.get_image_size(bg_p)
+        resolved_items = []
+        for _, it in ig.stable_z_sort(lvl["items"], default_z=10):
+            sw, sh = sp_size_cache[it["img"]]
+            tr = ig.resolve_item_transform(
+                it, sw, sh, bw, bh,
+                hang_anchors=hang_anch, edge_anchors=edge_anch, default_z=10,
+            )
+            resolved_items.append({
+                "id": it["id"], "path": clean_asset_path(assets[it["img"]]),
+                "x": tr["cx_pct"], "y": tr["cy_pct"], "w": tr["w_pct"],
+                "sy": tr["sy"], "rot": tr["rot"], "z": tr["z"], "flipX": tr["eff_flip"],
+            })
         job = {
             "lid": lid,
             "bg_path": bg_p, "bg_w": bw, "bg_h": bh,
             "out_path": os.path.join(args.out, f"l{lid}{tag_part}_{'overlay' if args.overlay else 'scene'}.jpg"),
-            "items": [
-                {"id": it["id"], "path": clean_asset_path(assets[it["img"]]),
-                 "x": it["x"], "y": it["y"], "w": it["w"], "rot": it.get("rot", 0),
-                 "z": it.get("z", 10), "flipX": bool(it.get("flipX", False))}
-                for it in lvl["items"]
-            ]
+            "items": resolved_items,
         }
         bad_fps = []
         good_fps = []
@@ -929,8 +989,8 @@ def cmd_render(args):
             elev_names = {s["name"] for s in cfg.get("elevated", [])}
             container_counts = Counter()
             for it in lvl["items"]:
-                ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts)
-                fc, fy, hs, top_y, lx, rx = compute_footprint(it, fp_map, bw, bh)
+                ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts, hang_anchors=hang_anch)
+                fc, fy, hs, top_y, lx, rx = compute_footprint(it, fp_map, bw, bh, hang_anchors=hang_anch)
                 if ok:
                     container_counts[reason] += 1
                     if fp and not reason.startswith("exempt:"):
@@ -942,6 +1002,7 @@ def cmd_render(args):
                     top_caps.append([0.5 * (lx + rx), top_y, 0.35 * (rx - lx)])
             job["overlay"] = {
                 "elevated": cfg.get("elevated", []),
+                "hang_bounds": cfg.get("hang_bounds", []),
                 "floor_exclusions": cfg.get("floor_exclusions", []),
                 "wall_barriers": cfg.get("wall_barriers", []),
                 "floor": cfg.get("floor", []),
@@ -955,18 +1016,44 @@ def cmd_render(args):
     for j in jobs:
         print(f"[OK] Rendered: {j['out_path']}")
         if roi:
-            from PIL import Image
+            from PIL import Image, ImageDraw
             rx0, ry0, rx1, ry1 = roi
             im = Image.open(j["out_path"]).convert("RGB")
             iw, ih = im.size
-            crop = im.crop((int(iw * rx0 / 100.0), int(ih * ry0 / 100.0), int(iw * rx1 / 100.0), int(ih * ry1 / 100.0)))
+            cx0, cy0 = int(iw * rx0 / 100.0), int(ih * ry0 / 100.0)
+            cx1, cy1 = int(iw * rx1 / 100.0), int(ih * ry1 / 100.0)
+            crop = im.crop((cx0, cy0, cx1, cy1))
             zoom = crop.resize((max(1, crop.width * 2), max(1, crop.height * 2)), Image.Resampling.LANCZOS)
+            if getattr(args, "labels", False):
+                draw = ImageDraw.Draw(zoom)
+                for rit in j["items"]:
+                    if rx0 <= rit["x"] <= rx1 and ry0 <= rit["y"] <= ry1:
+                        lx = int((rit["x"] / 100.0 * iw - cx0) * 2)
+                        ly = int((rit["y"] / 100.0 * ih - cy0) * 2)
+                        short_id = rit["id"].split("_")[-1]
+                        draw.text((lx - 8, ly - 6), short_id, fill=(255, 255, 80), stroke_width=2, stroke_fill=(0, 0, 0))
             roi_out = j["out_path"].replace(".jpg", "_roi.jpg")
             zoom.save(roi_out, quality=92)
             print(f"[OK] Rendered ROI 2x zoom: {roi_out}")
         lid_str = str(j["lid"])
         if (args.zooms or args.overlay) and lid_str in surfaces:
             _write_zoom_sheet(surfaces[lid_str], j["_bad_fps"], j["out_path"], os.path.join(args.out, f"l{j['lid']}{tag_part}_zooms.jpg"))
+    if getattr(args, "grid", False) and len(jobs) >= 2:
+        from PIL import Image, ImageDraw
+        cols = 2 if len(jobs) <= 4 else 3
+        rows = (len(jobs) + cols - 1) // cols
+        tw, th = 688, 344
+        sheet = Image.new("RGB", (cols * tw, rows * th), (20, 20, 24))
+        draw = ImageDraw.Draw(sheet)
+        for idx, j in enumerate(jobs):
+            r, c = divmod(idx, cols)
+            tile = Image.open(j["out_path"]).convert("RGB").resize((tw, th), Image.Resampling.LANCZOS)
+            sheet.paste(tile, (c * tw, r * th))
+            draw.rectangle([c * tw + 6, r * th + 6, c * tw + 64, r * th + 28], fill=(0, 0, 0))
+            draw.text((c * tw + 12, r * th + 10), f"L{j['lid']}", fill=(255, 240, 160))
+        grid_out = os.path.join(args.out, f"grid_l{jobs[0]['lid']}_l{jobs[-1]['lid']}{tag_part}.jpg")
+        sheet.save(grid_out, quality=88)
+        print(f"[OK] Rendered pure-visual overview grid: {grid_out}")
 
 
 def main():
@@ -995,6 +1082,8 @@ def main():
     p_ren.add_argument("--overlay", action="store_true")
     p_ren.add_argument("--zooms", action="store_true")
     p_ren.add_argument("--roi", help="可选局部 2x 放大裁切区 x0,y0,x1,y1 (同时输出 *_roi.jpg)")
+    p_ren.add_argument("--labels", action="store_true", help="仅在 --roi 局部 2x 放大图上叠加短尾号 (如 113)")
+    p_ren.add_argument("--grid", action="store_true", help="多关渲染时额外输出无字纯视觉拼版总览图")
     p_ren.add_argument("--tag", help="可选输出文件名前缀标签 (如 before / after)")
     p_ren.add_argument("--out", default="/tmp/sg")
     p_ren.set_defaults(func=cmd_render)
