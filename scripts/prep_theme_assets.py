@@ -182,7 +182,10 @@ def cmd_catalog(args):
             tag += f" [新主题禁用: {sm['retire_reason']}]"
         else:
             if sm["real_cm"] is not None:
-                tag += f" [{sm['real_cm']:.0f}cm]"
+                if sm["real_cm"] > float(scale_reg["_meta"]["max_cm"]):
+                    tag += f" [XL+封顶·{sm['real_cm']:.0f}cm]"
+                else:
+                    tag += f" [{sm['real_cm']:.0f}cm]"
             if sm["recalibrated"]:
                 tag += " [已校正]"
         print(f"{r['img']:26} {r['cat']:16} {w_str:>7} {r['uses']:4d} {r['zh']:12} {r['en']}{tag}")
@@ -494,7 +497,7 @@ def cmd_verify_spec(args):
         elif cm_val < float(s_meta["min_cm"]):
             errors.append(f"Gate 8C-Phys(预检) · '{sp_k}' real_cm={cm_val:g}cm < {s_meta['min_cm']:.0f}cm，禁止单颗绘制小零食/小零件，请改画一碟/一盒/一板/一叠成组造型 ≥10cm")
         elif cm_val > float(s_meta["max_cm"]):
-            errors.append(f"Gate 8C-Phys(预检) · '{sp_k}' real_cm={cm_val:g}cm > {s_meta['max_cm']:.0f}cm，巨型物体禁止直接做可拾取物，请改为桌面迷你/折叠款 ≤42cm 或画进底图地标")
+            warnings.append(f"Gate 8C-Phys(预检) · '{sp_k}' real_cm={cm_val:g}cm > {s_meta['max_cm']:.0f}cm，归入 XL+ 大件封顶档（按游戏最大档位排版，不强求线性厘米比例）")
     for lv in levels_spec:
         lid = lv.get("id")
         cms_in_lv = []
@@ -504,7 +507,7 @@ def cmd_verify_spec(args):
                 continue
             cm_val = _declared_cm(ik)
             if cm_val is not None:
-                cms_in_lv.append(cm_val)
+                cms_in_lv.append(min(cm_val, float(s_meta["max_cm"])))
         if len(cms_in_lv) >= 2 and min(cms_in_lv) > 0:
             cm_span = max(cms_in_lv) / min(cms_in_lv)
             if cm_span > 4.2:

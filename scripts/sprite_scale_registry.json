@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "《万物归位》单品真实物理尺寸（cm）唯一真相源。所有换色变体自动继承去色后缀基键。",
-    "formula": "expected_vis_diag_px = a * (real_cm ** gamma) at 1376px wide-level canvas",
+    "formula": "expected_vis_diag_px = a * (min(real_cm, max_cm) ** gamma) at 1376px wide-level canvas (>max_cm enters XL+ cap tier)",
     "ref_bg_w": 1376.0,
     "a": 10.0,
     "gamma": 0.7,
@@ -13,7 +13,7 @@
     "curve_tol_legacy_t12_t13": 0.28,
     "flags": {
       "recalibrated": "老关(L3-L54)历史w%填歪但图本身可用：L79+新关豁免L3-L54旧基准宽锁死，改按real_cm物理曲线计算w%并只锁L79+跨关统一。",
-      "retire_for_new_themes": "图本身先天比例失调(<10cm单颗或>42cm巨物)：老关保留不动，L79+新主题在--catalog标红、--verify-spec与Gate 8C-Phys硬阻断。"
+      "retire_for_new_themes": "图本身先天过小(<10cm单颗难以点选或比例失真)：老关保留不动，L79+新主题在--catalog标红、--verify-spec与Gate 8C-Phys硬阻断。>42cm大件不再禁用，统一归入XL+大件封顶档。"
     },
     "color_suffixes": [
       "red",
@@ -49,6 +49,364 @@
       "choco",
       "sunflower",
       "pine"
+    ],
+    "tier_anchors": {
+      "XL+": {
+        "min_cm": 43,
+        "max_cm": 999,
+        "anchors": "大件封顶档(>42cm)：雪橇(90)、吉他(70)、滑雪板(55)、泳圈/浮床(45-51)、轮胎(50)、雪人(45) —— 游戏机制下统一封顶至最大档，彼此不硬比厘米，只须明显大于中/小件"
+      },
+      "XL": {
+        "min_cm": 34,
+        "max_cm": 42,
+        "anchors": "浴袍(36)、大礼盒(40)、迷你烤箱(38)、小木凳(36)、画架(35)、机械臂(42)"
+      },
+      "L": {
+        "min_cm": 27,
+        "max_cm": 33,
+        "anchors": "折叠浴巾(30)、折叠毛毯(28)、手提包(30)、烤盘(30)、面包篮(30)、陶花盆(32)、封口纸箱(32)"
+      },
+      "M": {
+        "min_cm": 21,
+        "max_cm": 26,
+        "anchors": "首饰盒(24)、马卡龙礼盒(22)、美甲灯(22)、吹风机(24)、厨房秤(24)、油画布(26)、画框(24)、面团碗(22)"
+      },
+      "SM": {
+        "min_cm": 15,
+        "max_cm": 20,
+        "anchors": "化妆包(19)、叠放丝巾(18)、精装书(19)、口红礼盒(16)、甲油礼盒(16)、调色盘(20)、吐司(20)、玻璃罐(15)"
+      },
+      "S": {
+        "min_cm": 9,
+        "max_cm": 14,
+        "anchors": "香水瓶(12)、香薰蜡烛(12)、马克杯(13)、颜料管(13)、甜甜圈(12)、复古灯泡(12)、丝带卷(10)、面霜罐(9)"
+      }
+    },
+    "commonsense_pairs": [
+      [
+        "wp_bathrobe",
+        "wp_beach_towel",
+        1.12,
+        "浴袍体积大于折叠浴巾"
+      ],
+      [
+        "wp_beach_towel",
+        "sf_makeup_bag",
+        1.25,
+        "折叠浴巾明显大于手提化妆包"
+      ],
+      [
+        "kg_blanket",
+        "sf_silk_scarf",
+        1.25,
+        "折叠毛毯明显大于叠放丝巾"
+      ],
+      [
+        "sf_jewelry_box",
+        "sf_silk_scarf",
+        1.12,
+        "首饰盒大于叠放丝巾"
+      ],
+      [
+        "handbag",
+        "sf_silk_scarf",
+        1.3,
+        "手提包明显大于叠放丝巾"
+      ],
+      [
+        "sf_macarons",
+        "sf_face_cream",
+        1.45,
+        "6颗装马卡龙礼盒明显大于单罐面霜"
+      ],
+      [
+        "sf_macarons",
+        "mkt_perfume",
+        1.35,
+        "6颗装马卡龙礼盒明显大于单瓶香水"
+      ],
+      [
+        "sf_makeup_bag",
+        "sf_face_cream",
+        1.35,
+        "化妆包明显大于单罐面霜"
+      ],
+      [
+        "ws_oven",
+        "ws_baking_tray",
+        1.08,
+        "迷你烤箱大于家用烤盘"
+      ],
+      [
+        "ws_oven",
+        "ws_kitchen_scale",
+        1.2,
+        "迷你烤箱明显大于厨房秤"
+      ],
+      [
+        "ws_oven",
+        "ws_toast",
+        1.4,
+        "迷你烤箱明显大于切片吐司"
+      ],
+      [
+        "ws_stool",
+        "ws_birdhouse",
+        1.1,
+        "小矮木凳大于手绘木鸟屋"
+      ],
+      [
+        "ws_stool",
+        "ws_paint_can",
+        1.4,
+        "小矮木凳明显大于小桶颜料罐"
+      ],
+      [
+        "ws_easel",
+        "ws_canvas",
+        1.12,
+        "桌面画架大于单幅油画布"
+      ],
+      [
+        "ws_easel",
+        "ws_palette",
+        1.35,
+        "桌面画架明显大于调色盘"
+      ],
+      [
+        "ws_canvas",
+        "ws_paint_tube",
+        1.4,
+        "油画布明显大于单支颜料管"
+      ],
+      [
+        "ws_baking_tray",
+        "ws_donut",
+        1.5,
+        "烤盘明显大于单个甜甜圈"
+      ],
+      [
+        "ws_bread_basket",
+        "ws_toast",
+        1.3,
+        "藤编面包篮明显大于切片吐司"
+      ],
+      [
+        "ws_bread_basket",
+        "ws_donut",
+        1.6,
+        "藤编面包篮明显大于单个甜甜圈"
+      ],
+      [
+        "ws_flour_bag",
+        "ws_sugar",
+        1.35,
+        "大袋面粉明显大于白糖罐"
+      ],
+      [
+        "ws_flour_bag",
+        "ws_butter",
+        1.35,
+        "大袋面粉明显大于黄油块"
+      ],
+      [
+        "ws_flower_pot",
+        "camping_mug",
+        1.2,
+        "桌面陶花盆大于搪瓷马克杯"
+      ],
+      [
+        "ws_flower_pot",
+        "ws_glass_jar",
+        1.2,
+        "桌面陶花盆大于软木塞玻璃罐"
+      ],
+      [
+        "ws_kitchen_scale",
+        "ws_butter",
+        1.3,
+        "厨房秤明显大于黄油块"
+      ],
+      [
+        "ws_mirror",
+        "ws_light_bulb",
+        1.5,
+        "桌面复古镜明显大于复古灯泡"
+      ],
+      [
+        "ws_frame",
+        "ws_paint_tube",
+        1.3,
+        "复古画框明显大于颜料管"
+      ],
+      [
+        "ws_wood_board",
+        "ws_wood_glue",
+        1.45,
+        "一叠原木板明显大于木工胶瓶"
+      ],
+      [
+        "ws_candy_jar",
+        "ws_ribbon",
+        1.35,
+        "彩虹糖果罐明显大于丝带卷"
+      ],
+      [
+        "ws_toast",
+        "ws_donut",
+        1.2,
+        "半条吐司明显大于单个甜甜圈"
+      ],
+      [
+        "ws_dough",
+        "ws_donut",
+        1.25,
+        "发酵碗装面团明显大于单个甜甜圈"
+      ],
+      [
+        "fac_robot",
+        "fac_drone",
+        1.25,
+        "协作机械臂明显大于巡检无人机"
+      ],
+      [
+        "fac_printer",
+        "fac_monitor",
+        1.3,
+        "3D打印机明显大于控制终端"
+      ],
+      [
+        "gar_toolbox",
+        "rv_wrench",
+        1.2,
+        "手提工具箱明显大于活动扳手"
+      ],
+      [
+        "fac_drone",
+        "fac_chip",
+        1.5,
+        "巡检无人机明显大于芯片板"
+      ],
+      [
+        "fac_monitor",
+        "fac_badge",
+        1.5,
+        "控制终端明显大于工牌"
+      ],
+      [
+        "camp_kettle",
+        "win_candle",
+        1.25,
+        "露营水壶主体明显大于香薰蜡烛"
+      ],
+      [
+        "kit_teapot",
+        "camping_mug",
+        1.25,
+        "陶瓷茶壶明显大于马克杯"
+      ],
+      [
+        "ny_teapot_red",
+        "camping_mug",
+        1.25,
+        "朱红茶壶明显大于马克杯"
+      ],
+      [
+        "detergent",
+        "clean_spray",
+        1.15,
+        "大桶洗衣液应大于手持清洁喷雾"
+      ],
+      [
+        "watering_can",
+        "clean_spray",
+        1.1,
+        "园艺洒水壶主体应大于清洁喷雾"
+      ],
+      [
+        "broom",
+        "clean_spray",
+        1.35,
+        "长柄扫把明显大于清洁喷雾"
+      ],
+      [
+        "clean_spray",
+        "clean_brush",
+        1.15,
+        "清洁喷雾瓶应大于手握清洁刷"
+      ],
+      [
+        "cardboard_box",
+        "snack_1",
+        1.35,
+        "封口纸箱明显大于袋装薯片"
+      ],
+      [
+        "cardboard_box",
+        "snack_nuts",
+        1.4,
+        "封口纸箱明显大于坚果袋"
+      ],
+      [
+        "cardboard_box",
+        "snack_cookie",
+        1.45,
+        "封口纸箱明显大于曲奇饼干"
+      ],
+      [
+        "plush_bear",
+        "mag_1",
+        1.15,
+        "泰迪熊玩偶应大于时尚杂志"
+      ],
+      [
+        "plush_bear",
+        "mag_3",
+        1.15,
+        "泰迪熊玩偶应大于时尚杂志"
+      ],
+      [
+        "sleeping_bag",
+        "mag_4",
+        1.25,
+        "露营睡袋明显大于露营杂志"
+      ],
+      [
+        "hat_straw",
+        "soda_can",
+        1.35,
+        "草帽明显大于易拉罐"
+      ],
+      [
+        "hat_cap",
+        "soda_can",
+        1.3,
+        "鸭舌帽明显大于易拉罐"
+      ],
+      [
+        "hat_cap",
+        "camping_mug",
+        1.25,
+        "鸭舌帽明显大于搪瓷马克杯"
+      ],
+      [
+        "book_open",
+        "soda_can",
+        1.2,
+        "精装书应大于易拉罐"
+      ],
+      [
+        "gar_motor_oil",
+        "gar_spray_paint",
+        1.2,
+        "机油桶应大于喷漆罐"
+      ],
+      [
+        "gar_toolbox",
+        "gar_hammer",
+        1.2,
+        "手提工具箱应大于羊角锤"
+      ]
     ]
   },
   "sprites": {
@@ -85,8 +443,8 @@
       "form": "敞口纸箱"
     },
     "ws_flower_pot": {
-      "real_cm": 32,
-      "form": "落地陶花盆"
+      "real_cm": 19,
+      "form": "桌面陶花盆"
     },
     "adult_apron": {
       "real_cm": 34,
@@ -213,11 +571,11 @@
       "form": "彩虹糖果罐"
     },
     "kit_teapot": {
-      "real_cm": 20,
+      "real_cm": 22,
       "form": "陶瓷茶壶"
     },
     "ny_teapot_red": {
-      "real_cm": 20,
+      "real_cm": 22,
       "form": "朱红茶壶"
     },
     "kg_clay": {
@@ -325,7 +683,7 @@
       "form": "带勺蜂蜜罐"
     },
     "win_candle": {
-      "real_cm": 14,
+      "real_cm": 12,
       "form": "香薰蜡烛杯"
     },
     "camping_mug": {
@@ -349,7 +707,7 @@
       "form": "油画颜料管"
     },
     "ws_ribbon": {
-      "real_cm": 13,
+      "real_cm": 10,
       "form": "礼盒丝带卷"
     },
     "kg_crayon": {
@@ -408,9 +766,7 @@
     },
     "win_sled": {
       "real_cm": 90,
-      "form": "大型木雪橇(历史遗留)",
-      "retire_for_new_themes": true,
-      "retire_reason": "实物>42cm巨型物件，新主题请画进底图或改迷你摆件"
+      "form": "大型木雪橇"
     },
     "sf_foam_roller": {
       "real_cm": 36,
@@ -425,11 +781,11 @@
       "form": "一双低跟高跟鞋"
     },
     "sf_silk_scarf": {
-      "real_cm": 26,
+      "real_cm": 18,
       "form": "叠放真丝方巾"
     },
     "sf_makeup_bag": {
-      "real_cm": 26,
+      "real_cm": 19,
       "form": "菱格手提化妆包"
     },
     "sf_hair_dryer": {
@@ -457,7 +813,7 @@
       "form": "5片装立式面膜礼盒"
     },
     "sf_macarons": {
-      "real_cm": 18,
+      "real_cm": 22,
       "form": "6颗装马卡龙礼盒"
     },
     "sf_lipstick": {
@@ -469,7 +825,7 @@
       "form": "3瓶装糖果甲油礼盒"
     },
     "sf_face_cream": {
-      "real_cm": 12,
+      "real_cm": 9,
       "form": "玻璃圆罐面霜"
     },
     "handbag": {
@@ -477,7 +833,7 @@
       "form": "手提包"
     },
     "mkt_perfume": {
-      "real_cm": 15,
+      "real_cm": 12,
       "form": "香水瓶"
     },
     "mkt_coffee": {
@@ -493,11 +849,11 @@
       "form": "多肉盆栽"
     },
     "wp_bathrobe": {
-      "real_cm": 34,
+      "real_cm": 36,
       "form": "连帽浴袍"
     },
     "wp_beach_towel": {
-      "real_cm": 26,
+      "real_cm": 30,
       "form": "条纹浴巾"
     },
     "hat_straw": {
@@ -538,14 +894,15 @@
     },
     "book_open": {
       "real_cm": 19,
-      "form": "精装书"
+      "form": "精装书",
+      "recalibrated": true
     },
     "mag_3": {
       "real_cm": 24,
       "form": "时尚杂志"
     },
     "camp_kettle": {
-      "real_cm": 20,
+      "real_cm": 23,
       "form": "露营水壶",
       "recalibrated": true
     },
@@ -570,6 +927,1223 @@
     "beach_sunglasses_coral": {
       "real_cm": 14,
       "form": "粉墨镜(新关放大至短边>=25px)",
+      "recalibrated": true
+    },
+    "adv_ancient_key": {
+      "real_cm": 11,
+      "form": "古铜钥匙"
+    },
+    "adv_aviator_goggles": {
+      "real_cm": 21,
+      "form": "飞行护目帽"
+    },
+    "adv_axe": {
+      "real_cm": 20,
+      "form": "丛林手斧"
+    },
+    "adv_binoculars": {
+      "real_cm": 18,
+      "form": "双筒望远镜"
+    },
+    "adv_boomerang": {
+      "real_cm": 20,
+      "form": "回旋镖"
+    },
+    "adv_bow": {
+      "real_cm": 40,
+      "form": "猎人长弓"
+    },
+    "adv_brush": {
+      "real_cm": 15,
+      "form": "考古刷"
+    },
+    "adv_canteen": {
+      "real_cm": 16,
+      "form": "皮套水壶"
+    },
+    "adv_compass": {
+      "real_cm": 13,
+      "form": "复古指南针"
+    },
+    "adv_dagger": {
+      "real_cm": 18,
+      "form": "探险匕首"
+    },
+    "adv_field_journal": {
+      "real_cm": 20,
+      "form": "探险手账"
+    },
+    "adv_fossil_ammonite": {
+      "real_cm": 18,
+      "form": "菊石化石"
+    },
+    "adv_gem_amethyst": {
+      "real_cm": 10,
+      "form": "紫水晶"
+    },
+    "adv_gem_emerald": {
+      "real_cm": 12,
+      "form": "绿宝石"
+    },
+    "adv_gem_ruby": {
+      "real_cm": 10,
+      "form": "红宝石"
+    },
+    "adv_gem_sapphire": {
+      "real_cm": 10,
+      "form": "蓝宝石"
+    },
+    "adv_goblet": {
+      "real_cm": 17,
+      "form": "黄金圣杯"
+    },
+    "adv_gold_coin_pouch": {
+      "real_cm": 16,
+      "form": "金币袋"
+    },
+    "adv_hourglass": {
+      "real_cm": 18,
+      "form": "复古沙漏"
+    },
+    "adv_magnifying_glass": {
+      "real_cm": 13,
+      "form": "放大镜"
+    },
+    "adv_map_scroll": {
+      "real_cm": 21,
+      "form": "卷轴藏宝图"
+    },
+    "adv_message_bottle": {
+      "real_cm": 16,
+      "form": "漂流瓶"
+    },
+    "adv_pickaxe": {
+      "real_cm": 22,
+      "form": "考古小镐"
+    },
+    "adv_pirate_hat": {
+      "real_cm": 22,
+      "form": "船长三角帽"
+    },
+    "adv_pith_helmet": {
+      "real_cm": 22,
+      "form": "探险遮阳帽"
+    },
+    "adv_quiver": {
+      "real_cm": 22,
+      "form": "箭筒"
+    },
+    "adv_rope_coil": {
+      "real_cm": 20,
+      "form": "攀岩绳卷"
+    },
+    "adv_shield": {
+      "real_cm": 38,
+      "form": "橡木圆盾"
+    },
+    "adv_slingshot": {
+      "real_cm": 14,
+      "form": "木弹弓"
+    },
+    "adv_spear": {
+      "real_cm": 45,
+      "form": "探险石矛"
+    },
+    "adv_spyglass": {
+      "real_cm": 17,
+      "form": "单筒望远镜"
+    },
+    "adv_sword": {
+      "real_cm": 29,
+      "form": "骑士短剑"
+    },
+    "basketball": {
+      "real_cm": 24,
+      "form": "篮球"
+    },
+    "beach_conch": {
+      "real_cm": 14,
+      "form": "海螺"
+    },
+    "beach_flipflops": {
+      "real_cm": 19,
+      "form": "粉人字拖"
+    },
+    "beach_seashell": {
+      "real_cm": 12,
+      "form": "扇贝"
+    },
+    "broom": {
+      "real_cm": 36,
+      "form": "扫把"
+    },
+    "camp_backpack": {
+      "real_cm": 38,
+      "form": "登山包"
+    },
+    "camp_draped_jacket": {
+      "real_cm": 34,
+      "form": "户外外套"
+    },
+    "camping_lantern": {
+      "real_cm": 27,
+      "form": "露营灯"
+    },
+    "camping_pan": {
+      "real_cm": 26,
+      "form": "平底煎锅"
+    },
+    "clean_brush": {
+      "real_cm": 14,
+      "form": "清洁刷"
+    },
+    "clean_spray": {
+      "real_cm": 19,
+      "form": "喷雾清洁剂"
+    },
+    "cloth_1": {
+      "real_cm": 30,
+      "form": "针织毛衣"
+    },
+    "cloth_2": {
+      "real_cm": 30,
+      "form": "粉毛衣"
+    },
+    "cloth_3": {
+      "real_cm": 33,
+      "form": "连帽卫衣"
+    },
+    "cloth_scarf_v2": {
+      "real_cm": 27,
+      "form": "条纹围巾"
+    },
+    "detergent": {
+      "real_cm": 26,
+      "form": "洗衣液"
+    },
+    "draped_scarf_blue": {
+      "real_cm": 28,
+      "form": "条纹围巾"
+    },
+    "draped_scarf_clean": {
+      "real_cm": 28,
+      "form": "条纹围巾"
+    },
+    "draped_scarf_mustard": {
+      "real_cm": 28,
+      "form": "条纹围巾"
+    },
+    "draped_shorts_pillow": {
+      "real_cm": 26,
+      "form": "短裤"
+    },
+    "draped_sweater_clean": {
+      "real_cm": 30,
+      "form": "毛衣"
+    },
+    "drink_tea": {
+      "real_cm": 18,
+      "form": "瓶装冰茶"
+    },
+    "drink_water": {
+      "real_cm": 18,
+      "form": "矿泉水瓶"
+    },
+    "dumbbell": {
+      "real_cm": 20,
+      "form": "哑铃"
+    },
+    "gar_air_pump": {
+      "real_cm": 21,
+      "form": "打气筒"
+    },
+    "gar_ball_bearing": {
+      "real_cm": 12,
+      "form": "金属轴承"
+    },
+    "gar_blowtorch": {
+      "real_cm": 16,
+      "form": "金属喷灯"
+    },
+    "gar_bolt_nut": {
+      "real_cm": 11,
+      "form": "螺栓螺母"
+    },
+    "gar_brake_disc": {
+      "real_cm": 21,
+      "form": "金属刹车盘"
+    },
+    "gar_car_battery": {
+      "real_cm": 23,
+      "form": "蓄电池"
+    },
+    "gar_car_wax": {
+      "real_cm": 12,
+      "form": "汽车蜡"
+    },
+    "gar_carabiner": {
+      "real_cm": 12,
+      "form": "金属锁扣"
+    },
+    "gar_coil_spring": {
+      "real_cm": 20,
+      "form": "减震弹簧"
+    },
+    "gar_crowbar": {
+      "real_cm": 21,
+      "form": "撬棍"
+    },
+    "gar_gear": {
+      "real_cm": 15,
+      "form": "金属齿轮"
+    },
+    "gar_headlight": {
+      "real_cm": 14,
+      "form": "车前灯"
+    },
+    "gar_hex_key": {
+      "real_cm": 13,
+      "form": "内六角扳手"
+    },
+    "gar_jack": {
+      "real_cm": 20,
+      "form": "千斤顶"
+    },
+    "gar_jumper_cable": {
+      "real_cm": 20,
+      "form": "搭电线"
+    },
+    "gar_license_plate": {
+      "real_cm": 16,
+      "form": "复古车牌"
+    },
+    "gar_metal_chain": {
+      "real_cm": 18,
+      "form": "金属铁链"
+    },
+    "gar_metal_file": {
+      "real_cm": 16,
+      "form": "钢锉刀"
+    },
+    "gar_motor_oil": {
+      "real_cm": 25,
+      "form": "机油桶"
+    },
+    "gar_muffler": {
+      "real_cm": 48,
+      "form": "金属排气管"
+    },
+    "gar_oil_can": {
+      "real_cm": 15,
+      "form": "机油壶"
+    },
+    "gar_padlock": {
+      "real_cm": 13,
+      "form": "黄铜挂锁"
+    },
+    "gar_paint_roller": {
+      "real_cm": 19,
+      "form": "滚筒刷"
+    },
+    "gar_piston": {
+      "real_cm": 17,
+      "form": "发动机活塞"
+    },
+    "gar_pliers": {
+      "real_cm": 15,
+      "form": "老虎钳"
+    },
+    "gar_socket_wrench": {
+      "real_cm": 16,
+      "form": "棘轮扳手"
+    },
+    "gar_spark_plug": {
+      "real_cm": 10,
+      "form": "火花塞"
+    },
+    "gar_sponge": {
+      "real_cm": 13,
+      "form": "洗车海绵"
+    },
+    "gar_spray_paint": {
+      "real_cm": 18,
+      "form": "喷漆罐"
+    },
+    "gar_squeegee": {
+      "real_cm": 15,
+      "form": "刮水板"
+    },
+    "gar_steering_wheel": {
+      "real_cm": 26,
+      "form": "方向盘"
+    },
+    "gar_tape_measure": {
+      "real_cm": 10,
+      "form": "卷尺"
+    },
+    "gar_tire": {
+      "real_cm": 50,
+      "form": "汽车轮胎"
+    },
+    "gar_torque_wrench": {
+      "real_cm": 19,
+      "form": "扭矩扳手"
+    },
+    "gar_wash_bucket": {
+      "real_cm": 25,
+      "form": "泡泡洗车桶"
+    },
+    "gar_wire_cutter": {
+      "real_cm": 18,
+      "form": "断线钳"
+    },
+    "garden_shears": {
+      "real_cm": 14,
+      "form": "修枝剪"
+    },
+    "garden_trowel": {
+      "real_cm": 16,
+      "form": "小园艺铲"
+    },
+    "guitar": {
+      "real_cm": 70,
+      "form": "木吉他"
+    },
+    "guitar_dark": {
+      "real_cm": 70,
+      "form": "深色吉他"
+    },
+    "hanger_dark": {
+      "real_cm": 24,
+      "form": "深衣架"
+    },
+    "hanger_wood": {
+      "real_cm": 24,
+      "form": "木衣架"
+    },
+    "hat_bucket_blue": {
+      "real_cm": 20,
+      "form": "渔夫帽"
+    },
+    "hat_cap": {
+      "real_cm": 21,
+      "form": "鸭舌帽"
+    },
+    "hat_green": {
+      "real_cm": 20,
+      "form": "渔夫帽"
+    },
+    "inst_tambourine": {
+      "real_cm": 18,
+      "form": "铃鼓"
+    },
+    "inst_ukulele": {
+      "real_cm": 31,
+      "form": "尤克里里"
+    },
+    "keys": {
+      "real_cm": 11,
+      "form": "钥匙"
+    },
+    "kg_apple": {
+      "real_cm": 11,
+      "form": "苹果"
+    },
+    "kg_apron": {
+      "real_cm": 28,
+      "form": "围裙"
+    },
+    "kg_bag_bear": {
+      "real_cm": 28,
+      "form": "小熊书包"
+    },
+    "kg_bag_dino": {
+      "real_cm": 29,
+      "form": "恐龙书包"
+    },
+    "kg_banana": {
+      "real_cm": 15,
+      "form": "香蕉"
+    },
+    "kg_beachball": {
+      "real_cm": 25,
+      "form": "沙滩彩球"
+    },
+    "kg_block_color": {
+      "real_cm": 19,
+      "form": "拼插积木"
+    },
+    "kg_block_tower": {
+      "real_cm": 34,
+      "form": "积木塔"
+    },
+    "kg_block_wood": {
+      "real_cm": 19,
+      "form": "字母木块"
+    },
+    "kg_book_dino": {
+      "real_cm": 20,
+      "form": "恐龙绘本"
+    },
+    "kg_book_star": {
+      "real_cm": 20,
+      "form": "星空绘本"
+    },
+    "kg_boots": {
+      "real_cm": 21,
+      "form": "小雨靴"
+    },
+    "kg_castanets": {
+      "real_cm": 15,
+      "form": "响板"
+    },
+    "kg_cup_sippy": {
+      "real_cm": 14,
+      "form": "学饮杯"
+    },
+    "kg_cup_straw": {
+      "real_cm": 18,
+      "form": "吸管杯"
+    },
+    "kg_glue_stick": {
+      "real_cm": 15,
+      "form": "胶水棒"
+    },
+    "kg_hand_drum": {
+      "real_cm": 23,
+      "form": "小手鼓"
+    },
+    "kg_hula_hoop": {
+      "real_cm": 29,
+      "form": "呼啦圈"
+    },
+    "kg_lunch_tray": {
+      "real_cm": 22,
+      "form": "分格餐盘"
+    },
+    "kg_maracas": {
+      "real_cm": 15,
+      "form": "沙锤"
+    },
+    "kg_milk_box": {
+      "real_cm": 16,
+      "form": "盒装牛奶"
+    },
+    "kg_orange": {
+      "real_cm": 11,
+      "form": "橘子"
+    },
+    "kg_pillow_star": {
+      "real_cm": 29,
+      "form": "星星抱枕"
+    },
+    "kg_pinwheel": {
+      "real_cm": 30,
+      "form": "小风车"
+    },
+    "kg_plush_bunny": {
+      "real_cm": 25,
+      "form": "毛绒兔"
+    },
+    "kg_recorder": {
+      "real_cm": 20,
+      "form": "竖笛"
+    },
+    "kg_sand_bucket": {
+      "real_cm": 23,
+      "form": "沙桶"
+    },
+    "kg_sandwich": {
+      "real_cm": 14,
+      "form": "三明治"
+    },
+    "kg_scissors": {
+      "real_cm": 16,
+      "form": "儿童剪刀"
+    },
+    "kg_shovel": {
+      "real_cm": 19,
+      "form": "小铲子"
+    },
+    "kg_sneakers": {
+      "real_cm": 19,
+      "form": "帆布运动鞋"
+    },
+    "kg_soccer": {
+      "real_cm": 22,
+      "form": "小足球"
+    },
+    "kg_spoon_fork": {
+      "real_cm": 18,
+      "form": "勺叉"
+    },
+    "kg_sticker_book": {
+      "real_cm": 20,
+      "form": "贴纸本"
+    },
+    "kg_strawberry": {
+      "real_cm": 11,
+      "form": "草莓"
+    },
+    "kg_triangle": {
+      "real_cm": 20,
+      "form": "三角铁"
+    },
+    "kg_xylophone": {
+      "real_cm": 23,
+      "form": "木琴"
+    },
+    "kit_bowl": {
+      "real_cm": 16,
+      "form": "陶瓷汤碗"
+    },
+    "kit_salt_shaker": {
+      "real_cm": 15,
+      "form": "调料罐"
+    },
+    "kit_spatula": {
+      "real_cm": 19,
+      "form": "木锅铲"
+    },
+    "kit_toast": {
+      "real_cm": 13,
+      "form": "黄油吐司"
+    },
+    "l6_chair_jacket": {
+      "real_cm": 34,
+      "form": "牛仔外套"
+    },
+    "l6_rack_backpack": {
+      "real_cm": 38,
+      "form": "登山包"
+    },
+    "l6_rack_hat": {
+      "real_cm": 21,
+      "form": "绿渔夫帽"
+    },
+    "l6_rack_mug": {
+      "real_cm": 13,
+      "form": "马克杯"
+    },
+    "l6_rack_pan": {
+      "real_cm": 26,
+      "form": "平底煎锅"
+    },
+    "l6_rope_hat": {
+      "real_cm": 22,
+      "form": "草帽"
+    },
+    "l6_rope_kettle": {
+      "real_cm": 23,
+      "form": "露营水壶"
+    },
+    "l6_rope_lantern": {
+      "real_cm": 27,
+      "form": "露营灯"
+    },
+    "l6_rope_mug": {
+      "real_cm": 13,
+      "form": "马克杯"
+    },
+    "l6_rope_thermos": {
+      "real_cm": 22,
+      "form": "红热水瓶"
+    },
+    "lounge_draped_sweater": {
+      "real_cm": 30,
+      "form": "条纹毛衣"
+    },
+    "mag_2": {
+      "real_cm": 24,
+      "form": "机械杂志"
+    },
+    "mag_4": {
+      "real_cm": 24,
+      "form": "露营杂志"
+    },
+    "mkt_belt": {
+      "real_cm": 17,
+      "form": "复古皮带"
+    },
+    "mkt_letter": {
+      "real_cm": 16,
+      "form": "火漆信件"
+    },
+    "mkt_letter_open": {
+      "real_cm": 20,
+      "form": "火漆信件"
+    },
+    "mkt_package": {
+      "real_cm": 33,
+      "form": "麻绳邮包"
+    },
+    "mkt_package_flat": {
+      "real_cm": 30,
+      "form": "麻绳邮包"
+    },
+    "mkt_record": {
+      "real_cm": 21,
+      "form": "黑胶唱片"
+    },
+    "mkt_record_sleeve": {
+      "real_cm": 25,
+      "form": "黑胶唱片"
+    },
+    "mkt_sneakers_retro": {
+      "real_cm": 21,
+      "form": "帆布运动鞋"
+    },
+    "ny_candy": {
+      "real_cm": 19,
+      "form": "年味糖果盒"
+    },
+    "ny_chopsticks": {
+      "real_cm": 16,
+      "form": "红漆筷子"
+    },
+    "ny_dumpling": {
+      "real_cm": 16,
+      "form": "热饺子盘"
+    },
+    "ny_fan": {
+      "real_cm": 19,
+      "form": "红金折扇"
+    },
+    "ny_firecracker": {
+      "real_cm": 22,
+      "form": "红鞭炮串"
+    },
+    "ny_kite": {
+      "real_cm": 40,
+      "form": "彩绘纸风筝"
+    },
+    "ny_knot": {
+      "real_cm": 22,
+      "form": "中国结"
+    },
+    "ny_koi": {
+      "real_cm": 26,
+      "form": "红锦鲤灯"
+    },
+    "ny_mask": {
+      "real_cm": 24,
+      "form": "醒狮面具"
+    },
+    "ny_noodles": {
+      "real_cm": 18,
+      "form": "热汤面碗"
+    },
+    "ny_rattle": {
+      "real_cm": 16,
+      "form": "拨浪鼓"
+    },
+    "ny_red_envelope": {
+      "real_cm": 11,
+      "form": "压岁红包"
+    },
+    "ny_steamer": {
+      "real_cm": 26,
+      "form": "双层竹蒸笼"
+    },
+    "ny_tanghulu": {
+      "real_cm": 15,
+      "form": "冰糖葫芦"
+    },
+    "ny_umbrella": {
+      "real_cm": 40,
+      "form": "桃花油纸伞"
+    },
+    "park_balloon": {
+      "real_cm": 28,
+      "form": "爱心气球"
+    },
+    "park_bubble_bottle": {
+      "real_cm": 17,
+      "form": "星星泡泡瓶"
+    },
+    "park_camera": {
+      "real_cm": 17,
+      "form": "拍立得相机"
+    },
+    "park_carousel_horse": {
+      "real_cm": 22,
+      "form": "旋转木马摆件"
+    },
+    "park_corndog": {
+      "real_cm": 15,
+      "form": "玉米热狗棒"
+    },
+    "park_headband": {
+      "real_cm": 17,
+      "form": "熊耳发箍"
+    },
+    "park_pin_badge": {
+      "real_cm": 12,
+      "form": "摩天轮徽章"
+    },
+    "park_plush_unicorn": {
+      "real_cm": 26,
+      "form": "独角兽玩偶"
+    },
+    "park_popcorn": {
+      "real_cm": 18,
+      "form": "爆米花"
+    },
+    "park_pretzel": {
+      "real_cm": 13,
+      "form": "椒盐卷饼"
+    },
+    "park_ring_toss": {
+      "real_cm": 17,
+      "form": "嘉年华套圈"
+    },
+    "park_rubber_duck": {
+      "real_cm": 14,
+      "form": "嘉年华小黄鸭"
+    },
+    "park_snow_globe": {
+      "real_cm": 18,
+      "form": "摩天轮水晶球"
+    },
+    "park_soda_cup": {
+      "real_cm": 16,
+      "form": "游园汽水杯"
+    },
+    "park_ticket": {
+      "real_cm": 11,
+      "form": "游园门票"
+    },
+    "pc_ssd": {
+      "real_cm": 11,
+      "form": "移动硬盘"
+    },
+    "pc_webcam": {
+      "real_cm": 12,
+      "form": "摄像头"
+    },
+    "phone": {
+      "real_cm": 15,
+      "form": "手机"
+    },
+    "plush_bear": {
+      "real_cm": 34,
+      "form": "泰迪熊"
+    },
+    "plush_bear_honey": {
+      "real_cm": 28,
+      "form": "泰迪熊"
+    },
+    "plush_bunny": {
+      "real_cm": 38,
+      "form": "小白兔玩偶"
+    },
+    "rv_cooler": {
+      "real_cm": 34,
+      "form": "便携保温箱"
+    },
+    "rv_duct_tape": {
+      "real_cm": 14,
+      "form": "强力胶带"
+    },
+    "rv_flashlight": {
+      "real_cm": 14,
+      "form": "手电筒"
+    },
+    "rv_screwdriver": {
+      "real_cm": 19,
+      "form": "螺丝刀"
+    },
+    "shorts": {
+      "real_cm": 30,
+      "form": "牛仔短裤"
+    },
+    "sleeping_bag": {
+      "real_cm": 36,
+      "form": "睡袋"
+    },
+    "snack_1": {
+      "real_cm": 18,
+      "form": "薯片"
+    },
+    "snack_2": {
+      "real_cm": 14,
+      "form": "棒棒糖"
+    },
+    "snack_3": {
+      "real_cm": 18,
+      "form": "爆米花"
+    },
+    "snack_4": {
+      "real_cm": 14,
+      "form": "果汁"
+    },
+    "snack_choco": {
+      "real_cm": 15,
+      "form": "巧克力棒"
+    },
+    "snack_cookie": {
+      "real_cm": 16,
+      "form": "曲奇饼干"
+    },
+    "snack_nuts": {
+      "real_cm": 17,
+      "form": "坚果袋"
+    },
+    "snow_beanie": {
+      "real_cm": 20,
+      "form": "毛线帽"
+    },
+    "snow_boots": {
+      "real_cm": 22,
+      "form": "雪地靴"
+    },
+    "snow_goggles": {
+      "real_cm": 14,
+      "form": "滑雪护目镜"
+    },
+    "snow_vest": {
+      "real_cm": 35,
+      "form": "羽绒马甲"
+    },
+    "snow_vest_mustard": {
+      "real_cm": 35,
+      "form": "羽绒马甲"
+    },
+    "sock": {
+      "real_cm": 15,
+      "form": "条纹棉袜"
+    },
+    "soda": {
+      "real_cm": 13,
+      "form": "绿易拉罐"
+    },
+    "soda_can": {
+      "real_cm": 13,
+      "form": "易拉罐"
+    },
+    "sofa_draped_pants": {
+      "real_cm": 60,
+      "form": "牛仔长裤"
+    },
+    "sport_racket": {
+      "real_cm": 22,
+      "form": "羽毛球拍"
+    },
+    "sport_rope": {
+      "real_cm": 19,
+      "form": "跳绳"
+    },
+    "thermos": {
+      "real_cm": 19,
+      "form": "保温热水瓶"
+    },
+    "top": {
+      "real_cm": 34,
+      "form": "橙短袖"
+    },
+    "toy_blindbox_xl": {
+      "real_cm": 53,
+      "form": "端盒大盲盒"
+    },
+    "toy_brick_castle_xl": {
+      "real_cm": 49,
+      "form": "城堡积木盒"
+    },
+    "toy_brick_mecha": {
+      "real_cm": 30,
+      "form": "积木机甲"
+    },
+    "toy_car": {
+      "real_cm": 19,
+      "form": "红小车"
+    },
+    "toy_card_deck": {
+      "real_cm": 25,
+      "form": "桌游卡牌"
+    },
+    "toy_cartridge": {
+      "real_cm": 15,
+      "form": "游戏卡带"
+    },
+    "toy_checkered_flag": {
+      "real_cm": 27,
+      "form": "格子旗"
+    },
+    "toy_chess_piece": {
+      "real_cm": 23,
+      "form": "国际象棋"
+    },
+    "toy_chessboard_xl": {
+      "real_cm": 40,
+      "form": "折叠棋盘"
+    },
+    "toy_dice_set": {
+      "real_cm": 11,
+      "form": "多面骰子"
+    },
+    "toy_dino_lying": {
+      "real_cm": 23,
+      "form": "趴卧小恐龙"
+    },
+    "toy_dino_stand": {
+      "real_cm": 28,
+      "form": "毛绒小恐龙"
+    },
+    "toy_dollhouse_xl": {
+      "real_cm": 47,
+      "form": "木质玩偶屋"
+    },
+    "toy_domino": {
+      "real_cm": 18,
+      "form": "多米诺牌"
+    },
+    "toy_figure_lying": {
+      "real_cm": 27,
+      "form": "躺卧奶黄偶"
+    },
+    "toy_figure_stand": {
+      "real_cm": 28,
+      "form": "奶黄宇航员"
+    },
+    "toy_gacha": {
+      "real_cm": 15,
+      "form": "粉色扭蛋球"
+    },
+    "toy_gameboy": {
+      "real_cm": 17,
+      "form": "粉色像素机"
+    },
+    "toy_gamepad": {
+      "real_cm": 18,
+      "form": "无线手柄"
+    },
+    "toy_giftbox_open": {
+      "real_cm": 36,
+      "form": "敞开大礼盒"
+    },
+    "toy_jack_box": {
+      "real_cm": 22,
+      "form": "小丑惊喜盒"
+    },
+    "toy_joystick": {
+      "real_cm": 23,
+      "form": "街机摇杆"
+    },
+    "toy_kaleidoscope": {
+      "real_cm": 18,
+      "form": "彩色万花筒"
+    },
+    "toy_matryoshka": {
+      "real_cm": 24,
+      "form": "俄罗斯套娃"
+    },
+    "toy_plane": {
+      "real_cm": 20,
+      "form": "蓝飞机"
+    },
+    "toy_race_trophy": {
+      "real_cm": 30,
+      "form": "冠军奖杯"
+    },
+    "toy_rc_car_xl": {
+      "real_cm": 42,
+      "form": "蓝色赛车"
+    },
+    "toy_rc_controller": {
+      "real_cm": 29,
+      "form": "赛车遥控器"
+    },
+    "toy_robot_lying": {
+      "real_cm": 21,
+      "form": "躺倒机器人"
+    },
+    "toy_robot_stand": {
+      "real_cm": 30,
+      "form": "红色机器人"
+    },
+    "toy_rocking_horse_xl": {
+      "real_cm": 38,
+      "form": "彩绘摇摇马"
+    },
+    "toy_rubik": {
+      "real_cm": 18,
+      "form": "三阶魔方"
+    },
+    "toy_slinky": {
+      "real_cm": 19,
+      "form": "彩虹弹簧圈"
+    },
+    "toy_spin_top": {
+      "real_cm": 17,
+      "form": "彩虹陀螺"
+    },
+    "toy_tamagotchi": {
+      "real_cm": 17,
+      "form": "电子宠物蛋"
+    },
+    "toy_train_xl": {
+      "real_cm": 42,
+      "form": "木质小火车"
+    },
+    "toy_truck": {
+      "real_cm": 21,
+      "form": "工程车"
+    },
+    "toy_vr_headset": {
+      "real_cm": 22,
+      "form": "VR头显"
+    },
+    "toy_windup_mouse": {
+      "real_cm": 16,
+      "form": "发条小老鼠"
+    },
+    "toy_yoyo": {
+      "real_cm": 15,
+      "form": "复古悠悠球"
+    },
+    "watering_can": {
+      "real_cm": 24,
+      "form": "洒水壶"
+    },
+    "win_earmuffs": {
+      "real_cm": 16,
+      "form": "毛绒耳罩"
+    },
+    "win_hot_cocoa": {
+      "real_cm": 13,
+      "form": "热可可杯"
+    },
+    "win_ice_skates": {
+      "real_cm": 27,
+      "form": "溜冰鞋"
+    },
+    "win_mittens": {
+      "real_cm": 18,
+      "form": "棉手套"
+    },
+    "win_pinecone": {
+      "real_cm": 12,
+      "form": "大松果"
+    },
+    "win_snowboard": {
+      "real_cm": 55,
+      "form": "滑雪板"
+    },
+    "win_snowman": {
+      "real_cm": 45,
+      "form": "大号雪人摆件"
+    },
+    "win_wreath": {
+      "real_cm": 25,
+      "form": "松枝花环"
+    },
+    "wp_aloe_gel": {
+      "real_cm": 15,
+      "form": "芦荟胶"
+    },
+    "wp_arm_floaties": {
+      "real_cm": 17,
+      "form": "充气臂圈"
+    },
+    "wp_coconut_drink": {
+      "real_cm": 15,
+      "form": "鲜椰子水"
+    },
+    "wp_dry_bag": {
+      "real_cm": 25,
+      "form": "防水袋"
+    },
+    "wp_flamingo_float": {
+      "real_cm": 51,
+      "form": "火烈鸟浮圈"
+    },
+    "wp_float_mattress": {
+      "real_cm": 48,
+      "form": "彩虹浮床"
+    },
+    "wp_kickboard": {
+      "real_cm": 34,
+      "form": "游泳浮板"
+    },
+    "wp_life_vest": {
+      "real_cm": 38,
+      "form": "救生衣"
+    },
+    "wp_pineapple_juice": {
+      "real_cm": 16,
+      "form": "菠萝特饮"
+    },
+    "wp_pool_noodle": {
+      "real_cm": 35,
+      "form": "浮力棒"
+    },
+    "wp_popsicle": {
+      "real_cm": 13,
+      "form": "西瓜冰棒"
+    },
+    "wp_ring_duck": {
+      "real_cm": 46,
+      "form": "小黄鸭泳圈"
+    },
+    "wp_ring_pineapple": {
+      "real_cm": 50,
+      "form": "菠萝泳圈"
+    },
+    "wp_ring_shark": {
+      "real_cm": 45,
+      "form": "小鲨鱼泳圈"
+    },
+    "wp_ring_stripe": {
+      "real_cm": 46,
+      "form": "条纹泳圈"
+    },
+    "wp_ring_unicorn": {
+      "real_cm": 44,
+      "form": "独角兽浮圈"
+    },
+    "wp_ring_watermelon": {
+      "real_cm": 46,
+      "form": "西瓜泳圈"
+    },
+    "wp_shaved_ice": {
+      "real_cm": 14,
+      "form": "彩虹刨冰"
+    },
+    "wp_snorkel": {
+      "real_cm": 22,
+      "form": "呼吸管"
+    },
+    "wp_sunscreen": {
+      "real_cm": 13,
+      "form": "防晒霜"
+    },
+    "wp_swim_cap": {
+      "real_cm": 16,
+      "form": "泳帽"
+    },
+    "wp_swim_fins": {
+      "real_cm": 24,
+      "form": "脚蹼"
+    },
+    "wp_swim_goggles": {
+      "real_cm": 14,
+      "form": "泳镜"
+    },
+    "wp_swim_ring": {
+      "real_cm": 46,
+      "form": "甜甜圈泳圈"
+    },
+    "wp_water_gun": {
+      "real_cm": 17,
+      "form": "滋水枪"
+    },
+    "wp_water_gun_lime": {
+      "real_cm": 17,
+      "form": "滋水枪"
+    },
+    "draped_edge_pants_clean": {
+      "real_cm": 54,
+      "form": "搭挂牛仔长裤",
       "recalibrated": true
     }
   }

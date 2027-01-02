@@ -1465,7 +1465,7 @@ try outData.write(to: URL(fileURLWithPath: outPath))
             # 8B: Small tall drinks/cones must never exceed 3.2% width on wide levels
             if is_wide and any(img_k.startswith(p) for p in SMALL_TALL_PREFIXES) and w_pct > 3.2:
                 tall_errors.append(f"L{lid}:{it['id']}({img_k} w={w_pct}%>3.2%)")
-            # 8A: Bounding-box frame overflow check (strict for L16+ wide levels; warn for legacy)
+            # 8A: Bounding-box frame overflow check (including 90° draped_edge_* items via EDGE_ANCHORS)
             if is_wide and it.get("hookX") is None and it.get("edgeX") is None:
                 rel = assets_src.get(img_k, "")
                 dims = get_img_dims(rel)
@@ -1476,6 +1476,26 @@ try outData.write(to: URL(fileURLWithPath: outPath))
                     x = float(it["x"]); y = float(it["y"])
                     if x - half_w < -0.5 or x + half_w > 100.5 or y - half_h < -0.5 or y + half_h > 100.5:
                         bound_errors.append(f"L{lid}:{it['id']}({img_k} @ {x},{y})")
+            elif is_wide and it.get("edgeX") is not None and it.get("edgeY") is not None:
+                rel = assets_src.get(img_k, "")
+                dims = get_img_dims(rel)
+                if dims:
+                    pw, ph = dims
+                    tr_e = ig.resolve_item_transform(it, pw, ph, bw, bh, hang_anchors=_hang_anch, edge_anchors=_edge_anch)
+                    _im_e = _PilImage.open(os.path.join(ROOT_DIR, rel.split("?")[0])).convert("RGBA")
+                    _bb_e = _im_e.getbbox() or (0, 0, pw, ph)
+                    lf_e, rf_e = _bb_e[0] / float(pw), _bb_e[2] / float(pw)
+                    tf_e, bf_e = _bb_e[1] / float(ph), _bb_e[3] / float(ph)
+                    if tr_e["eff_flip"]:
+                        lf_e, rf_e = 1.0 - rf_e, 1.0 - lf_e
+                    ew_p = tr_e["w_pct"]
+                    eh_p = tr_e["h_pct"] * tr_e["sy"]
+                    elx = tr_e["cx_pct"] + ew_p * (lf_e - 0.5)
+                    erx = tr_e["cx_pct"] + ew_p * (rf_e - 0.5)
+                    ety = tr_e["cy_pct"] + eh_p * (tf_e - 0.5)
+                    eby = tr_e["cy_pct"] + eh_p * (bf_e - 0.5)
+                    if elx < 0.0 or erx > 100.0 or ety < 0.0 or eby > 100.0:
+                        bound_errors.append(f"L{lid}:{it['id']}({img_k} edge={it['edgeX']},{it['edgeY']} bot={eby:.1f})")
 
     if bound_errors:
         errors.append(f"Gate 8 · 物品外接框超出底图边界: {bound_errors[:8]}")
@@ -1707,12 +1727,12 @@ try outData.write(to: URL(fileURLWithPath: outPath))
     if _phys_retire_err:
         errors.append(f"Gate 8C-Phys · 新主题违规复用已淘汰比例失调老图 ({len(_phys_retire_err)}处): {', '.join(_phys_retire_err[:8])}")
     if _phys_inv_err:
-        errors.append(f"Gate 8C-Phys · 同关存在真实物理大小倒挂 (A>=1.35x B 但画面A<=B, {len(_phys_inv_err)}处): {', '.join(_phys_inv_err[:8])}")
+        errors.append(f"Gate 8C-Phys · 同关存在真实物理大小倒挂或常识层级违规 (A>=1.35x B 倒挂 / commonsense_pairs 违例, {len(_phys_inv_err)}处): {', '.join(_phys_inv_err[:8])}")
     if _phys_curve_err:
         errors.append(f"Gate 8C-Phys · 渲染尺寸偏离物理曲线 (10*cm^0.70, {len(_phys_curve_err)}处): {', '.join(_phys_curve_err[:8])}")
     if not (_phys_miss_err or _phys_retire_err or _phys_inv_err or _phys_curve_err):
         if any(lid >= 67 for lid in check_ids):
-            print("[PASS] Gate 8C-Phys · 真实物理尺度(cm)曲线贴合与零大小倒挂校验通过")
+            print("[PASS] Gate 8C-Phys · 真实物理尺度(cm)曲线贴合、常识大小不等式与零大小倒挂校验通过")
 
     # 8D: Anti-Micro-Overlap Guard (reuses shared 18×18 pixel mask cache from Gate 4)
     micro_ov_errors = []
@@ -1909,7 +1929,7 @@ try outData.write(to: URL(fileURLWithPath: outPath))
                 bad_cnt = 0
                 c_counts = Counter()
                 for it in lvl["items"]:
-                    ok_pos, reason, _ = sg.check_item_pos(it, cfg, fp_map, bw, bh, container_counts=c_counts, hang_anchors=_hang_anch)
+                    ok_pos, reason, _ = sg.check_item_pos(it, cfg, fp_map, bw, bh, container_counts=c_counts, hang_anchors=_hang_anch, edge_anchors=_edge_anch)
                     if ok_pos:
                         c_counts[reason] += 1
                         ik_cur = it["img"]
@@ -2053,6 +2073,19 @@ try outData.write(to: URL(fileURLWithPath: outPath))
         errors.append(f"Gate 7E · 新主题自然散落角度或镜像多样性不足: {', '.join(g7e_err[:8])}")
     else:
         print("[PASS] Gate 7E · 新主题自然散落角度与镜像多样性校验通过")
+
+    # Gate 7F: Readable-text sprites must never use flipX: true (prevents backwards text like "enizagaM")
+    NO_FLIP_TEXT_SPRITES = {"mag_1", "mag_2", "mag_3", "mag_4"}
+    g7f_err = []
+    for lid in check_ids:
+        lv = levels[str(lid)]
+        for it in lv["items"]:
+            if it.get("flipX") and it["img"] in NO_FLIP_TEXT_SPRITES:
+                g7f_err.append(f"L{lid}:{it['id']}({it['img']})")
+    if g7f_err:
+        errors.append(f"Gate 7F · 含可读文字贴图禁用 flipX 镜像防文字反写 ({len(g7f_err)}处): {', '.join(g7f_err[:12])}")
+    else:
+        print("[PASS] Gate 7F · 含可读文字贴图零 flipX 镜像倒字校验通过")
 
     # Summary
     print("\n" + "=" * 68)

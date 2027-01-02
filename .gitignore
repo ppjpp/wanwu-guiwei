@@ -12,3 +12,8 @@ hammock_crop_empty.png
 image01.jpeg
 image02.jpeg
 outline_before_after.png
+raw_assets/
+archive/*.png
+archive/*.jpeg
+archive/*.md
+archive/*原型*.html

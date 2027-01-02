@@ -164,6 +164,117 @@ def point_in_shape(x, y, shape):
     return False
 
 
+SHELF_EXACT_KW = (
+    "shelf", "rack", "cubby", "pantry", "alcove", "ledge", "tier",
+    "bookcase", "bookshelf", "locker", "upper_c", "lower_c", "cab_t",
+    "cabinet_mid", "cabinet_bot", "glass_case_mid", "display_mid",
+    "display_bot", "case_mid", "case_bot", "shelf_t", "wall_unit",
+)
+
+
+def is_shelf_surface(s):
+    nl = str(s.get("name", "")).lower()
+    if s.get("type", "poly") != "poly":
+        return False
+    if s.get("max_h_pct") is not None:
+        if any(k in nl for k in ("counter", "island", "table", "bench", "desk", "bed", "sofa", "couch", "podium", "glass_case_top", "agv_")):
+            return False
+        return True
+    if any(k in nl for k in ("cabinet_top", "nightstand_top", "cubby_top", "shelf_top", "rack_top", "closet_alcove_floor", "window_shelf")):
+        return False
+    return any(k in nl for k in SHELF_EXACT_KW)
+
+
+def is_top_shelf_surface(s):
+    nl = str(s.get("name", "")).lower()
+    if s.get("type", "poly") != "poly" or is_shelf_surface(s):
+        return False
+    return any(k in nl for k in ("shelf_top", "rack_top", "cubby_top", "cabinet_top"))
+
+
+def shelf_front_back_x_bounds(s):
+    """For a 4-pt quad shelf, return (fx_min, fx_max, bx_min, bx_max) from the 2 longest edges (front=larger mid_y)."""
+    pts = s.get("pts", [])
+    if len(pts) != 4:
+        return None
+    edges = []
+    for i in range(4):
+        p1, p2 = pts[i], pts[(i + 1) % 4]
+        edges.append((math.hypot(p1[0] - p2[0], p1[1] - p2[1]), p1, p2))
+    edges.sort(key=lambda e: -e[0])
+    e1, e2 = edges[0], edges[1]
+    m1y = 0.5 * (e1[1][1] + e1[2][1])
+    m2y = 0.5 * (e2[1][1] + e2[2][1])
+    front, back = (e1, e2) if m1y >= m2y else (e2, e1)
+    return (
+        min(front[1][0], front[2][0]), max(front[1][0], front[2][0]),
+        min(back[1][0], back[2][0]), max(back[1][0], back[2][0]),
+    )
+
+
+def has_upper_shelf_above(s, cfg):
+    pts = s.get("pts", [])
+    if not pts:
+        return False
+    mx = sum(p[0] for p in pts) / len(pts)
+    return find_upper_shelf_ceiling_y(s, cfg, mx) is not None
+
+
+def poly_y_range_at_x(pts, x):
+    """Return (y_min, y_max) where vertical line X=x intersects polygon edges."""
+    ys = []
+    n = len(pts)
+    for i in range(n):
+        x1, y1 = pts[i]
+        x2, y2 = pts[(i + 1) % n]
+        if (x1 <= x <= x2) or (x2 <= x <= x1):
+            if abs(x2 - x1) < 1e-9:
+                ys.extend([y1, y2])
+            else:
+                t = (x - x1) / (x2 - x1)
+                if 0.0 <= t <= 1.0:
+                    ys.append(y1 + t * (y2 - y1))
+    if not ys:
+        return None
+    return min(ys), max(ys)
+
+
+def find_upper_shelf_ceiling_y(cur_surf, cfg, x):
+    """If another elevated poly sits directly above cur_surf at X=x (within 2..26% vertically), return its bottom y."""
+    yr_cur = poly_y_range_at_x(cur_surf.get("pts", []), x)
+    if not yr_cur:
+        return None
+    best_bot = None
+    best_name = None
+    for other in cfg.get("elevated", []):
+        if other.get("name") == cur_surf.get("name") or other.get("type") != "poly":
+            continue
+        yr_oth = poly_y_range_at_x(other.get("pts", []), x)
+        if not yr_oth:
+            continue
+        if yr_oth[1] < yr_cur[0] - 2.0 and (yr_cur[0] - yr_oth[1]) < 26.0:
+            if best_bot is None or yr_oth[1] > best_bot:
+                best_bot = yr_oth[1]
+                best_name = other.get("name")
+    return (best_bot, best_name) if best_bot is not None else None
+
+
+def shelf_plank_metrics(s):
+    """Compute (x_min, x_max, span_x, depth_y, plank_len) for a polygonal shelf."""
+    pts = s.get("pts", [])
+    if len(pts) < 3:
+        return 0.0, 0.0, 0.0, 0.0, 0.0
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    x_min, x_max = min(xs), max(xs)
+    span_x = x_max - x_min
+    span_y = max(ys) - min(ys)
+    area = 0.5 * abs(sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts))))
+    depth_y = area / max(0.1, span_x)
+    plank_len = math.hypot(span_x, max(0.0, span_y - depth_y))
+    return x_min, x_max, span_x, depth_y, plank_len
+
+
 def is_special_layered(it, cfg):
     sp = it["img"]
     return (
@@ -193,24 +304,41 @@ load_hang_anchors = ig.load_hang_anchors
 load_edge_anchors = ig.load_edge_anchors
 
 
-def compute_footprint(it, fp_map, bg_w, bg_h, x=None, y=None, hang_anchors=None):
+def _dist_to_poly_boundary(px, py, pts):
+    best = 1e9
+    n = len(pts)
+    for i in range(n):
+        x1, y1 = pts[i]
+        x2, y2 = pts[(i + 1) % n]
+        dx, dy = x2 - x1, y2 - y1
+        l2 = dx * dx + dy * dy
+        t = 0.0 if l2 < 1e-12 else max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / l2))
+        d = math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+        if d < best:
+            best = d
+    return best
+
+
+def compute_footprint(it, fp_map, bg_w, bg_h, x=None, y=None, hang_anchors=None, edge_anchors=None):
     m = fp_map[it["img"]]
     w_pct = it["w"]
     is_hung = (x is None and y is None and it.get("hookX") is not None and it.get("hookY") is not None)
-    if is_hung:
-        tr = ig.resolve_item_transform(it, m["w_px"], m["h_px"], bg_w, bg_h, hang_anchors=hang_anchors)
+    is_edge = (x is None and y is None and it.get("edgeX") is not None and it.get("edgeY") is not None)
+    if is_hung or is_edge:
+        tr = ig.resolve_item_transform(it, m["w_px"], m["h_px"], bg_w, bg_h, hang_anchors=hang_anchors, edge_anchors=edge_anchors)
         h_pct = tr["h_pct"] * tr["sy"]
         x, y = tr["cx_pct"], tr["cy_pct"]
+        eff_flip = bool(tr["eff_flip"])
     else:
         h_pct = w_pct * (m["h_px"] / m["w_px"]) * (bg_w / bg_h)
         x = it["x"] if x is None else x
         y = it["y"] if y is None else y
+        eff_flip = bool(it.get("flipX"))
     fl, fr = m["foot_left_frac"], m["foot_right_frac"]
     lf, rf = m["left_frac"], m["right_frac"]
-    if it.get("flipX"):
+    if eff_flip:
         fl, fr = 1.0 - fr, 1.0 - fl
-        if is_hung:
-            lf, rf = 1.0 - rf, 1.0 - lf
+        lf, rf = 1.0 - rf, 1.0 - lf
     foot_y = y + h_pct * (m["bot_frac"] - 0.5)
     foot_l = x + w_pct * (fl - 0.5)
     foot_r = x + w_pct * (fr - 0.5)
@@ -222,14 +350,67 @@ def compute_footprint(it, fp_map, bg_w, bg_h, x=None, y=None, hang_anchors=None)
     return foot_c, foot_y, half_span, top_y, left_x, right_x
 
 
-def _check_wall_barriers(cfg, lx, top_y, rx, fy, scope):
+def compute_rotated_bbox(it, fp_map, bg_w, bg_h, x=None, y=None, hang_anchors=None, min_rot=15.0):
+    """Return rotation-aware (lx, top_y, rx, bot_y, rot_fc) in % coords using 10-point inset envelope."""
+    fc, fy, _, top_y, lx, rx = compute_footprint(it, fp_map, bg_w, bg_h, x, y, hang_anchors=hang_anchors)
+    is_hung = (x is None and y is None and it.get("hookX") is not None and it.get("hookY") is not None)
+    rot_deg = float(it.get("rot", 0) or 0)
+    if is_hung or abs(rot_deg) < min_rot:
+        return lx, top_y, rx, fy, fc
+    m = fp_map[it["img"]]
+    w_pct = it["w"]
+    h_pct = w_pct * (m["h_px"] / m["w_px"]) * (bg_w / bg_h)
+    cx_i = it["x"] if x is None else x
+    cy_i = it["y"] if y is None else y
+    fl, fr = m["foot_left_frac"], m["foot_right_frac"]
+    lf, rf = m["left_frac"], m["right_frac"]
+    tf, bf = m["top_frac"], m["bot_frac"]
+    if it.get("flipX"):
+        fl, fr = 1.0 - fr, 1.0 - fl
+        lf, rf = 1.0 - rf, 1.0 - lf
+    w_px = bg_w * w_pct / 100.0
+    h_px = bg_h * h_pct / 100.0
+    cx_loc = 0.5 * (lf + rf) - 0.5
+    cy_loc = 0.5 * (tf + bf) - 0.5
+    hx = 0.5 * (rf - lf)
+    hy = 0.5 * (bf - tf)
+    env_pts = [
+        (cx_loc, tf - 0.5), (cx_loc, bf - 0.5),
+        (lf - 0.5, cy_loc), (rf - 0.5, cy_loc),
+        (cx_loc - 0.90 * hx, cy_loc - 0.90 * hy),
+        (cx_loc + 0.90 * hx, cy_loc - 0.90 * hy),
+        (cx_loc + 0.90 * hx, cy_loc + 0.90 * hy),
+        (cx_loc - 0.90 * hx, cy_loc + 0.90 * hy),
+        (fl - 0.5, bf - 0.5), (fr - 0.5, bf - 0.5),
+    ]
+    rad = math.radians(rot_deg)
+    ca, sa = math.cos(rad), math.sin(rad)
+    rpts = []
+    for ux, uy in env_pts:
+        px, py = ux * w_px, uy * h_px
+        rpts.append((cx_i + (px * ca - py * sa) / bg_w * 100.0, cy_i + (px * sa + py * ca) / bg_h * 100.0))
+    rlx = min(p[0] for p in rpts)
+    rrx = max(p[0] for p in rpts)
+    rty = min(p[1] for p in rpts)
+    rby = max(p[1] for p in rpts)
+    rot_h = max(0.2, rby - rty)
+    bot_xs = [p[0] for p in rpts if p[1] >= rby - 0.22 * rot_h]
+    rot_fc = 0.5 * (min(bot_xs) + max(bot_xs)) if bot_xs else 0.5 * (rlx + rrx)
+    return rlx, rty, rrx, rby, rot_fc
+
+
+def _check_wall_barriers(cfg, lx, top_y, rx, fy, scope, dense=False):
     barriers = cfg.get("wall_barriers", [])
     if not barriers:
         return None
     bw_x = max(0.2, rx - lx)
     bh_y = max(0.2, fy - top_y)
-    xs = [lx + 0.12 * bw_x, 0.5 * (lx + rx), rx - 0.12 * bw_x]
-    ys = [top_y + 0.08 * bh_y, top_y + 0.50 * bh_y, fy - 0.05 * bh_y]
+    if dense:
+        xs = [lx + f * bw_x for f in (0.12, 0.31, 0.50, 0.69, 0.88)]
+        ys = [top_y + f * bh_y for f in (0.08, 0.29, 0.50, 0.72, 0.94)]
+    else:
+        xs = [lx + 0.12 * bw_x, 0.5 * (lx + rx), rx - 0.12 * bw_x]
+        ys = [top_y + 0.08 * bh_y, top_y + 0.50 * bh_y, fy - 0.05 * bh_y]
     body_pts = [(bx, by) for bx in xs for by in ys]
     for wb in barriers:
         applies = wb.get("applies_to", "floor")
@@ -262,14 +443,23 @@ def _check_hang_bounds(it, cfg, lx, top_y, rx, fy):
     return False, f"HANG_BOUNDS_BREACH({names}:lx={lx:.1f},rx={rx:.1f},fy={fy:.1f})"
 
 
-def check_item_pos(it, cfg, fp_map, bg_w, bg_h, x=None, y=None, is_autofix=False, container_counts=None, hang_anchors=None):
-    fc, fy, hs, top_y, lx, rx = compute_footprint(it, fp_map, bg_w, bg_h, x, y, hang_anchors=hang_anchors)
+def check_item_pos(it, cfg, fp_map, bg_w, bg_h, x=None, y=None, is_autofix=False, container_counts=None, hang_anchors=None, edge_anchors=None, strict_shelf=False):
+    fc, fy, hs, top_y, lx, rx = compute_footprint(it, fp_map, bg_w, bg_h, x, y, hang_anchors=hang_anchors, edge_anchors=edge_anchors)
     ex = is_exempt(it, cfg)
     if ex and x is None and y is None:
         if (ex in ("hang_sprite", "hang_zone") or it.get("hookX") is not None) and cfg.get("hang_bounds"):
             ok_hb, hb_info = _check_hang_bounds(it, cfg, lx, top_y, rx, fy)
             if not ok_hb:
                 return False, hb_info, (fc, fy, hs)
+        if it.get("edgeX") is not None and it.get("edgeY") is not None:
+            if top_y < 0.2 or fy > 99.6 or lx < 0.2 or rx > 99.8:
+                return False, f"EDGE_OUT_OF_BOUNDS(top={top_y:.1f},bot={fy:.1f},lx={lx:.1f},rx={rx:.1f})", (fc, fy, hs)
+            ex_x, ex_y = float(it["edgeX"]), float(it["edgeY"])
+            for s in cfg.get("elevated", []):
+                if s.get("type", "poly") == "poly" and s.get("pts") and point_in_shape(ex_x, ex_y, s):
+                    d_edge = _dist_to_poly_boundary(ex_x, ex_y, s["pts"])
+                    if d_edge > 2.0:
+                        return False, f"EDGE_INSIDE_SURFACE({s['name']}:d={d_edge:.1f}%)", (fc, fy, hs)
         if ex != "hang_zone" and "hookX" not in it:
             wb_hit = _check_wall_barriers(cfg, lx, top_y, rx, fy, scope="draped")
             if wb_hit:
@@ -336,11 +526,79 @@ def check_item_pos(it, cfg, fp_map, bg_w, bg_h, x=None, y=None, is_autofix=False
             if container_counts is not None and max_n is not None and container_counts.get(s["name"], 0) >= max_n:
                 elevated_rejection = f"CONTAINER_OVERFLOW({s['name']}>{max_n})"
                 continue
+            is_sh = is_shelf_surface(s)
+            is_top_sh = is_top_shelf_surface(s)
+            rlx, rty, rrx, rby, rot_fc = compute_rotated_bbox(it, fp_map, bg_w, bg_h, x, y, hang_anchors=hang_anchors, min_rot=15.0)
+            eff_vis_h = (rby - rty) if abs(float(it.get("rot", 0) or 0)) >= 15.0 else vis_h
             max_h = s.get("max_h_pct")
-            if max_h is not None and vis_h > max_h:
-                elevated_rejection = f"SHELF_CEILING_BREACH({s['name']}:{vis_h:.1f}%>{max_h:.1f}%)"
+            if max_h is not None and eff_vis_h > max_h:
+                elevated_rejection = f"SHELF_CEILING_BREACH({s['name']}:{eff_vis_h:.1f}%>{max_h:.1f}%)"
                 continue
-            wb_hit = _check_wall_barriers(cfg, lx, top_y, rx, fy, scope="elevated")
+            if strict_shelf and (is_sh or is_top_sh):
+                # 1. Strict 84% outer foot containment + rotated bottom-lip guard (|rot|>=20°)
+                hs_strict = hs * (0.42 / 0.36)
+                if not (point_in_shape(fc - hs_strict, fy, s) and point_in_shape(fc + hs_strict, fy, s)):
+                    elevated_rejection = f"SHELF_LIP_OVERHANG({s['name']})"
+                    continue
+                if abs(float(it.get("rot", 0) or 0)) >= 20.0 and not point_in_shape(rot_fc, rby, s):
+                    elevated_rejection = f"SHELF_LIP_OVERHANG({s['name']}:rot={it.get('rot',0)}°)"
+                    continue
+                if is_sh:
+                    # 2. True upper-plank anti-pierce check across center + slanted left/right top shoulders
+                    w_span = max(0.2, rrx - rlx)
+                    pierce_hit = None
+                    for probe_x, margin in (
+                        (fc, 0.55),
+                        (rlx + 0.14 * w_span, 0.05),
+                        (rrx - 0.14 * w_span, 0.05),
+                    ):
+                        up_info = find_upper_shelf_ceiling_y(s, cfg, probe_x)
+                        if up_info is not None:
+                            up_bot_y, up_name = up_info
+                            if rty < up_bot_y + margin:
+                                pierce_hit = f"SHELF_PIERCE_UPPER({s['name']}->{up_name}:top={rty:.1f}<{up_bot_y+margin:.1f}@x={probe_x:.1f})"
+                                break
+                    if pierce_hit:
+                        elevated_rejection = pierce_hit
+                        continue
+                    # 3. 2.5D slanted-shelf front-corner-post & side-frame end-triangle guard (auto-derived from front vs back edges)
+                    # Skip any end that already has an explicit elevated wall_barrier so recessed cubbies aren't double-clamped.
+                    if not s.get("open_ends", False) and has_upper_shelf_above(s, cfg):
+                        fb = shelf_front_back_x_bounds(s)
+                        if fb is not None:
+                            fx_min, fx_max, bx_min, bx_max = fb
+                            sy_mid = sum(p[1] for p in s["pts"]) / len(s["pts"])
+                            elev_wbs = [wb for wb in cfg.get("wall_barriers", []) if wb.get("applies_to", "floor") != "floor"]
+                            def _has_wb_near(x_ref):
+                                for wb in elev_wbs:
+                                    bb = _shape_bbox(wb)
+                                    if bb and bb[0] - 2.5 <= x_ref <= bb[2] + 2.5 and bb[1] - 6.0 <= sy_mid <= bb[3] + 6.0:
+                                        return True
+                                return False
+                            has_r_wb = _has_wb_near(fx_max) or _has_wb_near(bx_max)
+                            has_l_wb = _has_wb_near(fx_min) or _has_wb_near(bx_min)
+                            if bx_max - fx_max >= 1.5 and not s.get("open_right", False) and not has_r_wb and rrx > fx_max - 0.35:
+                                elevated_rejection = f"SHELF_FRONT_POST_BREACH({s['name']}:R-post rx={rrx:.1f}>front_x={fx_max-0.35:.1f})"
+                                continue
+                            if bx_min - fx_min >= 1.5 and not s.get("open_left", False) and not has_l_wb and rlx < fx_min + 0.35:
+                                elevated_rejection = f"SHELF_FRONT_POST_BREACH({s['name']}:L-post lx={rlx:.1f}<front_x={fx_min+0.35:.1f})"
+                                continue
+                            if fx_min - bx_min >= 1.5 and not s.get("open_left", False) and not has_l_wb and rlx < fx_min + 0.35:
+                                elevated_rejection = f"SHELF_FRONT_POST_BREACH({s['name']}:L-post lx={rlx:.1f}<front_x={fx_min+0.35:.1f})"
+                                continue
+                            if fx_max - bx_max >= 1.5 and not s.get("open_right", False) and not has_r_wb and rrx > fx_max - 0.35:
+                                elevated_rejection = f"SHELF_FRONT_POST_BREACH({s['name']}:R-post rx={rrx:.1f}>front_x={fx_max-0.35:.1f})"
+                                continue
+                # 4. Full (rotation-aware) visual-body side-wall containment
+                sx_min = min(p[0] for p in s["pts"])
+                sx_max = max(p[0] for p in s["pts"])
+                if rlx < sx_min - 0.75 or rrx > sx_max + 0.75:
+                    elevated_rejection = f"SHELF_SIDE_WALL_BREACH({s['name']}:x=[{rlx:.1f},{rrx:.1f}] vs [{sx_min:.1f},{sx_max:.1f}])"
+                    continue
+            if strict_shelf and (is_sh or is_top_sh):
+                wb_hit = _check_wall_barriers(cfg, rlx, rty, rrx, rby, scope="elevated", dense=True)
+            else:
+                wb_hit = _check_wall_barriers(cfg, lx, top_y, rx, fy, scope="elevated")
             if wb_hit:
                 elevated_rejection = f"WALL_BARRIER({wb_hit})"
                 continue
@@ -618,10 +876,41 @@ def cmd_grid(args):
         print(f"[OK] Generated grid: {j['out_path']}")
 
 
+def audit_floor_upper_intrusions(it, floor_shape, cfg, fp_map, bw, bh, hang_anchors=None, wall_climb_thresh=8.0):
+    """Detect tall floor items whose upper body pierces an elevated table/desk/counter or climbs far above the floor's back baseboard."""
+    rlx, rty, rrx, rby, rot_fc = compute_rotated_bbox(it, fp_map, bw, bh, hang_anchors=hang_anchors, min_rot=15.0)
+    vis_h = max(0.2, rby - rty)
+    table_kw = ("table", "desk", "counter", "island", "bench")
+    upper_probes = [
+        (rot_fc, rty + 0.18 * vis_h),
+        (rot_fc, rty + 0.35 * vis_h),
+        (0.5 * (rlx + rot_fc), rty + 0.25 * vis_h),
+        (0.5 * (rrx + rot_fc), rty + 0.25 * vis_h),
+    ]
+    for s in cfg.get("elevated", []):
+        if s.get("type", "poly") != "poly" or not s.get("pts"):
+            continue
+        if not any(k in s.get("name", "").lower() for k in table_kw):
+            continue
+        yr_s = poly_y_range_at_x(s["pts"], rot_fc)
+        if yr_s and rby > yr_s[1] + 1.0:
+            if any(point_in_shape(px, py, s) for px, py in upper_probes):
+                return f"FLOOR_PIERCES_TABLE({s['name']})"
+    if floor_shape and floor_shape.get("type", "poly") == "poly" and floor_shape.get("pts"):
+        yr_fl = poly_y_range_at_x(floor_shape["pts"], rot_fc)
+        if yr_fl is not None:
+            above = yr_fl[0] - rty
+            if above > wall_climb_thresh:
+                return f"FLOOR_WALL_CLIMB({floor_shape['name']}:above={above:.1f}%>{wall_climb_thresh:.0f}%)"
+    return None
+
+
 def cmd_audit(args):
     html, assets, levels = load_game_data()
     hang_anch = load_hang_anchors(html)
+    edge_anch = load_edge_anchors(html)
     surfaces = load_surfaces()
+    strict_shelf = not getattr(args, "loose_shelf", False)
     lids = [int(k) for k in sorted(surfaces.keys(), key=int)] if args.all_configured else args.levels
     needed = set()
     for lid in lids:
@@ -637,12 +926,17 @@ def cmd_audit(args):
         cfg = surfaces[str(lid)]
         lvl = levels[str(lid)]
         bw, bh = vl.get_image_size(clean_asset_path(assets[lvl["bg"]]))
+        floor_by_name = {s["name"]: s for s in cfg.get("floor", [])}
         fails = []
         container_counts = Counter()
         for it in lvl["items"]:
-            ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts, hang_anchors=hang_anch)
+            ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts, hang_anchors=hang_anch, edge_anchors=edge_anch, strict_shelf=strict_shelf)
             if ok:
                 container_counts[reason] += 1
+                if strict_shelf and reason in floor_by_name:
+                    intr = audit_floor_upper_intrusions(it, floor_by_name[reason], cfg, fp_map, bw, bh, hang_anchors=hang_anch)
+                    if intr:
+                        fails.append((it, intr, fp))
             else:
                 fails.append((it, reason, fp))
         total_fails += len(fails)
@@ -696,6 +990,10 @@ def cmd_audit(args):
                     gap = s_floor_y - o_y
                     if 4.0 < gap < mh - 2.0 and args.verbose:
                         print(f"    [WARN] L{lid} {s['name']} max_h_pct={mh}% > 与上层 {other['name']} 间距({gap:.1f}%)，可能穿透上层隔板")
+        floor_wbs = [wb for wb in cfg.get("wall_barriers", []) if wb.get("applies_to", "floor") == "floor"]
+        table_no_wb = [s["name"] for s in cfg.get("elevated", []) if any(k in s["name"].lower() for k in ("table", "desk", "island")) and not floor_wbs]
+        if args.verbose and table_no_wb:
+            print(f"    [CFG-WARN] L{lid} 独立桌面缺少 floor wall_barriers（地面件易爬桌腿/穿桌边）: {', '.join(table_no_wb)}")
         if args.verbose and empty_elevs:
             print(f"    [INFO] L{lid} 空置可利用台面/格位: {', '.join(empty_elevs)}")
         if args.verbose:
@@ -707,6 +1005,7 @@ def cmd_audit(args):
 def cmd_fix(args):
     html, assets, levels = load_game_data()
     hang_anch = ig.load_hang_anchors(html)
+    edge_anch = ig.load_edge_anchors(html)
     surfaces = load_surfaces()
     needed = set()
     for lid in args.levels:
@@ -728,12 +1027,14 @@ def cmd_fix(args):
         for it in lvl["items"]:
             if is_special_layered(it, cfg):
                 special_pts.append((it["x"], it["y"]))
-            ok, reason, _ = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts, hang_anchors=hang_anch)
+            ok, reason, _ = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts, hang_anchors=hang_anch, edge_anchors=edge_anch)
             if ok:
                 placed.append((it["x"], it["y"]))
                 container_counts[reason] += 1
             elif reason.startswith("HANG_BOUNDS_BREACH"):
                 print(f"    [SKIP-HANG] L{lid} {it['id']} ({it['img']}): {reason} — 挂件请沿挂杆手动微调 hookX/hookY，不自动落地")
+            elif reason.startswith("EDGE_OUT_OF_BOUNDS") or reason.startswith("EDGE_INSIDE_SURFACE"):
+                print(f"    [SKIP-EDGE] L{lid} {it['id']} ({it['img']}): {reason} — 90°搭放件请沿家具边缘手动微调 edgeX/edgeY，不自动落地")
             else:
                 failing.append((it, reason))
 
@@ -748,7 +1049,7 @@ def cmd_fix(args):
                     dist = math.hypot(gx - ox, gy - oy)
                     if dist > max_d:
                         continue
-                    ok, sname, _ = check_item_pos(it, cfg, fp_map, bw, bh, gx, gy, is_autofix=True, container_counts=container_counts)
+                    ok, sname, _ = check_item_pos(it, cfg, fp_map, bw, bh, gx, gy, is_autofix=True, container_counts=container_counts, strict_shelf=True)
                     if not ok:
                         continue
                     crowd = 0.0
@@ -767,7 +1068,7 @@ def cmd_fix(args):
                     # Edge-clearance penalty: prefer interior points comfortably away from shelf/table rims & dividers
                     edge_pen = 0.0
                     for edx, edy in ((-0.8, 0.0), (0.8, 0.0), (0.0, -0.8), (0.0, 0.8)):
-                        n_ok, _, _ = check_item_pos(it, cfg, fp_map, bw, bh, gx + edx, gy + edy, is_autofix=True, container_counts=container_counts)
+                        n_ok, _, _ = check_item_pos(it, cfg, fp_map, bw, bh, gx + edx, gy + edy, is_autofix=True, container_counts=container_counts, strict_shelf=True)
                         if not n_ok:
                             edge_pen += 2.2
                     if dist + crowd + edge_pen < best_score:
@@ -797,7 +1098,7 @@ def cmd_fix(args):
             bands = {2: (0.0, 2.15, 1.5), 3: (2.50, 3.18, 2.85), 4: (3.48, 3.92, 3.70)}
             lo, hi, mid = bands[t_stars]
             sp_sizes = {it["img"]: vl.get_image_size(clean_asset_path(assets[it["img"]])) for it in lvl["items"]}
-            cur_avg, _, _, cur_stars = vl.simulate_level_difficulty(lvl, (bw, bh), sp_sizes, runs=20)
+            cur_avg, _, _, cur_stars = vl.simulate_level_difficulty(lvl, (bw, bh), sp_sizes, runs_2b=20, runs_3b=12)
             cat_order = [c["id"] for c in lvl["categories"]]
             early_cats = set(cat_order[:max(3, int(len(cat_order) * 0.55))])
             late_cats = set(cat_order[max(3, int(len(cat_order) * 0.45)):])
@@ -851,7 +1152,7 @@ def cmd_fix(args):
                 for it, nz in pool:
                     oz = it.get("z", 10)
                     it["z"] = nz
-                    r_avg, _, _, _ = vl.simulate_level_difficulty(lvl, (bw, bh), sp_sizes, runs=12)
+                    r_avg, _, _, _ = vl.simulate_level_difficulty(lvl, (bw, bh), sp_sizes, runs_2b=10, runs_3b=6)
                     it["z"] = oz
                     d = abs(r_avg - mid) + (5.0 if r_avg > 4.02 else 0.0)
                     if d < best_d:
@@ -862,7 +1163,7 @@ def cmd_fix(args):
                 it["z"] = nz
                 z_done[it["id"]] = nz
                 blk = patch_item_in_block(blk, it["id"], z=nz)
-                cur_avg, _, _, cur_stars = vl.simulate_level_difficulty(lvl, (bw, bh), sp_sizes, runs=20)
+                cur_avg, _, _, cur_stars = vl.simulate_level_difficulty(lvl, (bw, bh), sp_sizes, runs_2b=20, runs_3b=12)
             print(f"[Z-TUNE] L{lid}: avg_peak={cur_avg:.2f} ({cur_stars}★), adjusted {len(z_done)} z-values")
 
         html = html[:sL] + blk + html[eL:]
@@ -987,10 +1288,15 @@ def cmd_render(args):
         if args.overlay and str(lid) in surfaces:
             cfg = surfaces[str(lid)]
             elev_names = {s["name"] for s in cfg.get("elevated", [])}
+            floor_by_name = {s["name"]: s for s in cfg.get("floor", [])}
             container_counts = Counter()
             for it in lvl["items"]:
-                ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts, hang_anchors=hang_anch)
-                fc, fy, hs, top_y, lx, rx = compute_footprint(it, fp_map, bw, bh, hang_anchors=hang_anch)
+                ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=container_counts, hang_anchors=hang_anch, edge_anchors=edge_anch, strict_shelf=True)
+                if ok and reason in floor_by_name:
+                    intr = audit_floor_upper_intrusions(it, floor_by_name[reason], cfg, fp_map, bw, bh, hang_anchors=hang_anch)
+                    if intr:
+                        ok, reason = False, intr
+                fc, fy, hs, top_y, lx, rx = compute_footprint(it, fp_map, bw, bh, hang_anchors=hang_anch, edge_anchors=edge_anch)
                 if ok:
                     container_counts[reason] += 1
                     if fp and not reason.startswith("exempt:"):
@@ -1056,6 +1362,604 @@ def cmd_render(args):
         print(f"[OK] Rendered pure-visual overview grid: {grid_out}")
 
 
+def _bbox_overlap_ratio(b1, b2):
+    ix = max(0.0, min(b1[2], b2[2]) - max(b1[0], b2[0]))
+    iy = max(0.0, min(b1[3], b2[3]) - max(b1[1], b2[1]))
+    if ix <= 0.0 or iy <= 0.0:
+        return 0.0
+    a1 = max(1e-6, (b1[2] - b1[0]) * (b1[3] - b1[1]))
+    a2 = max(1e-6, (b2[2] - b2[0]) * (b2[3] - b2[1]))
+    return (ix * iy) / min(a1, a2)
+
+
+def audit_shelf_collisions(by_shelf, floor_items, fp_map, bw, bh, hang_anchors=None, sib_thresh=0.50, floor_thresh=0.22):
+    """Detect severe same-shelf sibling pileups, tall floor items intruding into shelf items, and same-shelf front/back Z inversions."""
+    sib_errs, fl_errs, z_inv_warns = [], [], []
+    all_sh = []
+    for sname, its in by_shelf.items():
+        boxes = []
+        for it in its:
+            rlx, rty, rrx, rby, _ = compute_rotated_bbox(it, fp_map, bw, bh, hang_anchors=hang_anchors, min_rot=15.0)
+            box = (rlx, rty, rrx, rby)
+            boxes.append((it, box))
+            all_sh.append((sname, it, box))
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                it1, b1 = boxes[i]
+                it2, b2 = boxes[j]
+                ov = _bbox_overlap_ratio(b1, b2)
+                if ov >= sib_thresh:
+                    sib_errs.append((it1, f"SHELF_SIBLING_OVERLAP({sname}:{it1['id']}+{it2['id']}={ov*100:.0f}%)"))
+                if ov >= 0.15:
+                    z1, z2 = it1.get("z", 10), it2.get("z", 10)
+                    if b1[3] > b2[3] + 1.2 and z1 < z2:
+                        z_inv_warns.append((it1, f"SHELF_Z_INVERSION({sname}:front {it1['id']}[z={z1}]<back {it2['id']}[z={z2}],ov={ov*100:.0f}%)"))
+                    elif b2[3] > b1[3] + 1.2 and z2 < z1:
+                        z_inv_warns.append((it2, f"SHELF_Z_INVERSION({sname}:front {it2['id']}[z={z2}]<back {it1['id']}[z={z1}],ov={ov*100:.0f}%)"))
+    for fl_it in floor_items:
+        rlx, rty, rrx, rby, _ = compute_rotated_bbox(fl_it, fp_map, bw, bh, hang_anchors=hang_anchors, min_rot=15.0)
+        fb = (rlx, rty, rrx, rby)
+        for sname, sh_it, sb in all_sh:
+            if rby <= sb[3] + 0.5:
+                continue
+            ov = _bbox_overlap_ratio(fb, sb)
+            if ov >= floor_thresh:
+                fl_errs.append((fl_it, f"FLOOR_INTRUDES_SHELF({fl_it['id']}->{sname}:{sh_it['id']}={ov*100:.0f}%)"))
+    return sib_errs, fl_errs, z_inv_warns
+
+
+def cmd_shelf_audit(args):
+    """Audit all shelves across levels for upper-plank piercing, front-post occlusion, lip overhang, ceiling breach, side-wall/barrier, sibling pileup, floor intrusion, Z-inversion, and sparsity."""
+    html, assets, levels = load_game_data()
+    hang_anch = load_hang_anchors(html)
+    edge_anch = load_edge_anchors(html)
+    surfaces = load_surfaces()
+    lids = [int(k) for k in sorted(surfaces.keys(), key=int)] if args.all_configured else args.levels
+    needed = {it["img"] for lid in lids for it in levels[str(lid)]["items"]}
+    fp_map = ensure_footprints(assets, needed)
+
+    tot_shelves = 0
+    tot_pierce = 0
+    tot_post = 0
+    tot_lip = 0
+    tot_ceil = 0
+    tot_side = 0
+    tot_sib = 0
+    tot_fl_int = 0
+    tot_z_inv = 0
+    tot_empty = 0
+    tot_sparse = 0
+
+    for lid in lids:
+        cfg = surfaces.get(str(lid))
+        if not cfg:
+            continue
+        lvl = levels[str(lid)]
+        shelves = [s for s in cfg.get("elevated", []) if is_shelf_surface(s)]
+        top_shelves = [s for s in cfg.get("elevated", []) if is_top_shelf_surface(s)]
+        if not shelves and not top_shelves:
+            continue
+        bw, bh = vl.get_image_size(clean_asset_path(assets[lvl["bg"]]))
+        shelf_names = {s["name"] for s in shelves}
+        top_shelf_names = {s["name"] for s in top_shelves}
+        all_shelf_names = shelf_names | top_shelf_names
+        floor_names = {s["name"] for s in cfg.get("floor", [])}
+        counts = Counter()
+        by_shelf = {s["name"]: [] for s in shelves + top_shelves}
+        floor_items = []
+        pierce, post, lip, ceil, side = [], [], [], [], []
+        cc = Counter()
+        for it in lvl["items"]:
+            ok, reason, fp = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=cc, hang_anchors=hang_anch, edge_anchors=edge_anch, strict_shelf=True)
+            if ok:
+                cc[reason] += 1
+                if reason in shelf_names:
+                    counts[reason] += 1
+                    by_shelf[reason].append(it)
+                elif reason in top_shelf_names:
+                    by_shelf[reason].append(it)
+                elif reason in floor_names:
+                    floor_items.append(it)
+            else:
+                ok0, r0, _ = check_item_pos(it, cfg, fp_map, bw, bh, hang_anchors=hang_anch, edge_anchors=edge_anch, strict_shelf=False)
+                if reason.startswith("SHELF_PIERCE_UPPER"):
+                    pierce.append((it, reason))
+                elif reason.startswith("SHELF_FRONT_POST_BREACH"):
+                    post.append((it, reason))
+                elif reason.startswith("SHELF_LIP_OVERHANG"):
+                    lip.append((it, reason))
+                elif reason.startswith("SHELF_CEILING_BREACH"):
+                    ceil.append((it, reason))
+                elif reason.startswith("SHELF_SIDE_WALL_BREACH") or (
+                    reason.startswith("WALL_BARRIER(") and ("shelf_side" in reason or (ok0 and r0 in all_shelf_names))
+                ):
+                    side.append((it, reason))
+                if ok0 and r0 in shelf_names:
+                    counts[r0] += 1
+                    by_shelf[r0].append(it)
+                elif ok0 and r0 in top_shelf_names:
+                    by_shelf[r0].append(it)
+                elif ok0 and r0 in floor_names:
+                    floor_items.append(it)
+
+        sib_ov, fl_int, z_inv = audit_shelf_collisions(by_shelf, floor_items, fp_map, bw, bh, hang_anchors=hang_anch)
+
+        empty_list, sparse_list, deep_list = [], [], []
+        for s in shelves:
+            tot_shelves += 1
+            _, _, span_x, depth_y, plank_len = shelf_plank_metrics(s)
+            if depth_y > 4.8:
+                deep_list.append(f"{s['name']}(纵深{depth_y:.1f}%>4.8%)")
+            est_cap = max(1, min(6, int(round(plank_len / 4.2))))
+            if s.get("max_items"):
+                est_cap = min(est_cap, int(s["max_items"]))
+            c = counts[s["name"]]
+            if c == 0:
+                empty_list.append(f"{s['name']}(0/{est_cap})")
+            elif c < est_cap and est_cap >= 2:
+                sparse_list.append(f"{s['name']}({c}/{est_cap})")
+        for s in top_shelves:
+            _, _, _, depth_y, _ = shelf_plank_metrics(s)
+            if depth_y > 4.8:
+                deep_list.append(f"{s['name']}(顶板纵深{depth_y:.1f}%>4.8%)")
+
+        tot_pierce += len(pierce)
+        tot_post += len(post)
+        tot_lip += len(lip)
+        tot_ceil += len(ceil)
+        tot_side += len(side)
+        tot_sib += len(sib_ov)
+        tot_fl_int += len(fl_int)
+        tot_z_inv += len(z_inv)
+        tot_empty += len(empty_list)
+        tot_sparse += len(sparse_list)
+
+        has_err = bool(pierce or post or lip or ceil or side or sib_ov or fl_int)
+        if has_err or empty_list or (args.verbose and (sparse_list or deep_list or z_inv)):
+            st = "FAIL" if has_err else ("EMPTY" if empty_list else ("Z-WARN" if z_inv and not sparse_list else "SPARSE"))
+            print(
+                f"[{st:6s}] L{lid:2d} {lvl.get('title',''):<8s} | shelves={len(shelves):2d} "
+                f"pierce={len(pierce)} post={len(post)} lip={len(lip)} ceil={len(ceil)} side={len(side)} "
+                f"sib={len(sib_ov)} fl_int={len(fl_int)} z_inv={len(z_inv)} empty={len(empty_list)} sparse={len(sparse_list)}"
+            )
+            if args.verbose:
+                for it, r in pierce + post + lip + ceil + side + sib_ov + fl_int:
+                    print(f"    [ERR] {it['id']} ({it['img']}): {r}")
+                for it, r in z_inv:
+                    print(f"    [Z-WARN] {it['id']} ({it['img']}): {r}")
+                if deep_list:
+                    print(f"    [CFG-WARN] 多边形过厚(疑似包进竖直格口/背板，易导致半空漂浮): {', '.join(deep_list)}")
+                if empty_list:
+                    print(f"    [EMPTY] {', '.join(empty_list)}")
+                if sparse_list:
+                    print(f"    [SPARSE] {', '.join(sparse_list)}")
+
+    print("-" * 96)
+    print(
+        f"Shelf Audit Summary ({tot_shelves} shelves across {len(lids)} levels): "
+        f"pierce={tot_pierce}, post={tot_post}, lip_overhang={tot_lip}, ceiling={tot_ceil}, side_wall={tot_side}, "
+        f"sibling_ov={tot_sib}, floor_intrude={tot_fl_int}, z_inv_warn={tot_z_inv}, empty={tot_empty}, sparse={tot_sparse}"
+    )
+    sys.exit(1 if (tot_pierce or tot_post or tot_lip or tot_ceil or tot_side or tot_sib or tot_fl_int) else 0)
+
+
+def _sample_shelf_centerline_spots(s, cfg, it, fp_map, bw, bh, existing_pts, existing_w_map, container_counts):
+    """Sample candidate (x, y) along the shelf's true 2.5D isometric centerline with strict shelf safety."""
+    x_min, x_max, span_x, depth_y, plank_len = shelf_plank_metrics(s)
+    if span_x < 1.5:
+        return []
+    m = fp_map[it["img"]]
+    w_pct = it["w"]
+    h_pct = w_pct * (m["h_px"] / m["w_px"]) * (bw / bh)
+    vis_w = w_pct * (m["right_frac"] - m["left_frac"])
+    foot_off_y = h_pct * (m["bot_frac"] - 0.5)
+    fl, fr = m["foot_left_frac"], m["foot_right_frac"]
+    if it.get("flipX"):
+        fl, fr = 1.0 - fr, 1.0 - fl
+    foot_off_x = w_pct * (0.5 * (fl + fr) - 0.5)
+
+    n_steps = max(14, int(span_x / 0.45))
+    cands = []
+    for i in range(1, n_steps):
+        fc = x_min + (span_x * i / n_steps)
+        yr = poly_y_range_at_x(s["pts"], fc)
+        if not yr:
+            continue
+        y_top, y_bot = yr
+        local_d = y_bot - y_top
+        if local_d < 0.8:
+            continue
+        # Try depth fractions centered on mid-plank (0.48, 0.40, 0.56, 0.34) so pointed items never dangle off front apron
+        for df in (0.48, 0.40, 0.56, 0.34):
+            fy = y_top + local_d * df
+            cx = round(fc - foot_off_x, 1)
+            cy = round(fy - foot_off_y, 1)
+            ok, sname, _ = check_item_pos(
+                it, cfg, fp_map, bw, bh, cx, cy,
+                is_autofix=True, container_counts=container_counts, strict_shelf=True
+            )
+            if not ok or sname != s["name"]:
+                continue
+            # Check spacing & true rotated-bbox overlap against sibling items already on this shelf
+            rlx, rty, rrx, rby, _ = compute_rotated_bbox(it, fp_map, bw, bh, cx, cy, min_rot=15.0)
+            cand_box = (rlx, rty, rrx, rby)
+            too_close = False
+            min_gap_score = 99.0
+            for ex_entry in existing_pts:
+                ex_x, ex_y, ex_vw = ex_entry[0], ex_entry[1], ex_entry[2]
+                dx = abs(cx - ex_x)
+                dy = abs(cy - ex_y)
+                dist = math.hypot(dx, dy)
+                min_req = max(2.0, 0.46 * (vis_w + ex_vw))
+                if dist < min_req:
+                    too_close = True
+                    break
+                if len(ex_entry) >= 4 and ex_entry[3] is not None:
+                    if _bbox_overlap_ratio(cand_box, ex_entry[3]) >= 0.44:
+                        too_close = True
+                        break
+                if dist < min_gap_score:
+                    min_gap_score = dist
+            if too_close:
+                continue
+            # Score: prefer well-spaced spots near mid-plank centerline (df=0.48)
+            depth_pen = abs(df - 0.48) * 3.0
+            # Reward being spaced away from existing items & shelf ends
+            end_clear = min(fc - x_min, x_max - fc)
+            end_pen = max(0.0, 2.2 - end_clear) * 1.5
+            score = -min(min_gap_score, 8.0) + depth_pen + end_pen
+            cands.append((score, cx, cy, fc, fy))
+            break  # Found best depth at this x
+    cands.sort(key=lambda t: t[0])
+    return cands
+
+
+def cmd_pack_shelves(args):
+    """Optimize shelf placement across levels:
+    1. Fix every SHELF_PIERCE_UPPER / SHELF_LIP_OVERHANG / SHELF_CEILING_BREACH item (re-seat on centerline or move to open surface).
+    2. Fill empty & sparse shelves with appropriately-sized items from floor/open surfaces along the 2.5D plank centerline.
+    """
+    html, assets, levels = load_game_data()
+    hang_anch = ig.load_hang_anchors(html)
+    surfaces = load_surfaces()
+    lids = [int(k) for k in sorted(surfaces.keys(), key=int)] if args.all_configured else args.levels
+    needed = {it["img"] for lid in lids for it in levels[str(lid)]["items"]}
+    fp_map = ensure_footprints(assets, needed)
+
+    grid_pts = [(gx, gy) for gx in [round(2 + i * 0.8, 1) for i in range(120)]
+                         for gy in [round(4 + j * 0.8, 1) for j in range(118)]]
+
+    total_fixed = 0
+    total_packed = 0
+    levels_touched = 0
+
+    for lid in lids:
+        cfg = surfaces.get(str(lid))
+        if not cfg:
+            continue
+        lvl = copy.deepcopy(levels[str(lid)])
+        shelves = [s for s in cfg.get("elevated", []) if is_shelf_surface(s)]
+        top_shelves = [s for s in cfg.get("elevated", []) if is_top_shelf_surface(s)]
+        if not shelves and not top_shelves:
+            continue
+        bw, bh = vl.get_image_size(clean_asset_path(assets[lvl["bg"]]))
+        shelf_by_name = {s["name"]: s for s in shelves}
+        top_shelf_by_name = {s["name"]: s for s in top_shelves}
+        all_shelf_by_name = {**shelf_by_name, **top_shelf_by_name}
+        floor_names = {s["name"] for s in cfg.get("floor", [])}
+
+        sL, eL = get_level_span(html, lid)
+        blk = html[sL:eL]
+        changed_in_lvl = 0
+
+        # Classify every item's current surface and strict-shelf validity
+        shelf_items = {s["name"]: [] for s in shelves + top_shelves}
+        before_shelf_total = 0
+        bad_shelf_items = []
+        floor_pool = []
+        all_placed = []
+        special_pts = []
+        cc = Counter()
+
+        for it in lvl["items"]:
+            if is_special_layered(it, cfg):
+                special_pts.append((it["x"], it["y"]))
+                continue
+            ok_strict, r_strict, _ = check_item_pos(it, cfg, fp_map, bw, bh, container_counts=cc, hang_anchors=hang_anch, strict_shelf=True)
+            fc, fy, hs, top_y, lx, rx = compute_footprint(it, fp_map, bw, bh, hang_anchors=hang_anch)
+            vis_w = rx - lx
+            vis_h = fy - top_y
+            if ok_strict:
+                cc[r_strict] += 1
+                all_placed.append((it["x"], it["y"]))
+                if r_strict in all_shelf_by_name:
+                    shelf_items[r_strict].append((it, vis_w, vis_h))
+                    if r_strict in shelf_by_name:
+                        before_shelf_total += 1
+                elif r_strict in floor_names:
+                    floor_pool.append((it, vis_w, vis_h, r_strict))
+            else:
+                ok_loose, r_loose, _ = check_item_pos(it, cfg, fp_map, bw, bh, hang_anchors=hang_anch, strict_shelf=False)
+                # Also catch shelf items failing base-level checks (BACK_EDGE_OVERHANG, EDGE_OVERHANG, SHELF_CEILING_BREACH, etc.)
+                target_sh = r_loose if (ok_loose and r_loose in all_shelf_by_name) else None
+                if target_sh is None:
+                    m_sh = re.search(r"\(([^:)]+)", r_strict)
+                    if m_sh:
+                        cand_sh = m_sh.group(1).split("->", 1)[0]
+                        if cand_sh in all_shelf_by_name:
+                            target_sh = cand_sh
+                if target_sh is not None:
+                    bad_shelf_items.append((it, target_sh, r_strict, vis_w, vis_h))
+                    if target_sh in shelf_by_name:
+                        before_shelf_total += 1
+                else:
+                    all_placed.append((it["x"], it["y"]))
+
+        def _ex_pts_with_boxes(sname):
+            out = []
+            for x_it, x_vw, _ in shelf_items[sname]:
+                rlx, rty, rrx, rby, _ = compute_rotated_bbox(x_it, fp_map, bw, bh, hang_anchors=hang_anch, min_rot=15.0)
+                out.append((x_it["x"], x_it["y"], x_vw, (rlx, rty, rrx, rby)))
+            return out
+
+        def _all_shelf_boxes(exclude_id=None):
+            return [
+                compute_rotated_bbox(x_it, fp_map, bw, bh, hang_anchors=hang_anch, min_rot=15.0)[:4]
+                for s_list in shelf_items.values() for x_it, _, _ in s_list
+                if exclude_id is None or x_it["id"] != exclude_id
+            ]
+
+        _UNWRAPPED_FOOD_RE = re.compile(
+            r"(hot_cocoa|gingerbread|cake|bread|croissant|cupcake|toast|sandwich|"
+            r"corndog|hotdog|pretzel|popcorn|ice_cream|popsicle|shaved_ice|"
+            r"cotton_candy|lollipop|coffee|latte|boba|donut|pastry|waffle|"
+            r"pancake|muffin|ramen|sushi|pizza|burger|dumpling|noodle|hot_pot|"
+            r"tanghulu|candy_stick|macaron)"
+        )
+        _SEALED_FOOD_EXEMPT_RE = re.compile(r"^(snack_|drink_|soda_|thermos|kg_milk_box)")
+        _UNWRAPPED_FOOD_CATS = {
+            "hot_cocoa", "gingerbread", "bakery", "coffee", "ice_treat",
+            "park_snack", "sweet", "dessert", "pastry", "cake", "bread",
+            "ice_cream", "boba", "breakfast", "dumpling", "noodles",
+            "hot_pot", "tanghulu", "rice_cake", "sf_macarons",
+        }
+
+        def _is_bare_food(it):
+            ik = it.get("img", "")
+            if _SEALED_FOOD_EXEMPT_RE.search(ik):
+                return False
+            return it.get("cat") in _UNWRAPPED_FOOD_CATS or bool(_UNWRAPPED_FOOD_RE.search(ik))
+
+        def _eject_to_open_surface(it, vis_w, vis_h, exclude_id=None):
+            """Move item to nearest valid non-shelf open surface (table/floor), never onto shelves, shelf_top, or floor for bare food."""
+            all_sh_boxes = _all_shelf_boxes(exclude_id=exclude_id)
+            forbid_floor = (lid >= 55 and _is_bare_food(it))
+            ox, oy = it["x"], it["y"]
+            best, best_surf, best_sc = None, None, 1e9
+            for max_d in (32.0, 60.0, 95.0):
+                for gx, gy in grid_pts:
+                    dist = math.hypot(gx - ox, gy - oy)
+                    if dist > max_d:
+                        continue
+                    ok, sn, _ = check_item_pos(it, cfg, fp_map, bw, bh, gx, gy, is_autofix=True, container_counts=cc, strict_shelf=True)
+                    if not ok or sn in all_shelf_by_name:
+                        continue
+                    if forbid_floor and sn in floor_names:
+                        continue
+                    if sn in floor_names:
+                        fb = compute_rotated_bbox(it, fp_map, bw, bh, gx, gy, min_rot=15.0)[:4]
+                        if any(fb[3] > sb[3] + 0.5 and _bbox_overlap_ratio(fb, sb) >= 0.20 for sb in all_sh_boxes):
+                            continue
+                    crowd = sum((9.0 - ((gx - px) ** 2 + (gy - py) ** 2)) * 1.8 for px, py in all_placed if (gx - px) ** 2 + (gy - py) ** 2 < 9.0)
+                    edge_pen = 0.0
+                    for edx, edy in ((-0.8, 0.0), (0.8, 0.0), (0.0, -0.8), (0.0, 0.8)):
+                        n_ok, n_sn, _ = check_item_pos(it, cfg, fp_map, bw, bh, gx + edx, gy + edy, is_autofix=True, container_counts=cc, strict_shelf=True)
+                        if not n_ok or n_sn != sn:
+                            edge_pen += 2.2
+                    if dist + crowd + edge_pen < best_sc:
+                        best_sc, best, best_surf = dist + crowd + edge_pen, (gx, gy), sn
+                if best is not None:
+                    break
+            if best is None:
+                return None, None, None
+            nx, ny = round(best[0], 1), round(best[1], 1)
+            return nx, ny, best_surf
+
+        used_ids = set()
+        fixed_here = 0
+        packed_here = 0
+
+        # Phase A: Fix every bad shelf / top-shelf item (re-seat on same centerline first; else eject to open surface)
+        for it, orig_shelf, fail_reason, vis_w, vis_h in bad_shelf_items:
+            s = all_shelf_by_name[orig_shelf]
+            ex_pts = _ex_pts_with_boxes(orig_shelf)
+            cands = _sample_shelf_centerline_spots(s, cfg, it, fp_map, bw, bh, ex_pts, None, cc)
+            placed_ok = False
+            if cands:
+                cands.sort(key=lambda t: math.hypot(t[1] - it["x"], t[2] - it["y"]))
+                _, nx, ny, _, _ = cands[0]
+                it["x"], it["y"] = nx, ny
+                shelf_items[orig_shelf].append((it, vis_w, vis_h))
+                cc[orig_shelf] += 1
+                all_placed.append((nx, ny))
+                blk = patch_item_in_block(blk, it["id"], x=nx, y=ny)
+                placed_ok = True
+            if not placed_ok:
+                nx, ny, best_surf = _eject_to_open_surface(it, vis_w, vis_h, exclude_id=it["id"])
+                if best_surf is not None:
+                    it["x"], it["y"] = nx, ny
+                    cc[best_surf] += 1
+                    all_placed.append((nx, ny))
+                    if best_surf in floor_names:
+                        floor_pool.append((it, vis_w, vis_h, best_surf))
+                    blk = patch_item_in_block(blk, it["id"], x=nx, y=ny)
+                    placed_ok = True
+            if placed_ok:
+                fixed_here += 1
+                changed_in_lvl += 1
+
+        # Phase B (de-overlap BEFORE refill): Resolve severe same-shelf / top-shelf sibling pileups (ov>=0.48)
+        for sname, s_list in list(shelf_items.items()):
+            s = all_shelf_by_name[sname]
+            keep = []
+            for it, vis_w, vis_h in s_list:
+                b_cur = compute_rotated_bbox(it, fp_map, bw, bh, hang_anchors=hang_anch, min_rot=15.0)[:4]
+                overlaps = any(_bbox_overlap_ratio(b_cur, compute_rotated_bbox(k_it, fp_map, bw, bh, hang_anchors=hang_anch, min_rot=15.0)[:4]) >= 0.48 for k_it, _, _ in keep)
+                if not overlaps:
+                    keep.append((it, vis_w, vis_h))
+                    continue
+                ex_pts = [(k_it["x"], k_it["y"], k_vw, compute_rotated_bbox(k_it, fp_map, bw, bh, hang_anchors=hang_anch, min_rot=15.0)[:4]) for k_it, k_vw, _ in keep]
+                cands = _sample_shelf_centerline_spots(s, cfg, it, fp_map, bw, bh, ex_pts, None, cc)
+                if cands:
+                    cands.sort(key=lambda t: math.hypot(t[1] - it["x"], t[2] - it["y"]))
+                    _, nx, ny, _, _ = cands[0]
+                    it["x"], it["y"] = nx, ny
+                    keep.append((it, vis_w, vis_h))
+                    blk = patch_item_in_block(blk, it["id"], x=nx, y=ny)
+                    fixed_here += 1
+                    changed_in_lvl += 1
+                else:
+                    nx, ny, best_surf = _eject_to_open_surface(it, vis_w, vis_h, exclude_id=it["id"])
+                    if best_surf is not None:
+                        it["x"], it["y"] = nx, ny
+                        cc[sname] = max(0, cc[sname] - 1)
+                        cc[best_surf] += 1
+                        all_placed.append((nx, ny))
+                        if best_surf in floor_names:
+                            floor_pool.append((it, vis_w, vis_h, best_surf))
+                        blk = patch_item_in_block(blk, it["id"], x=nx, y=ny)
+                        fixed_here += 1
+                        changed_in_lvl += 1
+                    else:
+                        keep.append((it, vis_w, vis_h))
+            shelf_items[sname] = keep
+
+        # Phase C: Balanced refill of empty & sparse shelves from floor_pool (runs AFTER de-overlap so shelves stay full)
+        if not args.fix_only and lid >= 3 and shelves:
+            shelf_order = []
+            for s in shelves:
+                _, _, span_x, depth_y, plank_len = shelf_plank_metrics(s)
+                est_cap = max(1, min(6, int(round(plank_len / 4.0))))
+                if s.get("max_items"):
+                    est_cap = min(est_cap, int(s["max_items"]))
+                cur_n = len(shelf_items[s["name"]])
+                if cur_n < est_cap:
+                    shelf_order.append((0 if cur_n == 0 else 1, -(est_cap - cur_n), s, est_cap))
+            shelf_order.sort(key=lambda t: (t[0], t[1]))
+
+            for _, _, s, est_cap in shelf_order:
+                mh = s.get("max_h_pct")
+                _, _, span_x, depth_y, _ = shelf_plank_metrics(s)
+                max_take_total = max(0, len(floor_pool) - max(12, int(len(floor_pool) * 0.40)))
+                while len(shelf_items[s["name"]]) < est_cap and len(used_ids) < max_take_total:
+                    existing_cats = Counter(x_it["cat"] for x_it, _, _ in shelf_items[s["name"]])
+                    existing_imgs = Counter(x_it["img"] for x_it, _, _ in shelf_items[s["name"]])
+                    ex_pts = _ex_pts_with_boxes(s["name"])
+
+                    best_choice = None
+                    best_choice_score = 1e9
+                    for it, vis_w, vis_h, orig_fl in floor_pool:
+                        if it["id"] in used_ids:
+                            continue
+                        if it["w"] >= 6.4 or vis_w > span_x * 0.72:
+                            continue
+                        if mh is not None and vis_h > mh - 0.35:
+                            continue
+                        h_target = (mh * 0.72) if mh is not None else 9.0
+                        h_pen = abs(vis_h - h_target) * 0.5
+                        div_pen = existing_cats[it["cat"]] * 3.5 + existing_imgs[it["img"]] * 6.0
+                        cands = _sample_shelf_centerline_spots(s, cfg, it, fp_map, bw, bh, ex_pts, None, cc)
+                        if not cands:
+                            continue
+                        spot_sc, nx, ny, fc, fy = cands[0]
+                        total_sc = spot_sc + h_pen + div_pen
+                        if total_sc < best_choice_score:
+                            best_choice_score = total_sc
+                            best_choice = (it, vis_w, vis_h, nx, ny, fy)
+                    if best_choice is None:
+                        break
+                    it, vis_w, vis_h, nx, ny, fy = best_choice
+                    used_ids.add(it["id"])
+                    it["x"], it["y"] = nx, ny
+                    nz = max(10, min(14, int(10 + round((fy / 100.0) * 4))))
+                    it["z"] = nz
+                    shelf_items[s["name"]].append((it, vis_w, vis_h))
+                    cc[s["name"]] += 1
+                    all_placed.append((nx, ny))
+                    blk = patch_item_in_block(blk, it["id"], x=nx, y=ny, z=nz)
+                    packed_here += 1
+                    changed_in_lvl += 1
+
+        # Phase D: Resolve FLOOR_INTRUDES_SHELF (floor items covering >= 30% of any shelf/top-shelf item)
+        all_sh_boxes_final = _all_shelf_boxes()
+        for fl_it, _, _, _ in floor_pool:
+            if fl_it["id"] in used_ids:
+                continue
+            fb = compute_rotated_bbox(fl_it, fp_map, bw, bh, hang_anchors=hang_anch, min_rot=15.0)[:4]
+            if not any(fb[3] > sb[3] + 0.5 and _bbox_overlap_ratio(fb, sb) >= 0.22 for sb in all_sh_boxes_final):
+                continue
+            ox, oy = fl_it["x"], fl_it["y"]
+            best, best_sc = None, 1e9
+            for max_d in (24.0, 48.0):
+                for gx, gy in grid_pts:
+                    dist = math.hypot(gx - ox, gy - oy)
+                    if dist > max_d:
+                        continue
+                    ok, sn, _ = check_item_pos(fl_it, cfg, fp_map, bw, bh, gx, gy, is_autofix=True, container_counts=cc, strict_shelf=True)
+                    if not ok or sn not in floor_names:
+                        continue
+                    fb2 = compute_rotated_bbox(fl_it, fp_map, bw, bh, gx, gy, min_rot=15.0)[:4]
+                    if any(fb2[3] > sb[3] + 0.5 and _bbox_overlap_ratio(fb2, sb) >= 0.20 for sb in all_sh_boxes_final):
+                        continue
+                    crowd = sum((9.0 - ((gx - px) ** 2 + (gy - py) ** 2)) * 1.8 for px, py in all_placed if (gx - px) ** 2 + (gy - py) ** 2 < 9.0)
+                    if dist + crowd < best_sc:
+                        best_sc, best = dist + crowd, (gx, gy)
+                if best is not None:
+                    break
+            if best is not None:
+                nx, ny = round(best[0], 1), round(best[1], 1)
+                fl_it["x"], fl_it["y"] = nx, ny
+                all_placed.append((nx, ny))
+                blk = patch_item_in_block(blk, fl_it["id"], x=nx, y=ny)
+                fixed_here += 1
+                changed_in_lvl += 1
+
+        # Phase E: Resolve same-shelf & top-shelf Z-inversions (front bot_y > back bot_y + 1.2 => z_front >= z_back)
+        for sname, s_list in shelf_items.items():
+            if len(s_list) < 2:
+                continue
+            entries = []
+            for it, _, _ in s_list:
+                b = compute_rotated_bbox(it, fp_map, bw, bh, hang_anchors=hang_anch, min_rot=15.0)[:4]
+                entries.append([it, b])
+            entries.sort(key=lambda e: e[1][3])  # back-to-front by bot_y
+            for i in range(len(entries)):
+                for j in range(i + 1, len(entries)):
+                    it_b, bb = entries[i]
+                    it_f, bf = entries[j]
+                    if bf[3] > bb[3] + 1.2 and _bbox_overlap_ratio(bb, bf) >= 0.15:
+                        zb, zf = it_b.get("z", 10), it_f.get("z", 10)
+                        if zf < zb:
+                            it_f["z"] = zb
+                            blk = patch_item_in_block(blk, it_f["id"], z=zb)
+                            changed_in_lvl += 1
+
+        if changed_in_lvl > 0:
+            html = html[:sL] + blk + html[eL:]
+            levels_touched += 1
+            total_fixed += fixed_here
+            total_packed += packed_here
+            after_shelf_total = sum(len(shelf_items[s["name"]]) for s in shelves)
+            print(f"[SHELF-PACK] L{lid:2d} {lvl.get('title',''):<8s}: fixed_bad={fixed_here}, packed_new={packed_here}, shelf_items={before_shelf_total}->{after_shelf_total}")
+
+    if levels_touched > 0 and not args.dry_run:
+        with open(vl.INDEX_HTML, "w", encoding="utf-8") as f:
+            f.write(html)
+        print(f"[OK] Saved {vl.INDEX_HTML} ({levels_touched} levels updated: fixed={total_fixed}, packed={total_packed})")
+    else:
+        print(f"[INFO] {'Dry-run' if args.dry_run else 'No changes'}: levels={levels_touched}, fixed={total_fixed}, packed={total_packed}")
+
+
 def main():
     p = argparse.ArgumentParser(description="《万物归位》2.5D 白名单承重面精准落位工具")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -1069,6 +1973,7 @@ def main():
     p_aud = sub.add_parser("audit", help="按真实底边脚印和白名单承重面审计关卡")
     p_aud.add_argument("--levels", type=int, nargs="*", default=[])
     p_aud.add_argument("--all-configured", action="store_true")
+    p_aud.add_argument("--loose-shelf", action="store_true", help="回退宽松模式（关闭严格层板校验与地面高件爬墙/穿桌检测）")
     p_aud.add_argument("-v", "--verbose", action="store_true")
     p_aud.set_defaults(func=cmd_audit)
 
@@ -1087,6 +1992,19 @@ def main():
     p_ren.add_argument("--tag", help="可选输出文件名前缀标签 (如 before / after)")
     p_ren.add_argument("--out", default="/tmp/sg")
     p_ren.set_defaults(func=cmd_render)
+
+    p_sa = sub.add_parser("shelf-audit", help="专项审计全部置物架：穿板、探边、净高、空置与饱满度")
+    p_sa.add_argument("--levels", type=int, nargs="*", default=[])
+    p_sa.add_argument("--all-configured", action="store_true")
+    p_sa.add_argument("-v", "--verbose", action="store_true")
+    p_sa.set_defaults(func=cmd_shelf_audit)
+
+    p_ps = sub.add_parser("pack-shelves", help="优化置物架摆放：先清穿板探边，再沿 2.5D 中线自动丰满空置/稀疏层架")
+    p_ps.add_argument("--levels", type=int, nargs="*", default=[])
+    p_ps.add_argument("--all-configured", action="store_true")
+    p_ps.add_argument("--fix-only", action="store_true", help="仅修复穿板与探边，不自动补货")
+    p_ps.add_argument("--dry-run", action="store_true", help="仅模拟打印，不写回 index.html")
+    p_ps.set_defaults(func=cmd_pack_shelves)
 
     args = p.parse_args()
     args.func(args)

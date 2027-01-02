@@ -14,7 +14,7 @@ Route A (4-Tier Slimmed WebP Pipeline, scales cleanly to 80+ levels within 10 Mi
   - Zero inline <script>, zero external CDN, full offline Tailwind CSS
   - Hard-verified against official Xiaohongshu audit_artifact.py (ZIP <= 10 MiB)
 """
-import json, os, re, shutil, subprocess, sys, zipfile
+import base64, json, os, re, shutil, subprocess, sys, zipfile
 from PIL import Image
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -23,6 +23,8 @@ SRC_HTML = os.path.join(ROOT, 'index.html')
 DIST_DIR = os.path.join(ROOT, 'minitool_dist_atlas')
 ZIP_PATH = os.path.join(ROOT, 'wanwu-guiwei-minitool.zip')
 OFFICIAL_AUDIT = os.path.join(ROOT, '.skill', 'minitool-zip-builder', 'scripts', 'audit_artifact.py')
+if not os.path.exists(OFFICIAL_AUDIT):
+    OFFICIAL_AUDIT = os.path.join(os.path.dirname(ROOT), '.skill', 'minitool-zip-builder', 'scripts', 'audit_artifact.py')
 
 sys.path.insert(0, SCRIPT_DIR)
 from tw_compile import build_offline_tailwind_css
@@ -247,21 +249,19 @@ atlas_loader = f"""
       }}
       function sliceFromAtlas(key, sheet, rect) {{
         var c = document.createElement('canvas'); c.width = rect[3]; c.height = rect[4];
-        c.getContext('2d').drawImage(sheet, rect[1], rect[2], rect[3], rect[4], 0, 0, rect[3], rect[4]);
+        var ctx2d = c.getContext('2d', {{ willReadFrequently: true }}) || c.getContext('2d');
+        ctx2d.drawImage(sheet, rect[1], rect[2], rect[3], rect[4], 0, 0, rect[3], rect[4]);
         c.complete = true; c.naturalWidth = rect[3]; c.naturalHeight = rect[4];
         LOADED[key] = c; buildHitBuffer(key, c);
-        try {{ ASSETS_SRC[key] = c.toDataURL('image/png'); }} catch (_) {{}}
         return c;
       }}
-      function warmAllAtlases() {{
-        ATLAS_FILES.forEach(function (_, idx) {{
-          loadAtlasSheet(idx).then(function (sheet) {{
-            if (!sheet) return;
-            Object.keys(ATLAS_MAP).forEach(function (k) {{
-              if (ATLAS_MAP[k][0] === idx && !LOADED[k]) sliceFromAtlas(k, sheet, ATLAS_MAP[k]);
-            }});
-          }});
-        }});
+      const _TRANSPARENT_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+      function _iconDataUrlFromSheet(key, sheet, rect) {{
+        if (ASSETS_SRC[key]) return ASSETS_SRC[key];
+        var c = document.createElement('canvas'); c.width = rect[3]; c.height = rect[4];
+        c.getContext('2d').drawImage(sheet, rect[1], rect[2], rect[3], rect[4], 0, 0, rect[3], rect[4]);
+        try {{ ASSETS_SRC[key] = c.toDataURL('image/png'); }} catch (_) {{}}
+        return ASSETS_SRC[key] || _TRANSPARENT_PX;
       }}
 """
 
@@ -269,8 +269,164 @@ bg_lines = [f"        {k}: './{rel}'," for k, rel in bg_webp_map.items()]
 new_assets_block = atlas_loader + "\n      const ASSETS_SRC = {\n" + "\n".join(bg_lines) + "\n      };"
 app_js = re.sub(r'const ASSETS_SRC\s*=\s*\{.*?\};', lambda _: new_assets_block, app_js, count=1, flags=re.S)
 
-# Point lobby previews to ./assets/preview/before_l*.webp
-app_js = app_js.replace('`assets/preview/before_l${lvl.id}.jpg?v=${APP_VERSION}`', '`./assets/preview/before_l${lvl.id}.webp`')
+# Override lazy asset icon helpers for Atlas mode (eliminates 610-sprite eager PNG encoding & warmAllAtlases freeze)
+lazy_icon_helpers = """      function hasAssetKey(key) {
+        return !!(key && (ASSETS_SRC[key] || ATLAS_MAP[key]));
+      }
+      function getAssetImgSrc(key) {
+        if (!key) return '';
+        if (ASSETS_SRC[key]) return ASSETS_SRC[key];
+        if (LOADED[key] && typeof LOADED[key].toDataURL === 'function') {
+          try { ASSETS_SRC[key] = LOADED[key].toDataURL('image/png'); } catch (_) {}
+          if (ASSETS_SRC[key]) return ASSETS_SRC[key];
+        }
+        var rect = ATLAS_MAP[key];
+        if (rect) {
+          var sheet = ATLAS_IMGS[rect[0]];
+          if (sheet && sheet.complete && sheet.naturalWidth > 0) {
+            return _iconDataUrlFromSheet(key, sheet, rect);
+          }
+          return _TRANSPARENT_PX;
+        }
+        return '';
+      }
+      function hydrateLazyAssetImgs(rootEl) {
+        if (!rootEl || typeof rootEl.querySelectorAll !== 'function') return;
+        var imgs = rootEl.querySelectorAll('img[data-asset-key]');
+        if (!imgs.length) return;
+        var bySheet = {};
+        for (var i = 0; i < imgs.length; i++) {
+          var el = imgs[i];
+          var k = el.getAttribute('data-asset-key');
+          if (!k || ASSETS_SRC[k]) {
+            if (k && ASSETS_SRC[k] && el.src !== ASSETS_SRC[k]) el.src = ASSETS_SRC[k];
+            continue;
+          }
+          var rect = ATLAS_MAP[k];
+          if (!rect) continue;
+          var sIdx = rect[0];
+          if (ATLAS_IMGS[sIdx] && ATLAS_IMGS[sIdx].complete && ATLAS_IMGS[sIdx].naturalWidth > 0) {
+            el.src = _iconDataUrlFromSheet(k, ATLAS_IMGS[sIdx], rect);
+          } else {
+            if (!bySheet[sIdx]) bySheet[sIdx] = [];
+            bySheet[sIdx].push({ el: el, key: k, rect: rect });
+          }
+        }
+        Object.keys(bySheet).forEach(function (sIdxStr) {
+          var sIdx = Number(sIdxStr);
+          var list = bySheet[sIdxStr];
+          loadAtlasSheet(sIdx).then(function (sheet) {
+            if (!sheet || !sheet.naturalWidth) return;
+            for (var j = 0; j < list.length; j++) {
+              var entry = list[j];
+              if (entry.el && entry.el.getAttribute('data-asset-key') === entry.key) {
+                entry.el.src = _iconDataUrlFromSheet(entry.key, sheet, entry.rect);
+              }
+            }
+          });
+        });
+      }"""
+
+stub_helpers_pat = (
+    r"      function hasAssetKey\(key\) \{\s*return !!\(key && ASSETS_SRC\[key\]\);\s*\}\s*"
+    r"function getAssetImgSrc\(key\) \{\s*return \(key && ASSETS_SRC\[key\]\) \|\| '';\s*\}\s*"
+    r"function hydrateLazyAssetImgs\(rootEl\) \{\}"
+)
+app_js, n_helpers = re.subn(stub_helpers_pat, lambda _: lazy_icon_helpers, app_js, count=1, flags=re.S)
+assert n_helpers == 1, f"Expected 1 lazy icon helper stub block in app_js, replaced {n_helpers}"
+
+# Lossless LEVELS structural compaction (string intern table + positional arrays -> cuts ~1.4 MiB LEVELS in half)
+m_levels = re.search(r'const LEVELS\s*=\s*(\{.*?\n      \});', app_js, re.S)
+assert m_levels, "const LEVELS = { ... }; block not found in app_js"
+jsc_bin = '/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
+orig_levels_js = m_levels.group(1)
+tmp_eval_in = os.path.join(DIST_DIR, '_tmp_levels_eval.js')
+with open(tmp_eval_in, 'w', encoding='utf-8') as tf:
+    tf.write('var _L = ' + orig_levels_js + ';\nprint(JSON.stringify(_L));\n')
+r_lvls = subprocess.run([jsc_bin, tmp_eval_in], capture_output=True, text=True, check=True)
+levels_obj = json.loads(r_lvls.stdout)
+
+str_pool = []
+str_idx = {}
+def _intern(s):
+    if s not in str_idx:
+        str_idx[s] = len(str_pool)
+        str_pool.append(s)
+    return str_idx[s]
+
+BASE_CAT_KEYS = ('id', 'name', 'icon', 'total')
+BASE_ITEM_KEYS = ('id', 'img', 'cat', 'label', 'x', 'y', 'w', 'rot', 'z')
+packed_levels = {}
+for lvl_k, lvl_v in levels_obj.items():
+    meta = {}
+    for mk, mv in lvl_v.items():
+        if mk in ('categories', 'items'):
+            continue
+        meta[mk] = mv
+    p_cats = []
+    for c in lvl_v.get('categories', []):
+        row = [_intern(c['id']), _intern(c['name']), _intern(c['icon']), c['total']]
+        extras = {ek: ev for ek, ev in c.items() if ek not in BASE_CAT_KEYS}
+        if extras:
+            row.append(extras)
+        p_cats.append(row)
+    p_items = []
+    for it in lvl_v.get('items', []):
+        row = [
+            it.get('id'), _intern(it['img']) if 'img' in it else None,
+            _intern(it['cat']) if 'cat' in it else None,
+            _intern(it['label']) if 'label' in it else None,
+            it.get('x'), it.get('y'), it.get('w'), it.get('rot'), it.get('z')
+        ]
+        extras = {ek: ev for ek, ev in it.items() if ek not in BASE_ITEM_KEYS}
+        if extras:
+            row.append(extras)
+        p_items.append(row)
+    packed_levels[lvl_k] = [meta, p_cats, p_items]
+
+inflate_js = (
+    "const _LVL_S=" + json.dumps(str_pool, ensure_ascii=False, separators=(',', ':')) + ";\n"
+    "const _LVL_P=" + json.dumps(packed_levels, ensure_ascii=False, separators=(',', ':')) + ";\n"
+    "const LEVELS=(function(S,P){\n"
+    "var out={};\n"
+    "Object.keys(P).forEach(function(k){\n"
+    "var e=P[k],m=e[0],cs=e[1],its=e[2],lv=Object.assign({},m);\n"
+    "lv.categories=cs.map(function(c){\n"
+    "var o={id:S[c[0]],name:S[c[1]],icon:S[c[2]],total:c[3]};\n"
+    "if(c[4])Object.assign(o,c[4]);\n"
+    "return o;\n"
+    "});\n"
+    "lv.items=its.map(function(it){\n"
+    "var o={};\n"
+    "if(it[0]!==null)o.id=it[0];if(it[1]!==null)o.img=S[it[1]];if(it[2]!==null)o.cat=S[it[2]];if(it[3]!==null)o.label=S[it[3]];\n"
+    "if(it[4]!==null)o.x=it[4];if(it[5]!==null)o.y=it[5];if(it[6]!==null)o.w=it[6];if(it[7]!==null)o.rot=it[7];if(it[8]!==null)o.z=it[8];\n"
+    "if(it[9])Object.assign(o,it[9]);\n"
+    "return o;\n"
+    "});\n"
+    "out[k]=lv;\n"
+    "});\n"
+    "return out;\n"
+    "})(_LVL_S,_LVL_P);"
+)
+
+# Hard 100% lossless round-trip verification via jsc before accepting compacted LEVELS
+with open(tmp_eval_in, 'w', encoding='utf-8') as tf:
+    tf.write(inflate_js + '\nprint(JSON.stringify(LEVELS));\n')
+r_chk = subprocess.run([jsc_bin, tmp_eval_in], capture_output=True, text=True, check=True)
+os.remove(tmp_eval_in)
+inflated_obj = json.loads(r_chk.stdout)
+assert inflated_obj == levels_obj, "LEVELS compaction round-trip mismatch!"
+print(f"[LEVELS] Lossless structural compaction verified (100% deep-equal across {len(levels_obj)} levels): "
+      f"{len(orig_levels_js)/1024:.1f} KB -> {len(inflate_js)/1024:.1f} KB")
+app_js = app_js[:m_levels.start()] + inflate_js + app_js[m_levels.end():]
+
+# Point all lobby preview templates to ./assets/preview/before_l*.webp
+app_js, n_prev_tpl = re.subn(
+    r'`assets/preview/before_l\$\{([^}]+)\}\.jpg\?v=\$\{APP_VERSION\}`',
+    r'`./assets/preview/before_l${\1}.webp`',
+    app_js
+)
+assert n_prev_tpl >= 1, "Lobby preview template string not found in app_js"
 
 # Inject ATLAS_MAP intercept into loadAsset(key)
 atlas_intercept = """        if (ATLAS_MAP[key]) {
@@ -290,13 +446,6 @@ atlas_intercept = """        if (ATLAS_MAP[key]) {
 
 assert 'const src = ASSETS_SRC[key];' in app_js, "loadAsset anchor not found"
 app_js = app_js.replace('        const src = ASSETS_SRC[key];', atlas_intercept, 1)
-
-assert 'window.onload = () => {' in app_js, "window.onload anchor not found for warmAllAtlases()"
-app_js = app_js.replace(
-    'window.onload = () => {',
-    'window.onload = () => {\n        warmAllAtlases();',
-    1
-)
 
 # 7B. Compliance fixes for Xiaohongshu MiniTool container (offline CSP, device-capabilities, ES2017/Chrome 61)
 # (1) Strip external Youdao TTS audio request inside VoiceEngine (offline voice_pack.js + speechSynthesis fallback only)
@@ -360,10 +509,29 @@ dist_html = re.sub(r'\s*<link rel="preconnect" href="https://dict\.youdao\.com"[
 dist_html = re.sub(r'\s*<script src="https://cdn\.tailwindcss\.com/[^"]+"></script>', '', dist_html)
 dist_html = re.sub(r"\s*@import url\('https://fonts\.googleapis\.com/[^']+'\);", '', dist_html)
 dist_html = dist_html.replace('<style>', f'<style>\n{offline_tw_css}\n</style>\n  <style>', 1)
+
+# 8B. Inline the first lobby preview's Before & After WebP images as data URIs for instant 0ms first paint
+#     on cold Xiaohongshu MiniTool startup (zero network/JS/virtual-FS wait).
+def _inline_webp_data_uri(rel_webp):
+    full_p = os.path.join(DIST_DIR, rel_webp)
+    with open(full_p, 'rb') as wf:
+        return 'data:image/webp;base64,' + base64.b64encode(wf.read()).decode('ascii')
+
+m_bg_img = re.search(r'(<img id="lobby-preview-bg"[^>]*\bsrc=")assets/bg/([^"?]+?)\.jpg(?:\?[^"]*)?(")', dist_html)
+assert m_bg_img, "Static lobby-preview-bg src not found in index.html"
+first_bg_uri = _inline_webp_data_uri(f'assets/bg/{m_bg_img.group(2)}.webp')
+dist_html = dist_html[:m_bg_img.start()] + m_bg_img.group(1) + first_bg_uri + m_bg_img.group(3) + dist_html[m_bg_img.end():]
+
+m_bef_img = re.search(r'(<img id="lobby-preview-before-img"[^>]*\bsrc=")assets/preview/([^"?]+?)\.jpg(?:\?[^"]*)?(")', dist_html)
+assert m_bef_img, "Static lobby-preview-before-img src not found in index.html"
+first_bef_uri = _inline_webp_data_uri(f'assets/preview/{m_bef_img.group(2)}.webp')
+dist_html = dist_html[:m_bef_img.start()] + m_bef_img.group(1) + first_bef_uri + m_bef_img.group(3) + dist_html[m_bef_img.end():]
+print(f"[FirstPaint] Inlined first lobby preview WebPs into index.html ({(len(first_bg_uri)+len(first_bef_uri))/1024:.1f} KB base64)")
+
 script_tags = '<script src="./assets/sprite_masks.js"></script>\n'
-if has_voice_pack:
-    script_tags += '  <script src="./assets/voice_pack.js"></script>\n'
 script_tags += '  <script src="./assets/app.js"></script>'
+if has_voice_pack:
+    script_tags += '\n  <script async src="./assets/voice_pack.js"></script>'
 dist_html = re.sub(
     r'<script src="assets/sprite_masks\.js"></script>\s*<script>.*?</script>',
     script_tags,
