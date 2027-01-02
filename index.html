@@ -1002,7 +1002,7 @@
           <div class="text-[32px] leading-tight font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
           <div class="text-[11px] font-extrabold text-[#7a5a3a] mt-0.5 flex items-center justify-center gap-1">
             <span>手绘收纳解压 · 顺便记 385 美式词</span>
-            <span id="lobby-title-version" class="inline-block px-1.5 py-0.2 rounded-full text-[10px] text-[#8c6d4f]/80 cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.13.59</span>
+            <span id="lobby-title-version" class="inline-block px-1.5 py-0.2 rounded-full text-[10px] text-[#8c6d4f]/80 cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.13.60</span>
           </div>
         </div>
 
@@ -1024,7 +1024,7 @@
             <img id="lobby-preview-bg" src="assets/bg/sf_nail_wide.jpg?v=5.13.0" data-preview-key="bg:84" alt="手绘场景整理后" fetchpriority="high" decoding="sync" class="w-full h-full object-cover block pointer-events-none" />
             <!-- Messy Before Layer (clipped diagonally left-to-right during golden sweep or user drag) -->
             <div id="lobby-preview-before" class="absolute inset-0 pointer-events-none overflow-hidden">
-              <img id="lobby-preview-before-img" src="assets/preview/before_l84.jpg?v=v5.13.59" data-preview-key="before:84" alt="手绘场景整理前" fetchpriority="high" decoding="sync" class="w-full h-full object-cover block" />
+              <img id="lobby-preview-before-img" src="assets/preview/before_l84.jpg?v=v5.13.60" data-preview-key="before:84" alt="手绘场景整理前" fetchpriority="high" decoding="sync" class="w-full h-full object-cover block" />
             </div>
             <!-- Diagonal Golden Sweep Beam + Interactive Handle -->
             <div id="lobby-preview-beam" class="lobby-beam-wrap" style="left:-10%;opacity:0;">
@@ -1078,7 +1078,7 @@
           </div>
         </div>
         <div class="mt-0.5 text-center">
-          <span id="lobby-version-tag" class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-extrabold text-[#4a3525]/65 bg-white/35 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.13.59</span>
+          <span id="lobby-version-tag" class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-extrabold text-[#4a3525]/65 bg-white/35 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.13.60</span>
         </div>
       </div>
     </div>
@@ -1600,7 +1600,7 @@
   <script src="assets/sprite_masks.js"></script>
   <script>
     (() => {
-      const APP_VERSION = 'v5.13.59';
+      const APP_VERSION = 'v5.13.60';
       // iOS Safari viewport lock: block browser-level pinch-zoom & page drag outside #scene-canvas
       if (typeof document !== 'undefined') {
         ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => {
@@ -2324,7 +2324,7 @@
         sf_nail_polish_mint: 'assets/sprites/sf_nail_polish_mint.png?v=5.13.0',
         mkt_perfume_rose: 'assets/sprites/mkt_perfume_rose.png?v=5.13.0',
         handbag_cream: 'assets/sprites/handbag_cream.png?v=5.13.0',
-        mkt_coffee_green: 'assets/sprites/mkt_coffee_green.png?v=5.13.0',
+        mkt_coffee_green: 'assets/sprites/mkt_coffee_green.png?v=5.13.60',
       };
       const ASSET_VER = '5.13.34';
       Object.keys(ASSETS_SRC).forEach(k => { if (!ASSETS_SRC[k].includes('?')) ASSETS_SRC[k] += `?v=${ASSET_VER}`; });
