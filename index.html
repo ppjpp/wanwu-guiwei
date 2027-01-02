@@ -626,6 +626,35 @@
       animation: floatNiceBox 1.35s ease-out forwards;
       white-space: nowrap;
     }
+    @keyframes floatWordRibbon {
+      0%   { transform: translate(-50%, 6px) scale(0.88); opacity: 0; }
+      18%  { transform: translate(-50%, 0px) scale(1.02); opacity: 1; }
+      72%  { transform: translate(-50%, -6px) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -18px) scale(0.96); opacity: 0; }
+    }
+    .word-ribbon-float {
+      position: fixed;
+      z-index: 64;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: #fffcf5;
+      border: 1.5px solid #4a3525;
+      box-shadow: 0 2px 0 #c9b393;
+      white-space: nowrap;
+      animation: floatWordRibbon 0.95s ease-out forwards;
+    }
+    @keyframes flashOptShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .flash-opt-shake {
+      animation: flashOptShake 0.28s ease-in-out;
+    }
 
     /* ==================== XIAOHONGSHU SAFE AREA & CAPSULE AVOIDANCE ==================== */
     :root {
@@ -1002,7 +1031,7 @@
           <div class="text-[32px] leading-tight font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
           <div class="text-[11px] font-extrabold text-[#7a5a3a] mt-0.5 flex items-center justify-center gap-1">
             <span>手绘收纳解压 · 顺便记 385 美式词</span>
-            <span id="lobby-title-version" class="inline-block px-1.5 py-0.2 rounded-full text-[10px] text-[#8c6d4f]/80 cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.13.61</span>
+            <span id="lobby-title-version" class="inline-block px-1.5 py-0.2 rounded-full text-[10px] text-[#8c6d4f]/80 cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.14.0</span>
           </div>
         </div>
 
@@ -1024,7 +1053,7 @@
             <img id="lobby-preview-bg" src="assets/bg/sf_nail_wide.jpg?v=5.13.0" data-preview-key="bg:84" alt="手绘场景整理后" fetchpriority="high" decoding="sync" class="w-full h-full object-cover block pointer-events-none" />
             <!-- Messy Before Layer (clipped diagonally left-to-right during golden sweep or user drag) -->
             <div id="lobby-preview-before" class="absolute inset-0 pointer-events-none overflow-hidden">
-              <img id="lobby-preview-before-img" src="assets/preview/before_l84.jpg?v=v5.13.61" data-preview-key="before:84" alt="手绘场景整理前" fetchpriority="high" decoding="sync" class="w-full h-full object-cover block" />
+              <img id="lobby-preview-before-img" src="assets/preview/before_l84.jpg?v=v5.14.0" data-preview-key="before:84" alt="手绘场景整理前" fetchpriority="high" decoding="sync" class="w-full h-full object-cover block" />
             </div>
             <!-- Diagonal Golden Sweep Beam + Interactive Handle -->
             <div id="lobby-preview-beam" class="lobby-beam-wrap" style="left:-10%;opacity:0;">
@@ -1078,7 +1107,7 @@
           </div>
         </div>
         <div class="mt-0.5 text-center">
-          <span id="lobby-version-tag" class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-extrabold text-[#4a3525]/65 bg-white/35 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.13.61</span>
+          <span id="lobby-version-tag" class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-extrabold text-[#4a3525]/65 bg-white/35 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.14.0</span>
         </div>
       </div>
     </div>
@@ -1156,7 +1185,7 @@
             <span id="vocab-plan-streak" class="px-1.5 py-0.5 rounded-full bg-[#fef3c7] text-[#b45309] text-[10px] font-black">🔥 连续 0 天</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <span id="vocab-plan-mastered" class="text-[10px] font-bold text-[#047857]">已掌握 0/106</span>
+            <span id="vocab-plan-mastered" class="text-[10px] font-bold text-[#047857]">已掌握 0/385</span>
             <button id="btn-vocab-goal" type="button" class="px-1.5 py-0.5 rounded-lg bg-[#f5e3be] hover:bg-[#ecd3a1] text-[#5c432c] text-[10px] font-black border border-[#c9b393]">目标 10词/天 ▾</button>
           </div>
         </div>
@@ -1179,9 +1208,10 @@
           <button id="btn-vocab-clear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#e5d5b7] text-[#4a3525] text-xs font-black flex items-center justify-center">×</button>
         </div>
         <div id="vocab-mode-group" class="flex items-center bg-[#fffcf5] border-2 border-[#4a3525] rounded-xl p-0.5 shrink-0">
-          <button type="button" data-vocab-mode="all" class="px-2 py-1 rounded-lg text-[10px] font-black transition bg-[#4a3525] text-white">双语</button>
-          <button type="button" data-vocab-mode="hide-zh" class="px-2 py-1 rounded-lg text-[10px] font-black transition text-[#6b5038]">遮中</button>
-          <button type="button" data-vocab-mode="hide-en" class="px-2 py-1 rounded-lg text-[10px] font-black transition text-[#6b5038]">遮英</button>
+          <button type="button" data-vocab-mode="all" class="px-1.5 py-1 rounded-lg text-[10px] font-black transition bg-[#4a3525] text-white">双语</button>
+          <button type="button" data-vocab-mode="hide-zh" class="px-1.5 py-1 rounded-lg text-[10px] font-black transition text-[#6b5038]">遮中</button>
+          <button type="button" data-vocab-mode="hide-en" class="px-1.5 py-1 rounded-lg text-[10px] font-black transition text-[#6b5038]">遮英</button>
+          <button type="button" data-vocab-mode="album" class="px-1.5 py-1 rounded-lg text-[10px] font-black transition text-[#6b5038]">✨图鉴</button>
         </div>
       </div>
 
@@ -1492,11 +1522,25 @@
             <div id="modal-rank-sub" class="text-[10.5px] font-bold text-[#5c432c] mt-0.5 leading-snug">查看全站榜单 ›</div>
           </div>
           <div id="modal-vocab-section" class="hidden text-left mb-2 bg-[#f7eedc] rounded-xl border-2 border-[#d4be98] p-2">
+            <!-- 3-Second Flash Recall Mini-Card -->
+            <div id="modal-flash-recall" class="hidden mb-2 rounded-xl bg-[#fffcf5] border border-[#d4be98] p-2 shadow-2xs">
+              <div class="flex items-center justify-between gap-1.5 mb-1.5">
+                <div class="flex items-center gap-1 min-w-0">
+                  <span class="text-[10.5px] font-black text-[#b45309] shrink-0">⚡ 闪电回忆</span>
+                  <button id="modal-flash-word-btn" type="button" class="px-2 py-0.5 rounded-full bg-[#fef3c7] active:bg-[#fde68a] border border-[#e5c07b] text-[11px] font-black text-[#3d291a] flex items-center gap-1 truncate max-w-[148px]">
+                    <span class="text-[10px]">🔊</span><span id="modal-flash-word" class="truncate">Word</span>
+                  </button>
+                </div>
+                <button id="modal-flash-next" type="button" class="text-[10px] font-extrabold text-[#4eb89c] active:scale-95 shrink-0">换一题 ↻</button>
+              </div>
+              <div id="modal-flash-options" class="grid grid-cols-3 gap-1.5"></div>
+              <div id="modal-flash-feedback" class="text-[10px] font-bold text-[#8c6d4f] text-center mt-1 min-h-[14px]">听发音，点出对应的物品</div>
+            </div>
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-[11.5px] font-black text-[#4a3525]">📖 本关词汇小结</span>
               <span id="modal-vocab-count" class="text-[10px] font-bold text-[#8c6d4f]">点击词卡听发音</span>
             </div>
-            <div id="modal-vocab-grid" class="grid grid-cols-2 gap-1.5 max-h-[118px] overflow-y-auto pr-0.5"></div>
+            <div id="modal-vocab-grid" class="grid grid-cols-2 gap-1.5 max-h-[96px] overflow-y-auto pr-0.5"></div>
             <div id="modal-vocab-guide" class="mt-2 pt-1.5 border-t border-[#d4be98]">
               <div id="modal-vocab-progress" class="text-[10.5px] font-extrabold text-[#6b4f35] mb-1 text-center">✨ 趁热打铁，巩固本关美式单词</div>
               <div class="flex gap-1.5">
@@ -1600,7 +1644,7 @@
   <script src="assets/sprite_masks.js"></script>
   <script>
     (() => {
-      const APP_VERSION = 'v5.13.61';
+      const APP_VERSION = 'v5.14.0';
       // iOS Safari viewport lock: block browser-level pinch-zoom & page drag outside #scene-canvas
       if (typeof document !== 'undefined') {
         ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => {
@@ -1774,7 +1818,7 @@
         toy_yoyo_blue: 'assets/sprites/toy_yoyo_blue.png?v=5.6.6',
         toy_rocking_horse_xl_mint: 'assets/sprites/toy_rocking_horse_xl_mint.png?v=5.6.6',
         toy_dollhouse_xl_mint: 'assets/sprites/toy_dollhouse_xl_mint.png?v=5.6.6',
-        toy_matryoshka_blue: 'assets/sprites/toy_matryoshka_blue.png?v=5.13.61',
+        toy_matryoshka_blue: 'assets/sprites/toy_matryoshka_blue.png?v=5.14.0',
         toy_jack_box_mint: 'assets/sprites/toy_jack_box_mint.png?v=5.6.6',
         toy_windup_mouse_pink: 'assets/sprites/toy_windup_mouse_pink.png?v=5.6.6',
         mkt_bakery_wide: 'assets/bg/mkt_bakery_wide.jpg?v=5.7.0',
@@ -1838,16 +1882,16 @@
         adv_magnifying_glass: 'assets/sprites/adv_magnifying_glass.png?v=5.4.3',
         adv_hourglass: 'assets/sprites/adv_hourglass.png?v=5.4.3',
         adv_walkie_talkie: 'assets/sprites/adv_walkie_talkie.png?v=5.4.3',
-        adv_walkie_talkie_orange: 'assets/sprites/adv_walkie_talkie_orange.png?v=5.13.61',
+        adv_walkie_talkie_orange: 'assets/sprites/adv_walkie_talkie_orange.png?v=5.14.0',
         adv_map_scroll: 'assets/sprites/adv_map_scroll.png?v=5.4.3',
         adv_field_journal: 'assets/sprites/adv_field_journal.png?v=5.4.3',
         adv_field_journal_teal: 'assets/sprites/adv_field_journal_teal.png?v=5.4.3',
         adv_message_bottle: 'assets/sprites/adv_message_bottle.png?v=5.4.3',
-        adv_message_bottle_amber: 'assets/sprites/adv_message_bottle_amber.png?v=5.13.61',
+        adv_message_bottle_amber: 'assets/sprites/adv_message_bottle_amber.png?v=5.14.0',
         adv_hourglass_blue: 'assets/sprites/adv_hourglass_blue.png?v=5.6.6',
         adv_magnifying_glass_teal: 'assets/sprites/adv_magnifying_glass_teal.png?v=5.6.6',
         adv_lantern: 'assets/sprites/adv_lantern.png?v=5.4.3',
-        adv_lantern_teal: 'assets/sprites/adv_lantern_teal.png?v=5.13.61',
+        adv_lantern_teal: 'assets/sprites/adv_lantern_teal.png?v=5.14.0',
         adv_canteen: 'assets/sprites/adv_canteen.png?v=5.4.3',
         adv_rope_coil: 'assets/sprites/adv_rope_coil.png?v=5.4.3',
         adv_pickaxe: 'assets/sprites/adv_pickaxe.png?v=5.4.3',
@@ -2230,7 +2274,7 @@
         fac_tape: 'assets/sprites/fac_tape.png',
         fac_robot_orange: 'assets/sprites/fac_robot_orange.png',
         fac_drone_teal: 'assets/sprites/fac_drone_teal.png',
-        fac_battery_blue: 'assets/sprites/fac_battery_blue.png?v=5.13.61',
+        fac_battery_blue: 'assets/sprites/fac_battery_blue.png?v=5.14.0',
         fac_meter_blue: 'assets/sprites/fac_meter_blue.png',
         fac_reel_blue: 'assets/sprites/fac_reel_blue.png',
         fac_badge_teal: 'assets/sprites/fac_badge_teal.png',
@@ -2255,7 +2299,7 @@
         ws_flower_pot: 'assets/sprites/ws_flower_pot.png',
         ws_paint_can: 'assets/sprites/ws_paint_can.png',
         ws_candy_jar: 'assets/sprites/ws_candy_jar.png',
-        ws_candy_jar_berry: 'assets/sprites/ws_candy_jar_berry.png?v=5.13.61',
+        ws_candy_jar_berry: 'assets/sprites/ws_candy_jar_berry.png?v=5.14.0',
         ws_ribbon: 'assets/sprites/ws_ribbon.png',
         ws_mirror: 'assets/sprites/ws_mirror.png',
         ws_mirror_silver: 'assets/sprites/ws_mirror_silver.png',
@@ -2324,7 +2368,7 @@
         sf_nail_polish_mint: 'assets/sprites/sf_nail_polish_mint.png?v=5.13.0',
         mkt_perfume_rose: 'assets/sprites/mkt_perfume_rose.png?v=5.13.0',
         handbag_cream: 'assets/sprites/handbag_cream.png?v=5.13.0',
-        mkt_coffee_green: 'assets/sprites/mkt_coffee_green.png?v=5.13.61',
+        mkt_coffee_green: 'assets/sprites/mkt_coffee_green.png?v=5.14.0',
       };
       const ASSET_VER = '5.13.34';
       Object.keys(ASSETS_SRC).forEach(k => { if (!ASSETS_SRC[k].includes('?')) ASSETS_SRC[k] += `?v=${ASSET_VER}`; });
@@ -19383,6 +19427,47 @@
         });
       }
 
+      let _lastWordRibbonTs = 0;
+      let _wordRibbonStagger = 0;
+      function showWordRibbonOverBox(boxIdx, boxObj) {
+        if (!boxObj || !flyLayer) return;
+        const boxEl = document.getElementById(`box-${boxIdx}`);
+        if (!boxEl) return;
+        const catMeta = CAT_EN_MAP[boxObj.catId] || { label: '', audio: '' };
+        const enText = (catMeta.label || '').trim();
+        const zhText = (boxObj.name || '').trim();
+        if (!enText && !zhText) return;
+        const now = Date.now();
+        if (now - _lastWordRibbonTs < 750) {
+          _wordRibbonStagger = (_wordRibbonStagger + 1) % 3;
+        } else {
+          _wordRibbonStagger = 0;
+        }
+        _lastWordRibbonTs = now;
+        const r = boxEl.getBoundingClientRect();
+        const el = document.createElement('div');
+        el.className = 'word-ribbon-float';
+        const enSpan = document.createElement('span');
+        enSpan.style.cssText = 'font-size:11.5px;font-weight:900;color:#3d291a;letter-spacing:0.01em;';
+        enSpan.textContent = enText || zhText;
+        el.appendChild(enSpan);
+        if (!state.englishOnlyMode && enText && zhText) {
+          const sep = document.createElement('span');
+          sep.style.cssText = 'font-size:10px;color:#c9b393;font-weight:800;';
+          sep.textContent = '·';
+          const zhSpan = document.createElement('span');
+          zhSpan.style.cssText = 'font-size:10.5px;font-weight:700;color:#8c6d4f;';
+          zhSpan.textContent = zhText;
+          el.appendChild(sep);
+          el.appendChild(zhSpan);
+        }
+        const cx = Math.max(76, Math.min(window.innerWidth - 76, r.left + r.width / 2));
+        el.style.left = `${cx}px`;
+        el.style.top = `${r.bottom + 4 + _wordRibbonStagger * 22}px`;
+        flyLayer.appendChild(el);
+        setTimeout(() => el.remove(), 980);
+      }
+
       function showNiceOverBox(boxIdx, phraseText) {
         const boxEl = document.getElementById(`box-${boxIdx}`);
         if (!boxEl) { showNice(); return; }
@@ -19415,6 +19500,7 @@
         state.sealingBoxIdx = boxIdx;
         renderBoxes();
         showNiceOverBox(boxIdx, phrase.en);
+        showWordRibbonOverBox(boxIdx, b);
         setTimeout(() => {
           state.sealingBoxIdx = -1;
           const nextCat = popNextDistinctCat(boxIdx, sealedCatId);
@@ -19888,6 +19974,120 @@
         }
       }
 
+      let _modalFlashEntries = [];
+      let _modalFlashLastEn = '';
+
+      function renderModalFlashRecall(entries, autoSpeak) {
+        const box = document.getElementById('modal-flash-recall');
+        const wordBtn = document.getElementById('modal-flash-word-btn');
+        const wordEl = document.getElementById('modal-flash-word');
+        const nextBtn = document.getElementById('modal-flash-next');
+        const optsEl = document.getElementById('modal-flash-options');
+        const fbEl = document.getElementById('modal-flash-feedback');
+        if (!box || !wordEl || !optsEl || !fbEl) return;
+        if (!entries || entries.length < 3) {
+          box.classList.add('hidden');
+          return;
+        }
+        _modalFlashEntries = entries;
+        box.classList.remove('hidden');
+
+        // Prefer an unmastered word from this level (and avoid repeating the exact last word)
+        const unmastered = entries.filter(e => !(typeof vocabState !== 'undefined' && vocabState && vocabState.mastered && vocabState.mastered.has(e.en)));
+        let pool = unmastered.length ? unmastered : entries;
+        if (pool.length > 1 && _modalFlashLastEn) {
+          const filtered = pool.filter(e => e.en !== _modalFlashLastEn);
+          if (filtered.length) pool = filtered;
+        }
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        _modalFlashLastEn = target.en;
+
+        // Pick 2 distinct distractors from this level
+        const others = entries.filter(e => e.en !== target.en);
+        for (let i = others.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = others[i]; others[i] = others[j]; others[j] = tmp;
+        }
+        const choices = [target, others[0], others[1]];
+        for (let i = choices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = choices[i]; choices[i] = choices[j]; choices[j] = tmp;
+        }
+
+        wordEl.textContent = target.en;
+        fbEl.className = 'text-[10px] font-bold text-[#8c6d4f] text-center mt-1 min-h-[14px]';
+        fbEl.textContent = '听发音，点出对应的物品';
+        if (nextBtn) nextBtn.textContent = '换一题 ↻';
+
+        let answered = false;
+        if (wordBtn) {
+          wordBtn.onclick = () => {
+            sfx.init();
+            voice.speakWord(target.en);
+          };
+        }
+        if (nextBtn) {
+          nextBtn.onclick = () => {
+            sfx.init();
+            renderModalFlashRecall(_modalFlashEntries, true);
+          };
+        }
+
+        optsEl.innerHTML = '';
+        choices.forEach(ch => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'h-[54px] rounded-xl bg-[#fffaf0] active:scale-95 border-2 border-[#d9c39e] flex items-center justify-center p-1 transition shadow-2xs';
+          btn.innerHTML = `<img data-asset-key="${ch.img}" src="${getAssetImgSrc(ch.img)}" alt="${ch.zh}" class="w-10 h-10 object-contain pointer-events-none" />`;
+          btn.addEventListener('click', () => {
+            if (answered) return;
+            answered = true;
+            sfx.init();
+            const isRight = ch.en === target.en;
+            if (isRight) {
+              btn.className = 'h-[54px] rounded-xl bg-[#ecfdf5] border-2 border-[#10b981] flex items-center justify-center p-1 transition shadow-2xs';
+              sfx.play('match');
+              voice.speakWord(target.en);
+              if (typeof recordVocabCorrect === 'function') recordVocabCorrect(target.en);
+              const okCnt = (typeof vocabState !== 'undefined' && vocabState.correctCounts) ? (vocabState.correctCounts[target.en] || 1) : 1;
+              const isMasteredNow = typeof vocabState !== 'undefined' && vocabState.mastered && vocabState.mastered.has(target.en);
+              fbEl.className = 'text-[10.5px] font-black text-[#047857] text-center mt-1 min-h-[14px]';
+              fbEl.textContent = isMasteredNow
+                ? `✓ 已点亮「${target.en} · ${target.zh}」贴纸！`
+                : `✓ 答对啦！${target.zh}（掌握进度 ${Math.min(okCnt, AUTO_MASTER_THRESHOLD)}/${AUTO_MASTER_THRESHOLD}）`;
+              if (nextBtn) nextBtn.textContent = '再来一题 ↻';
+            } else {
+              btn.className = 'flash-opt-shake h-[54px] rounded-xl bg-[#fef2f2] border-2 border-[#f87171] flex items-center justify-center p-1 transition shadow-2xs opacity-60';
+              // Gently highlight the correct tile
+              Array.from(optsEl.children).forEach((el, idx) => {
+                if (choices[idx] && choices[idx].en === target.en) {
+                  el.className = 'h-[54px] rounded-xl bg-[#ecfdf5] border-2 border-[#10b981] flex items-center justify-center p-1 transition shadow-2xs';
+                }
+              });
+              voice.speakWord(target.en);
+              if (typeof recordVocabWrong === 'function') recordVocabWrong(target.en);
+              fbEl.className = 'text-[10.5px] font-extrabold text-[#b45309] text-center mt-1 min-h-[14px]';
+              fbEl.textContent = `原来是它 · ${target.zh}（已记入错题本）`;
+              if (nextBtn) nextBtn.textContent = '再来一题 ↻';
+            }
+            // Refresh mastery summary line cleanly
+            const progEl = document.getElementById('modal-vocab-progress');
+            if (progEl && typeof vocabState !== 'undefined' && vocabState && vocabState.mastered) {
+              let masteredCnt = 0;
+              _modalFlashEntries.forEach(e => { if (vocabState.mastered.has(e.en)) masteredCnt += 1; });
+              progEl.textContent = masteredCnt >= _modalFlashEntries.length && _modalFlashEntries.length > 0
+                ? '🌟 本关 ' + _modalFlashEntries.length + ' 个单词已全部掌握，可随时复习！'
+                : '✨ 趁热打铁学本关词（已掌握 ' + masteredCnt + ' / ' + _modalFlashEntries.length + ' 词）';
+            }
+          });
+          optsEl.appendChild(btn);
+        });
+        hydrateLazyAssetImgs(optsEl);
+        if (autoSpeak) {
+          setTimeout(() => voice.speakWord(target.en), 120);
+        }
+      }
+
       function renderWinVocab(levelId) {
         const sec = document.getElementById('modal-vocab-section');
         const grid = document.getElementById('modal-vocab-grid');
@@ -19902,6 +20102,7 @@
           seen.set(en, { en, ipa: ITEM_IPA_MAP[en] || '', zh: it.label, img: it.img });
         }
         const entries = Array.from(seen.values());
+        renderModalFlashRecall(entries, false);
         if (countEl) countEl.textContent = `${entries.length} 词 · 点击听发音`;
         const progEl = document.getElementById('modal-vocab-progress');
         if (progEl) {
@@ -20536,7 +20737,6 @@
           g.fillStyle = '#f8eedc';
           g.fillRect(0, 0, cw, ch);
 
-          // Outer card
           const drawRR = (x, y, w, h, r) => {
             g.beginPath();
             g.moveTo(x + r, y);
@@ -20546,7 +20746,9 @@
             g.arcTo(x, y, x + w, y, r);
             g.closePath();
           };
-          drawRR(28, 28, cw - 56, ch - 56, 36);
+
+          // Outer scrapbook card
+          drawRR(24, 24, cw - 48, ch - 48, 34);
           g.fillStyle = '#fffcf5';
           g.fill();
           g.lineWidth = 6;
@@ -20556,11 +20758,11 @@
           // Header
           g.fillStyle = '#4a3525';
           g.textAlign = 'center';
-          g.font = 'bold 34px -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif';
-          g.fillText('《万物归位》通关战绩', cw / 2, 108);
+          g.font = 'bold 30px -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif';
+          g.fillText('《万物归位》通关手账', cw / 2, 82);
 
-          // Polaroid frame for spotless room
-          drawRR(52, 146, 616, 444, 20);
+          // Polaroid frame for spotless room (compact to leave airy space for sticker wall)
+          drawRR(52, 106, 616, 336, 20);
           g.fillStyle = '#efe4d0';
           g.fill();
           g.lineWidth = 4;
@@ -20570,18 +20772,18 @@
           const bgImg = LOADED[lvl.bg];
           if (bgImg && bgImg.naturalWidth > 0 && bgImg.naturalHeight > 0) {
             g.save();
-            drawRR(66, 160, 588, 416, 14);
+            drawRR(64, 118, 592, 312, 14);
             g.clip();
-            const tw = 588, th = 416;
+            const tw = 592, th = 312;
             const ir = bgImg.naturalWidth / bgImg.naturalHeight;
             const tr = tw / th;
-            let dw = tw, dh = th, dx = 66, dy = 160;
+            let dw = tw, dh = th, dx = 64, dy = 118;
             if (ir > tr) {
               dw = th * ir;
-              dx = 66 - (dw - tw) / 2;
+              dx = 64 - (dw - tw) / 2;
             } else {
               dh = tw / ir;
-              dy = 160 - (dh - th) / 2;
+              dy = 118 - (dh - th) / 2;
             }
             g.drawImage(bgImg, dx, dy, dw, dh);
             g.restore();
@@ -20589,29 +20791,105 @@
 
           // Level title
           g.fillStyle = '#3d291a';
-          g.font = 'bold 40px -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif';
-          g.fillText('第 ' + getLevelDisplayNum(lvl.id) + ' 关 · ' + lvl.title, cw / 2, 666);
+          g.font = 'bold 34px -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif';
+          g.fillText('第 ' + getLevelDisplayNum(lvl.id) + ' 关 · ' + lvl.title, cw / 2, 492);
 
-          // Stars
+          // Compact Stars + Time pill
           const stars = calcLevelStars(state.currentLevelId, state.seconds);
-          g.font = '48px sans-serif';
-          g.fillText('⭐'.repeat(stars), cw / 2, 738);
-
-          // Time pill
-          drawRR(210, 770, 300, 70, 35);
-          g.fillStyle = '#e0f5ec';
+          drawRR(170, 512, 380, 48, 24);
+          g.fillStyle = '#e6f7f0';
           g.fill();
-          g.lineWidth = 4;
-          g.strokeStyle = '#2d7a67';
+          g.lineWidth = 3;
+          g.strokeStyle = '#4eb89c';
           g.stroke();
           g.fillStyle = '#1f5e4d';
-          g.font = 'bold 34px -apple-system, "PingFang SC", sans-serif';
-          g.fillText('耗时 ' + fmtTime(state.seconds), cw / 2, 818);
+          g.font = 'bold 24px -apple-system, "PingFang SC", sans-serif';
+          g.fillText('⭐'.repeat(stars) + '   ·   耗时 ' + fmtTime(state.seconds), cw / 2, 545);
 
-          // Bottom tagline
-          g.fillStyle = '#8c6d4f';
-          g.font = 'bold 26px -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif';
-          g.fillText('边整理房间 · 边学地道美式英语', cw / 2, 892);
+          // Sticker Wall tray ("本关生活英语贴纸")
+          drawRR(52, 580, 616, 250, 24);
+          g.fillStyle = '#f7eedc';
+          g.fill();
+          g.lineWidth = 3;
+          g.strokeStyle = '#d4be98';
+          g.stroke();
+
+          g.fillStyle = '#7a5a3a';
+          g.font = 'bold 21px -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif';
+          g.fillText('✨ 本关解锁生活英语贴纸', cw / 2, 616);
+
+          // Pick up to 4 representative loaded sprites from this level
+          const stickerEntries = [];
+          const seenWord = new Set();
+          for (let i = 0; i < (lvl.items || []).length && stickerEntries.length < 4; i++) {
+            const it = lvl.items[i];
+            const en = ITEM_EN_MAP[it.label];
+            if (!en || seenWord.has(en)) continue;
+            const im = LOADED[it.img];
+            if (!im || !(im.naturalWidth > 0)) continue;
+            seenWord.add(en);
+            stickerEntries.push({ en: en, zh: WORD_ZH_OVERRIDE[en] || it.label, im: im });
+          }
+
+          if (stickerEntries.length > 0) {
+            const count = stickerEntries.length;
+            const cardW = 132, cardH = 170, gap = 14;
+            const totalW = count * cardW + (count - 1) * gap;
+            const startX = (cw - totalW) / 2;
+            const tilts = [-0.032, 0.028, -0.024, 0.032];
+            stickerEntries.forEach((st, idx) => {
+              const cx = startX + idx * (cardW + gap) + cardW / 2;
+              const cy = 634 + cardH / 2;
+              g.save();
+              g.translate(cx, cy);
+              g.rotate(tilts[idx % tilts.length]);
+
+              // Soft sticker shadow + cream card
+              g.shadowColor = 'rgba(74, 53, 37, 0.14)';
+              g.shadowBlur = 8;
+              g.shadowOffsetY = 4;
+              drawRR(-cardW / 2, -cardH / 2, cardW, cardH, 18);
+              g.fillStyle = '#fffcf5';
+              g.fill();
+              g.shadowColor = 'transparent';
+              g.lineWidth = 2.5;
+              g.strokeStyle = '#d4be98';
+              g.stroke();
+
+              // Draw sprite neatly centered inside upper area
+              const maxS = 88;
+              const sw = st.im.naturalWidth, sh = st.im.naturalHeight;
+              const scale = Math.min(maxS / sw, maxS / sh);
+              const dw = sw * scale, dh = sh * scale;
+              g.drawImage(st.im, -dw / 2, -cardH / 2 + 16 + (maxS - dh) / 2, dw, dh);
+
+              // English + Chinese caption
+              g.textAlign = 'center';
+              g.fillStyle = '#3d291a';
+              const enFont = st.en.length > 11 ? 15 : 17;
+              g.font = 'bold ' + enFont + 'px -apple-system, "PingFang SC", sans-serif';
+              g.fillText(st.en, 0, cardH / 2 - 34);
+              g.fillStyle = '#8c6d4f';
+              g.font = 'bold 14px -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif';
+              g.fillText(st.zh, 0, cardH / 2 - 14);
+              g.restore();
+            });
+          }
+
+          // Footer achievement summary
+          const clearedCount = Object.keys(LEVELS).filter(id => isLevelCleared(Number(id))).length;
+          const totalLevels = Object.keys(LEVELS).length;
+          const masteredCount = (typeof vocabState !== 'undefined' && vocabState && vocabState.mastered) ? vocabState.mastered.size : 0;
+          const totalWords = (typeof VOCAB_INDEX !== 'undefined' && VOCAB_INDEX) ? VOCAB_INDEX.length : 385;
+
+          g.fillStyle = '#4a3525';
+          g.textAlign = 'center';
+          g.font = 'bold 23px -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif';
+          g.fillText('已通关 ' + clearedCount + '/' + totalLevels + ' 关  ·  累计点亮 ' + masteredCount + '/' + totalWords + ' 个英语词', cw / 2, 874);
+
+          g.fillStyle = '#9c8265';
+          g.font = 'bold 18px -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif';
+          g.fillText('边整理房间 · 边学地道美式英语', cw / 2, 908);
 
           return c.toDataURL('image/jpeg', 0.88);
         } catch (_) {
@@ -22525,11 +22803,74 @@
           } else if (vocabState.filter === 'mastered') {
             empty.innerHTML = '<div class="text-2xl mb-1">✅</div><div class="text-sm font-black text-[#4a3525]">还没有已掌握的单词</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">点击词卡右侧 ✓，或在抽查中累计答对 3 次（且不在错题本）即自动掌握</div>';
           } else if (vocabState.filter === 'unmastered') {
-            empty.innerHTML = '<div class="text-2xl mb-1">🏆</div><div class="text-sm font-black text-[#4a3525]">全部 106 个单词都已掌握！</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">可以用右上角「抽查」做全词库混合测验巩固</div>';
+            empty.innerHTML = '<div class="text-2xl mb-1">🏆</div><div class="text-sm font-black text-[#4a3525]">全部 ${VOCAB_INDEX.length} 个单词都已掌握！</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">可以用右上角「抽查」做全词库混合测验巩固</div>';
           } else {
             empty.innerHTML = '<div class="text-2xl mb-1">🔍</div><div class="text-sm font-black text-[#4a3525]">未找到匹配的单词</div><div class="text-xs font-semibold text-[#8c6d4f] mt-1">试试清空搜索关键词或切换全部关卡</div>';
           }
           vocabListEl.appendChild(empty);
+          return;
+        }
+
+        if (vocabState.mode === 'album') {
+          const masteredTotal = vocabState.mastered.size;
+          const totalAll = VOCAB_INDEX.length;
+          const pctAll = Math.min(100, Math.round((masteredTotal / Math.max(1, totalAll)) * 100));
+          const banner = document.createElement('div');
+          banner.className = 'rounded-2xl bg-[#fffcf5] border-2 border-[#d4be98] px-3 py-2 flex items-center justify-between gap-2 shadow-2xs';
+          banner.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-[11.5px] font-black text-[#3d291a]">✨ 生活英语贴纸图鉴</div>
+              <div class="text-[10px] font-bold text-[#8c6d4f]">已点亮 <span class="text-[#047857] font-black">${masteredTotal}</span> / ${totalAll} 张 · 点击贴纸听美音</div>
+            </div>
+            <div class="w-20 shrink-0">
+              <div class="text-right text-[10px] font-black text-[#047857] mb-0.5">${pctAll}%</div>
+              <div class="w-full h-1.5 rounded-full bg-[#efe3cc] overflow-hidden border border-[#d4b88c]">
+                <div class="h-full bg-[#4eb89c] rounded-full" style="width:${pctAll}%"></div>
+              </div>
+            </div>
+          `;
+          vocabListEl.appendChild(banner);
+
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-3 gap-2 pt-0.5';
+          const aFrag = document.createDocumentFragment();
+          items.forEach(item => {
+            const isMastered = vocabState.mastered.has(item.en);
+            const tile = document.createElement('button');
+            tile.type = 'button';
+            tile.className = isMastered
+              ? 'relative rounded-2xl bg-[#fffcf5] border-2 border-[#4eb89c] p-2 flex flex-col items-center justify-center gap-1 shadow-[0_2px_0_#a7f3d0] active:scale-95 transition'
+              : 'relative rounded-2xl bg-[#f4ebd9]/85 border border-dashed border-[#c9b393] p-2 flex flex-col items-center justify-center gap-1 active:scale-95 transition';
+            const imgStyle = isMastered
+              ? 'filter:drop-shadow(0 2px 2px rgba(74,53,37,0.18));'
+              : 'opacity:0.46;filter:grayscale(0.85);';
+            tile.innerHTML = `
+              ${isMastered ? '<span class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#10b981] text-white text-[9px] font-black flex items-center justify-center">✓</span>' : ''}
+              <img data-asset-key="${item.img}" src="${getAssetImgSrc(item.img)}" alt="${item.zh}" class="w-12 h-12 object-contain pointer-events-none transition" style="${imgStyle}" />
+              <div class="w-full text-center leading-tight">
+                <div class="text-[10.5px] font-black ${isMastered ? 'text-[#3d291a]' : 'text-[#8c6d4f]'} truncate">${item.en}</div>
+                <div class="text-[9.5px] font-bold ${isMastered ? 'text-[#8c6d4f]' : 'text-[#a89074]'} truncate">${item.zh}</div>
+              </div>
+            `;
+            tile.addEventListener('click', () => {
+              speakReviewText(item.en);
+              if (!isMastered) {
+                const im = tile.querySelector('img');
+                if (im) {
+                  im.style.opacity = '1';
+                  im.style.filter = 'drop-shadow(0 2px 2px rgba(74,53,37,0.18))';
+                  setTimeout(() => {
+                    im.style.opacity = '0.46';
+                    im.style.filter = 'grayscale(0.85)';
+                  }, 900);
+                }
+              }
+            });
+            aFrag.appendChild(tile);
+          });
+          grid.appendChild(aFrag);
+          vocabListEl.appendChild(grid);
+          hydrateLazyAssetImgs(grid);
           return;
         }
 
@@ -22859,8 +23200,8 @@
           vocabModeGroup.querySelectorAll('[data-vocab-mode]').forEach(b => {
             const active = b.dataset.vocabMode === vocabState.mode;
             b.className = active
-              ? 'px-2 py-1 rounded-lg text-[10px] font-black transition bg-[#4a3525] text-white'
-              : 'px-2 py-1 rounded-lg text-[10px] font-black transition text-[#6b5038]';
+              ? 'px-1.5 py-1 rounded-lg text-[10px] font-black transition bg-[#4a3525] text-white'
+              : 'px-1.5 py-1 rounded-lg text-[10px] font-black transition text-[#6b5038]';
           });
           renderVocabList();
         });
