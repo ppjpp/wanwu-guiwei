@@ -1031,7 +1031,7 @@
           <div class="text-[32px] leading-tight font-black tracking-tight text-[#d96b43] drop-shadow-[0_2px_0_#7c3219]">万物归位</div>
           <div class="text-[11px] font-extrabold text-[#7a5a3a] mt-0.5 flex items-center justify-center gap-1">
             <span>手绘收纳解压 · 顺便记 385 美式词</span>
-            <span id="lobby-title-version" class="inline-block px-1.5 py-0.2 rounded-full text-[10px] text-[#8c6d4f]/80 cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.14.0</span>
+            <span id="lobby-title-version" class="inline-block px-1.5 py-0.2 rounded-full text-[10px] text-[#8c6d4f]/80 cursor-default select-none transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.14.1</span>
           </div>
         </div>
 
@@ -1053,7 +1053,7 @@
             <img id="lobby-preview-bg" src="assets/bg/sf_nail_wide.jpg?v=5.13.0" data-preview-key="bg:84" alt="手绘场景整理后" fetchpriority="high" decoding="sync" class="w-full h-full object-cover block pointer-events-none" />
             <!-- Messy Before Layer (clipped diagonally left-to-right during golden sweep or user drag) -->
             <div id="lobby-preview-before" class="absolute inset-0 pointer-events-none overflow-hidden">
-              <img id="lobby-preview-before-img" src="assets/preview/before_l84.jpg?v=v5.14.0" data-preview-key="before:84" alt="手绘场景整理前" fetchpriority="high" decoding="sync" class="w-full h-full object-cover block" />
+              <img id="lobby-preview-before-img" src="assets/preview/before_l84.jpg?v=v5.14.1" data-preview-key="before:84" alt="手绘场景整理前" fetchpriority="high" decoding="sync" class="w-full h-full object-cover block" />
             </div>
             <!-- Diagonal Golden Sweep Beam + Interactive Handle -->
             <div id="lobby-preview-beam" class="lobby-beam-wrap" style="left:-10%;opacity:0;">
@@ -1107,7 +1107,7 @@
           </div>
         </div>
         <div class="mt-0.5 text-center">
-          <span id="lobby-version-tag" class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-extrabold text-[#4a3525]/65 bg-white/35 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.14.0</span>
+          <span id="lobby-version-tag" class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-extrabold text-[#4a3525]/65 bg-white/35 select-none cursor-default transition-all duration-300" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">v5.14.1</span>
         </div>
       </div>
     </div>
@@ -1169,7 +1169,10 @@
       <header class="flex items-center justify-between mb-2.5 shrink-0">
         <button id="btn-vocab-back" type="button" class="btn-3d w-9 h-9 rounded-xl bg-white flex items-center justify-center font-black text-[#4a3525]">‹</button>
         <div class="text-center">
-          <h2 class="text-xl font-black text-white drop-shadow-[0_2px_0_#4a3525] leading-tight">📖 美式单词本</h2>
+          <div class="flex items-center justify-center gap-1.5">
+            <h2 class="text-xl font-black text-white drop-shadow-[0_2px_0_#4a3525] leading-tight">📖 美式单词本</h2>
+            <button id="btn-vocab-guide-help" type="button" class="w-5 h-5 rounded-full bg-white/90 active:scale-95 border-2 border-[#4a3525] text-[10.5px] font-black text-[#4a3525] flex items-center justify-center shadow-xs transition" title="单词卡使用引导">?</button>
+          </div>
           <div id="vocab-count" class="text-[10px] font-extrabold text-[#4a3525] bg-white/80 rounded-full px-2.5 py-0.5 inline-block mt-0.5">共 0 词</div>
         </div>
         <button id="btn-vocab-quiz" type="button" class="btn-3d px-2.5 h-9 rounded-xl bg-[#4eb89c] text-white text-xs font-black flex items-center gap-1" title="自选题型抽查复习">
@@ -1582,6 +1585,43 @@
       </div>
     </div>
 
+    <!-- ==================== VOCAB GUIDE MODAL (FIRST-TIME ONBOARDING) ==================== -->
+    <div id="vocab-guide-modal" class="hidden fixed inset-0 z-[76] bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4" style="z-index: 76;">
+      <div class="w-full max-w-[336px] rounded-3xl bg-[#fffcf5] border-4 border-[#4a3525] shadow-[0_8px_0_#4a3525] p-4 text-left">
+        <div class="text-center mb-3">
+          <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-[#fef3c7] border-2 border-[#4a3525] text-2xl mb-1.5 shadow-[0_2px_0_#c9b393]">📖</div>
+          <h3 class="text-base font-black text-[#3d291a]">单词卡使用小指南</h3>
+          <p class="text-[11px] font-bold text-[#8c6d4f] mt-0.5">3 秒看懂，轻松点亮 385 张生活英语贴纸</p>
+        </div>
+        <div class="space-y-2 mb-3.5">
+          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-[#f7eedc] border border-[#d4be98]">
+            <span class="w-7 h-7 rounded-xl bg-[#fffcf5] border border-[#c9b393] flex items-center justify-center text-sm shrink-0">🔊</span>
+            <div class="min-w-0 leading-snug">
+              <div class="text-xs font-black text-[#3d291a]">点词卡听美音 · 翻牌自测</div>
+              <div class="text-[10.5px] font-semibold text-[#6b4f35] mt-0.5">点任意词卡或切到「✨图鉴」点贴纸都能发音；点「遮中 / 遮英」可遮挡自测。</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-[#f7eedc] border border-[#d4be98]">
+            <span class="w-7 h-7 rounded-xl bg-[#fffcf5] border border-[#c9b393] flex items-center justify-center text-sm shrink-0">✨</span>
+            <div class="min-w-0 leading-snug">
+              <div class="text-xs font-black text-[#3d291a]">答对 3 次自动点亮贴纸</div>
+              <div class="text-[10.5px] font-semibold text-[#6b4f35] mt-0.5">在通关「闪电回忆」或「抽查」中累计答对 3 次自动掌握，也可手动点右侧 ✓ 标记、☆ 收藏。</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-[#f7eedc] border border-[#d4be98]">
+            <span class="w-7 h-7 rounded-xl bg-[#fffcf5] border border-[#c9b393] flex items-center justify-center text-sm shrink-0">🎯</span>
+            <div class="min-w-0 leading-snug">
+              <div class="text-xs font-black text-[#3d291a]">2 分钟轻松复习打卡</div>
+              <div class="text-[10.5px] font-semibold text-[#6b4f35] mt-0.5">点「开始今日计划」或「错题复习」随时巩固，通关分享卡会自动记录你的点亮进度。</div>
+            </div>
+          </div>
+        </div>
+        <button id="btn-vocab-guide-ok" type="button" class="btn-3d w-full py-2.5 rounded-2xl bg-[#4eb89c] active:bg-[#43a78c] text-white text-sm font-black tracking-wide">
+          好的，开始记单词 ✨
+        </button>
+      </div>
+    </div>
+
     <!-- ==================== VOCAB QUIZ SETUP MODAL ==================== -->
     <div id="vocab-quiz-setup-modal" class="hidden fixed inset-0 z-[75] bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4" style="z-index: 75;">
       <div class="w-full max-w-[360px] rounded-3xl bg-[#fffcf5] border-4 border-[#4a3525] shadow-[0_8px_0_#4a3525] p-4">
@@ -1644,7 +1684,7 @@
   <script src="assets/sprite_masks.js"></script>
   <script>
     (() => {
-      const APP_VERSION = 'v5.14.0';
+      const APP_VERSION = 'v5.14.1';
       // iOS Safari viewport lock: block browser-level pinch-zoom & page drag outside #scene-canvas
       if (typeof document !== 'undefined') {
         ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => {
@@ -1818,7 +1858,7 @@
         toy_yoyo_blue: 'assets/sprites/toy_yoyo_blue.png?v=5.6.6',
         toy_rocking_horse_xl_mint: 'assets/sprites/toy_rocking_horse_xl_mint.png?v=5.6.6',
         toy_dollhouse_xl_mint: 'assets/sprites/toy_dollhouse_xl_mint.png?v=5.6.6',
-        toy_matryoshka_blue: 'assets/sprites/toy_matryoshka_blue.png?v=5.14.0',
+        toy_matryoshka_blue: 'assets/sprites/toy_matryoshka_blue.png?v=5.14.1',
         toy_jack_box_mint: 'assets/sprites/toy_jack_box_mint.png?v=5.6.6',
         toy_windup_mouse_pink: 'assets/sprites/toy_windup_mouse_pink.png?v=5.6.6',
         mkt_bakery_wide: 'assets/bg/mkt_bakery_wide.jpg?v=5.7.0',
@@ -1882,16 +1922,16 @@
         adv_magnifying_glass: 'assets/sprites/adv_magnifying_glass.png?v=5.4.3',
         adv_hourglass: 'assets/sprites/adv_hourglass.png?v=5.4.3',
         adv_walkie_talkie: 'assets/sprites/adv_walkie_talkie.png?v=5.4.3',
-        adv_walkie_talkie_orange: 'assets/sprites/adv_walkie_talkie_orange.png?v=5.14.0',
+        adv_walkie_talkie_orange: 'assets/sprites/adv_walkie_talkie_orange.png?v=5.14.1',
         adv_map_scroll: 'assets/sprites/adv_map_scroll.png?v=5.4.3',
         adv_field_journal: 'assets/sprites/adv_field_journal.png?v=5.4.3',
         adv_field_journal_teal: 'assets/sprites/adv_field_journal_teal.png?v=5.4.3',
         adv_message_bottle: 'assets/sprites/adv_message_bottle.png?v=5.4.3',
-        adv_message_bottle_amber: 'assets/sprites/adv_message_bottle_amber.png?v=5.14.0',
+        adv_message_bottle_amber: 'assets/sprites/adv_message_bottle_amber.png?v=5.14.1',
         adv_hourglass_blue: 'assets/sprites/adv_hourglass_blue.png?v=5.6.6',
         adv_magnifying_glass_teal: 'assets/sprites/adv_magnifying_glass_teal.png?v=5.6.6',
         adv_lantern: 'assets/sprites/adv_lantern.png?v=5.4.3',
-        adv_lantern_teal: 'assets/sprites/adv_lantern_teal.png?v=5.14.0',
+        adv_lantern_teal: 'assets/sprites/adv_lantern_teal.png?v=5.14.1',
         adv_canteen: 'assets/sprites/adv_canteen.png?v=5.4.3',
         adv_rope_coil: 'assets/sprites/adv_rope_coil.png?v=5.4.3',
         adv_pickaxe: 'assets/sprites/adv_pickaxe.png?v=5.4.3',
@@ -2274,7 +2314,7 @@
         fac_tape: 'assets/sprites/fac_tape.png',
         fac_robot_orange: 'assets/sprites/fac_robot_orange.png',
         fac_drone_teal: 'assets/sprites/fac_drone_teal.png',
-        fac_battery_blue: 'assets/sprites/fac_battery_blue.png?v=5.14.0',
+        fac_battery_blue: 'assets/sprites/fac_battery_blue.png?v=5.14.1',
         fac_meter_blue: 'assets/sprites/fac_meter_blue.png',
         fac_reel_blue: 'assets/sprites/fac_reel_blue.png',
         fac_badge_teal: 'assets/sprites/fac_badge_teal.png',
@@ -2299,7 +2339,7 @@
         ws_flower_pot: 'assets/sprites/ws_flower_pot.png',
         ws_paint_can: 'assets/sprites/ws_paint_can.png',
         ws_candy_jar: 'assets/sprites/ws_candy_jar.png',
-        ws_candy_jar_berry: 'assets/sprites/ws_candy_jar_berry.png?v=5.14.0',
+        ws_candy_jar_berry: 'assets/sprites/ws_candy_jar_berry.png?v=5.14.1',
         ws_ribbon: 'assets/sprites/ws_ribbon.png',
         ws_mirror: 'assets/sprites/ws_mirror.png',
         ws_mirror_silver: 'assets/sprites/ws_mirror_silver.png',
@@ -2368,7 +2408,7 @@
         sf_nail_polish_mint: 'assets/sprites/sf_nail_polish_mint.png?v=5.13.0',
         mkt_perfume_rose: 'assets/sprites/mkt_perfume_rose.png?v=5.13.0',
         handbag_cream: 'assets/sprites/handbag_cream.png?v=5.13.0',
-        mkt_coffee_green: 'assets/sprites/mkt_coffee_green.png?v=5.14.0',
+        mkt_coffee_green: 'assets/sprites/mkt_coffee_green.png?v=5.14.1',
       };
       const ASSET_VER = '5.13.34';
       Object.keys(ASSETS_SRC).forEach(k => { if (!ASSETS_SRC[k].includes('?')) ASSETS_SRC[k] += `?v=${ASSET_VER}`; });
@@ -22998,10 +23038,32 @@
         hydrateLazyAssetImgs(vocabListEl);
       }
 
+      const VOCAB_GUIDE_SEEN_KEY = 'wwgw_vocab_guide_seen_v1';
+      function openVocabGuideModal() {
+        const m = document.getElementById('vocab-guide-modal');
+        if (m) m.classList.remove('hidden');
+      }
+      function closeVocabGuideModal() {
+        const m = document.getElementById('vocab-guide-modal');
+        if (m) m.classList.add('hidden');
+        try { localStorage.setItem(VOCAB_GUIDE_SEEN_KEY, '1'); } catch (_) {}
+      }
+      (function bindVocabGuideModal() {
+        const okBtn = document.getElementById('btn-vocab-guide-ok');
+        const helpBtn = document.getElementById('btn-vocab-guide-help');
+        const modal = document.getElementById('vocab-guide-modal');
+        if (okBtn) okBtn.addEventListener('click', () => { sfx.init(); closeVocabGuideModal(); });
+        if (helpBtn) helpBtn.addEventListener('click', () => { sfx.init(); openVocabGuideModal(); });
+        if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeVocabGuideModal(); });
+      })();
+
       function renderVocabScreen() {
         renderVocabPlanCard();
         renderVocabTabs();
         renderVocabList();
+        let seen = false;
+        try { seen = localStorage.getItem(VOCAB_GUIDE_SEEN_KEY) === '1'; } catch (_) {}
+        if (!seen) openVocabGuideModal();
       }
 
       function getQuizPoolForScope(scope) {
